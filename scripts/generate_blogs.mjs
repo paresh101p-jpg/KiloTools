@@ -71,7 +71,7 @@ for (const tool of liveTools) {
       <a href="../index.html" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
       <div class="topbar-actions">
         <a href="index.html" class="btn-ghost" style="text-decoration:none;">Blog</a>
-        <a href="../index.html" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+        <a href="../index.html?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
       </div>
     </div>
   </header>
@@ -80,7 +80,8 @@ for (const tool of liveTools) {
       <div>
         <span class="badge-local">${tool.category}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${tool.name}: Complete Guide, Benefits &amp; Best Practices</h1>
-        <p style="color:var(--muted);font-size:0.9rem;">Last updated: ${today} &middot; 100% Local-First Browser Utility</p>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${today} &middot; 100% Local-First Browser Utility</p>
+        <a href="../index.html?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${tool.name} &rarr;</a>
       </div>
 
       <section>

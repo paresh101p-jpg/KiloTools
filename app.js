@@ -17,6 +17,13 @@ async function init() {
   renderCategories();
   renderGrid();
   bindEvents();
+
+  const params = new URLSearchParams(window.location.search);
+  const targetSlug = params.get('tool');
+  if (targetSlug) {
+    const match = catalog.tools.find((t) => t.slug === targetSlug && t.status === 'live');
+    if (match) openTool(match);
+  }
 }
 
 function bindEvents() {
