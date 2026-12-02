@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "targetCount": 1000,
+  "categories": [
+    "All",
+    "US Finance & Tax",
+    "Privacy & PDF",
+    "Image & Media",
+    "US Converters",
+    "Developer & Security"
+  ],
+  "tools": [
+    {
+      "id": 1,
+      "slug": "strong-password-generator",
+      "name": "Strong Password & Passphrase Generator",
+      "category": "Developer & Security",
+      "description": "Generate cryptographically secure passwords & memorable US passphrases 100% locally.",
+      "status": "live"
+    },
+    {
+      "id": 2,
+      "slug": "fraction-to-decimal",
+      "name": "Fraction to Decimal & Inch-to-MM Converter",
+      "category": "US Converters",
+      "description": "Instant US imperial fraction (1/16, 3/8) to decimal inches and millimeters for DIY & construction.",
+      "status": "live"
+    },
+    {
+      "id": 3,
+      "slug": "us-passport-photo-maker",
+      "name": "US Passport & Visa Photo Maker (2x2 Inch)",
+      "category": "Image & Media",
+      "description": "Crop and resize any photo to exact 2x2 inch (600x600px) US State Dept specs locally.",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "slug": "local-pdf-redactor",
+      "name": "Local PDF Redactor (Zero Upload)",
+      "category": "Privacy & PDF",
+      "description": "Black out SSN, bank account, or sensitive text in PDFs directly in your browser.",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "slug": "exif-metadata-remover",
+      "name": "Image EXIF & GPS Metadata Stripper",
+      "category": "Privacy & PDF",
+      "description": "Remove hidden GPS location and camera metadata from photos before sharing online.",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "slug": "us-freelance-invoice-generator",
+      "name": "US 1099 Freelance Invoice PDF Maker",
+      "category": "US Finance & Tax",
+      "description": "Create clean, print-ready US invoices with state sales tax and instant PDF download.",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "slug": "mortgage-hoa-simulator",
+      "name": "US Mortgage + Property Tax + HOA Simulator",
+      "category": "US Finance & Tax",
+      "description": "Calculate true monthly US homeownership cost and see how extra payments save interest.",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "slug": "roth-ira-401k-visualizer",
+      "name": "401(k) & Roth IRA Retirement Visualizer",
+      "category": "US Finance & Tax",
+      "description": "Project US retirement savings with employer match, inflation, and compound growth.",
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "slug": "hourly-to-salary-overtime",
+      "name": "US Hourly to Salary & Overtime Calculator",
+      "category": "US Finance & Tax",
+      "description": "Convert hourly wage to annual salary with 1.5x overtime and federal bracket estimates.",
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "slug": "bulk-webp-avif-converter",
+      "name": "Bulk Image to WebP / AVIF Converter",
+      "category": "Image & Media",
+      "description": "Convert PNG/JPG images to next-gen WebP/AVIF in browser with zero server uploads.",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "site": "kilotools-web",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "repomix.config.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KiloTools — 1000+ Free Local-First Tools (Zero Upload)</title>
+  <meta name="description" content="Fast, privacy-first online tools for US finance, PDF redaction, image conversion, and converters. 100% local in your browser — files never leave your device." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" id="home-link">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">KiloTools</span>
+        <span class="badge-local">100% Local</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="blog/index.html" class="btn-ghost" style="text-decoration:none;">Blog</a>
+        <a href="about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
+        <span id="tool-counter" class="tool-counter">Loading...</span>
+        <button id="theme-toggle" class="btn-ghost" aria-label="Toggle theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="directory-view">
+      <div class="hero">
+        <h1>Fast, private tools that run in your browser.</h1>
+        <p>Zero server uploads. Built for speed, accuracy, and everyday US &amp; global workflows.</p>
+        <div class="search-wrap">
+          <input type="search" id="search-input" placeholder="Search tools (e.g. password, fraction, PDF, tax)..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div id="category-tabs" class="category-tabs" role="tablist"></div>
+      <div id="tools-grid" class="tools-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <section id="tool-view" class="tool-view hidden">
+      <button id="back-btn" class="btn-ghost">&larr; All Tools</button>
+      <div class="tool-header">
+        <div>
+          <h2 id="active-tool-title"></h2>
+          <p id="active-tool-desc"></p>
+        </div>
+        <span class="badge-local">Runs Locally</span>
+      </div>
+      <div id="tool-workspace" class="tool-workspace"></div>
+      <div class="tool-footer">
+        <button id="report-issue-btn" class="btn-ghost btn-sm">Report Bug / Layout Issue</button>
+        <span id="report-status" class="report-status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 KiloTools. 100% Local-First Browser Utilities.</span>
+      <nav class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+const PAGE_SIZE = 12;
+let catalog = { categories: [], tools: [] };
+let activeCategory = 'All';
+let searchQuery = '';
+let currentPage = 1;
+let activeToolSlug = null;
+
+const el = (id) => document.getElementById(id);
+
+async function init() {
+  const res = await fetch('tools_catalog.json');
+  catalog = await res.json();
+
+  const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
+  el('tool-counter').textContent = `${liveCount} Live / ${catalog.tools.length} Listed`;
+
+  renderCategories();
+  renderGrid();
+  bindEvents();
+}
+
+function bindEvents() {
+  el('search-input').addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    currentPage = 1;
+    renderGrid();
+  });
+
+  el('back-btn').addEventListener('click', showDirectory);
+  el('home-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    showDirectory();
+  });
+
+  el('theme-toggle').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+
+  el('report-issue-btn').addEventListener('click', () => {
+    logIssue(activeToolSlug, 'User reported layout/functional issue');
+    el('report-status').textContent = 'Issue logged locally. Thank you!';
+  });
+
+  window.addEventListener('error', (e) => {
+    if (activeToolSlug) logIssue(activeToolSlug, e.message);
+  });
+}
+
+function logIssue(slug, message) {
+  const issues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
+  issues.push({
+    slug,
+    message,
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+    at: new Date().toISOString()
+  });
+  localStorage.setItem('kilotools_issues', JSON.stringify(issues));
+}
+
+function renderCategories() {
+  const wrap = el('category-tabs');
+  wrap.innerHTML = '';
+  catalog.categories.forEach((cat) => {
+    const btn = document.createElement('button');
+    btn.className = `cat-tab ${cat === activeCategory ? 'active' : ''}`;
+    btn.textContent = cat;
+    btn.onclick = () => {
+      activeCategory = cat;
+      currentPage = 1;
+      renderCategories();
+      renderGrid();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function getFilteredTools() {
+  return catalog.tools.filter((t) => {
+    const matchCat = activeCategory === 'All' || t.category === activeCategory;
+    const matchSearch =
+      !searchQuery ||
+      t.name.toLowerCase().includes(searchQuery) ||
+      t.description.toLowerCase().includes(searchQuery);
+    return matchCat && matchSearch;
+  });
+}
+
+function renderGrid() {
+  const filtered = getFilteredTools();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+  const grid = el('tools-grid');
+  grid.innerHTML = '';
+
+  pageItems.forEach((tool) => {
+    const card = document.createElement('div');
+    card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
+    card.innerHTML = `
+      <div class="tool-card-top">
+        <span>${tool.category}</span>
+        <span>${tool.status === 'live' ? 'Ready' : 'Coming Soon'}</span>
+      </div>
+      <h3>${tool.name}</h3>
+      <p>${tool.description}</p>
+    `;
+    if (tool.status === 'live') {
+      card.onclick = () => openTool(tool);
+    }
+    grid.appendChild(card);
+  });
+
+  renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+  const wrap = el('pagination');
+  wrap.innerHTML = '';
+  if (totalPages <= 1) return;
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.className = `cat-tab ${i === currentPage ? 'active' : ''}`;
+    btn.textContent = i;
+    btn.onclick = () => {
+      currentPage = i;
+      renderGrid();
+    };
+    wrap.appendChild(btn);
+  }
+}
+
+async function openTool(tool) {
+  activeToolSlug = tool.slug;
+  el('directory-view').classList.add('hidden');
+  el('tool-view').classList.remove('hidden');
+  el('active-tool-title').textContent = tool.name;
+  el('active-tool-desc').textContent = tool.description;
+  el('report-status').textContent = '';
+
+  const workspace = el('tool-workspace');
+  workspace.innerHTML = '<p>Loading tool...</p>';
+
+  try {
+    const mod = await import(`./tools/${tool.slug}.js`);
+    workspace.innerHTML = '';
+    mod.mount(workspace);
+  } catch (err) {
+    workspace.innerHTML = `<p>Failed to load tool: ${err.message}</p>`;
+    logIssue(tool.slug, err.message);
+  }
+}
+
+function showDirectory() {
+  activeToolSlug = null;
+  el('tool-view').classList.add('hidden');
+  el('directory-view').classList.remove('hidden');
+}
+
+init();

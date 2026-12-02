@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KiloTools Blog — Guides, Tutorials &amp; Tool Updates</title>
+  <meta name="description" content="In-depth guides, benefits, and tutorials for all KiloTools local-first browser utilities." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <div class="topbar-actions">
+        <a href="../index.html" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding:32px 16px;">
+    <h1>KiloTools Guides &amp; Blog</h1>
+    <p style="color:var(--muted);margin:8px 0 24px;">Step-by-step guides, benefits, and updates for every tool.</p>
+    <div id="blog-list" class="tools-grid"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 KiloTools. 100% Local-First Browser Utilities.</span>
+      <nav class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module">
+    const res = await fetch('../tools_catalog.json');
+    const data = await res.json();
+    const list = document.getElementById('blog-list');
+    data.tools.filter(t => t.status === 'live').forEach(t => {
+      const a = document.createElement('a');
+      a.href = `${t.slug}.html`;
+      a.className = 'tool-card';
+      a.style.textDecoration = 'none';
+      a.style.color = 'inherit';
+      a.innerHTML = `<div class="tool-card-top"><span>${t.category}</span><span>Guide</span></div><h3>${t.name}</h3><p>${t.description}</p>`;
+      list.appendChild(a);
+    });
+  </script>
+</body>
+</html>

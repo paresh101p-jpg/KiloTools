@@ -1,0 +1,20 @@
+{
+  "output": {
+    "compress": true,
+    "removeComments": false,
+    "removeEmptyLines": true
+  },
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "node_modules/**",
+      "dist/**",
+      "*.jpg",
+      "*.png",
+      "*.webp",
+      "*.svg",
+      "tools_catalog.json"
+    ]
+  }
+}
