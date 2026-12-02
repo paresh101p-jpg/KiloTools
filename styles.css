@@ -56,9 +56,12 @@ body {
 
 .topbar-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 0;
 }
 
 .brand {
@@ -91,7 +94,7 @@ body {
   color: var(--badge-text);
 }
 
-.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tool-counter {
   font-size: 0.82rem;
   font-weight: 700;
