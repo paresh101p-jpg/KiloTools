@@ -105,11 +105,15 @@ function renderLatestBlogs() {
   });
 }
 
+let showAllCategories = false;
+
 function renderCategories() {
   const wrap = el('category-tabs');
   wrap.innerHTML = '';
   const liveCats = ['All', ...new Set(catalog.tools.filter((t) => t.status === 'live').map((t) => t.category))];
-  liveCats.forEach((cat) => {
+  const visibleCats = showAllCategories ? liveCats : liveCats.slice(0, 6);
+
+  visibleCats.forEach((cat) => {
     const btn = document.createElement('button');
     btn.className = `cat-tab ${cat === activeCategory ? 'active' : ''}`;
     btn.textContent = cat;
@@ -121,6 +125,17 @@ function renderCategories() {
     };
     wrap.appendChild(btn);
   });
+
+  if (liveCats.length > 6) {
+    const moreBtn = document.createElement('button');
+    moreBtn.className = 'cat-tab';
+    moreBtn.textContent = showAllCategories ? 'Show Less' : `+${liveCats.length - 6} More`;
+    moreBtn.onclick = () => {
+      showAllCategories = !showAllCategories;
+      renderCategories();
+    };
+    wrap.appendChild(moreBtn);
+  }
 }
 
 function getFilteredTools() {
