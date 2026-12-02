@@ -16,6 +16,40 @@ const getCatColor = (cat) => CAT_COLORS[cat] || '#8b5cf6';
 
 const el = (id) => document.getElementById(id);
 
+const SITE_URL = 'https://kilotools.krishnavibez.in/';
+const DEFAULT_TITLE = 'KiloTools — 1000+ Free Local-First Tools (Zero Upload)';
+const DEFAULT_DESC = 'Fast, privacy-first online tools for US finance, PDF redaction, image conversion, and converters. 100% local in your browser — files never leave your device.';
+
+function setMetaTag(selector, attr, value) {
+  let tag = document.head.querySelector(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attr, selector.split('"')[1]);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', value);
+}
+
+function applyToolMeta(tool) {
+  document.title = `${tool.name} — Free Local Tool | KiloTools`;
+  setMetaTag('meta[name="description"]', 'name', `${tool.description} Runs 100% in your browser with zero uploads.`);
+  const canonical = document.head.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = `${SITE_URL}?tool=${tool.slug}`;
+  setMetaTag('meta[property="og:title"]', 'property', tool.name);
+  setMetaTag('meta[property="og:description"]', 'property', tool.description);
+  setMetaTag('meta[property="og:url"]', 'property', `${SITE_URL}?tool=${tool.slug}`);
+}
+
+function resetMeta() {
+  document.title = DEFAULT_TITLE;
+  setMetaTag('meta[name="description"]', 'name', DEFAULT_DESC);
+  const canonical = document.head.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = SITE_URL;
+  setMetaTag('meta[property="og:title"]', 'property', DEFAULT_TITLE);
+  setMetaTag('meta[property="og:description"]', 'property', DEFAULT_DESC);
+  setMetaTag('meta[property="og:url"]', 'property', SITE_URL);
+}
+
 async function init() {
   const res = await fetch('tools_catalog.json');
   catalog = await res.json();
@@ -290,6 +324,7 @@ async function openTool(tool, push = true) {
   if (push) history.pushState({ slug: tool.slug }, '', `?tool=${tool.slug}`);
   bumpCatUsage(tool.category);
   activeToolSlug = tool.slug;
+  applyToolMeta(tool);
   el('directory-view').classList.add('hidden');
   el('tool-view').classList.remove('hidden');
   el('active-tool-title').innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;">${tool.icon || ''} ${tool.name}</span>`;
@@ -339,6 +374,7 @@ function renderRelatedTools(current) {
 function showDirectory(push = true) {
   if (push && window.location.search) history.pushState({}, '', window.location.pathname);
   activeToolSlug = null;
+  resetMeta();
   el('tool-view').classList.add('hidden');
   el('directory-view').classList.remove('hidden');
 }

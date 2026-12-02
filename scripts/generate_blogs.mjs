@@ -8,6 +8,54 @@ if (!fs.existsSync(blogDir)) fs.mkdirSync(blogDir, { recursive: true });
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
 const today = new Date().toISOString().split('T')[0];
 
+function makeTitle(name) {
+  let title = `${name} Guide | KiloTools`;
+  if (title.length > 60) title = `${name} Guide`;
+  if (title.length > 60) {
+    const avail = 60 - ' Guide'.length;
+    let short = name.slice(0, avail);
+    short = short.slice(0, short.lastIndexOf(' ')) || short;
+    title = `${short} Guide`;
+  }
+  if (title.length < 50) title = `${name} Guide & FAQ`;
+  if (title.length < 50) title = `${name} Complete Guide & FAQ`;
+  return title;
+}
+
+function makeDescription(tool) {
+  const base = tool.description;
+  if (base.length >= 140 && base.length <= 158) return base;
+
+  const fillers = [
+    ' Free and private.',
+    ' 100% in-browser, no uploads.',
+    ' No signup, no uploads, no limits.',
+    ' Fast, private, and free forever.',
+    ' Everything runs locally in your browser.'
+  ];
+
+  const combos = [[]];
+  for (const filler of fillers) {
+    combos.push(...combos.map((combo) => [...combo, filler]));
+  }
+
+  let best = null;
+  for (const combo of combos) {
+    const candidate = base + combo.join('');
+    if (candidate.length >= 140 && candidate.length <= 158) {
+      if (!best || Math.abs(candidate.length - 150) < Math.abs(best.length - 150)) best = candidate;
+    }
+  }
+  if (best) return best;
+
+  let desc = base + fillers[fillers.length - 1];
+  if (desc.length > 158) {
+    desc = desc.slice(0, 157);
+    desc = desc.slice(0, desc.lastIndexOf(' ')) + '.';
+  }
+  return desc;
+}
+
 for (const tool of liveTools) {
   const outPath = path.join(blogDir, `${tool.slug}.html`);
   const needsUpdate = !fs.existsSync(outPath) || tool.updatedAt === today || process.argv.includes('--force');
@@ -50,6 +98,27 @@ for (const tool of liveTools) {
     "author": { "@type": "Organization", "name": "KiloTools" }
   };
 
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": tool.name,
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (browser-based)",
+    "description": tool.description,
+    "url": `https://kilotools.krishnavibez.in/?tool=${tool.slug}`,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kilotools.krishnavibez.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kilotools.krishnavibez.in/blog/" },
+      { "@type": "ListItem", "position": 3, "name": tool.name, "item": `https://kilotools.krishnavibez.in/blog/${tool.slug}.html` }
+    ]
+  };
+
   const others = liveTools.filter((t) => t.slug !== tool.slug);
   const sameCat = others.filter((t) => t.category === tool.category);
   const diffCat = others.filter((t) => t.category !== tool.category);
@@ -74,15 +143,18 @@ for (const tool of liveTools) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${tool.name} — Complete Guide, Benefits &amp; FAQ | KiloTools</title>
-  <meta name="description" content="${tool.description} Learn how to use ${tool.name} 100% locally in your browser with zero uploads, step-by-step tips, and FAQs." />
+  <title>${makeTitle(tool.name)}</title>
+  <meta name="description" content="${makeDescription(tool)}" />
   <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/${tool.slug}.html" />
-  <meta property="og:title" content="${tool.name} — Complete Guide | KiloTools" />
-  <meta property="og:description" content="${tool.description}" />
+  <meta property="og:title" content="${makeTitle(tool.name)}" />
+  <meta property="og:description" content="${makeDescription(tool)}" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/${tool.slug}.html" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 </head>
 <body>
   <header class="topbar">
