@@ -107,10 +107,20 @@ function renderLatestBlogs() {
 
 let showAllCategories = false;
 
+function bumpCatUsage(cat) {
+  if (!cat || cat === 'All') return;
+  const counts = JSON.parse(localStorage.getItem('kilotools_cat_clicks') || '{}');
+  counts[cat] = (counts[cat] || 0) + 1;
+  localStorage.setItem('kilotools_cat_clicks', JSON.stringify(counts));
+}
+
 function renderCategories() {
   const wrap = el('category-tabs');
   wrap.innerHTML = '';
-  const liveCats = ['All', ...new Set(catalog.tools.filter((t) => t.status === 'live').map((t) => t.category))];
+  const counts = JSON.parse(localStorage.getItem('kilotools_cat_clicks') || '{}');
+  const uniqueCats = [...new Set(catalog.tools.filter((t) => t.status === 'live').map((t) => t.category))];
+  uniqueCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
+  const liveCats = ['All', ...uniqueCats];
   const visibleCats = showAllCategories ? liveCats : liveCats.slice(0, 6);
 
   visibleCats.forEach((cat) => {
@@ -118,6 +128,7 @@ function renderCategories() {
     btn.className = `cat-tab ${cat === activeCategory ? 'active' : ''}`;
     btn.textContent = cat;
     btn.onclick = () => {
+      bumpCatUsage(cat);
       activeCategory = cat;
       currentPage = 1;
       renderCategories();
@@ -196,6 +207,7 @@ function renderPagination(totalPages) {
 }
 
 async function openTool(tool) {
+  bumpCatUsage(tool.category);
   activeToolSlug = tool.slug;
   el('directory-view').classList.add('hidden');
   el('tool-view').classList.remove('hidden');
