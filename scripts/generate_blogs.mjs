@@ -53,7 +53,7 @@ for (const tool of liveTools) {
   const others = liveTools.filter((t) => t.slug !== tool.slug);
   const sameCat = others.filter((t) => t.category === tool.category);
   const diffCat = others.filter((t) => t.category !== tool.category);
-  const related = [...sameCat, ...diffCat].slice(0, 3);
+  const related = [...sameCat, ...diffCat].slice(0, 4);
 
   const relatedToolsHtml = related.map((t) => `
     <a href="../index.html?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
