@@ -120,7 +120,7 @@ function renderGrid() {
     card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
     card.innerHTML = `
       <div class="tool-card-top">
-        <span>${tool.category}</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;">${tool.icon || ''} ${tool.category}</span>
         <span>${tool.status === 'live' ? 'Ready' : 'Coming Soon'}</span>
       </div>
       <h3>${tool.name}</h3>
@@ -155,7 +155,7 @@ async function openTool(tool) {
   activeToolSlug = tool.slug;
   el('directory-view').classList.add('hidden');
   el('tool-view').classList.remove('hidden');
-  el('active-tool-title').textContent = tool.name;
+  el('active-tool-title').innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;">${tool.icon || ''} ${tool.name}</span>`;
   el('active-tool-desc').textContent = tool.description;
   el('report-status').textContent = '';
 
