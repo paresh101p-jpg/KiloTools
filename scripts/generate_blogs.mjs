@@ -89,7 +89,10 @@ for (const tool of liveTools) {
     <div class="container topbar-inner">
       <a href="../index.html" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
       <div class="topbar-actions">
+        <a href="../index.html" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="index.html" class="btn-ghost" style="text-decoration:none;">Blog</a>
+        <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="../contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
         <a href="../index.html?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
       </div>
     </div>
