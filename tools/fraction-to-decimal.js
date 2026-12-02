@@ -1,6 +1,6 @@
 export function mount(container) {
   container.innerHTML = `
-    <div style="display:grid;gap:14px;max-width:520px;">
+    <div style="display:grid;gap:14px;width:100%;">
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${['1/16', '1/8', '1/4', '3/8', '1/2', '3/4'].map((p) => `<button class="btn-ghost btn-sm frac-preset" data-val="${p}">${p}"</button>`).join('')}
       </div>

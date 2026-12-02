@@ -1,6 +1,6 @@
 export function mount(container) {
   container.innerHTML = `
-    <div style="display:grid;gap:14px;max-width:640px;">
+    <div style="display:grid;gap:14px;width:100%;">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <input id="pp-file" type="file" accept="image/*" class="btn-ghost" />
         <select id="pp-preset" class="btn-ghost">
