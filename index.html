@@ -28,13 +28,15 @@
   </header>
 
   <main class="container">
+    <div class="search-wrap" style="position:relative;margin:18px 0 6px;">
+      <input type="search" id="search-input" placeholder="Search 4 tools (e.g. password, fraction, PDF, passport)..." autocomplete="off" />
+      <div id="search-dropdown" class="hidden" style="position:absolute;top:48px;left:0;right:0;max-height:320px;overflow-y:auto;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border-outer);border-radius:10px;box-shadow:var(--shadow-3d);z-index:50;"></div>
+    </div>
+
     <section id="directory-view">
-      <div class="hero">
+      <div class="hero" style="padding-top:16px;">
         <h1>Fast, private tools that run in your browser.</h1>
         <p>Zero server uploads. Built for speed, accuracy, and everyday US &amp; global workflows.</p>
-        <div class="search-wrap">
-          <input type="search" id="search-input" placeholder="Search tools (e.g. password, fraction, PDF, tax)..." autocomplete="off" />
-        </div>
       </div>
 
       <div id="latest-blogs-wrap" style="margin-bottom:24px;">

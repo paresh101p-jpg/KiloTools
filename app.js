@@ -32,6 +32,31 @@ function bindEvents() {
     searchQuery = e.target.value.trim().toLowerCase();
     currentPage = 1;
     renderGrid();
+
+    const drop = el('search-dropdown');
+    if (!searchQuery) {
+      drop.classList.add('hidden');
+      return;
+    }
+    const matches = catalog.tools
+      .filter((t) => t.status === 'live' && (t.name.toLowerCase().includes(searchQuery) || t.category.toLowerCase().includes(searchQuery)))
+      .slice(0, 10);
+    drop.innerHTML = matches.length
+      ? ''
+      : '<div style="padding:10px 14px;font-size:0.85rem;color:var(--muted);">No tools found</div>';
+    matches.forEach((t) => {
+      const item = document.createElement('div');
+      item.style.cssText = 'padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border-outer);font-size:0.88rem;';
+      item.innerHTML = `<strong>${t.name}</strong> <small style="color:var(--muted);">(${t.category})</small>`;
+      item.onclick = () => {
+        drop.classList.add('hidden');
+        el('search-input').value = '';
+        searchQuery = '';
+        openTool(t);
+      };
+      drop.appendChild(item);
+    });
+    drop.classList.remove('hidden');
   });
 
   const gSearch = el('global-search');
