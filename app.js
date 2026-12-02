@@ -12,7 +12,7 @@ async function init() {
   catalog = await res.json();
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
-  el('tool-counter').textContent = `${liveCount} Live / ${catalog.tools.length} Listed`;
+  el('tool-counter').textContent = `${liveCount} Tools`;
 
   renderCategories();
   renderGrid();
@@ -77,6 +77,7 @@ function renderCategories() {
 
 function getFilteredTools() {
   return catalog.tools.filter((t) => {
+    if (t.status !== 'live') return false;
     const matchCat = activeCategory === 'All' || t.category === activeCategory;
     const matchSearch =
       !searchQuery ||
