@@ -5,6 +5,15 @@ let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
 
+const CAT_COLORS = {
+  'Developer & Security': '#6366f1',
+  'US Converters': '#f59e0b',
+  'Image & Media': '#ec4899',
+  'Privacy & PDF': '#10b981',
+  'US Finance & Tax': '#3b82f6'
+};
+const getCatColor = (cat) => CAT_COLORS[cat] || '#8b5cf6';
+
 const el = (id) => document.getElementById(id);
 
 async function init() {
@@ -226,10 +235,14 @@ function renderGrid() {
   pageItems.forEach((tool) => {
     const card = document.createElement('div');
     card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
+    card.style.setProperty('--cat-color', getCatColor(tool.category));
     card.innerHTML = `
       <div class="tool-card-top">
-        <span style="display:inline-flex;align-items:center;gap:6px;">${tool.icon || ''} ${tool.category}</span>
-        <span>${tool.status === 'live' ? 'Ready' : 'Coming Soon'}</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="tool-icon-badge">${tool.icon || ''}</span>
+          <span>${tool.category}</span>
+        </span>
+        <span class="badge-local">Ready</span>
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
