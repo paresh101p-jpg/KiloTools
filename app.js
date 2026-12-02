@@ -45,6 +45,25 @@ function bindEvents() {
   window.addEventListener('error', (e) => {
     if (activeToolSlug) logIssue(activeToolSlug, e.message);
   });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    el('install-btn')?.classList.remove('hidden');
+  });
+
+  el('install-btn')?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    el('install-btn')?.classList.add('hidden');
+  });
 }
 
 function logIssue(slug, message) {
