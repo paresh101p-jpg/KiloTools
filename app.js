@@ -246,6 +246,7 @@ function renderGrid() {
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
+      <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
     `;
     if (tool.status === 'live') {
       card.onclick = () => openTool(tool);

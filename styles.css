@@ -194,10 +194,28 @@ body {
   gap: 8px;
   animation: fadeInUp 0.25s ease both;
 }
-.tool-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: var(--cat-color, var(--text));
+.tool-card:hover .use-tool-btn {
+  background: var(--cat-color, var(--accent));
+  color: #ffffff;
+  border-color: transparent;
 }
+.tool-card:hover .use-tool-arrow {
+  transform: translateX(4px);
+}
+.use-tool-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-outer);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.use-tool-arrow { transition: transform 0.2s ease; }
 .tool-icon-badge {
   display: inline-flex;
   align-items: center;
