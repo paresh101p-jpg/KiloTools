@@ -1,12 +1,12 @@
 export function mount(container) {
   container.innerHTML = `
-    <div style="display:grid;gap:14px;max-width:520px;">
-      <div style="display:flex;gap:8px;">
+    <div style="display:grid;gap:14px;width:100%;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button id="pw-mode-pass" class="cat-tab active">Password</button>
         <button id="pw-mode-phrase" class="cat-tab">Passphrase</button>
       </div>
-      <div style="display:flex;gap:8px;">
-        <input id="pw-out" type="text" readonly style="flex:1;padding:10px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-family:monospace;font-size:1rem;" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="pw-out" type="text" readonly style="flex:1 1 200px;min-width:0;padding:10px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-family:monospace;font-size:1rem;" />
         <button id="pw-gen" class="btn-primary">Generate</button>
         <button id="pw-copy" class="btn-ghost">Copy</button>
       </div>

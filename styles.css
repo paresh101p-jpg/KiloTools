@@ -28,6 +28,11 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   background: var(--bg);
@@ -211,8 +216,14 @@ body {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-3d);
   border-radius: 14px;
-  padding: 22px;
+  padding: 20px;
   margin-bottom: 16px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.tool-workspace input, .tool-workspace select, .tool-workspace button {
+  max-width: 100%;
 }
 
 .site-footer {
