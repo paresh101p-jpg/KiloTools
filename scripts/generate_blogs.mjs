@@ -150,6 +150,8 @@ for (const tool of liveTools) {
   <meta property="og:description" content="${makeDescription(tool)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/${tool.slug}.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
