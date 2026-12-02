@@ -50,6 +50,25 @@ for (const tool of liveTools) {
     "author": { "@type": "Organization", "name": "KiloTools" }
   };
 
+  const others = liveTools.filter((t) => t.slug !== tool.slug);
+  const sameCat = others.filter((t) => t.category === tool.category);
+  const diffCat = others.filter((t) => t.category !== tool.category);
+  const related = [...sameCat, ...diffCat].slice(0, 3);
+
+  const relatedToolsHtml = related.map((t) => `
+    <a href="../index.html?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
+      <div class="tool-card-top"><span>${t.category}</span><span>Open Tool</span></div>
+      <h3>${t.name}</h3>
+      <p>${t.description}</p>
+    </a>`).join('');
+
+  const relatedBlogsHtml = related.map((t) => `
+    <a href="${t.slug}.html" class="tool-card" style="text-decoration:none;color:inherit;">
+      <div class="tool-card-top"><span>${t.category}</span><span>Read Guide</span></div>
+      <h3>${t.name} Guide</h3>
+      <p>${t.description}</p>
+    </a>`).join('');
+
   const html = `<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -116,6 +135,16 @@ for (const tool of liveTools) {
         </div>
       </section>
     </article>
+
+    <section style="margin-top:28px;">
+      <h2 style="margin-bottom:12px;font-size:1.15rem;">Related Tools</h2>
+      <div class="tools-grid">${relatedToolsHtml}</div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="margin-bottom:12px;font-size:1.15rem;">Related Guides</h2>
+      <div class="tools-grid">${relatedBlogsHtml}</div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
