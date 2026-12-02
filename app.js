@@ -12,7 +12,7 @@ async function init() {
   catalog = await res.json();
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
-  if (el('global-search')) el('global-search').placeholder = `Search ${liveCount} tools...`;
+  if (el('search-input')) el('search-input').placeholder = `Search ${liveCount} tools (e.g. password, fraction, PDF, passport)...`;
 
   renderLatestBlogs();
   renderCategories();
