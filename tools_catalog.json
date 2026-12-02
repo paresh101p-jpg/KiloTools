@@ -32,7 +32,8 @@
       "name": "US Passport & Visa Photo Maker (2x2 Inch)",
       "category": "Image & Media",
       "description": "Crop and resize any photo to exact 2x2 inch (600x600px) US State Dept specs locally.",
-      "status": "pending"
+      "status": "live",
+      "updatedAt": "2026-12-02"
     },
     {
       "id": 4,
