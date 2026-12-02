@@ -108,7 +108,8 @@ function renderLatestBlogs() {
 function renderCategories() {
   const wrap = el('category-tabs');
   wrap.innerHTML = '';
-  catalog.categories.forEach((cat) => {
+  const liveCats = ['All', ...new Set(catalog.tools.filter((t) => t.status === 'live').map((t) => t.category))];
+  liveCats.forEach((cat) => {
     const btn = document.createElement('button');
     btn.className = `cat-tab ${cat === activeCategory ? 'active' : ''}`;
     btn.textContent = cat;
