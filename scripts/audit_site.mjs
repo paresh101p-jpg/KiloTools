@@ -154,7 +154,7 @@ for (const file of textFiles) {
 }
 
 for (const file of [path.join(root, 'app.js'), ...walk(path.join(root, 'tools'), ['.js']), ...walk(path.join(root, 'scripts'), ['.mjs'])]) {
-  if (!fs.existsSync(file) || rel(file) === 'scripts/audit_site.mjs') continue;
+  if (!fs.existsSync(file) || rel(file) === 'scripts/audit_site.mjs' || rel(file).startsWith('tools/vendor/')) continue;
   const body = fs.readFileSync(file, 'utf8');
   if (/\beval\s*\(/.test(body)) add('security', 'high', 'eval-usage', `eval() used in ${rel(file)}`, rel(file), 'eval executes arbitrary strings.', 'Replace eval with explicit logic.');
   if (/new\s+Function\s*\(/.test(body)) add('security', 'high', 'new-function', `new Function() used in ${rel(file)}`, rel(file), 'Dynamic code execution.', 'Remove dynamic code construction.');

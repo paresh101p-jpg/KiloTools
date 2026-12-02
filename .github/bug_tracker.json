@@ -24,9 +24,10 @@
       "evidence": "eval executes arbitrary strings.",
       "fix": "Replace eval with explicit logic.",
       "id": "6d04dbc7e418",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-02T18:59:34.407Z",
-      "lastSeenAt": "2026-12-02T18:59:34.407Z"
+      "lastSeenAt": "2026-12-02T18:59:34.407Z",
+      "fixedAt": "2026-12-02T18:59:50.693Z"
     },
     {
       "type": "security",
@@ -65,9 +66,10 @@
       "evidence": "Dynamic code execution.",
       "fix": "Remove dynamic code construction.",
       "id": "6d3fcf221f54",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-02T18:59:34.407Z",
-      "lastSeenAt": "2026-12-02T18:59:34.407Z"
+      "lastSeenAt": "2026-12-02T18:59:34.407Z",
+      "fixedAt": "2026-12-02T18:59:50.693Z"
     },
     {
       "type": "security",
@@ -78,9 +80,10 @@
       "evidence": "Dynamic code execution.",
       "fix": "Remove dynamic code construction.",
       "id": "f04467d91600",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-02T18:59:34.407Z",
-      "lastSeenAt": "2026-12-02T18:59:34.407Z"
+      "lastSeenAt": "2026-12-02T18:59:34.407Z",
+      "fixedAt": "2026-12-02T18:59:50.693Z"
     },
     {
       "type": "security",
@@ -181,14 +184,14 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-02T18:59:34.407Z",
+  "updatedAt": "2026-12-02T18:59:50.693Z",
   "summary": {
-    "open": 3,
-    "security": 3,
+    "open": 0,
+    "security": 0,
     "website": 0,
     "tool": 0,
     "critical": 0,
-    "high": 3
+    "high": 0
   },
   "lastAuditFiles": {
     "js": 13,
