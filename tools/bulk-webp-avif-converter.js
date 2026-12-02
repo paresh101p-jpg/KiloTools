@@ -23,6 +23,7 @@ export function mount(container) {
   `;
 
   const fmtBytes = (b) => (b < 1024 ? `${b} B` : b < 1048576 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1048576).toFixed(2)} MB`);
+  const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let currentFiles = [];
 
   const processAll = () => {
@@ -55,10 +56,10 @@ export function mount(container) {
             row.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);';
             row.innerHTML = `
               <div style="min-width:0;flex:1 1 200px;">
-                <strong style="word-break:break-all;">${file.name}</strong><br/>
+                <strong style="word-break:break-all;">${escapeHtml(file.name)}</strong><br/>
                 <small style="color:var(--muted);">${fmtBytes(file.size)} &rarr; ${fmtBytes(blob.size)} (${saved}% saved)</small>
               </div>
-              <a href="${url}" download="${file.name.replace(/\.[^.]+$/, '')}.${ext}" class="btn-primary" style="text-decoration:none;">Download .${ext}</a>
+              <a href="${url}" download="${escapeHtml(file.name.replace(/\.[^.]+$/, ''))}.${ext}" class="btn-primary" style="text-decoration:none;">Download .${ext}</a>
             `;
             list.appendChild(row);
           }, mime, q);
