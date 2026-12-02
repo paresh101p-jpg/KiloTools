@@ -170,6 +170,33 @@ async function openTool(tool) {
     workspace.innerHTML = `<p>Failed to load tool: ${err.message}</p>`;
     logIssue(tool.slug, err.message);
   }
+
+  renderRelatedTools(tool);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderRelatedTools(current) {
+  const others = catalog.tools.filter((t) => t.status === 'live' && t.slug !== current.slug);
+  const sameCat = others.filter((t) => t.category === current.category);
+  const diffCat = others.filter((t) => t.category !== current.category);
+  const picks = [...sameCat, ...diffCat].slice(0, 3);
+
+  const grid = el('related-tools-grid');
+  grid.innerHTML = '';
+  picks.forEach((t) => {
+    const card = document.createElement('div');
+    card.className = 'tool-card';
+    card.innerHTML = `
+      <div class="tool-card-top">
+        <span style="display:inline-flex;align-items:center;gap:6px;">${t.icon || ''} ${t.category}</span>
+        <span>Ready</span>
+      </div>
+      <h3>${t.name}</h3>
+      <p>${t.description}</p>
+    `;
+    card.onclick = () => openTool(t);
+    grid.appendChild(card);
+  });
 }
 
 function showDirectory() {
