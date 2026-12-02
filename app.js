@@ -241,7 +241,11 @@ function renderGrid() {
   const grid = el('tools-grid');
   grid.innerHTML = '';
 
+  const loggedIssues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
+  const issueSlugs = new Set(loggedIssues.map((i) => i.slug));
+
   pageItems.forEach((tool) => {
+    const isBeta = tool.status === 'needs_fix' || issueSlugs.has(tool.slug);
     const card = document.createElement('div');
     card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
     card.style.setProperty('--cat-color', getCatColor(tool.category));
@@ -251,7 +255,7 @@ function renderGrid() {
           <span class="tool-icon-badge">${tool.icon || ''}</span>
           <span>${tool.category}</span>
         </span>
-        <span class="badge-local">Ready</span>
+        <span class="badge-local" style="${isBeta ? 'background:rgba(245,158,11,0.18);color:#b45309;' : ''}">${isBeta ? 'Beta' : 'Ready'}</span>
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
