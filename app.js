@@ -12,7 +12,7 @@ async function init() {
   catalog = await res.json();
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
-  if (el('tool-counter')) el('tool-counter').textContent = `${liveCount} Tools`;
+  if (el('global-search')) el('global-search').placeholder = `Search ${liveCount} tools...`;
 
   renderLatestBlogs();
   renderCategories();
