@@ -116,6 +116,15 @@ function bindEvents() {
     if (activeToolSlug) logIssue(activeToolSlug, e.message);
   });
 
+  window.addEventListener('popstate', () => {
+    const slug = new URLSearchParams(window.location.search).get('tool');
+    if (slug) {
+      const match = catalog.tools.find((t) => t.slug === slug && t.status === 'live');
+      if (match) return openTool(match, false);
+    }
+    showDirectory(false);
+  });
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
@@ -273,7 +282,8 @@ function renderPagination(totalPages) {
   }
 }
 
-async function openTool(tool) {
+async function openTool(tool, push = true) {
+  if (push) history.pushState({ slug: tool.slug }, '', `?tool=${tool.slug}`);
   bumpCatUsage(tool.category);
   activeToolSlug = tool.slug;
   el('directory-view').classList.add('hidden');
@@ -322,7 +332,8 @@ function renderRelatedTools(current) {
   });
 }
 
-function showDirectory() {
+function showDirectory(push = true) {
+  if (push && window.location.search) history.pushState({}, '', window.location.pathname);
   activeToolSlug = null;
   el('tool-view').classList.add('hidden');
   el('directory-view').classList.remove('hidden');
