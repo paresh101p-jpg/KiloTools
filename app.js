@@ -34,6 +34,34 @@ function bindEvents() {
     renderGrid();
   });
 
+  const gSearch = el('global-search');
+  const gResults = el('global-search-results');
+  gSearch?.addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) {
+      gResults.classList.add('hidden');
+      return;
+    }
+    const matches = catalog.tools
+      .filter((t) => t.status === 'live' && (t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)))
+      .slice(0, 10);
+    gResults.innerHTML = matches.length
+      ? ''
+      : '<div style="padding:10px;font-size:0.82rem;color:var(--muted);">No tools found</div>';
+    matches.forEach((t) => {
+      const item = document.createElement('div');
+      item.style.cssText = 'padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--border-outer);font-size:0.84rem;';
+      item.innerHTML = `<strong>${t.name}</strong><br/><small style="color:var(--muted);">${t.category}</small>`;
+      item.onclick = () => {
+        gResults.classList.add('hidden');
+        gSearch.value = '';
+        openTool(t);
+      };
+      gResults.appendChild(item);
+    });
+    gResults.classList.remove('hidden');
+  });
+
   el('back-btn').addEventListener('click', showDirectory);
   el('home-link').addEventListener('click', (e) => {
     e.preventDefault();

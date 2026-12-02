@@ -17,7 +17,9 @@
         <span class="brand-name">KiloTools</span>
         <span class="badge-local">100% Local</span>
       </a>
-      <div class="topbar-actions">
+      <div class="topbar-actions" style="position:relative;">
+        <input id="global-search" type="search" placeholder="Quick search tools..." autocomplete="off" style="padding:6px 10px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.82rem;width:160px;" />
+        <div id="global-search-results" class="hidden" style="position:absolute;top:40px;left:0;width:260px;max-height:320px;overflow-y:auto;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border-outer);border-radius:10px;box-shadow:var(--shadow-3d);z-index:50;"></div>
         <a href="blog/index.html" class="btn-ghost" style="text-decoration:none;">Blog</a>
         <a href="about.html" class="btn-ghost" style="text-decoration:none;">About</a>
         <a href="contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
