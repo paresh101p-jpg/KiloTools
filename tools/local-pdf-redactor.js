@@ -6,14 +6,10 @@
  * text layer, redacted text cannot be copied, searched or recovered.
  */
 
-const PDFJS_SOURCES = [
-  'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-  'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
-];
-const PDFJS_WORKERS = [
-  'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
-  'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
-];
+// pdf.js is vendored under tools/vendor/pdfjs so it loads same-origin and works
+// under the site's strict Content-Security-Policy (no third-party CDN needed).
+const PDFJS_SOURCES = ['/tools/vendor/pdfjs/pdf.min.js'];
+const PDFJS_WORKERS = ['/tools/vendor/pdfjs/pdf.worker.min.js'];
 
 let pdfjsPromise = null;
 
