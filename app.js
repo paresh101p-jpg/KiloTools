@@ -409,22 +409,21 @@ async function openTool(tool, push = true) {
 
   renderRelatedTools(tool);
 
-// Add "How to Work" button below the tool, inside related-tools-wrap
+// Add "How to Work" button below the tool, linking to that tool's blog page
 const howToWorkBtn = document.createElement('a');
 howToWorkBtn.href = `../../blog/${tool.slug}.html`;
 howToWorkBtn.style.cssText = 'display:block;padding:12px 16px;background:var(--primary);color:#fff;border-radius:6px;margin-top:16px;font-size:0.9rem;font-weight:600;text-decoration:none;';
 howToWorkBtn.textContent = 'How to Work →';
 
-// Insert after the related-tools-grid, inside related-tools-wrap
 const relatedWrap = el('related-tools-wrap');
 if (relatedWrap) {
-  relatedWrap.appendChild(howToWorkBtn);  // append as last child (after the grid)
+  relatedWrap.appendChild(howToWorkBtn);
 } else {
-  // Fallback: append to tool workspace
   el('tool-workspace').appendChild(howToWorkBtn);
 }
 
 window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 function renderRelatedTools(current) {
   const others = catalog.tools.filter((t) => t.status === 'live' && t.slug !== current.slug);
