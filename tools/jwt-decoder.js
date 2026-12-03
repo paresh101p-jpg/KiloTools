@@ -220,11 +220,17 @@ export function mount(container) {
   const setAlg = ({ label, kind, note }) => {
     alg.style.display = '';
     alg.className = 'jwt-alg jwt-alg-' + kind;
-    alg.innerHTML = '<span style="font-weight:700;min-width:0;">' + label + '</span><span style="flex:1 1 auto;min-width:0;opacity:0.9;">' + note + '</span>';
+    const span1 = document.createElement('span');
+    span1.style.cssText = 'font-weight:700;min-width:0;';
+    span1.textContent = label;
+    const span2 = document.createElement('span');
+    span2.style.cssText = 'flex:1 1 auto;min-width:0;opacity:0.9;';
+    span2.textContent = note;
+    alg.replaceChildren(span1, span2);
   };
 
   const renderClaims = (target, obj) => {
-    target.innerHTML = '';
+    target.replaceChildren();
     const keys = Object.keys(obj);
     if (!keys.length) {
       const p = document.createElement('p'); p.textContent = '(empty)'; p.style.cssText = 'color:var(--muted);font-size:0.85rem;'; target.appendChild(p);
@@ -285,12 +291,12 @@ export function mount(container) {
 
     // Header
     headerCard.style.display = '';
-    headerEl.innerHTML = '';
+    headerEl.replaceChildren();
     renderJson(header, headerEl);
 
     // Payload
     payloadCard.style.display = '';
-    payloadEl.innerHTML = '';
+    payloadEl.replaceChildren();
     renderClaims(payloadEl, payload);
 
     // Expiry
