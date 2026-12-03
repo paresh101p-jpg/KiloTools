@@ -86,7 +86,9 @@
       "name": "401(k) & Roth IRA Retirement Visualizer",
       "category": "US Finance & Tax",
       "description": "Project US retirement savings with employer match, inflation, and compound growth.",
-      "status": "pending"
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
     },
     {
       "id": 9,
