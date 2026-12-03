@@ -159,6 +159,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/http-request-tester",
+      "url": "https://kilotools.krishnavibez.in/blog/http-request-tester",
+      "title": "HTTP Request Tester Complete Guide, Benefits & FAQ",
+      "summary": "Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover",
       "url": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover",
       "title": "Image EXIF & GPS Metadata Stripper Complete Guide & FAQ",
@@ -180,7 +198,7 @@
       "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "title": "JSON Formatter & Validator Complete Guide, Benefits & FAQ",
-      "summary": "Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, JSON never leaves your browser.",
+      "summary": "Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",

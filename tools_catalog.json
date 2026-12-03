@@ -147,6 +147,14 @@
       "name": "Age Calculator & Date Difference",
       "category": "General Utilities",
       "description": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
+      "features": [
+        "Exact age in years, months and days from any birthdate.",
+        "Date difference between any two dates, including future dates.",
+        "Total days, weeks, months and years at a glance.",
+        "Next birthday countdown with day of the week.",
+        "Western zodiac sign calculated instantly from the birthdate.",
+        "Runs entirely in your browser — nothing is uploaded or stored."
+      ],
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"

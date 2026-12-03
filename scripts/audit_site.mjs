@@ -88,8 +88,8 @@ if (catalog) {
       if (!fs.existsSync(toolFile)) add('tool', 'critical', 'tool-missing-file', `Live tool "${tool.name}" has no module`, `tools/${tool.slug}.js`, 'Catalog says live but the file is missing.', 'Create the tool module or set status to pending.');
       const blogFile = path.join(root, 'blog', `${tool.slug}.html`);
       if (!fs.existsSync(blogFile)) add('website', 'medium', 'blog-missing', `No guide page for "${tool.name}"`, `blog/${tool.slug}.html`, 'Generated blog page missing.', 'Run node scripts/generate_blogs.mjs.');
-      const toolUrlListed = sitemap && (sitemap.includes(`?tool=${tool.slug}`) || sitemap.includes(`/tools/${tool.slug}/`));
-      if (sitemap && !toolUrlListed) add('website', 'low', 'sitemap-tool', `Tool "${tool.name}" missing from sitemap`, 'sitemap.xml', tool.slug, 'Regenerate sitemap.xml.');
+      // Tools open via /?tool=<slug> (not separate indexable pages), so the
+      // sitemap only needs the matching blog guide.
       if (sitemap && !sitemap.includes(`blog/${tool.slug}.html`) && !sitemap.includes(`blog/${tool.slug}`)) add('website', 'low', 'sitemap-blog', `Guide "${tool.name}" missing from sitemap`, 'sitemap.xml', tool.slug, 'Regenerate sitemap.xml.');
     }
   }

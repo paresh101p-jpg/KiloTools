@@ -8,6 +8,16 @@ if (!fs.existsSync(blogDir)) fs.mkdirSync(blogDir, { recursive: true });
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
 const today = new Date().toISOString().split('T')[0];
 
+// Rebuild one guide only:  node scripts/generate_blogs.mjs --slug=<slug>
+// Without this flag every tool with updatedAt = today is regenerated.
+const slugFlag = process.argv.find((arg) => arg.startsWith('--slug='));
+const targetSlug = slugFlag ? slugFlag.slice('--slug='.length) : null;
+const targetTools = targetSlug ? liveTools.filter((t) => t.slug === targetSlug) : liveTools;
+if (targetSlug && targetTools.length === 0) {
+  console.error(`No live tool with slug "${targetSlug}" in tools_catalog.json`);
+  process.exit(1);
+}
+
 function makeTitle(name) {
   const s1 = ' Complete Guide, Benefits & FAQ';   // 33 chars
   const s2 = ' Complete Guide & FAQ';            // 23 chars
@@ -65,10 +75,23 @@ function makeDescription(tool) {
   return desc;
 }
 
-for (const tool of liveTools) {
+for (const tool of targetTools) {
   const outPath = path.join(blogDir, `${tool.slug}.html`);
   const needsUpdate = !fs.existsSync(outPath) || tool.updatedAt === today || process.argv.includes('--force');
   if (!needsUpdate) continue;
+
+  // Optional per-tool feature list in tools_catalog.json keeps the guide in
+  // sync with what the tool actually does (English only).
+  const features = Array.isArray(tool.features) ? tool.features.filter(Boolean) : [];
+  const featuresSection = features.length
+    ? `
+      <section>
+        <h2>5. Key Features of ${tool.name}</h2>
+        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
+          ${features.map((f) => `<li>${f}</li>`).join('\n          ')}
+        </ul>
+      </section>`
+    : '';
 
   const faqs = [
     {
@@ -243,9 +266,9 @@ for (const tool of liveTools) {
         <h2>4. KiloTools vs. Traditional Cloud Websites</h2>
         <p style="margin-top:8px;">Unlike ad-heavy cloud sites that throttle free users or lock downloads behind paywalls, ${tool.name} on KiloTools is built for speed, clarity, and privacy. You can also install KiloTools as a Progressive Web App (PWA) on Android, iOS, or Desktop for 1-tap access.</p>
       </section>
-
+${featuresSection}
       <section>
-        <h2>5. Frequently Asked Questions (FAQ)</h2>
+        <h2>${features.length ? '6' : '5'}. Frequently Asked Questions (FAQ)</h2>
         <div style="display:grid;gap:12px;margin-top:10px;">
           ${faqs.map((f) => `<div><strong>${f.q}</strong><p style="color:var(--muted);margin-top:4px;">${f.a}</p></div>`).join('\n          ')}
         </div>

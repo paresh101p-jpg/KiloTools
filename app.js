@@ -42,7 +42,7 @@ function setMetaTag(selector, attr, value) {
 }
 
 function applyToolMeta(tool) {
-  const toolUrl = `${SITE_URL}tools/${tool.slug}/`;
+  const toolUrl = `${SITE_URL}?tool=${tool.slug}`;
   document.title = `${tool.name} — Free Local Tool | KiloTools`;
   setMetaTag('meta[name="description"]', 'name', `${tool.description} Runs 100% in your browser with zero uploads.`);
   const canonical = document.head.querySelector('link[rel="canonical"]');

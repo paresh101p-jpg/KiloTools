@@ -2067,7 +2067,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T12:11:39.262Z",
+  "updatedAt": "2026-12-03T14:52:04.994Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2078,6 +2078,6 @@
   },
   "lastAuditFiles": {
     "js": 41,
-    "html": 57
+    "html": 39
   }
 }

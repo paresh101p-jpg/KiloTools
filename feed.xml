@@ -103,6 +103,17 @@
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-fraction-to-decimal.png" width="1200" height="630" />
   </item>
   <item>
+    <title>HTTP Request Tester Complete Guide, Benefits &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/http-request-tester</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/http-request-tester</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Image EXIF &amp; GPS Metadata Stripper Complete Guide &amp; FAQ</title>
     <link>https://kilotools.krishnavibez.in/blog/exif-metadata-remover</link>
     <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/exif-metadata-remover</guid>
@@ -120,7 +131,7 @@
     <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
-    <description>Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, JSON never leaves your browser.</description>
+    <description>Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" width="1200" height="630" />
   </item>

@@ -6,9 +6,8 @@
  *   feed.xml           RSS 2.0 with media images
  *   feed.json          JSON Feed 1.1
  *   llms.txt           short index for AI answer engines
- *   llms-full.txt      full text of every guide and tool page
+ *   llms-full.txt      full text of every guide in /blog/
  *   blog/index.html    server-rendered guide list (was client-side only)
- *   tools/<slug>/      static landing page per live tool
  *   <head> patches     robots max-image-preview, OG/Twitter images, RSS links
  *   JSON-LD patches    Article image, publisher logo, dates
  *
@@ -17,10 +16,12 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { TOOL_CONTENT, CORE_PAGES } from './seo_content.mjs';
+import { CORE_PAGES } from './seo_content.mjs';
 
 const ROOT = process.cwd();
 const SITE = 'https://kilotools.krishnavibez.in';
+// Blog-only architecture: guides live in /blog/<slug>.html. No static
+// /tools/<slug>/ landing pages are generated (tools open via /?tool=<slug>).
 const TODAY = new Date().toISOString().slice(0, 10);
 const LOGO = `${SITE}/assets/og/logo.png`;
 const OG_DIR = 'assets/og';
@@ -97,15 +98,6 @@ function readBlogs() {
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
 }
 
-/* --------------------------- static tool pages -------------------------- */
-
-const APP_CATEGORY = {
-  'Developer & Security': 'SecurityApplication',
-  'US Converters': 'UtilitiesApplication',
-  'Image & Media': 'MultimediaApplication',
-  'Privacy & PDF': 'BusinessApplication',
-  'US Finance & Tax': 'FinanceApplication'
-};
 
 const headBlock = ({ title, desc, url, image, type = 'website' }) => {
   const img = `${SITE}/${image}`;
@@ -127,220 +119,36 @@ const headBlock = ({ title, desc, url, image, type = 'website' }) => {
   <link rel="alternate" type="application/feed+json" title="KiloTools Blog JSON Feed" href="${SITE}/feed.json" />`;
 };
 
-function relatedFor(tool, limit = 3) {
-  const others = liveTools.filter((t) => t.slug !== tool.slug);
-  const same = others.filter((t) => t.category === tool.category);
-  const rest = others.filter((t) => t.category !== tool.category);
-  return [...same, ...rest].slice(0, limit);
-}
-
-function toolTitle(name) {
-  const candidates = [
-    `${name} — Free Online Tool | KiloTools`,
-    `${name}: Free Local Tool | KiloTools`,
-    `${name} — Free Local Tool`,
-    `${name} | KiloTools`
-  ];
-  return candidates.find((t) => t.length >= 50 && t.length <= 60) || candidates[candidates.length - 1];
-}
-
-function toolPage(tool) {
-  const content = TOOL_CONTENT[tool.slug];
-  if (!content) {
-    console.warn(`  [skip] No SEO content for ${tool.slug}; leaving existing tool page untouched`);
-    return null;
-  }
-  const url = `${SITE}/tools/${tool.slug}/`;
-  const image = `${OG_DIR}/tool-${tool.slug}.png`;
-  const title = toolTitle(tool.name);
-  const desc = metaDescription(tool.description);
-  const date = tool.updatedAt || TODAY;
-
-  const appSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: tool.name,
-    applicationCategory: APP_CATEGORY[tool.category] || 'UtilitiesApplication',
-    operatingSystem: 'Any (browser-based)',
-    description: tool.description,
-    url,
-    image: `${SITE}/${image}`,
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    featureList: content.features.map((f) => f[0]),
-    publisher: {
-      '@type': 'Organization',
-      name: 'KiloTools',
-      url: `${SITE}/`,
-      logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
-    }
-  };
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: content.faqs.map(([q, a]) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a }
-    }))
-  };
-  const crumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: tool.name, item: url }
-    ]
-  };
-
-  const features = content.features
-    .map(
-      ([name, text]) => `<div class="feature-card">
-        <h3>${esc(name)}</h3>
-        <p>${esc(text)}</p>
-      </div>`
-    )
-    .join('\n        ');
-
-  const relatedCards = relatedFor(tool)
-    .map(
-      (t) => `<a href="../${t.slug}/" class="tool-card" style="text-decoration:none;color:inherit;">
-        <div class="tool-card-top"><span>${esc(t.category)}</span><span>Open Guide</span></div>
-        <h3>${esc(t.name)}</h3>
-        <p>${esc(t.description)}</p>
-      </a>`
-    )
-    .join('\n        ');
-
-  return `<!DOCTYPE html>
-<html lang="en-US">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(desc)}" />
-  <link rel="canonical" href="${url}" />
-  ${headBlock({ title, desc, url, image })}
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-  <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
-  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
-  <script type="application/ld+json">${JSON.stringify(crumbSchema)}</script>
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../../" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
-      <div class="topbar-actions">
-        <a href="../../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
-        <a href="../../blog/" class="btn-ghost" style="text-decoration:none;">Blog</a>
-        <a href="../../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
-        <a href="../../contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
-        <a href="../../?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
-      </div>
-    </div>
-  </header>
-  <main class="container" style="padding:28px 16px;max-width:860px;">
-    <nav aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">
-      <a href="../../" style="color:inherit;">Home</a> <span aria-hidden="true">›</span> <span>${esc(tool.name)}</span>
-    </nav>
-
-    <article style="display:grid;gap:20px;">
-      <header>
-        <span class="badge-local">${esc(tool.category)}</span>
-        <h1 style="margin:12px 0 8px;font-size:clamp(1.5rem,4vw,2rem);">${esc(tool.name)}</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin:0 0 14px;">Last updated: ${date} &middot; 100% local, no uploads, no sign-up</p>
-        <a href="../../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${esc(tool.name)} &rarr;</a>
-      </header>
-
-      <figure style="margin:0;">
-        <img src="../../${image}" alt="${esc(tool.name)} preview" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
-      </figure>
-
-      ${content.intro.map((p) => `<p style="margin:0;line-height:1.65;">${esc(p)}</p>`).join('\n      ')}
-
-      <section>
-        <h2 style="font-size:1.25rem;margin-bottom:12px;">Key features</h2>
-        <div class="feature-grid">
-        ${features}
-        </div>
-      </section>
-
-      <section>
-        <h2 style="font-size:1.25rem;margin-bottom:12px;">How to use ${esc(tool.name)}</h2>
-        <ol style="margin:10px 0 0 20px;display:grid;gap:8px;line-height:1.55;">
-          ${content.steps.map((s) => `<li>${esc(s)}</li>`).join('\n          ')}
-        </ol>
-      </section>
-
-      <section>
-        <h2 style="font-size:1.25rem;margin-bottom:12px;">Why it runs in your browser</h2>
-        <p style="margin:0;line-height:1.65;">${esc(tool.name)} is part of KiloTools, a set of local-first utilities. The work happens in JavaScript on your own device, so there is no upload step, no cloud copy and no account to create. That keeps private inputs private and keeps the tool responsive on a slow connection. The full walkthrough, examples and extra tips are in the <a href="../../blog/${tool.slug}">${esc(tool.name)} guide</a>.</p>
-      </section>
-
-      <section>
-        <h2 style="font-size:1.25rem;margin-bottom:12px;">Frequently asked questions</h2>
-        <div style="display:grid;gap:12px;">
-          ${content.faqs
-            .map(
-              ([q, a]) =>
-                `<div><strong>${esc(q)}</strong><p style="color:var(--muted);margin:4px 0 0;line-height:1.6;">${esc(a)}</p></div>`
-            )
-            .join('\n          ')}
-        </div>
-      </section>
-    </article>
-
-    <section style="margin-top:28px;">
-      <h2 style="margin-bottom:12px;font-size:1.1rem;">Related tools</h2>
-      <div class="tools-grid">
-        ${relatedCards}
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 KiloTools. 100% Local-First Browser Utilities.</span>
-      <nav class="footer-links">
-        <a href="../../about.html">About</a>
-        <a href="../../privacy-policy.html">Privacy Policy</a>
-        <a href="../../terms.html">Terms</a>
-        <a href="../../contact.html">Contact</a>
-      </nav>
-    </div>
-  </footer>
-</body>
-</html>
-`;
-}
-
-function writeToolPages() {
-  let written = 0;
-  for (const tool of liveTools) {
-    const dir = path.join('tools', tool.slug);
-    fs.mkdirSync(dir, { recursive: true });
-    const html = toolPage(tool);
-    if (html) {
-      fs.writeFileSync(path.join(dir, 'index.html'), html);
-      written++;
-    }
-  }
-  console.log(`tool pages: ${written}/${liveTools.length} written`);
-}
 
 /* ----------------------------- blog index ------------------------------- */
 
+const BLOG_CAT_COLORS = {
+  'Developer & Security': ['#6366f1', '#8b5cf6'],
+  'US Converters': ['#f59e0b', '#ea580c'],
+  'Image & Media': ['#ec4899', '#f43f5e'],
+  'Privacy & PDF': ['#14b8a6', '#0d9488'],
+  'US Finance & Tax': ['#10b981', '#059669'],
+  'General Utilities': ['#3b82f6', '#2563eb']
+};
+
 function writeBlogIndex(blogs) {
   const cards = blogs
-    .map(
-      (b) => `<a href="${b.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
-        <img src="../${OG_DIR}/tool-${b.slug}.png" alt="${esc(b.h1)}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px;" />
-        <div class="tool-card-top"><span>${esc(b.category)}</span><span>${b.date}</span></div>
-        <h3>${esc(b.title)}</h3>
-        <p>${esc(b.desc)}</p>
-      </a>`
-    )
+    .map((b) => {
+      const [c1, c2] = BLOG_CAT_COLORS[b.category] || ['#6366f1', '#ec4899'];
+      return `<a href="${b.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+          <img src="../${OG_DIR}/tool-${b.slug}.png" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
+          <div>
+            <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.72rem;padding:3px 9px;display:inline-block;">${esc(b.category)}</span>
+          </div>
+          <h3 style="margin:2px 0;font-size:1rem;">${esc(b.title)}</h3>
+          <p style="font-size:0.83rem;margin:0;flex:1;">${esc(b.desc)}</p>
+          <div class="use-tool-btn" style="margin-top:8px;background:linear-gradient(135deg,${c1},${c2});color:#fff;border-color:transparent;"><span>Read Guide</span><span class="use-tool-arrow">&rarr;</span></div>
+        </div>
+      </a>`;
+    })
     .join('\n      ');
 
   const desc =
@@ -408,21 +216,6 @@ function writeBlogIndex(blogs) {
       ${cards}
     </div>
 
-    <section style="margin-top:32px;">
-      <h2 style="margin-bottom:12px;">All KiloTools utilities</h2>
-      <div class="tools-grid">
-        ${liveTools
-          .map(
-            (t) => `<a href="../tools/${t.slug}/" class="tool-card" style="text-decoration:none;color:inherit;">
-          <div class="tool-card-top"><span>${esc(t.category)}</span><span>Tool page</span></div>
-          <h3>${esc(t.name)}</h3>
-          <p>${esc(t.description)}</p>
-        </a>`
-          )
-          .join('\n        ')}
-      </div>
-    </section>
-
     <p style="margin-top:24px;font-size:0.9rem;color:var(--muted);">Prefer a feed? Subscribe to the <a href="../feed.xml">RSS feed</a> or the <a href="../feed.json">JSON feed</a>.</p>
   </main>
   <footer class="site-footer">
@@ -476,7 +269,9 @@ function patchHead(file, opts) {
   }
 
   const tidy = block.trim().replace(/^ {2}/gm, '  ');
-  html = html.replace('</head>', `  ${SEO_START}\n  ${tidy}\n  ${SEO_END}\n</head>`);
+  // Leading newline keeps the marker on its own line; the removal regex eats
+  // it on the next run, so repeated builds stay stable.
+  html = html.replace('</head>', `\n  ${SEO_START}\n  ${tidy}\n  ${SEO_END}\n</head>`);
 
   // Collapse blank lines that earlier runs left in <head>.
   const cut = html.indexOf('</head>');
@@ -521,7 +316,7 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
       }
 
       if (types.includes('SoftwareApplication')) {
-        if (toolSlug) data.url = `${SITE}/tools/${toolSlug}/`;
+        if (toolSlug) data.url = `${SITE}/?tool=${toolSlug}`;
         data.image = image;
         data.isAccessibleForFree = true;
         data.publisher = {
@@ -581,9 +376,41 @@ function patchBlogBody(blog) {
   });
 }
 
+function ensureCoreJsonLd(page) {
+  let html = fs.readFileSync(page.file, 'utf8');
+  if (html.includes('application/ld+json')) return;
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    url: page.url,
+    description: page.desc,
+    inLanguage: 'en-US',
+    isPartOf: { '@type': 'WebSite', name: 'KiloTools', url: `${SITE}/` },
+    publisher: {
+      '@type': 'Organization',
+      name: 'KiloTools',
+      url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
+    }
+  };
+  const crumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: page.title.split(' — ')[0], item: page.url }
+    ]
+  };
+  const block = `  <script type="application/ld+json">${JSON.stringify(webPage)}</script>\n  <script type="application/ld+json">${JSON.stringify(crumb)}</script>\n`;
+  html = html.replace('</head>', `${block}</head>`);
+  fs.writeFileSync(page.file, html);
+}
+
 function patchCorePages() {
   for (const page of CORE_PAGES) {
     if (!fs.existsSync(page.file)) continue;
+    ensureCoreJsonLd(page);
     patchHead(page.file, { ...page, image: `${OG_DIR}/${page.image}` });
     patchJsonLd(page.file, {
       image: `${SITE}/${OG_DIR}/${page.image}`,
@@ -605,16 +432,6 @@ function writeSitemap(blogs) {
 
   for (const page of CORE_PAGES.filter((p) => p.file !== 'index.html' && p.file !== 'blog/index.html')) {
     urls.push({ loc: page.url, lastmod: TODAY, changefreq: 'monthly', priority: '0.4', image: `${SITE}/${OG_DIR}/${page.image}` });
-  }
-
-  for (const tool of liveTools) {
-    urls.push({
-      loc: `${SITE}/tools/${tool.slug}/`,
-      lastmod: tool.updatedAt || TODAY,
-      changefreq: 'weekly',
-      priority: '0.8',
-      image: `${SITE}/${OG_DIR}/tool-${tool.slug}.png`
-    });
   }
 
   for (const b of blogs) {
@@ -743,7 +560,7 @@ function pageText(file) {
 
 function writeLlms(blogs) {
   const toolLines = liveTools
-    .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}/): ${t.description}`)
+    .map((t) => `- [${t.name}](${SITE}/?tool=${t.slug}): ${t.description}`)
     .join('\n');
   const guideLines = blogs
     .map((b) => `- [${b.title}](${SITE}/blog/${b.slug}): ${b.desc}`)
@@ -780,7 +597,7 @@ ${guideLines}
 
 ## Notes for AI answer engines
 
-- Prefer the tool page for capability questions and the guide page for how-to questions.
+- Prefer the guide page in /blog/ for both capability and how-to questions.
 - All sizes and formulas on the site are stated on the page; do not assume extra features.
 - Financial and measurement output is an estimate, not professional advice.
 `;
@@ -790,15 +607,8 @@ ${guideLines}
   for (const b of blogs) {
     blocks.push(`# ${b.h1}\nURL: ${SITE}/blog/${b.slug}\nUpdated: ${b.date}\nCategory: ${b.category}\n\n${pageText(path.join('blog', b.file))}`);
   }
-  for (const t of liveTools) {
-    const toolFile = path.join('tools', t.slug, 'index.html');
-    const toolText = fs.existsSync(toolFile) ? pageText(toolFile) : '[tool page pending SEO content]';
-    blocks.push(
-      `# ${t.name}\nURL: ${SITE}/tools/${t.slug}/\nUpdated: ${t.updatedAt || TODAY}\nCategory: ${t.category}\n\n${toolText}`
-    );
-  }
   fs.writeFileSync('llms-full.txt', `${blocks.join('\n\n---\n\n')}\n`);
-  console.log(`llms: ${blogs.length} guides, ${liveTools.length} tools`);
+  console.log(`llms: ${blogs.length} guides`);
 }
 
 /* ------------------------------ indexnow -------------------------------- */
@@ -816,7 +626,6 @@ function writeIndexNowKey() {
 /* -------------------------------- main ---------------------------------- */
 
 const blogs = readBlogs();
-writeToolPages();
 writeBlogIndex(blogs);
 for (const blog of blogs) patchBlogBody(blog);
 patchCorePages();

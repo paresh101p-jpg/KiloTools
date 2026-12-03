@@ -30,7 +30,7 @@ function checkPage(file, { article = false } = {}) {
   if (title.length < 50 || title.length > 60) warns.push(`${file}: title ${title.length} chars`);
   if (!title) errors.push(`${file}: no title`);
 
-  const desc = decode(one(head, /<meta name="description" content="([^"]*)"/) || '');
+  const desc = decode(one(head, /<meta\s+name="description"\s+content="([^"]*)"/) || '');
   if (desc.length < 140 || desc.length > 160) warns.push(`${file}: description ${desc.length} chars`);
   if (!desc) errors.push(`${file}: no description`);
 
@@ -52,7 +52,7 @@ function checkPage(file, { article = false } = {}) {
   if (!/<html lang="en-US">/.test(html)) errors.push(`${file}: missing html lang`);
   if (!/name="viewport"/.test(head)) errors.push(`${file}: missing viewport`);
 
-  const ld = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const ld = [...head.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!ld.length) errors.push(`${file}: no JSON-LD`);
   for (const [, raw] of ld) {
     try {
@@ -77,6 +77,7 @@ function checkPage(file, { article = false } = {}) {
 }
 
 /* ------------------------------- sitemap -------------------------------- */
+const guideCount = fs.readdirSync('blog').filter((f) => f.endsWith('.html') && f !== 'index.html').length;
 const sitemap = read('sitemap.xml');
 if (!/xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/.test(sitemap)) {
   errors.push('sitemap.xml: missing image namespace');
@@ -85,13 +86,18 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const locSet = new Set(locs);
 if (locs.length !== locSet.size) errors.push('sitemap.xml: duplicate <loc> entries');
 if (locs.some((l) => l.includes('?tool='))) errors.push('sitemap.xml: still lists ?tool= URLs');
+if (locs.some((l) => l.includes('/tools/'))) errors.push('sitemap.xml: still lists /tools/ landing pages');
 if (locs.some((l) => !l.startsWith(SITE))) errors.push('sitemap.xml: non-absolute loc');
-if (locs.length !== 21) warns.push(`sitemap.xml: ${locs.length} URLs (expected 21)`);
+// 1 home + 1 blog index + 5 core pages + one URL per guide.
+const expectedSitemap = guideCount + 7;
+if (locs.length !== expectedSitemap) warns.push(`sitemap.xml: ${locs.length} URLs (expected ${expectedSitemap})`);
 
 const sitemapFile = (loc) => {
   const p = loc.replace(SITE, '');
   if (p === '/' || p === '') return 'index.html';
   if (p.endsWith('/')) return `${p.slice(1)}index.html`;
+  // Firebase cleanUrls serves /blog/<slug> from blog/<slug>.html.
+  if (p.startsWith('/blog/')) return `blog/${p.slice('/blog/'.length)}.html`;
   return p.slice(1);
 };
 for (const loc of locs) {
@@ -114,7 +120,7 @@ if (!/<rss version="2.0"/.test(feed)) errors.push('feed.xml: not RSS 2.0');
 if (!/xmlns:media=/.test(feed)) errors.push('feed.xml: missing media namespace');
 if (!/<atom:link href="https:\/\/kilotools\.krishnavibez\.in\/feed\.xml" rel="self"/.test(feed)) errors.push('feed.xml: missing atom self link');
 const feedItems = [...feed.matchAll(/<item>[\s\S]*?<\/item>/g)];
-if (feedItems.length !== 7) warns.push(`feed.xml: ${feedItems.length} items (expected 7)`);
+if (feedItems.length !== guideCount) warns.push(`feed.xml: ${feedItems.length} items (expected ${guideCount})`);
 for (const [item] of feedItems) {
   if (!/<media:content url="https:\/\//.test(item)) errors.push('feed.xml: item missing media:content image');
   if (!/<pubDate>/.test(item)) errors.push('feed.xml: item missing pubDate');
@@ -135,7 +141,7 @@ for (const section of ['## Tools', '## Guides', '## Site', '## Feeds']) {
 }
 const tools = JSON.parse(read('tools_catalog.json')).tools.filter((t) => t.status === 'live');
 for (const t of tools) {
-  if (!llms.includes(`${SITE}/tools/${t.slug}/`)) errors.push(`llms.txt: missing tool ${t.slug}`);
+  if (!llms.includes(`${SITE}/?tool=${t.slug}`)) errors.push(`llms.txt: missing tool ${t.slug}`);
 }
 const full = read('llms-full.txt');
 if (full.length < 30000) warns.push(`llms-full.txt only ${full.length} bytes`);
@@ -159,24 +165,12 @@ const blogFiles = fs
 const blogList = read('blog/index.html');
 for (const f of blogFiles) {
   const page = checkPage(path.join('blog', f), { article: true });
-  if (page && !blogList.includes(`href="${f}"`)) errors.push(`blog/index.html: no link to ${f}`);
-  if (page && !blogList.includes(`assets/og/${f.replace('.html', '.png')}`)) {
+  const slug = f.replace(/\.html$/, '');
+  if (page && !blogList.includes(`href="${slug}"`)) errors.push(`blog/index.html: no link to ${f}`);
+  if (page && !blogList.includes(`assets/og/tool-${slug}.png`)) {
     errors.push(`blog/index.html: no card image for ${f}`);
   }
 }
-for (const t of tools) {
-  const file = path.join('tools', t.slug, 'index.html');
-  const page = checkPage(file);
-  if (page) {
-    if (!page.html.includes(`index.html?tool=${t.slug}`)) errors.push(`${file}: no launch link`);
-    if (!page.html.includes(`/blog/${t.slug}.html`)) errors.push(`${file}: no guide link`);
-    if (!page.html.includes('class="feature-grid"')) errors.push(`${file}: no feature grid`);
-    if (!/FAQPage/.test(page.head)) errors.push(`${file}: no FAQPage schema`);
-    if (!/SoftwareApplication/.test(page.head)) errors.push(`${file}: no SoftwareApplication schema`);
-    if (!/BreadcrumbList/.test(page.head)) errors.push(`${file}: no BreadcrumbList schema`);
-  }
-}
-
 for (const core of [
   'index.html',
   'blog/index.html',
@@ -190,7 +184,7 @@ for (const core of [
 }
 
 /* ------------------------------- summary -------------------------------- */
-console.log(`Checked ${locs.length} sitemap URLs, ${blogFiles.length} guides, ${tools.length} tool pages.`);
+console.log(`Checked ${locs.length} sitemap URLs and ${blogFiles.length} guides (blog-only site).`);
 if (ok.length) console.log(ok.join('\n'));
 if (warns.length) console.log(`\nWarnings (${warns.length}):\n- ${warns.join('\n- ')}`);
 if (errors.length) {
