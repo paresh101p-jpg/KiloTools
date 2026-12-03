@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T16:41:10.648Z",
-  "count": 3,
+  "generatedAt": "2026-12-03T17:01:54.501Z",
+  "count": 2,
   "tools": {
     "us-freelance-invoice-generator": {
       "name": "US 1099 Freelance Invoice PDF Maker",
@@ -20,16 +20,6 @@
       "reason": "1 open issue(s)",
       "issues": [
         "HIGH: Calculation check failed: Age Calculator & Date Difference — age years output"
-      ]
-    },
-    "us-federal-income-tax-calculator": {
-      "name": "US Federal Income Tax Calculator 2026-27",
-      "category": "US Finance & Tax",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: US Federal Income Tax Calculator 2026-27"
       ]
     }
   }

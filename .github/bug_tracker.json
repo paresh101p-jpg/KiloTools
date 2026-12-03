@@ -2089,9 +2089,10 @@
       "evidence": "ReferenceError: marginal is not defined\n    at render (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:283:12), <anonymous>:321:41)\n    at runAll (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool",
       "fix": "Fix mount() so it renders without errors.",
       "id": "9a59ce84011e",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T16:40:46.202Z"
+      "lastSeenAt": "2026-12-03T16:40:46.202Z",
+      "fixedAt": "2026-12-03T17:01:26.764Z"
     },
     {
       "type": "tool",
@@ -2104,7 +2105,7 @@
       "id": "69d6494a1f45",
       "status": "open",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T16:40:46.202Z"
+      "lastSeenAt": "2026-12-03T17:01:26.764Z"
     },
     {
       "type": "tool",
@@ -2117,16 +2118,16 @@
       "id": "9e5de259980a",
       "status": "open",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T16:40:46.202Z"
+      "lastSeenAt": "2026-12-03T17:01:26.764Z"
     }
   ],
-  "updatedAt": "2026-12-03T16:40:46.202Z",
+  "updatedAt": "2026-12-03T17:01:26.764Z",
   "summary": {
-    "open": 3,
+    "open": 2,
     "security": 0,
     "website": 0,
-    "tool": 3,
-    "critical": 1,
+    "tool": 2,
+    "critical": 0,
     "high": 2
   },
   "lastAuditFiles": {
@@ -2136,7 +2137,7 @@
   "lastFunctionalTests": {
     "tested": 29,
     "mounted": 29,
-    "interacted": 28,
-    "failures": 3
+    "interacted": 29,
+    "failures": 2
   }
 }

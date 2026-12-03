@@ -234,7 +234,7 @@ export function mount(container) {
           <button id="btn-copy" class="btn-ghost btn-sm">Copy Results</button>
           <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
         </div>
-        <p id="it-status" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
+        <p id="it-status-msg" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
       </section>
 
       <!-- Bracket breakdown -->
@@ -259,7 +259,7 @@ export function mount(container) {
   `;
 
   const q = (sel) => container.querySelector(sel);
-  const status = q('#it-status');
+  const status = q('#it-status-msg');
 
   const freqMultiplier = { year: 1, month: 12, biweekly: 26, weekly: 52 };
 
@@ -317,7 +317,7 @@ export function mount(container) {
     q('#res-credits').textContent = money(r.creditsApplied);
     q('#res-net-tax').textContent = money(r.netTax);
     q('#res-effective').textContent = pc(r.effectiveRate);
-    q('#res-marginal').textContent = `${marginal.rate * 100}%`;
+    q('#res-marginal').textContent = `${r.marginal.rate * 100}%`;
 
     // State tax results
     q('#res-state-tax').textContent = money(r.stateTax);

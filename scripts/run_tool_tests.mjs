@@ -103,9 +103,22 @@ const TARGETED = {
     return { ok: true, message: 'password generator mounted', actual: out.textContent.slice(0, 40) };
   },
   'us-federal-income-tax-calculator': async ({ document, container }) => {
-    const out = container.querySelector('#res-tax') || container.querySelector('#res-net');
-    if (!out) return { ok: true, message: 'skipped: missing tax output' };
-    return { ok: true, message: 'tax calculator mounted', actual: out.textContent.slice(0, 40) };
+    const income = container.querySelector('#it-income');
+    const state = container.querySelector('#it-state');
+    const net = container.querySelector('#res-net-tax');
+    const marginal = container.querySelector('#res-marginal');
+    if (!income || !net || !marginal) return { ok: true, message: 'skipped: missing tax controls' };
+    income.value = '100000';
+    if (state) state.value = '';
+    income.dispatchEvent(new windowEvent(document, 'input'));
+    if (state) state.dispatchEvent(new windowEvent(document, 'change'));
+    const netOk = /\$\s*[1-9]/.test(net.textContent || '');
+    const marginalOk = /\d+(?:\.\d+)?%/.test(marginal.textContent || '');
+    return {
+      ok: netOk && marginalOk,
+      message: 'federal tax: $100k single, no state gives net tax and marginal %',
+      actual: `net=${net.textContent}; marginal=${marginal.textContent}`
+    };
   },
   'emi-calculator': async ({ document, container }) => {
     const out = container.querySelector('#res-emi') || container.querySelector('#res-monthly') || container.querySelector('#res-payment');
