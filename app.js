@@ -470,6 +470,11 @@ async function openTool(tool, push = true) {
   toolView.style.setProperty('--cat-color-2', getCatColor2(tool.category));
   el('active-tool-title').textContent = tool.name;
   el('active-tool-desc').textContent = tool.description;
+  const guideLink = el('tool-guide-link');
+  if (guideLink) {
+    guideLink.href = `blog/${tool.slug}`;
+    guideLink.setAttribute('aria-label', `How to use ${tool.name} — read the guide`);
+  }
   el('report-status').textContent = '';
   renderRelatedTools(tool);
 
