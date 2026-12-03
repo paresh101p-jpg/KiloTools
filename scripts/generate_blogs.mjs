@@ -133,19 +133,48 @@ for (const tool of liveTools) {
   const diffCat = others.filter((t) => t.category !== tool.category);
   const related = [...sameCat, ...diffCat].slice(0, 4);
 
-  const relatedToolsHtml = related.map((t) => `
-    <a href="../?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
-      <div class="tool-card-top"><span>${t.category}</span><span>Open Tool</span></div>
+  const CAT_COLORS = {
+    'Developer & Security': ['#6366f1', '#8b5cf6'],
+    'US Converters': ['#f59e0b', '#f97316'],
+    'Image & Media': ['#ec4899', '#f43f5e'],
+    'Privacy & PDF': ['#10b981', '#06b6d4'],
+    'US Finance & Tax': ['#3b82f6', '#06b6d4'],
+    'General Utilities': ['#8b5cf6', '#ec4899']
+  };
+
+  const relatedToolsHtml = related.map((t) => {
+    const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
+    return `
+    <a href="../?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
+      <div class="tool-card-top">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="tool-icon-badge">${t.icon || ''}</span>
+          <span>${t.category}</span>
+        </span>
+        <span class="badge-local">Ready</span>
+      </div>
       <h3>${t.name}</h3>
       <p>${t.description}</p>
-    </a>`).join('');
+      <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
+    </a>`;
+  }).join('');
 
-  const relatedBlogsHtml = related.map((t) => `
-    <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
-      <div class="tool-card-top"><span>${t.category}</span><span>Read Guide</span></div>
+  const relatedBlogsHtml = related.map((t) => {
+    const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
+    return `
+    <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
+      <div class="tool-card-top">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="tool-icon-badge">${t.icon || ''}</span>
+          <span>${t.category}</span>
+        </span>
+        <span class="badge-local">Guide</span>
+      </div>
       <h3>${t.name} Guide</h3>
       <p>${t.description}</p>
-    </a>`).join('');
+      <div class="use-tool-btn"><span>Read Guide</span><span class="use-tool-arrow">&rarr;</span></div>
+    </a>`;
+  }).join('');
 
   const html = `<!DOCTYPE html>
 <html lang="en-US">
