@@ -410,7 +410,7 @@ async function openTool(tool, push = true) {
 // Add "How to Work" button right after tool name, inside tool view
 const howToWorkBtn = document.createElement('a');
 howToWorkBtn.href = `../../blog/${tool.slug}.html`;
-howToWorkBtn.style.cssText = 'display:inline-block;margin-left:16px;padding:6px 12px;background:var(--primary);color:#fff;border-radius:6px;font-size:0.85rem;font-weight:600;text-decoration:none;';
+howToWorkBtn.style.cssText = 'display:inline-block;margin-left:32px;padding:6px 12px;background:var(--accent);color:var(--accent-text);border-radius:6px;font-size:0.85rem;font-weight:600;text-decoration:none;white-space:nowrap;';
 howToWorkBtn.textContent = 'How to Work →';
 
 const header = el('tool-header');
