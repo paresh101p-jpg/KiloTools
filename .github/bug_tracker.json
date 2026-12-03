@@ -33,6 +33,20 @@
       "type": "security",
       "severity": "high",
       "rule": "eval-usage",
+      "title": "eval() used in tools/jwt-decoder.js",
+      "file": "tools/jwt-decoder.js",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "d02adb2fdd5d",
+      "status": "fixed",
+      "foundAt": "2026-12-03T07:09:50.047Z",
+      "lastSeenAt": "2026-12-03T07:09:50.047Z",
+      "fixedAt": "2026-12-03T07:10:38.990Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
       "title": "eval() used in tools/vendor/pdfjs/pdf.min.js",
       "file": "tools/vendor/pdfjs/pdf.min.js",
       "evidence": "eval executes arbitrary strings.",
@@ -482,6 +496,20 @@
       "type": "website",
       "severity": "low",
       "rule": "seo-desc-length",
+      "title": "Meta description length 168 (need 140-160)",
+      "file": "blog/jwt-decoder.html",
+      "evidence": "Decode any JWT in your browser — inspect header &amp; payload claims (exp, iat, …",
+      "fix": "Rewrite the description to 140-160 characters.",
+      "id": "a2929f0f0c62",
+      "status": "fixed",
+      "foundAt": "2026-12-03T07:09:50.047Z",
+      "lastSeenAt": "2026-12-03T07:09:50.047Z",
+      "fixedAt": "2026-12-03T07:10:38.990Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "seo-desc-length",
       "title": "Meta description length 172 (need 140-160)",
       "file": "blog/credit-card-payoff-calculator.html",
       "evidence": "Multi-card credit card payoff planner with avalanche vs snowball strategy compar…",
@@ -717,7 +745,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T07:04:10.387Z",
+  "updatedAt": "2026-12-03T07:10:38.990Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -727,7 +755,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 29,
-    "html": 46
+    "js": 30,
+    "html": 47
   }
 }

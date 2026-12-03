@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWT Decoder &amp; Inspector — Decode JWT Claims Free | KiloTools</title>
+  <meta name="description" content="Decode JWT in your browser — inspect header &amp; payload claims (exp, iat, sub, role), check expiry via live countdown, copy claims. 100% local, no uploads." />
+  <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/jwt-decoder.html" />
+  <meta property="og:title" content="JWT Decoder &amp; Inspector — Decode JWT Claims Free | KiloTools" />
+  <meta property="og:description" content="Decode JWT in your browser — inspect header &amp; payload claims (exp, iat, sub, role), check expiry via live countdown, copy claims. 100% local, no uploads." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/jwt-decoder.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"JWT Decoder &amp; Inspector — Decode JWT Claims Free","dateModified":"2026-12-03","author":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/"},"description":"Decode JWT in your browser — inspect header &amp; payload claims (exp, iat, sub, role), check expiry via live countdown, copy claims. 100% local, no uploads.","image":["https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png"],"datePublished":"2026-12-03","inLanguage":"en-US","publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kilotools.krishnavibez.in/blog/jwt-decoder.html"},"isPartOf":{"@type":"WebSite","name":"KiloTools","url":"https://kilotools.krishnavibez.in/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JWT Decoder &amp; Inspector completely free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, JWT Decoder &amp; Inspector on KiloTools is 100% free with no sign-up, no watermarks, and no daily usage limits."}},{"@type":"Question","name":"Does JWT Decoder &amp; Inspector upload my token to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs 100% locally inside your web browser using client-side JavaScript. Your token is parsed in memory only and never leaves your device."}},{"@type":"Question","name":"Can I use JWT Decoder &amp; Inspector on my mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, KiloTools is fully responsive and works smoothly on Android, iOS, Windows, macOS, and Linux browsers."}},{"@type":"Question","name":"Can this tool verify a JWT signature?","acceptedAnswer":{"@type":"Answer","text":"It decodes the header and payload and shows the algorithm (none, HS256, RS256, etc.). Signature verification needs the issuer\u2019s secret or public key, so it cannot be verified here — paste tokens only on sites you trust."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JWT Decoder &amp; Inspector","applicationCategory":"DeveloperUtility","operatingSystem":"Any (browser-based)","description":"Decode JWT in your browser — inspect header &amp; payload claims (exp, iat, sub, role), check expiry via live countdown, copy claims. 100% local, no uploads.","url":"https://kilotools.krishnavibez.in/tools/jwt-decoder/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kilotools.krishnavibez.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://kilotools.krishnavibez.in/"},{"@type":"ListItem","position":3,"name":"JWT Decoder &amp; Inspector","item":"https://kilotools.krishnavibez.in/blog/jwt-decoder.html"}]}</script>
+  <!-- seo:enhanced -->
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:site_name" content="KiloTools" />
+  <meta property="og:image" content="https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JWT Decoder &amp; Inspector — Decode JWT Claims Free | KiloTools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JWT Decoder &amp; Inspector — Decode JWT Claims Free | KiloTools" />
+  <meta name="twitter:description" content="Decode JWT in your browser — inspect header &amp; payload claims (exp, iat, sub, role), check expiry via live countdown, copy claims. 100% local, no uploads." />
+  <meta name="twitter:image" content="https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png" />
+  <link rel="alternate" type="application/rss+xml" title="KiloTools Blog RSS" href="https://kilotools.krishnavibez.in/feed.xml" />
+  <link rel="alternate" type="application/feed+json" title="KiloTools Blog JSON Feed" href="https://kilotools.krishnavibez.in/feed.json" />
+  <!-- /seo:enhanced -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <div class="topbar-actions">
+        <a href="../index.html" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="index.html" class="btn-ghost" style="text-decoration:none;">Blog</a>
+        <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="../contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
+        <a href="../index.html?tool=jwt-decoder" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding:32px 16px;max-width:820px;">
+    <article class="tool-workspace" style="display:grid;gap:18px;">
+      <div>
+        <span class="badge-local">Developer &amp; Security</span>
+        <h1 style="margin:12px 0 6px;font-size:1.8rem;">JWT Decoder &amp; Inspector: Decode JWT Claims Free</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: 2026-12-03 &middot; 100% Local-First Browser Utility</p>
+        <a href="../index.html?tool=jwt-decoder" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch JWT Decoder &amp; Inspector &rarr;</a>
+      </div>
+
+      <figure data-seo-hero style="margin:0;">
+        <img src="../assets/og/tool-jwt-decoder.png" alt="JWT Decoder &amp; Inspector: Decode JWT Claims Free | KiloTools" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+      </figure>
+
+      <section>
+        <h2>1. What Does JWT Decoder &amp; Inspector Do?</h2>
+        <p style="margin-top:8px;">Paste a JSON Web Token (header.payload.signature) and inspect its header &amp; payload claims — alg, typ, exp, iat, sub, role, permissions and any custom fields — with a live expiry countdown and per-claim copy. It is 100% local: your token is parsed in your browser and never uploaded anywhere.</p>
+      </section>
+
+      <section>
+        <h2>2. Why Local-First JWT Decoding Matters</h2>
+        <p style="margin-top:8px;">Many online JWT decoders send your token to their server, which can expose session IDs, roles and personal data. KiloTools runs JWT Decoder &amp; Inspector 100% client-side on your own device — zero server uploads, zero data retention, near-instant speed even on mobile connections.</p>
+      </section>
+
+      <section>
+        <h2>3. Step-by-Step: How to Use JWT Decoder &amp; Inspector</h2>
+        <ol style="margin:10px 0 0 20px;display:grid;gap:8px;">
+          <li>Open <a href="../index.html">KiloTools</a> and select <strong>JWT Decoder &amp; Inspector</strong> from the Developer &amp; Security category.</li>
+          <li>Paste your JWT (header.payload.signature) into the input box.</li>
+          <li>Click Decode — the header and payload render as structured claims with copy buttons.</li>
+          <li>Check the expiry countdown and the algorithm warning (unsigned / symmetric / asymmetric).</li>
+          <li>Copy individual claims, header JSON, payload JSON or the full token with one click.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>4. What You See in the Output</h2>
+        <ul style="margin:8px 0 0 20px;display:grid;gap:8px;">
+          <li><strong>Header:</strong> signing algorithm (alg) and token type (typ), plus an algorithm warning banner.</li>
+          <li><strong>Payload (claims):</strong> every claim as a row with a Copy button — exp, iat, sub, role, permissions, iss, aud and custom claims.</li>
+          <li><strong>Expiry:</strong> live countdown based on the exp claim, with the Unix timestamp and a readable date.</li>
+          <li><strong>Privacy note:</strong> nothing is stored or sent; refreshing clears the token.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Frequently Asked Questions (FAQ)</h2>
+        <div style="display:grid;gap:12px;margin-top:10px;">
+          <div><strong>Is JWT Decoder &amp; Inspector completely free to use?</strong><p style="color:var(--muted);margin-top:4px;">Yes, JWT Decoder &amp; Inspector on KiloTools is 100% free with no sign-up, no watermarks, and no daily usage limits.</p></div>
+          <div><strong>Does JWT Decoder &amp; Inspector upload my token to a server?</strong><p style="color:var(--muted);margin-top:4px;">No. Everything runs 100% locally inside your web browser using client-side JavaScript. Your token is parsed in memory only and never leaves your device.</p></div>
+          <div><strong>Can I use JWT Decoder &amp; Inspector on my mobile phone?</strong><p style="color:var(--muted);margin-top:4px;">Yes, KiloTools is fully responsive and works smoothly on Android, iOS, Windows, macOS, and Linux browsers.</p></div>
+          <div><strong>Can this tool verify a JWT signature?</strong><p style="color:var(--muted);margin-top:4px;">It decodes the header and payload and shows the algorithm (none, HS256, RS256, etc.). Signature verification needs the issuer\u2019s secret or public key, so it cannot be verified here — paste tokens only on sites you trust.</p></div>
+        </div>
+      </section>
+
+      <section style="margin-top:28px;">
+        <h2 style="margin-bottom:12px;font-size:1.15rem;">Related Tools</h2>
+        <div class="tools-grid">
+    <a href="../index.html?tool=strong-password-generator" class="tool-card" style="text-decoration:none;color:inherit;">
+      <div class="tool-card-top"><span>Developer &amp; Security</span><span>Open Tool</span></div>
+      <h3>Strong Password, Passphrase &amp; PIN Generator</h3>
+      <p>Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% local, no uploads.</p>
+    </a>
+    <a href="../index.html?tool=us-sales-tax-calculator" class="tool-card" style="text-decoration:none;color:inherit;">
+      <div class="tool-card-top"><span>US Finance &amp; Tax</span><span>Open Tool</span></div>
+      <h3>US Sales Tax Calculator</h3>
+      <p>Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.</p>
+    </a></div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 KiloTools. 100% Local-First Browser Utilities.</span>
+      <nav class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

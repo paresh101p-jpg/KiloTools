@@ -190,6 +190,16 @@
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9Z'/><path d='M12 10v12M3 12h18'/></svg>"
+    },
+    {
+      "id": 19,
+      "slug": "jwt-decoder",
+      "name": "JWT Decoder & Inspector",
+      "category": "Developer & Security",
+      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with an expiry countdown, per-claim copy and algorithm warnings — token never leaves your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>"
     }
   ]
 }
