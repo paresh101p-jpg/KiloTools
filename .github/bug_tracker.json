@@ -481,6 +481,20 @@
     {
       "type": "website",
       "severity": "low",
+      "rule": "seo-desc-length",
+      "title": "Meta description length 172 (need 140-160)",
+      "file": "blog/credit-card-payoff-calculator.html",
+      "evidence": "Multi-card credit card payoff planner with avalanche vs snowball strategy compar…",
+      "fix": "Rewrite the description to 140-160 characters.",
+      "id": "00783186a106",
+      "status": "fixed",
+      "foundAt": "2026-12-03T07:03:44.344Z",
+      "lastSeenAt": "2026-12-03T07:03:44.344Z",
+      "fixedAt": "2026-12-03T07:04:10.387Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
       "rule": "favicon-missing",
       "title": "No favicon declared (browser requests /favicon.ico → 404)",
       "file": "index.html",
@@ -703,7 +717,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T05:34:23.593Z",
+  "updatedAt": "2026-12-03T07:04:10.387Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -713,7 +727,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 26,
-    "html": 42
+    "js": 29,
+    "html": 46
   }
 }
