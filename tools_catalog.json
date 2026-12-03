@@ -220,6 +220,16 @@
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>"
+    },
+    {
+      "id": 22,
+      "slug": "case-converter",
+      "name": "Case Converter",
+      "category": "Developer & Security",
+      "description": "Convert text between camelCase, PascalCase, snake_case, kebab-case, UPPER CASE, lower case, Title Case and CONSTANT_CASE with live stats and copy — 100% local, text never leaves your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 4h16v16H4z'/><polyline points='8 12 12 16 16 12'/></svg>"
     }
   ]
 }

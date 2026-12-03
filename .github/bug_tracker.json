@@ -33,6 +33,20 @@
       "type": "security",
       "severity": "high",
       "rule": "eval-usage",
+      "title": "eval() used in tools/case-converter.js",
+      "file": "tools/case-converter.js",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "af6c5fa04ac8",
+      "status": "fixed",
+      "foundAt": "2026-12-03T07:24:29.485Z",
+      "lastSeenAt": "2026-12-03T07:24:29.485Z",
+      "fixedAt": "2026-12-03T07:24:50.958Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
       "title": "eval() used in tools/json-formatter.js",
       "file": "tools/json-formatter.js",
       "evidence": "eval executes arbitrary strings.",
@@ -773,7 +787,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T07:20:18.365Z",
+  "updatedAt": "2026-12-03T07:24:50.958Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -783,7 +797,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 32,
-    "html": 49
+    "js": 33,
+    "html": 50
   }
 }
