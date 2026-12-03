@@ -5,6 +5,30 @@ let activeSort = 'popular';
 let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
+// Slug -> status entry from tool-status.json (shared Beta source of truth).
+let betaInfo = new Map();
+
+const localIssueSlugs = () =>
+  new Set(JSON.parse(localStorage.getItem('kilotools_issues') || '[]').map((i) => i.slug));
+
+function isToolBeta(tool) {
+  return tool.status !== 'live' || betaInfo.has(tool.slug) || localIssueSlugs().has(tool.slug);
+}
+
+function isToolVisible(tool) {
+  return tool.status === 'live' || betaInfo.has(tool.slug) || localIssueSlugs().has(tool.slug);
+}
+
+async function loadToolStatus() {
+  try {
+    const res = await fetch('tool-status.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    betaInfo = new Map(Object.entries(data.tools || {}));
+  } catch {
+    // The file is optional; local reports still mark a tool Beta.
+  }
+}
 
 const CAT_COLORS = {
   'Developer & Security': '#6366f1',
@@ -111,7 +135,7 @@ function injectToolJsonLd(tool, url) {
 }
 
 async function init() {
-  const res = await fetch('tools_catalog.json');
+  const [res] = await Promise.all([fetch('tools_catalog.json'), loadToolStatus()]);
   catalog = await res.json();
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
@@ -125,7 +149,7 @@ async function init() {
   const params = new URLSearchParams(window.location.search);
   const targetSlug = params.get('tool');
   if (targetSlug) {
-    const match = catalog.tools.find((t) => t.slug === targetSlug && t.status === 'live');
+    const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) openTool(match);
   }
 }
@@ -142,7 +166,7 @@ function bindEvents() {
       return;
     }
     const matches = catalog.tools
-      .filter((t) => t.status === 'live' && (t.name.toLowerCase().includes(searchQuery) || t.category.toLowerCase().includes(searchQuery)))
+      .filter((t) => isToolVisible(t) && (t.name.toLowerCase().includes(searchQuery) || t.category.toLowerCase().includes(searchQuery)))
       .slice(0, 10);
     drop.innerHTML = matches.length
       ? ''
@@ -171,7 +195,7 @@ function bindEvents() {
       return;
     }
     const matches = catalog.tools
-      .filter((t) => t.status === 'live' && (t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)))
+      .filter((t) => isToolVisible(t) && (t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)))
       .slice(0, 10);
     gResults.innerHTML = matches.length
       ? ''
@@ -213,7 +237,7 @@ function bindEvents() {
   window.addEventListener('popstate', () => {
     const slug = new URLSearchParams(window.location.search).get('tool');
     if (slug) {
-      const match = catalog.tools.find((t) => t.slug === slug && t.status === 'live');
+      const match = catalog.tools.find((t) => t.slug === slug && isToolVisible(t));
       if (match) return openTool(match, false);
     }
     showDirectory(false);
@@ -270,7 +294,7 @@ function renderCategories() {
   const wrap = el('category-tabs');
   wrap.innerHTML = '';
   const counts = JSON.parse(localStorage.getItem('kilotools_cat_clicks') || '{}');
-  const uniqueCats = [...new Set(catalog.tools.filter((t) => t.status === 'live').map((t) => t.category))];
+  const uniqueCats = [...new Set(catalog.tools.filter((t) => isToolVisible(t)).map((t) => t.category))];
   uniqueCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
   const liveCats = ['All', ...uniqueCats];
   const visibleCats = showAllCategories ? liveCats : liveCats.slice(0, 6);
@@ -334,11 +358,9 @@ function renderCategories() {
 }
 
 function getFilteredTools() {
-  const loggedIssues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
-  const issueSlugs = new Set((loggedIssues || []).map((i) => i.slug));
   let filtered = catalog.tools.filter((t) => {
-    if (t.status !== 'live') return false;
-    const isBeta = t.status === 'needs_fix' || issueSlugs.has(t.slug);
+    if (!isToolVisible(t)) return false;
+    const isBeta = isToolBeta(t);
     const matchCat =
       activeCategory === 'All' ||
       (activeCategory === 'Beta' ? isBeta : t.category === activeCategory);
@@ -366,7 +388,7 @@ function getFilteredTools() {
 }
 
 function createToolCard(tool, issueSlugs) {
-  const isBeta = tool.status === 'needs_fix' || issueSlugs.has(tool.slug);
+  const isBeta = isToolBeta(tool);
   const card = document.createElement('div');
   card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
   card.style.setProperty('--cat-color', getCatColor(tool.category));
@@ -383,7 +405,7 @@ function createToolCard(tool, issueSlugs) {
       <p>${tool.description}</p>
       <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
     `;
-  if (tool.status === 'live') {
+  if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
   }
   return card;
@@ -393,7 +415,7 @@ function renderHomeLatestBlogs() {
   const wrap = el('home-latest-blogs');
   if (!wrap) return;
   const latest = catalog.tools
-    .filter((t) => t.status === 'live')
+    .filter((t) => isToolVisible(t))
     .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
     .slice(0, 4);
 
@@ -468,6 +490,17 @@ async function openTool(tool, push = true) {
   toolView.classList.remove('hidden');
   toolView.style.setProperty('--cat-color', getCatColor(tool.category));
   toolView.style.setProperty('--cat-color-2', getCatColor2(tool.category));
+  const beta = isToolBeta(tool);
+  const badge = el('tool-badge');
+  if (badge) {
+    badge.textContent = beta ? 'Beta' : 'Runs Locally';
+    badge.style.background = beta ? 'rgba(245,158,11,0.18)' : '';
+    badge.style.color = beta ? '#b45309' : '';
+    const info = betaInfo.get(tool.slug);
+    badge.title = beta
+      ? `Beta: ${info ? info.reason : 'issue reported, fix in progress'}`
+      : 'Tool runs locally in your browser';
+  }
   el('active-tool-title').textContent = tool.name;
   el('active-tool-desc').textContent = tool.description;
   const guideLink = el('tool-guide-link');
@@ -494,7 +527,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderRelatedTools(current) {
-  const others = catalog.tools.filter((t) => t.status === 'live' && t.slug !== current.slug);
+  const others = catalog.tools.filter((t) => isToolVisible(t) && t.slug !== current.slug);
   const sameCat = others.filter((t) => t.category === current.category);
   const diffCat = others.filter((t) => t.category !== current.category);
   const picks = [...sameCat, ...diffCat].slice(0, 4);

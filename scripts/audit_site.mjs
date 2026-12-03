@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { execFileSync } from 'child_process';
+import { buildToolStatus } from './build_tool_status.mjs';
 
 const root = process.cwd();
 const trackerPath = path.join(root, '.github', 'bug_tracker.json');
@@ -281,12 +282,16 @@ tracker.lastAuditFiles = { js: jsFiles.length, html: htmlFiles.length };
 fs.mkdirSync(path.dirname(trackerPath), { recursive: true });
 fs.writeFileSync(trackerPath, `${JSON.stringify(tracker, null, 2)}\n`);
 
+// Keep the public Beta list in sync with open bugs + catalog status.
+const toolStatus = buildToolStatus(root);
+
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(tracker, null, 2));
 } else {
   const icon = { critical: '🔴', high: '🟠', medium: '🟡', low: '⚪' };
   console.log(`KiloTools audit — ${now}`);
   console.log(`Open bugs: ${tracker.summary.open} (security ${tracker.summary.security}, website ${tracker.summary.website}, tool ${tracker.summary.tool})`);
+  console.log(`Beta tools: ${toolStatus.count}${toolStatus.count ? ` — ${Object.keys(toolStatus.tools).join(', ')}` : ''}`);
   if (!open.length) console.log('✅ No open bugs.');
   for (const bug of open) {
     console.log(`${icon[bug.severity] || '•'} [${bug.type.toUpperCase()}] ${bug.title} — ${bug.file}`);
