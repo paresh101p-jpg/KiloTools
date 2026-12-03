@@ -41,6 +41,7 @@ function applyToolMeta(tool) {
   setMetaTag('meta[property="og:description"]', 'property', tool.description);
   setMetaTag('meta[property="og:url"]', 'property', toolUrl);
   setMetaTag('meta[property="og:image"]', 'property', `${SITE_URL}assets/og/tool-${tool.slug}.png`);
+  injectToolJsonLd(tool, toolUrl);
 }
 
 function resetMeta() {
@@ -51,6 +52,52 @@ function resetMeta() {
   setMetaTag('meta[property="og:title"]', 'property', DEFAULT_TITLE);
   setMetaTag('meta[property="og:description"]', 'property', DEFAULT_DESC);
   setMetaTag('meta[property="og:url"]', 'property', SITE_URL);
+}
+
+function injectToolJsonLd(tool, url) {
+  const existing = document.head.querySelector('script[type="application/ld+json"][data-tool-jsonld]');
+  if (existing) existing.remove();
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE_URL },
+      { '@type': 'ListItem', 'position': 2, 'name': tool.category, 'item': SITE_URL + '?category=' + encodeURIComponent(tool.category) },
+      { '@type': 'ListItem', 'position': 3, 'name': tool.name, 'item': url }
+    ]
+  };
+  const app = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    'name': tool.name,
+    'applicationCategory': tool.category,
+    'description': tool.description,
+    'url': url,
+    'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock' },
+    'author': { '@type': 'Organization', 'name': 'KiloTools' },
+    'keywords': (tool.name + ' ' + tool.category + ' free online tool').toLowerCase()
+  };
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'Is ' + tool.name + ' free to use?',
+        'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. ' + tool.name + ' is 100% free and runs entirely in your browser with no uploads, no sign-up, and no limits.' }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Does ' + tool.name + ' send my data to a server?',
+        'acceptedAnswer': { '@type': 'Answer', 'text': 'No. Everything is processed locally in your browser. Nothing is uploaded, stored, or shared with any server.' }
+      }
+    ]
+  };
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.dataset.toolJsonld = '1';
+  script.textContent = JSON.stringify([breadcrumb, app, faq]);
+  document.head.appendChild(script);
 }
 
 async function init() {

@@ -179,6 +179,8 @@ export function mount(container) {
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;min-width:0;">
           <output id="pw-out" style="flex:1 1 220px;min-width:0;display:flex;align-items:center;padding:14px 12px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.15rem;line-height:1.45;overflow-wrap:anywhere;word-break:break-all;min-height:52px;box-sizing:border-box;"></output>
           <button id="pw-copy" class="btn-primary" type="button" style="flex:0 0 auto;">Copy</button>
+          <button id="pw-share" class="btn-ghost" type="button" style="flex:0 0 auto;">Share</button>
+          <button id="pw-print" class="btn-ghost" type="button" style="flex:0 0 auto;">Print</button>
           <button id="pw-gen" class="btn-ghost" type="button" style="flex:0 0 auto;">Regenerate</button>
         </div>
 
@@ -488,6 +490,36 @@ export function mount(container) {
     }
   };
 
+  const printPassword = () => {
+    if (!current.length) return;
+    const s = settings();
+    const win = window.open('', '', 'width=600,height=400');
+    if (!win) return;
+    const html = `
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print - KiloTools Password</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;color:#111;}h2{margin:0 0 8px;font-size:1.1rem;}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:block;padding:14px;border:1px solid #e5e7eb;border-radius:8px;background:#f8fafc;word-break:break-all;white-space:pre-wrap;font-size:1rem;}p{font-size:0.85rem;color:#475569;margin:6px 0;}@media print{body{padding:0;}code{border:none;background:transparent;font-size:11pt;}}</style></head>
+<body><h2>KiloTools — ${s.mode === 'password' ? 'Password' : s.mode === 'passphrase' ? 'Passphrase' : 'PIN'}</h2><code>${current.join('\n')}</code><p>Generated locally in your browser — nothing is saved or shared.</p><script>window.print();setTimeout(()=>window.close(),500);</script></body></html>`;
+    win.document.write(html);
+    win.document.close();
+  };
+
+  const sharePassword = async () => {
+    if (!current.length) return;
+    const text = current.join('\n');
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'KiloTools Generated Password', text });
+        status.style.color = 'var(--badge-text, #065f46)';
+        status.textContent = 'Shared.';
+        return;
+      } catch (err) {
+        // user cancelled or share failed — fall through to copy fallback
+      }
+    }
+    // Fallback: copy to clipboard if Web Share is unavailable
+    copyText(text);
+  };
+
   const generate = () => {
     const s = settings();
     if (s.mode === 'passphrase') {
@@ -549,6 +581,8 @@ export function mount(container) {
   q('#pw-copy').addEventListener('click', () => {
     if (current.length) copyText(current[0]);
   });
+  q('#pw-print').addEventListener('click', printPassword);
+  q('#pw-share').addEventListener('click', sharePassword);
   q('#pw-copy-all').addEventListener('click', () => {
     if (current.length) copyText(current.join('\n'));
   });
