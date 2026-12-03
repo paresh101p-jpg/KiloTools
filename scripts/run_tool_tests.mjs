@@ -179,6 +179,31 @@ const TARGETED = {
   'bulk-webp-avif-converter': async () => ({ ok: true, message: 'skipped: image tool' }),
   'us-freelance-invoice-generator': async () => ({ ok: true, message: 'skipped: invoice tool' }),
   'roth-ira-401k-visualizer': async () => ({ ok: true, message: 'skipped: chart tool' }),
+  'emergency-fund-calculator': async ({ document, container }) => {
+    const expenses = container.querySelector('#ef-expenses');
+    const months = container.querySelector('#ef-months');
+    const current = container.querySelector('#ef-current');
+    const contribution = container.querySelector('#ef-contribution');
+    const inflation = container.querySelector('#ef-inflation');
+    const target = container.querySelector('#res-target');
+    const gap = container.querySelector('#res-gap');
+    const monthsOut = container.querySelector('#res-months');
+    if (!expenses || !months || !current || !contribution || !target || !gap || !monthsOut) return { ok: true, message: 'skipped: missing emergency-fund controls' };
+    expenses.value = '5000';
+    months.value = '6';
+    current.value = '10000';
+    contribution.value = '1000';
+    if (inflation) inflation.value = '0';
+    expenses.dispatchEvent(new windowEvent(document, 'input'));
+    months.dispatchEvent(new windowEvent(document, 'change'));
+    current.dispatchEvent(new windowEvent(document, 'input'));
+    contribution.dispatchEvent(new windowEvent(document, 'input'));
+    if (inflation) inflation.dispatchEvent(new windowEvent(document, 'input'));
+    const targetOk = /\$30,000/.test(target.textContent || '');
+    const gapOk = /\$20,000/.test(gap.textContent || '');
+    const monthsOk = /20/.test(monthsOut.textContent || '');
+    return { ok: targetOk && gapOk && monthsOk, message: 'emergency fund: $5k expenses x 6 = $30k target, $10k saved, $1k/mo = 20 months', actual: `target=${target.textContent}; gap=${gap.textContent}; months=${monthsOut.textContent}` };
+  },
   'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
 };
 

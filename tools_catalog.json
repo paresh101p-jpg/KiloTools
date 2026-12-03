@@ -308,6 +308,23 @@
       "description": "Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.",
       "status": "live",
       "updatedAt": "2026-12-03"
+    },
+    {
+      "id": 30,
+      "slug": "emergency-fund-calculator",
+      "name": "Emergency Fund Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><path d='M9 12l2 2 4-4'/></svg>",
+      "description": "Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for inflation and see the goal date. 100% local, no uploads.",
+      "features": [
+        "3, 6, 9 or 12 months of expense coverage targets.",
+        "Current savings and monthly contribution tracking with progress bar.",
+        "Inflation-adjusted expenses for a realistic future goal date.",
+        "Months-to-goal and estimated completion month.",
+        "Copy, print and clear controls — 100% local, no signup."
+      ],
+      "status": "live",
+      "updatedAt": "2026-12-03"
     }
   ]
 }
