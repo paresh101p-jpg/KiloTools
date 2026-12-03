@@ -1,6 +1,6 @@
 {
   "strong-password-generator": {
-    "lastCheckedCommit": "499f73a Upgrade password generator: passphrase & PIN modes, live entropy and crack time, 704-word list, bulk export",
+    "lastCheckedCommit": "182e0cf fix: document.write XSS + clean-URL audit + title length",
     "knownFeatures": [
       "Upgrade all 4 live tools"
     ]
