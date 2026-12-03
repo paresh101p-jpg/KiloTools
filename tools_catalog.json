@@ -166,10 +166,20 @@
       "slug": "us-federal-income-tax-calculator",
       "name": "US Federal Income Tax Calculator 2026-27",
       "category": "US Finance & Tax",
-      "description": "Estimate your 2026 federal income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions and Child Tax Credit — 100% local, no signup.",
+      "description": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and state tax rates — 100% local, no signup.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
+    },
+    {
+      "id": 17,
+      "slug": "ev-charging-cost-calculator",
+      "name": "EV Charging Cost Calculator",
+      "category": "General Utilities",
+      "description": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>"
     }
   ]
 }

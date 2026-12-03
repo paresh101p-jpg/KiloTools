@@ -1,6 +1,6 @@
 /*
  * US Federal Income Tax Calculator 2026-27 — 100% client-side.
- * Estimates federal tax liability, refund or amount owed using 2026 tax brackets,
+ * Estimates federal + state tax liability, refund or amount owed using 2026 tax brackets,
  * standard deduction (incl. 65+/blind), Child Tax Credit and other-dependent credit.
  * No uploads, no sign-up, everything runs locally in your browser.
  */
@@ -49,6 +49,37 @@ const BRACKETS = {
 
 const STATUS_LABEL = { single: 'Single', married: 'Married Filing Jointly', hoh: 'Head of Household' };
 
+// Approximate 2026 state income tax rates (flat or top-marginal for progressive states).
+// States with no wage income tax: AK, FL, NV, NH, SD, TN, TX, WA, WY.
+const STATE_TAX = {
+  AL: { name: 'Alabama', rate: 0.05 }, AK: { name: 'Alaska', rate: 0 },
+  AZ: { name: 'Arizona', rate: 0.025 }, AR: { name: 'Arkansas', rate: 0.049 },
+  CA: { name: 'California', rate: 0.093 }, CO: { name: 'Colorado', rate: 0.044 },
+  CT: { name: 'Connecticut', rate: 0.06 }, DC: { name: 'District of Columbia', rate: 0.085 },
+  DE: { name: 'Delaware', rate: 0.066 }, FL: { name: 'Florida', rate: 0 },
+  GA: { name: 'Georgia', rate: 0.0549 }, HI: { name: 'Hawaii', rate: 0.0825 },
+  ID: { name: 'Idaho', rate: 0.058 }, IL: { name: 'Illinois', rate: 0.0495 },
+  IN: { name: 'Indiana', rate: 0.03 }, IA: { name: 'Iowa', rate: 0.057 },
+  KS: { name: 'Kansas', rate: 0.057 }, KY: { name: 'Kentucky', rate: 0.04 },
+  LA: { name: 'Louisiana', rate: 0.0425 }, ME: { name: 'Maine', rate: 0.0715 },
+  MD: { name: 'Maryland', rate: 0.0575 }, MA: { name: 'Massachusetts', rate: 0.05 },
+  MI: { name: 'Michigan', rate: 0.0425 }, MN: { name: 'Minnesota', rate: 0.0985 },
+  MS: { name: 'Mississippi', rate: 0.05 }, MO: { name: 'Missouri', rate: 0.0495 },
+  MT: { name: 'Montana', rate: 0.0675 }, NE: { name: 'Nebraska', rate: 0.0664 },
+  NV: { name: 'Nevada', rate: 0 }, NH: { name: 'New Hampshire', rate: 0 },
+  NJ: { name: 'New Jersey', rate: 0.0637 }, NM: { name: 'New Mexico', rate: 0.059 },
+  NY: { name: 'New York', rate: 0.0633 }, NC: { name: 'North Carolina', rate: 0.045 },
+  ND: { name: 'North Dakota', rate: 0.029 }, OH: { name: 'Ohio', rate: 0.0375 },
+  OK: { name: 'Oklahoma', rate: 0.0475 }, OR: { name: 'Oregon', rate: 0.09 },
+  PA: { name: 'Pennsylvania', rate: 0.0307 }, RI: { name: 'Rhode Island', rate: 0.0599 },
+  SC: { name: 'South Carolina', rate: 0.07 }, SD: { name: 'South Dakota', rate: 0 },
+  TN: { name: 'Tennessee', rate: 0 }, TX: { name: 'Texas', rate: 0 },
+  UT: { name: 'Utah', rate: 0.0465 }, VT: { name: 'Vermont', rate: 0.0875 },
+  VA: { name: 'Virginia', rate: 0.0575 }, WA: { name: 'Washington', rate: 0 },
+  WV: { name: 'West Virginia', rate: 0.065 }, WI: { name: 'Wisconsin', rate: 0.0765 },
+  WY: { name: 'Wyoming', rate: 0 }
+};
+
 // 2026 standard deduction.
 const STD_DED = { single: 15000, married: 30000, hoh: 22500 };
 const AGE_ADD = { single: 2000, married: 1600, hoh: 2000 }; // per 65+ / blind person
@@ -86,7 +117,7 @@ export function mount(container) {
 
       <!-- About -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <p style="margin:0 0 8px;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal only · All figures are estimates; consult a tax professional for filing.</p>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal + State · All figures are estimates; consult a tax professional for filing.</p>
       </section>
 
       <!-- Inputs -->
@@ -115,6 +146,13 @@ export function mount(container) {
               <option value="single">Single</option>
               <option value="married">Married Filing Jointly</option>
               <option value="hoh">Head of Household</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">State</label>
+            <select id="it-state" style="${selectStyle}">
+              <option value="">None (federal only)</option>
+              <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DC">District of Columbia</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option>
             </select>
           </div>
           <div>
@@ -176,6 +214,14 @@ export function mount(container) {
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
             <div style="font-size:0.8rem;color:var(--muted);">Marginal Bracket</div>
             <div style="font-size:1.15rem;font-weight:700;" id="res-marginal">—</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">State Tax</div>
+            <div style="font-size:1.35rem;font-weight:700;color:#ef4444;" id="res-state-tax">$0</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Combined Federal + State</div>
+            <div style="font-size:1.35rem;font-weight:700;" id="res-combined-tax">$0</div>
           </div>
         </div>
         <div style="display:flex;gap:10px;margin-bottom:14px;min-width:0;">
@@ -251,10 +297,17 @@ export function mount(container) {
 
     const refund = withheld - netTax;
 
+    // State tax estimate (flat or top-marginal rate applied to taxable income)
+    const stateV = q('#it-state').value;
+    const stateInfo = stateV ? STATE_TAX[stateV] : null;
+    const stateTax = stateInfo ? Math.max(0, taxable * stateInfo.rate) : 0;
+    const combinedTax = netTax + stateTax;
+
     return {
       statusV, income, contrib, agi, stdDeduction, ageBlindCount,
       taxable, taxBeforeCredits, ctc, odc, totalCredits, creditsApplied,
-      netTax, effectiveRate, marginal, withheld, refund, breakdown
+      netTax, effectiveRate, marginal, withheld, refund, breakdown,
+      stateV, stateInfo, stateTax, combinedTax
     };
   }
 
@@ -265,6 +318,10 @@ export function mount(container) {
     q('#res-net-tax').textContent = money(r.netTax);
     q('#res-effective').textContent = pc(r.effectiveRate);
     q('#res-marginal').textContent = `${marginal.rate * 100}%`;
+
+    // State tax results
+    q('#res-state-tax').textContent = money(r.stateTax);
+    q('#res-combined-tax').textContent = money(r.combinedTax);
 
     const refundEl = q('#res-refund');
     const isRefund = r.refund >= 0;
@@ -286,9 +343,10 @@ export function mount(container) {
     tbody.innerHTML = rows;
 
     const perPeriod = r.income / freqMultiplier[q('#it-frequency').value];
+    const stateLabel = r.stateInfo ? ` + ${r.stateInfo.name} state ${money(r.stateTax)}` : '';
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent =
-      'Est. federal tax: ' + money(r.netTax) + ' · Effective rate: ' + pc(r.effectiveRate) +
+      'Est. federal tax: ' + money(r.netTax) + stateLabel + ' · Effective rate: ' + pc(r.effectiveRate) +
       ' · ' + (isRefund ? 'Refund' : 'Amount owed') + ': ' + money(Math.abs(r.refund)) +
       ' · (' + money(perPeriod) + ' per ' + q('#it-frequency').options[q('#it-frequency').selectedIndex].text.toLowerCase() + ' gross).';
   }
@@ -304,7 +362,7 @@ export function mount(container) {
   });
 
   q('#btn-copy').addEventListener('click', () => {
-    const txt = `US Federal Tax 2026: Gross ${money(compute().income)} | Taxable ${money(compute().taxable)} | Tax ${money(compute().netTax)} | Refund/Owed ${money(Math.abs(compute().refund))}`;
+    const txt = `US Tax 2026: Gross ${money(compute().income)} | Taxable ${money(compute().taxable)} | Federal ${money(compute().netTax)} | State ${money(compute().stateTax)} | Combined ${money(compute().combinedTax)} | Refund/Owed ${money(Math.abs(compute().refund))}`;
     navigator.clipboard.writeText(txt).then(() => {
       status.style.color = 'var(--badge-text, #065f46)';
       status.textContent = 'Results copied to clipboard.';
@@ -315,6 +373,7 @@ export function mount(container) {
     q('#it-income').value = '75000';
     q('#it-frequency').value = 'year';
     q('#it-status').value = 'single';
+    q('#it-state').value = '';
     q('#it-contrib').value = '0';
     q('#it-age65').checked = false;
     q('#it-spouse65').checked = false;

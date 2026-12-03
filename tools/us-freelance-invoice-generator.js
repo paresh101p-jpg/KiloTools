@@ -194,7 +194,7 @@ export function mount(container) {
       const row = document.createElement('div');
       row.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:10px;min-width:0;';
       row.innerHTML = `
-        <input type="text" value="${it.desc}" placeholder="Item description" style="${inputStyle}font-size:0.88rem;" data-i="${i}" data-field="desc" />
+        <input type="text" value="${esc(it.desc)}" placeholder="Item description" style="${inputStyle}font-size:0.88rem;" data-i="${i}" data-field="desc" />
         <input type="number" value="${it.qty}" min="1" step="1" placeholder="Qty" style="width:70px;padding:8px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.88rem;" data-i="${i}" data-field="qty" />
         <input type="number" value="${it.rate}" min="0" step="0.01" placeholder="Rate" style="width:90px;padding:8px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.88rem;" data-i="${i}" data-field="rate" />
         <span style="font-family:ui-monospace,monospace;text-align:right;color:var(--muted);font-size:0.88rem;" data-i="${i}" class="line-amt">${money(it.qty * it.rate)}</span>

@@ -93,7 +93,7 @@ function bindEvents() {
     matches.forEach((t) => {
       const item = document.createElement('div');
       item.style.cssText = 'padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border-outer);font-size:0.88rem;';
-      item.innerHTML = `<strong>${t.name}</strong> <small style="color:var(--muted);">(${t.category})</small>`;
+      item.textContent = t.name;
       item.onclick = () => {
         drop.classList.add('hidden');
         el('search-input').value = '';
@@ -122,7 +122,7 @@ function bindEvents() {
     matches.forEach((t) => {
       const item = document.createElement('div');
       item.style.cssText = 'padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--border-outer);font-size:0.84rem;';
-      item.innerHTML = `<strong>${t.name}</strong><br/><small style="color:var(--muted);">${t.category}</small>`;
+      item.textContent = t.name;
       item.onclick = () => {
         gResults.classList.add('hidden');
         gSearch.value = '';
@@ -365,7 +365,7 @@ async function openTool(tool, push = true) {
   applyToolMeta(tool);
   el('directory-view').classList.add('hidden');
   el('tool-view').classList.remove('hidden');
-  el('active-tool-title').innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;">${tool.icon || ''} ${tool.name}</span>`;
+  el('active-tool-title').textContent = tool.name;
   el('active-tool-desc').textContent = tool.description;
   const guideLink = el('active-tool-guide');
   if (guideLink) {
