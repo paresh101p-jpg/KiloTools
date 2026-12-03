@@ -19,6 +19,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [QR Code Generator (Logo, No Expiry)](https://kilotools.krishnavibez.in/tools/qr-code-generator/): Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry.
 - [US Sales Tax Calculator](https://kilotools.krishnavibez.in/tools/us-sales-tax-calculator/): Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.
 - [US Credit Card Payoff Calculator](https://kilotools.krishnavibez.in/tools/credit-card-payoff-calculator/): Calculate months to pay off your credit card, total interest, and payoff date — enter balance, APR, and monthly payment. 100% local, no uploads.
+- [Age Calculator & Date Difference](https://kilotools.krishnavibez.in/tools/age-calculator/): Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.
 
 ## Guides
 

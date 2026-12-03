@@ -319,6 +319,32 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'age-calculator': {
+    tagline: 'Age calculator — years, months, days from birthdate, or days between two dates.',
+    intro: [
+      'Knowing your exact age in years, months, and days — or the number of days between two dates — is useful for forms, planning, and curiosity. Most age calculators either show a single number or clutter the page with ads. This tool gives you a clean breakdown with no distractions.',
+      'Enter a birthdate to see your age in years, months, and days, plus total days lived. Or switch to Date Difference mode to find the exact span between any two dates in days, weeks, months, and years. Everything calculates locally — no dates are uploaded or stored.'
+    ],
+    features: [
+      ['Age in years, months, days', 'See your precise age broken down into years, months, and remaining days.'],
+      ['Total days lived', 'View the total number of days from birthdate to today or a custom date.'],
+      ['Date difference mode', 'Calculate the span between any two dates in days, weeks, months, and years.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Choose Age from Birthdate or Date Difference mode.',
+      'Enter the relevant date(s) using the date pickers.',
+      'Read the age breakdown or date difference results.',
+      'Copy or print the result if needed.'
+    ],
+    faqs: [
+      ['How is age calculated?', 'Age is calculated as full years, then remaining months, then remaining days from your birthdate to the selected date.'],
+      ['Can I calculate age for a future date?', 'Yes. Use the "As Of Date" field to see how old you will be on a future date.'],
+      ['Is my birthdate uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['What is Date Difference mode?', 'It calculates the exact number of days, weeks, months, and years between any two dates you choose.']
+    ]
+  },
+
   'qr-code-generator': {
     tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
     intro: [
