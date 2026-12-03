@@ -154,4 +154,18 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/qr-code-generator.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/tools/us-freelance-invoice-generator/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-freelance-invoice-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/us-freelance-invoice-generator.png</image:loc></image:image>
+  </url>
 </urlset>

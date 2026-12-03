@@ -66,7 +66,9 @@
       "name": "US 1099 Freelance Invoice PDF Maker",
       "category": "US Finance & Tax",
       "description": "Create clean, print-ready US invoices with state sales tax and instant PDF download.",
-      "status": "pending"
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><polyline points=\"8 13 12 17 16 13\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"13\"/></svg>"
     },
     {
       "id": 7,
