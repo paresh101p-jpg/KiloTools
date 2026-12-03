@@ -334,6 +334,7 @@ function renderCategories() {
 }
 
 function getFilteredTools() {
+  const loggedIssues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
   const issueSlugs = new Set((loggedIssues || []).map((i) => i.slug));
   let filtered = catalog.tools.filter((t) => {
     if (t.status !== 'live') return false;
