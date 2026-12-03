@@ -345,6 +345,32 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'tip-calculator': {
+    tagline: 'Tip calculator — tip amount, total bill, per-person split with quick tip buttons.',
+    intro: [
+      'Splitting a restaurant bill and figuring out the tip should be simple, but most tip calculators either force you through ads or hide the split math. This tool shows the tip amount, total bill, and per-person cost instantly as you type — with quick buttons for 15%, 18%, 20%, and 25% tipping.',
+      'Enter the bill amount, choose your tip percentage, and specify how many people are splitting. See the tip amount, grand total, and per-person breakdown right away. Everything runs locally — no bill amounts are ever uploaded.'
+    ],
+    features: [
+      ['Tip and total', 'See the tip amount and grand total instantly based on your bill and tip percentage.'],
+      ['Bill splitter', 'Divide the total between any number of people, with per-person tip and total shown separately.'],
+      ['Quick tip buttons', 'One-tap presets for 15%, 18%, 20%, and 25% tipping.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Enter the bill amount.',
+      'Choose a tip percentage (or use a quick button).',
+      'Enter the number of people splitting the bill.',
+      'Read the tip, total, and per-person amounts.'
+    ],
+    faqs: [
+      ['What is a standard tip?', 'In the US, 15–20% is standard for restaurant service; 18% is a common default. Adjust based on service quality and local custom.'],
+      ['Does the split include tax?', 'The calculator applies the tip percentage to the bill amount you enter. If your bill already includes tax, the tip is calculated on that total.'],
+      ['Is my bill amount uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Can I split unevenly?', 'This tool splits the total equally. For uneven splits, divide the per-person amount manually.']
+    ]
+  },
+
   'qr-code-generator': {
     tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
     intro: [

@@ -150,6 +150,16 @@
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
+    },
+    {
+      "id": 15,
+      "slug": "tip-calculator",
+      "name": "US Tip Calculator & Bill Splitter",
+      "category": "US Finance & Tax",
+      "description": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
     }
   ]
 }
