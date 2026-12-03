@@ -23,11 +23,12 @@
     {
       "id": 2,
       "slug": "fraction-to-decimal",
-      "name": "Fraction to Decimal & Inch-to-MM Converter",
+      "name": "Fraction to Decimal & Inch to MM Converter",
       "category": "US Converters",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h16M4 17h16M9 3v4M15 3v4M9 13v4M15 13v4'/></svg>",
-      "description": "Instant US imperial fraction (1/16, 3/8) to decimal inches and millimeters for DIY & construction.",
-      "status": "live"
+      "description": "Convert fractions, decimals, inches, feet and millimeters instantly — tape-measure fractions to 1/64, metric charts, 100% local, no uploads.",
+      "status": "live",
+      "updatedAt": "2026-12-03"
     },
     {
       "id": 3,
