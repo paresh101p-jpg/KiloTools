@@ -358,7 +358,7 @@ function renderRelatedTools(current) {
   const others = catalog.tools.filter((t) => t.status === 'live' && t.slug !== current.slug);
   const sameCat = others.filter((t) => t.category === current.category);
   const diffCat = others.filter((t) => t.category !== current.category);
-  const picks = [...sameCat, ...diffCat].slice(0, 3);
+  const picks = [...sameCat, ...diffCat].slice(0, 4);
 
   const grid = el('related-tools-grid');
   grid.innerHTML = '';
