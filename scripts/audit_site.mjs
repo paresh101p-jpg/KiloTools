@@ -90,7 +90,7 @@ if (catalog) {
       if (!fs.existsSync(blogFile)) add('website', 'medium', 'blog-missing', `No guide page for "${tool.name}"`, `blog/${tool.slug}.html`, 'Generated blog page missing.', 'Run node scripts/generate_blogs.mjs.');
       const toolUrlListed = sitemap && (sitemap.includes(`?tool=${tool.slug}`) || sitemap.includes(`/tools/${tool.slug}/`));
       if (sitemap && !toolUrlListed) add('website', 'low', 'sitemap-tool', `Tool "${tool.name}" missing from sitemap`, 'sitemap.xml', tool.slug, 'Regenerate sitemap.xml.');
-      if (sitemap && !sitemap.includes(`blog/${tool.slug}.html`)) add('website', 'low', 'sitemap-blog', `Guide "${tool.name}" missing from sitemap`, 'sitemap.xml', tool.slug, 'Regenerate sitemap.xml.');
+      if (sitemap && !sitemap.includes(`blog/${tool.slug}.html`) && !sitemap.includes(`blog/${tool.slug}`)) add('website', 'low', 'sitemap-blog', `Guide "${tool.name}" missing from sitemap`, 'sitemap.xml', tool.slug, 'Regenerate sitemap.xml.');
     }
   }
 }
@@ -105,7 +105,8 @@ for (const file of htmlFiles) {
     const clean = link.split('#')[0].split('?')[0];
     if (!clean) continue;
     const target = clean.startsWith('/') ? path.join(root, clean) : path.resolve(path.dirname(file), clean);
-    if (!fs.existsSync(target)) {
+    const targetExists = fs.existsSync(target) || fs.existsSync(target + '.html');
+    if (!targetExists) {
       add('website', 'medium', 'broken-link', `Broken link "${link}"`, rel(file), `Target not found: ${rel(target)}`, 'Fix or remove the link.');
     }
   }

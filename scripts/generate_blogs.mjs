@@ -20,7 +20,13 @@ function makeTitle(name) {
     let t = name.slice(0, 60 - s2.length);
     t = t.slice(0, t.lastIndexOf(' ')) || t;
     title = `${t}${s2}`;
-    if (title.length < 50) title = `${name}${s4}`;
+    if (title.length < 50) {
+      // Last resort: name + s4, but truncate name so total ≤ 60.
+      const maxNameLen = 60 - s4.length;
+      t = name.slice(0, maxNameLen);
+      t = t.slice(0, t.lastIndexOf(' ')) || t;
+      title = `${t}${s4}`;
+    }
   }
   return title;
 }
