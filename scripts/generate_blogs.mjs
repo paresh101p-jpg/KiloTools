@@ -162,17 +162,18 @@ for (const tool of liveTools) {
   const relatedBlogsHtml = related.map((t) => {
     const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
     return `
-    <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
-      <div class="tool-card-top">
-        <span style="display:inline-flex;align-items:center;gap:8px;">
-          <span class="tool-icon-badge">${t.icon || ''}</span>
-          <span>${t.category}</span>
-        </span>
-        <span class="badge-local">Guide</span>
+    <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+        <img src="../assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none';" />
       </div>
-      <h3>${t.name} Guide</h3>
-      <p>${t.description}</p>
-      <div class="use-tool-btn"><span>Read Guide</span><span class="use-tool-arrow">&rarr;</span></div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+        <div>
+          <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${t.category}</span>
+        </div>
+        <h3 style="margin:2px 0;font-size:1.08rem;">${t.name}</h3>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${t.description}</p>
+        <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>ब्लॉग पढ़ें</span><span>&rarr;</span></span>
+      </div>
     </a>`;
   }).join('');
 
