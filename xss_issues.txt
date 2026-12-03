@@ -1,0 +1,63 @@
+./app.js:    drop.innerHTML = matches.length
+./app.js:      item.innerHTML = `<strong>${t.name}</strong> <small style="color:var(--muted);">(${t.category})</small>`;
+./app.js:    gResults.innerHTML = matches.length
+./app.js:      item.innerHTML = `<strong>${t.name}</strong><br/><small style="color:var(--muted);">${t.category}</small>`;
+./app.js:  wrap.innerHTML = '';
+./app.js:    a.innerHTML = `
+./app.js:  wrap.innerHTML = '';
+./app.js:  grid.innerHTML = '';
+./app.js:    card.innerHTML = `
+./app.js:  wrap.innerHTML = '';
+./app.js:  el('active-tool-title').innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;">${tool.icon || ''} ${tool.name}</span>`;
+./app.js:  workspace.innerHTML = '<p>Loading tool...</p>';
+./app.js:    workspace.innerHTML = '';
+./app.js:    workspace.innerHTML = `<p>Failed to load tool: ${err.message}</p>`;
+./app.js:  grid.innerHTML = '';
+./app.js:    card.innerHTML = `
+./tools/strong-password-generator.js:  container.innerHTML = `
+./tools/strong-password-generator.js:      bulkList.innerHTML = '';
+./tools/strong-password-generator.js:      bulkList.innerHTML = '';
+./tools/strong-password-generator.js:    history.innerHTML = '';
+./tools/fraction-to-decimal.js:  container.innerHTML = `
+./tools/us-passport-photo-maker.js:  container.innerHTML = `
+./tools/local-pdf-redactor.js:  container.innerHTML = `
+./tools/bulk-webp-avif-converter.js:  container.innerHTML = `
+./tools/bulk-webp-avif-converter.js:    summary.innerHTML = '';
+./tools/bulk-webp-avif-converter.js:      action.innerHTML = '';
+./tools/bulk-webp-avif-converter.js:      action.innerHTML = '';
+./tools/bulk-webp-avif-converter.js:    action.innerHTML = '';
+./tools/bulk-webp-avif-converter.js:    list.innerHTML = '';
+./tools/bulk-webp-avif-converter.js:    list.innerHTML = '';
+./tools/mortgage-hoa-simulator.js:  container.innerHTML = `
+./tools/mortgage-hoa-simulator.js:    q('m-hero').innerHTML = `
+./tools/mortgage-hoa-simulator.js:    q('m-summary').innerHTML = [
+./tools/mortgage-hoa-simulator.js:    q('m-compare').querySelector('tbody').innerHTML = m.comparison
+./tools/mortgage-hoa-simulator.js:      el.innerHTML = `<p style="margin:0;color:var(--muted);">Add your gross annual income to see what share of it this home takes. Lenders usually prefer housing at or below 28% of gross monthly income.</p>`;
+./tools/mortgage-hoa-simulator.js:    el.innerHTML = `
+./tools/mortgage-hoa-simulator.js:      head.innerHTML = `<tr style="position:sticky;top:0;background:var(--surface);z-index:2;">
+./tools/mortgage-hoa-simulator.js:      body.innerHTML = m.rows
+./tools/mortgage-hoa-simulator.js:      head.innerHTML = `<tr style="position:sticky;top:0;background:var(--surface);z-index:2;">
+./tools/mortgage-hoa-simulator.js:      body.innerHTML = m.years
+./tools/qr-code-generator.js:  container.innerHTML = `
+./tools/exif-metadata-remover.js:  container.innerHTML = `
+./tools/exif-metadata-remover.js:    metaList.innerHTML = '';
+./tools/us-freelance-invoice-generator.js:  container.innerHTML = `
+./tools/us-freelance-invoice-generator.js:    itemsList.innerHTML = '';
+./tools/us-freelance-invoice-generator.js:      row.innerHTML = `
+./tools/us-freelance-invoice-generator.js:    win.document.documentElement.innerHTML = printHtml;
+./tools/roth-ira-401k-visualizer.js:  container.innerHTML = `
+./tools/roth-ira-401k-visualizer.js:    tbody.innerHTML = '';
+./tools/roth-ira-401k-visualizer.js:      tr.innerHTML = `
+./tools/hourly-to-salary-overtime.js:  container.innerHTML = `
+./tools/hourly-to-salary-overtime.js:    tbody.innerHTML = `
+./tools/us-sales-tax-calculator.js:  container.innerHTML = `
+./tools/us-sales-tax-calculator.js:    tbody.innerHTML = '';
+./tools/us-sales-tax-calculator.js:      tr.innerHTML = cells;
+./tools/credit-card-payoff-calculator.js:  container.innerHTML = `
+./tools/credit-card-payoff-calculator.js:      q('#amort-table').innerHTML = '';
+./tools/credit-card-payoff-calculator.js:    tbody.innerHTML = '';
+./tools/credit-card-payoff-calculator.js:      tr.innerHTML =
+./tools/age-calculator.js:  container.innerHTML = `
+./tools/tip-calculator.js:  container.innerHTML = `
+./tools/us-federal-income-tax-calculator.js:  container.innerHTML = `
+./tools/us-federal-income-tax-calculator.js:    tbody.innerHTML = rows;

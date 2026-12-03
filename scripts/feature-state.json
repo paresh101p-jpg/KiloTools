@@ -1,0 +1,68 @@
+{
+  "strong-password-generator": {
+    "lastCheckedCommit": "499f73a Upgrade password generator: passphrase & PIN modes, live entropy and crack time, 704-word list, bulk export",
+    "knownFeatures": [
+      "Upgrade all 4 live tools"
+    ]
+  },
+  "fraction-to-decimal": {
+    "lastCheckedCommit": "e38cf0f Upgrade fraction converter: feet+inch parsing, 1/2 to 1/64 precision, copy buttons, reference charts",
+    "knownFeatures": [
+      "Upgrade all 4 live tools"
+    ]
+  },
+  "us-passport-photo-maker": {
+    "lastCheckedCommit": "ba03f94 Fix passport photo tool: keep aspect ratio on 4x6 sheet, embed 300 DPI, add 7 country presets with head guides",
+    "knownFeatures": [
+      "Fix passport photo tool: keep",
+      "Upgrade all 4 live tools",
+      "Add US Passport & Visa"
+    ]
+  },
+  "local-pdf-redactor": {
+    "lastCheckedCommit": "5d780cb Security: apply CSP and security headers to all routes including root",
+    "knownFeatures": [
+      "Fix PDF Redactor: real PDF",
+      "Upgrade all 4 live tools",
+      "Add Local PDF Redactor tool"
+    ]
+  },
+  "exif-metadata-remover": {
+    "lastCheckedCommit": "cfa86bc Add Image EXIF & GPS Metadata Stripper tool",
+    "knownFeatures": [
+      "Add Image EXIF & GPS"
+    ]
+  },
+  "us-freelance-invoice-generator": {
+    "lastCheckedCommit": "c77f694 P4: Add state tax estimation to US Federal Income Tax Calculator; P5: Add EV Charging Cost Calculator tool (+blog guide, OG image, sitemap entries)",
+    "knownFeatures": [
+      "P4: Add state tax estimation",
+      "feat(new tool): us-freelance-invoice-generator — live"
+    ]
+  },
+  "mortgage-hoa-simulator": {
+    "lastCheckedCommit": "0c46aca Upgrade mortgage simulator: payment breakdown chart, PMI drop-off month, extra-payment savings, 15/20/30 year comparison, affordability ratio, monthly/yearly schedule and CSV export",
+    "knownFeatures": [
+      "Add US Mortgage + Property"
+    ]
+  },
+  "roth-ira-401k-visualizer": {
+    "lastCheckedCommit": "ae463bd feat(new tool): roth-ira-401k-visualizer — retirement projection with employer match, tax comparison, full SEO",
+    "knownFeatures": [
+      "feat(new tool): roth-ira-401k-visualizer — retirement"
+    ]
+  },
+  "hourly-to-salary-overtime": {
+    "lastCheckedCommit": "3fd8a02 feat(new tool): hourly-to-salary-overtime — salary & OT calculator, federal tax, full SEO",
+    "knownFeatures": [
+      "feat(new tool): hourly-to-salary-overtime — salary"
+    ]
+  },
+  "bulk-webp-avif-converter": {
+    "lastCheckedCommit": "7d98b56 Fix Bulk Converter: real AVIF support with encoder detection, thumbnails, drag & drop, download all",
+    "knownFeatures": [
+      "Fix Bulk Converter: real AVIF",
+      "Add Bulk Image Compressor &"
+    ]
+  }
+}

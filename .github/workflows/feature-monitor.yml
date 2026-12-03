@@ -1,0 +1,29 @@
+name: KiloTools Feature Monitor
+
+on:
+  schedule:
+    - cron: '0 * * * *'  # Every hour
+  workflow_dispatch:      # Manual run also allowed
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run feature monitor
+        run: node scripts/github-feature-monitor.js
+
+      - name: Commit and push state changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/feature-state.json scripts/new-ideas.json
+          git commit -m "chore: update feature monitor state [skip ci]" || echo "No changes to commit"
+          git push
