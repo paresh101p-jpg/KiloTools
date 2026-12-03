@@ -407,19 +407,18 @@ async function openTool(tool, push = true) {
     logIssue(tool.slug, err.message);
   }
 
-  renderRelatedTools(tool);
-
-// Add "How to Work" button below the tool, linking to that tool's blog page
+// Add "How to Work" button right after tool name, inside tool view
 const howToWorkBtn = document.createElement('a');
 howToWorkBtn.href = `../../blog/${tool.slug}.html`;
-howToWorkBtn.style.cssText = 'display:block;padding:12px 16px;background:var(--primary);color:#fff;border-radius:6px;margin-top:16px;font-size:0.9rem;font-weight:600;text-decoration:none;';
+howToWorkBtn.style.cssText = 'display:inline-block;margin-left:16px;padding:6px 12px;background:var(--primary);color:#fff;border-radius:6px;font-size:0.85rem;font-weight:600;text-decoration:none;';
 howToWorkBtn.textContent = 'How to Work →';
 
-const relatedWrap = el('related-tools-wrap');
-if (relatedWrap) {
-  relatedWrap.appendChild(howToWorkBtn);
+const header = el('tool-header');
+if (header) {
+  header.insertBefore(howToWorkBtn, header.firstChild.nextSibling);
 } else {
-  el('tool-workspace').appendChild(howToWorkBtn);
+  const ws = el('tool-workspace');
+  if (ws) ws.prepend(howToWorkBtn);
 }
 
 window.scrollTo({ top: 0, behavior: 'smooth' });
