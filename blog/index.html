@@ -70,25 +70,39 @@
         const grid = document.getElementById('blog-grid');
         const searchInput = document.getElementById('blog-search');
         
+        const CAT_COLORS = {
+          'Developer & Security': ['#6366f1', '#8b5cf6'],
+          'US Converters': ['#f59e0b', '#f97316'],
+          'Image & Media': ['#ec4899', '#f43f5e'],
+          'Privacy & PDF': ['#10b981', '#06b6d4'],
+          'US Finance & Tax': ['#3b82f6', '#06b6d4'],
+          'General Utilities': ['#8b5cf6', '#ec4899']
+        };
+
         function render(tools) {
           grid.innerHTML = '';
           tools.forEach((tool) => {
+            const [c1, c2] = CAT_COLORS[tool.category] || ['#6366f1', '#ec4899'];
             const card = document.createElement('div');
             card.className = 'tool-card';
-            card.style.cssText = 'border:1px solid var(--border-outer);border-radius:12px;padding:16px;transition:transform 0.2s;cursor:pointer;';
+            card.style.setProperty('--cat-color', c1);
+            card.style.setProperty('--cat-color-2', c2);
+            card.style.cssText += ';padding:0;overflow:hidden;display:flex;flex-direction:column;';
             card.onclick = () => {
               window.location.href = `./${tool.slug}`;
             };
-            card.onmouseenter = () => card.style.transform = 'translateY(-4px)';
-            card.onmouseleave = () => card.style.transform = 'translateY(0)';
             card.innerHTML = `
-              <img src="../assets/og/tool-${tool.slug}.png" alt="${tool.name}" style="width:100%;height:140px;object-fit:cover;border-radius:10px 10px 0 0;margin-bottom:10px;background:var(--surface-variant);" onerror="this.style.display='none';" />
-              <div style="margin-bottom:10px;">
-                <button onclick="filterByCategory('${tool.category}', event)" style="font-size:0.8rem;padding:4px 8px;background:var(--surface-variant);border-radius:6px;color:var(--muted);border:none;cursor:pointer;transition:background 0.2s;">${tool.category}</button>
+              <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+                <img src="../assets/og/tool-${tool.slug}.png" alt="${tool.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'" onerror="this.parentElement.style.display='none';" />
               </div>
-              <h3 style="margin:8px 0;font-size:1.1rem;">${tool.name}</h3>
-              <p style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">${tool.description}</p>
-              <a href="./${tool.slug}" style="display:inline-block;margin-top:8px;padding:8px 14px;background:var(--primary);color:#fff;border-radius:6px;text-decoration:none;font-size:0.85rem;font-weight:600;">ब्लॉग पढ़ें →</a>
+              <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+                <div>
+                  <button onclick="filterByCategory('${tool.category}', event)" class="badge-local" style="border:none;cursor:pointer;">${tool.category}</button>
+                </div>
+                <h3 style="margin:2px 0;font-size:1.08rem;">${tool.name}</h3>
+                <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${tool.description}</p>
+                <a href="./${tool.slug}" class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;text-decoration:none;margin-top:auto;"><span>ब्लॉग पढ़ें</span><span>→</span></a>
+              </div>
             `;
             grid.appendChild(card);
           });
