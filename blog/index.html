@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KiloTools Blog — सभी टूल्स गाइड | KiloTools</title>
-  <meta name="description" content="सभी KiloTools ब्लॉग गाइड और टूल्स की सूची। फ्री, लोकल-फर्स्ट ब्राउज़र टूल्स।" />
+  <title>KiloTools Blog — All Tools Guide | KiloTools</title>
+  <meta name="description" content="All KiloTools blog guides and tool listings. Free, local-first browser tools." />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="KiloTools Blog — सभी टूल्स गाइड | KiloTools" />
-  <meta property="og:description" content="सभी KiloTools ब्लॉग गाइड और टूल्स की सूची। फ्री, लोकल-फर्स्ट ब्राउज़र टूल्स।" />
+  <meta property="og:title" content="KiloTools Blog — All Tools Guide | KiloTools" />
+  <meta property="og:description" content="All KiloTools blog guides and tool listings. Free, local-first browser tools." />
   <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0f172a" />
@@ -39,7 +39,18 @@
   <main class="container" style="padding:32px 16px;">
     <div style="margin-bottom:24px;">
       <h1 style="font-size:1.5rem;margin-bottom:8px;">KiloTools Blog — All Tools Guide</h1>
-      <p style="color:var(--muted);font-size:0.9rem;">All KiloTools blog guides and tool listings. Every tool is free and runs 100% in your browser.</p>
+      <a href="#how-to-use" style="display:inline-block;margin-bottom:12px;padding:8px 16px;background:var(--primary);color:#fff;border-radius:6px;text-decoration:none;font-size:0.9rem;font-weight:600;">How to Use →</a>
+    </div>
+
+    <div style="background:var(--surface);border-radius:10px;padding:16px;margin-bottom:24px;" id="how-to-use">
+      <h3 style="margin:0 0 12px 0;font-size:1rem;">इस पेज का उपयोग कैसे करें</h3>
+      <ol style="margin:0;padding-left:20px;">
+        <li>बाएँ साइड में कैटेगरी टैग पर क्लिक करके अपने जरूरत के हिसाब से टूल्स फ़िल्टर करें</li>
+        <p style="font-size:0.85rem;color:var(--muted);margin:8px 0 0 0;">टैग पर दोबारा क्लिक करके 'ऑल' दिखाएँ</p>
+        <li>सर्च बार में कीवर्ड टाइप करें (जैसे: 'PDF', 'Calculator', 'Converter') ताकि अपना टूल जल्दी खोजें</li>
+        <li>किसी भी कार्ड पर क्लिक करें → एक नई स्क्रीन खुलेगी जिसमें उस टूल की पूरी गाइड, इस्तेमाल करने के तरीके और फ़ायदे होंगे</li>
+        <li>"टूल खोलें →" बटन दबाने से वह टूल सीधे आपके सामने आ जाएगा</li>
+      </ol>
     </div>
 
     <div class="search-wrap" style="position:relative;margin-bottom:24px;">
@@ -89,7 +100,7 @@
               </div>
               <h3 style="margin:8px 0;font-size:1.1rem;">${tool.name}</h3>
               <p style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">${tool.description}</p>
-              <a href="./${tool.slug}" style="display:block;width:100%;max-width:200px;margin:8px auto 0;padding:8px 14px;background:#28a744;color:#000;border-radius:6px;text-decoration:none;font-size:0.85rem;font-weight:600;">Read Blog →</a>
+              <a href="./${tool.slug}" style="display:inline-block;margin-top:8px;padding:8px 14px;background:var(--primary);color:#fff;border-radius:6px;text-decoration:none;font-size:0.85rem;font-weight:600;">ब्लॉग पढ़ें →</a>
             `;
             grid.appendChild(card);
           });
