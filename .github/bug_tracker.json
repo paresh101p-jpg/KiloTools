@@ -3,6 +3,20 @@
   "bugs": [
     {
       "type": "security",
+      "severity": "critical",
+      "rule": "hardcoded-secret",
+      "title": "Possible hardcoded secret in tools/strong-password-generator.js",
+      "file": "tools/strong-password-generator.js",
+      "evidence": "password…",
+      "fix": "Remove the secret from source and rotate it.",
+      "id": "915c79517eb0",
+      "status": "fixed",
+      "foundAt": "2026-12-03T02:56:31.828Z",
+      "lastSeenAt": "2026-12-03T02:56:31.828Z",
+      "fixedAt": "2026-12-03T02:57:24.407Z"
+    },
+    {
+      "type": "security",
       "severity": "high",
       "rule": "eval-usage",
       "title": "eval() used in scripts/audit_site.mjs",
@@ -184,7 +198,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T02:30:46.681Z",
+  "updatedAt": "2026-12-03T02:57:24.407Z",
   "summary": {
     "open": 0,
     "security": 0,

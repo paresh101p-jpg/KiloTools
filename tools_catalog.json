@@ -13,11 +13,12 @@
     {
       "id": 1,
       "slug": "strong-password-generator",
-      "name": "Strong Password & Passphrase Generator",
+      "name": "Strong Password, Passphrase & PIN Generator",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",
-      "description": "Generate cryptographically secure passwords & memorable US passphrases 100% locally.",
-      "status": "live"
+      "description": "Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally.",
+      "status": "live",
+      "updatedAt": "2026-12-03"
     },
     {
       "id": 2,
