@@ -83,6 +83,18 @@ export function mount(container) {
             <div style="font-size:0.8rem;color:var(--muted);">Total Days</div>
             <div style="font-size:1.6rem;font-weight:700;" id="res-total-days">0</div>
           </div>
+          <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:0.8rem;color:var(--muted);">Days Until Next Birthday</div>
+            <div style="font-size:1.6rem;font-weight:700;" id="res-birthday-days">0</div>
+          </div>
+          <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:0.8rem;color:var(--muted);">Born On (Day)</div>
+            <div style="font-size:1.3rem;font-weight:700;" id="res-born-day">—</div>
+          </div>
+          <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:0.8rem;color:var(--muted);">Zodiac Sign</div>
+            <div style="font-size:1.3rem;font-weight:700;" id="res-zodiac">—</div>
+          </div>
         </div>
         <div id="ac-results-diff" style="display:none;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;min-width:0;">
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
@@ -183,6 +195,48 @@ export function mount(container) {
     };
   }
 
+  const ZODIAC = [
+    { name: 'Capricorn (मकर)', start: [12, 22], end: [1, 19] },
+    { name: 'Aquarius (कुंभ)', start: [1, 20], end: [2, 18] },
+    { name: 'Pisces (मीन)', start: [2, 19], end: [3, 20] },
+    { name: 'Aries (मेष)', start: [3, 21], end: [4, 19] },
+    { name: 'Taurus (वृषभ)', start: [4, 20], end: [5, 20] },
+    { name: 'Gemini (मिथुन)', start: [5, 21], end: [6, 20] },
+    { name: 'Cancer (कर्क)', start: [6, 21], end: [7, 22] },
+    { name: 'Leo (सिंह)', start: [7, 23], end: [8, 22] },
+    { name: 'Virgo (कन्या)', start: [8, 23], end: [9, 22] },
+    { name: 'Libra (तुला)', start: [9, 23], end: [10, 22] },
+    { name: 'Scorpio (वृश्चिक)', start: [10, 23], end: [11, 21] },
+    { name: 'Sagittarius (धनु)', start: [11, 22], end: [12, 21] }
+  ];
+
+  function zodiacSign(month, day) {
+    for (const z of ZODIAC) {
+      const [sm, sd] = z.start;
+      const [em, ed] = z.end;
+      if (sm === em) {
+        if (month === sm && day >= sd && day <= ed) return z.name;
+      } else {
+        if ((month === sm && day >= sd) || (month === em && day <= ed)) return z.name;
+      }
+    }
+    return '—';
+  }
+
+  function dayName(date) {
+    return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][date.getDay()];
+  }
+
+  function daysUntilNextBirthday(birth) {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const bMonth = birth.getMonth();
+    const bDay = birth.getDate();
+    const next = new Date(now.getFullYear(), bMonth, bDay);
+    if (next < now) next.setFullYear(now.getFullYear() + 1);
+    return Math.floor((next - now) / (1000 * 60 * 60 * 24));
+  }
+
   function dateDiff(from, to) {
     const start = new Date(from);
     start.setHours(0, 0, 0, 0);
@@ -216,6 +270,9 @@ export function mount(container) {
       q('#res-weeks').textContent = '--';
       q('#res-months-diff').textContent = '--';
       q('#res-years-diff').textContent = '--';
+      q('#res-birthday-days').textContent = '--';
+      q('#res-born-day').textContent = '—';
+      q('#res-zodiac').textContent = '—';
       status.style.color = '#ef4444';
       return;
     }
@@ -225,12 +282,25 @@ export function mount(container) {
       q('#res-months').textContent = r.months;
       q('#res-days').textContent = r.days;
       q('#res-total-days').textContent = r.totalDays.toLocaleString();
-      status.textContent = r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old. Total: ' + r.totalDays.toLocaleString() + ' days.';
+      if (r.birthdayInfo) {
+        q('#res-birthday-days').textContent = r.birthdayInfo.daysUntil;
+        q('#res-born-day').textContent = r.birthdayInfo.dayName;
+        q('#res-zodiac').textContent = r.birthdayInfo.zodiac;
+        status.textContent = r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old. Total: ' + r.totalDays.toLocaleString() + ' days. ' + r.birthdayInfo.daysUntil + ' days until next birthday.';
+      } else {
+        q('#res-birthday-days').textContent = '--';
+        q('#res-born-day').textContent = '—';
+        q('#res-zodiac').textContent = '—';
+        status.textContent = r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old. Total: ' + r.totalDays.toLocaleString() + ' days.';
+      }
     } else {
       q('#res-diff-days').textContent = r.totalDays.toLocaleString();
       q('#res-weeks').textContent = r.weeks.toLocaleString();
       q('#res-months-diff').textContent = r.monthsApprox.toLocaleString();
       q('#res-years-diff').textContent = r.yearsApprox.toLocaleString();
+      q('#res-birthday-days').textContent = '--';
+      q('#res-born-day').textContent = '—';
+      q('#res-zodiac').textContent = '—';
       status.textContent = r.totalDays.toLocaleString() + ' days between the two dates.';
     }
   }
@@ -243,7 +313,16 @@ export function mount(container) {
         render({ valid: false, message: 'Please select a birth date.' });
         return;
       }
-      render(ageFromBirthdate(parseDate(birth), asOf ? parseDate(asOf) : undefined));
+      const birthDate = parseDate(birth);
+      const result = ageFromBirthdate(birthDate, asOf ? parseDate(asOf) : undefined);
+      if (result.valid) {
+        result.birthdayInfo = {
+          daysUntil: daysUntilNextBirthday(birthDate),
+          dayName: dayName(birthDate),
+          zodiac: zodiacSign(birthDate.getMonth() + 1, birthDate.getDate())
+        };
+      }
+      render(result);
     } else {
       const from = q('#ac-from').value;
       const to = q('#ac-to').value;
