@@ -293,6 +293,32 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'credit-card-payoff-calculator': {
+    tagline: 'Credit card payoff calculator — months to debt-free, total interest, payoff date.',
+    intro: [
+      'Credit card interest can keep you in debt for years if you only pay the minimum. This payoff calculator shows exactly how many months it will take to clear your balance, how much interest you will pay, and your estimated debt-free date — all based on your balance, APR and monthly payment.',
+      'Enter your current balance, annual interest rate (APR) and monthly payment, then see the payoff timeline, total interest cost and a month-by-month amortization table. Everything calculates locally — your card details never leave your device.'
+    ],
+    features: [
+      ['Payoff timeline', 'See the exact number of months to pay off your balance based on your monthly payment.'],
+      ['Total interest cost', 'Know exactly how much interest you will pay before you are debt-free.'],
+      ['Month-by-month table', 'Review every month\'s payment, interest, principal and remaining balance.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Enter your current credit card balance.',
+      'Enter your annual interest rate (APR).',
+      'Enter your monthly payment amount.',
+      'Review the payoff timeline, total interest and amortization table.'
+    ],
+    faqs: [
+      ['What is APR?', 'APR is the annual percentage rate — the yearly interest rate charged on your credit card balance. Divide by 12 for the monthly rate.'],
+      ['What if my payment only covers interest?', 'The calculator will warn you if your monthly payment is too low to reduce the principal. Increase your payment to start paying down the balance.'],
+      ['Is my card data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server and nothing is stored.'],
+      ['Can I use this for multiple cards?', 'Run the calculator once per card with each card\'s balance and APR, then add the results together.']
+    ]
+  },
+
   'qr-code-generator': {
     tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
     intro: [
