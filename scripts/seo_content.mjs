@@ -422,6 +422,31 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Code generation runs in your browser, and the page works offline once it has loaded.'],
       ['Is my Wi-Fi password uploaded?', 'No. The password is encoded locally into the image and is never sent to a server.']
     ]
+  },
+
+  'ev-charging-cost-calculator': {
+    tagline: 'Estimate EV charging cost per charge, per month and per year.',
+    intro: [
+      'Work out how much it costs to charge an electric vehicle at home or at a public charger, with separate electricity rates, charging efficiency and gas-equivalent savings. Everything is calculated in your browser — no uploads, no account.',
+      'Enter your EV battery size, target charge level, electricity rate per kWh and charger efficiency to see the cost per charge. Multiply by your monthly driving distance for a per-month and per-year cost estimate, and compare against petrol running costs.'
+    ],
+    features: [
+      ['Home vs public charging', 'Compare charging at home against public fast-charger rates side by side.'],
+      ['Per-charge, monthly and yearly cost', 'See cost for a single charge and projected monthly and yearly spending based on your driving distance.'],
+      ['Gas-equivalent savings', 'Compare EV charging cost against petrol cost for the same distance to show real savings.'],
+      ['Multiple electricity rates', 'Enter peak, off-peak or flat electricity rates and charger efficiency losses.']
+    ],
+    steps: [
+      'Enter your EV battery capacity in kWh and the charge level you want (for example 20% to 80%).',
+      'Enter your electricity rate per kWh and the charger efficiency percentage.',
+      'Add your monthly driving distance to get monthly and yearly cost estimates.',
+      'See the gas-equivalent cost for the same distance and your estimated savings.'
+    ],
+    faqs: [
+      ['Is the calculation done on my device?', 'Yes. All maths runs in your browser. Nothing is uploaded or stored.'],
+      ['Does charger efficiency matter?', 'Yes. Some energy is lost as heat during charging, so efficiency affects the real cost per charge.'],
+      ['Can I compare with petrol?', 'Yes. Enter your petrol car\'s mileage and fuel price to see the gas-equivalent cost and savings.']
+    ]
   }
 };
 

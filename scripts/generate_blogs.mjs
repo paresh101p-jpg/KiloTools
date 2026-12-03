@@ -118,7 +118,7 @@ for (const tool of liveTools) {
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kilotools.krishnavibez.in/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kilotools.krishnavibez.in/blog/" },
-      { "@type": "ListItem", "position": 3, "name": tool.name, "item": `https://kilotools.krishnavibez.in/blog/${tool.slug}.html` }
+      { "@type": "ListItem", "position": 3, "name": tool.name, "item": `https://kilotools.krishnavibez.in/blog/${tool.slug}` }
     ]
   };
 
@@ -135,7 +135,7 @@ for (const tool of liveTools) {
     </a>`).join('');
 
   const relatedBlogsHtml = related.map((t) => `
-    <a href="${t.slug}.html" class="tool-card" style="text-decoration:none;color:inherit;">
+    <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
       <div class="tool-card-top"><span>${t.category}</span><span>Read Guide</span></div>
       <h3>${t.name} Guide</h3>
       <p>${t.description}</p>
@@ -148,11 +148,11 @@ for (const tool of liveTools) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${makeTitle(tool.name)}</title>
   <meta name="description" content="${makeDescription(tool)}" />
-  <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/${tool.slug}.html" />
+  <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/${tool.slug}" />
   <meta property="og:title" content="${makeTitle(tool.name)}" />
   <meta property="og:description" content="${makeDescription(tool)}" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/${tool.slug}.html" />
+  <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/${tool.slug}" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="stylesheet" href="../styles.css" />

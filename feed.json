@@ -15,8 +15,8 @@
   ],
   "items": [
     {
-      "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer.html",
-      "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer.html",
+      "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
+      "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "title": "401(k) & Roth IRA Retirement Visualizer Complete Guide & FAQ",
       "summary": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-roth-ira-401k-visualizer.png",
@@ -33,8 +33,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/age-calculator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/age-calculator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/age-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/age-calculator",
       "title": "Age Calculator & Date Difference Complete Guide & FAQ",
       "summary": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-age-calculator.png",
@@ -51,8 +51,26 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html",
-      "url": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html",
+      "id": "https://kilotools.krishnavibez.in/blog/base64",
+      "url": "https://kilotools.krishnavibez.in/blog/base64",
+      "title": "Base64 Encode & Decode Complete Guide, Benefits & FAQ",
+      "summary": "Convert text to and from Base64 live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-base64.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter",
       "title": "Bulk Image Compressor & WebP/AVIF Complete Guide & FAQ",
       "summary": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. No signup, no uploads, no limits.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-bulk-webp-avif-converter.png",
@@ -69,8 +87,62 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html",
-      "url": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html",
+      "id": "https://kilotools.krishnavibez.in/blog/case-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/case-converter",
+      "title": "Case Converter Complete Guide, Benefits & FAQ | KiloTools",
+      "summary": "Convert text between camelCase, PascalCase, snake_case, kebab-case, UPPER CASE, lower case, Title Case and CONSTANT_CASE with live stats and copy — 100%.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-case-converter.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/color-contrast",
+      "url": "https://kilotools.krishnavibez.in/blog/color-contrast",
+      "title": "Color Contrast Checker Complete Guide, Benefits & FAQ",
+      "summary": "Pick foreground and background colors and get the WCAG contrast ratio with AA / AAA pass/fail for normal and large text — 100% local. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-color-contrast.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator",
+      "title": "EV Charging Cost Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ev-charging-cost-calculator.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal",
+      "url": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal",
       "title": "Fraction to Decimal & Inch to MM Converter Guide | KiloTools",
       "summary": "Convert fractions, decimals, inches, feet and millimeters instantly — tape-measure fractions to 1/64, metric charts, 100% local, no uploads.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-fraction-to-decimal.png",
@@ -87,8 +159,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover.html",
-      "url": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover.html",
+      "id": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover",
+      "url": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover",
       "title": "Image EXIF & GPS Metadata Stripper Complete Guide & FAQ",
       "summary": "Remove hidden GPS location and camera metadata from photos before sharing online. Re-encodes pixels on canvas so EXIF data is gone for real.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png",
@@ -105,8 +177,62 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html",
-      "url": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html",
+      "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
+      "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
+      "title": "JSON Formatter & Validator Complete Guide, Benefits & FAQ",
+      "summary": "Paste JSON and format, minify or validate it with a syntax-colored tree, line numbers and per-node copy — 100% local, JSON never leaves your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/jwt-decoder",
+      "url": "https://kilotools.krishnavibez.in/blog/jwt-decoder",
+      "title": "JWT Decoder & Inspector Complete Guide, Benefits & FAQ",
+      "summary": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with an expiry countdown, per-claim copy and algorithm warnings — token.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/emi-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/emi-calculator",
+      "title": "Loan EMI Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-emi-calculator.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
+      "url": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
       "title": "Local PDF Redactor (Zero Upload) Complete Guide & FAQ",
       "summary": "Redact real PDFs & images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png",
@@ -123,8 +249,26 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/meta-tags",
+      "url": "https://kilotools.krishnavibez.in/blog/meta-tags",
+      "title": "Meta Tag Generator Complete Guide, Benefits & FAQ | KiloTools",
+      "summary": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-meta-tags.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator",
+      "url": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator",
       "title": "Mortgage & HOA Payment Simulator Complete Guide & FAQ",
       "summary": "Estimate mortgage payments with property tax, insurance, HOA and PMI. See extra-payment savings, PMI drop-off, 15 vs 30 year and affordability.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-mortgage-hoa-simulator.png",
@@ -141,8 +285,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html",
-      "url": "https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html",
+      "id": "https://kilotools.krishnavibez.in/blog/us-passport-photo-maker",
+      "url": "https://kilotools.krishnavibez.in/blog/us-passport-photo-maker",
       "title": "Passport & Visa Photo Maker Complete Guide, Benefits & FAQ",
       "summary": "Make passport & visa photos for US, India, EU, UK, Canada, China and Australia at exact 300 DPI. Crop, align and print a 4x6 sheet - 100% local.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png",
@@ -159,8 +303,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/qr-code-generator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/qr-code-generator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
       "title": "QR Code Generator (Logo, No Expiry) Complete Guide & FAQ",
       "summary": "Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png",
@@ -177,8 +321,26 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/strong-password-generator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/strong-password-generator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/robots-txt",
+      "url": "https://kilotools.krishnavibez.in/blog/robots-txt",
+      "title": "Robots.txt Generator Complete Guide, Benefits & FAQ",
+      "summary": "Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay — 100% local, nothing leaves your browser. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-robots-txt.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/strong-password-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/strong-password-generator",
       "title": "Strong Password, Passphrase & PIN Complete Guide & FAQ",
       "summary": "Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally. Free and private.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-strong-password-generator.png",
@@ -195,8 +357,44 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
+      "url": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
+      "title": "Unix Timestamp Converter Complete Guide, Benefits & FAQ",
+      "summary": "Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/url-encoder",
+      "url": "https://kilotools.krishnavibez.in/blog/url-encoder",
+      "title": "URL Encoder & Decoder Complete Guide, Benefits & FAQ",
+      "summary": "Encode and decode URL strings (percent-encoding) live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator",
       "title": "US 1099 Freelance Invoice PDF Maker Complete Guide & FAQ",
       "summary": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details and instant PDF download — 100% local, no uploads, no.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-freelance-invoice-generator.png",
@@ -213,10 +411,10 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator",
       "title": "US Credit Card Payoff Calculator Complete Guide & FAQ",
-      "summary": "Calculate months to pay off your credit card, total interest, and payoff date — enter balance, APR, and monthly payment. 100% local, no uploads.",
+      "summary": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",
@@ -231,10 +429,10 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator",
       "title": "US Federal Income Tax Calculator 2026-27 Guide | KiloTools",
-      "summary": "Estimate your 2026 federal income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions and Child Tax Credit — 100%.",
+      "summary": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",
@@ -249,8 +447,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html",
-      "url": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html",
+      "id": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime",
+      "url": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime",
       "title": "US Hourly to Salary & Overtime Calculator Guide | KiloTools",
       "summary": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-hourly-to-salary-overtime.png",
@@ -267,8 +465,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator",
       "title": "US Sales Tax Calculator Complete Guide, Benefits & FAQ",
       "summary": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local,.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png",
@@ -285,8 +483,8 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/tip-calculator.html",
-      "url": "https://kilotools.krishnavibez.in/blog/tip-calculator.html",
+      "id": "https://kilotools.krishnavibez.in/blog/tip-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/tip-calculator",
       "title": "US Tip Calculator & Bill Splitter Complete Guide & FAQ",
       "summary": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads. Free and private.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png",
@@ -294,6 +492,24 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/uuid",
+      "url": "https://kilotools.krishnavibez.in/blog/uuid",
+      "title": "UUID Generator Complete Guide, Benefits & FAQ | KiloTools",
+      "summary": "Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-uuid.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
       ],
       "authors": [
         {

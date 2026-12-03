@@ -146,7 +146,10 @@ function toolTitle(name) {
 
 function toolPage(tool) {
   const content = TOOL_CONTENT[tool.slug];
-  if (!content) throw new Error(`No SEO content for ${tool.slug} in scripts/seo_content.mjs`);
+  if (!content) {
+    console.warn(`  [skip] No SEO content for ${tool.slug}; leaving existing tool page untouched`);
+    return null;
+  }
   const url = `${SITE}/tools/${tool.slug}/`;
   const image = `${OG_DIR}/tool-${tool.slug}.png`;
   const title = toolTitle(tool.name);
@@ -313,12 +316,17 @@ function toolPage(tool) {
 }
 
 function writeToolPages() {
+  let written = 0;
   for (const tool of liveTools) {
     const dir = path.join('tools', tool.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), toolPage(tool));
+    const html = toolPage(tool);
+    if (html) {
+      fs.writeFileSync(path.join(dir, 'index.html'), html);
+      written++;
+    }
   }
-  console.log(`tool pages: ${liveTools.length}`);
+  console.log(`tool pages: ${written}/${liveTools.length} written`);
 }
 
 /* ----------------------------- blog index ------------------------------- */
@@ -326,7 +334,7 @@ function writeToolPages() {
 function writeBlogIndex(blogs) {
   const cards = blogs
     .map(
-      (b) => `<a href="${b.slug}.html" class="tool-card" style="text-decoration:none;color:inherit;">
+      (b) => `<a href="${b.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
         <img src="../${OG_DIR}/tool-${b.slug}.png" alt="${esc(b.h1)}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px;" />
         <div class="tool-card-top"><span>${esc(b.category)}</span><span>${b.date}</span></div>
         <h3>${esc(b.title)}</h3>
@@ -366,7 +374,7 @@ function writeBlogIndex(blogs) {
       itemListElement: blogs.map((b, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `${SITE}/blog/${b.slug}.html`,
+        url: `${SITE}/blog/${b.slug}`,
         name: b.title
       }))
     }
@@ -559,13 +567,13 @@ function patchBlogBody(blog) {
   patchHead(file, {
     title: blog.title,
     desc: blog.desc,
-    url: `${SITE}/blog/${blog.slug}.html`,
+    url: `${SITE}/blog/${blog.slug}`,
     image,
     type: 'article'
   });
   patchJsonLd(file, {
     image: `${SITE}/${image}`,
-    url: `${SITE}/blog/${blog.slug}.html`,
+    url: `${SITE}/blog/${blog.slug}`,
     title: blog.h1,
     desc: blog.desc,
     date: blog.date,
@@ -611,7 +619,7 @@ function writeSitemap(blogs) {
 
   for (const b of blogs) {
     urls.push({
-      loc: `${SITE}/blog/${b.slug}.html`,
+      loc: `${SITE}/blog/${b.slug}`,
       lastmod: b.date,
       changefreq: 'monthly',
       priority: '0.7',
@@ -647,7 +655,7 @@ ${body}
 function writeFeeds(blogs) {
   const items = blogs.map((b) => ({
     ...b,
-    url: `${SITE}/blog/${b.slug}.html`,
+    url: `${SITE}/blog/${b.slug}`,
     image: `${SITE}/${OG_DIR}/tool-${b.slug}.png`
   }));
 
@@ -738,7 +746,7 @@ function writeLlms(blogs) {
     .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}/): ${t.description}`)
     .join('\n');
   const guideLines = blogs
-    .map((b) => `- [${b.title}](${SITE}/blog/${b.slug}.html): ${b.desc}`)
+    .map((b) => `- [${b.title}](${SITE}/blog/${b.slug}): ${b.desc}`)
     .join('\n');
 
   const llms = `# KiloTools
@@ -780,11 +788,13 @@ ${guideLines}
 
   const blocks = [];
   for (const b of blogs) {
-    blocks.push(`# ${b.h1}\nURL: ${SITE}/blog/${b.slug}.html\nUpdated: ${b.date}\nCategory: ${b.category}\n\n${pageText(path.join('blog', b.file))}`);
+    blocks.push(`# ${b.h1}\nURL: ${SITE}/blog/${b.slug}\nUpdated: ${b.date}\nCategory: ${b.category}\n\n${pageText(path.join('blog', b.file))}`);
   }
   for (const t of liveTools) {
+    const toolFile = path.join('tools', t.slug, 'index.html');
+    const toolText = fs.existsSync(toolFile) ? pageText(toolFile) : '[tool page pending SEO content]';
     blocks.push(
-      `# ${t.name}\nURL: ${SITE}/tools/${t.slug}/\nUpdated: ${t.updatedAt || TODAY}\nCategory: ${t.category}\n\n${pageText(path.join('tools', t.slug, 'index.html'))}`
+      `# ${t.name}\nURL: ${SITE}/tools/${t.slug}/\nUpdated: ${t.updatedAt || TODAY}\nCategory: ${t.category}\n\n${toolText}`
     );
   }
   fs.writeFileSync('llms-full.txt', `${blocks.join('\n\n---\n\n')}\n`);

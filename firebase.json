@@ -9,6 +9,13 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/blog/:slug.html",
+        "destination": "/blog/:slug",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "**",
