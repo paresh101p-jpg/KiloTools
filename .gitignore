@@ -1,0 +1,7 @@
+# Firebase hosting cache
+.firebase/
+*.tmp
+*.bak
+*.log
+node_modules/
+.DS_Store
