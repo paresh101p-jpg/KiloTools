@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T17:01:54.501Z",
-  "count": 2,
+  "generatedAt": "2026-12-03T17:23:29.356Z",
+  "count": 1,
   "tools": {
     "us-freelance-invoice-generator": {
       "name": "US 1099 Freelance Invoice PDF Maker",
@@ -10,16 +10,6 @@
       "reason": "1 open issue(s)",
       "issues": [
         "HIGH: Interaction error: US 1099 Freelance Invoice PDF Maker"
-      ]
-    },
-    "age-calculator": {
-      "name": "Age Calculator & Date Difference",
-      "category": "General Utilities",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: Calculation check failed: Age Calculator & Date Difference — age years output"
       ]
     }
   }

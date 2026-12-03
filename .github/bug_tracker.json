@@ -2103,9 +2103,10 @@
       "evidence": "expected correct output; actual: --",
       "fix": "Fix the calculation logic so targeted test values match.",
       "id": "69d6494a1f45",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T17:01:26.764Z"
+      "lastSeenAt": "2026-12-03T17:01:26.764Z",
+      "fixedAt": "2026-12-03T17:23:02.637Z"
     },
     {
       "type": "tool",
@@ -2118,17 +2119,17 @@
       "id": "9e5de259980a",
       "status": "open",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T17:01:26.764Z"
+      "lastSeenAt": "2026-12-03T17:23:02.637Z"
     }
   ],
-  "updatedAt": "2026-12-03T17:01:26.764Z",
+  "updatedAt": "2026-12-03T17:23:02.637Z",
   "summary": {
-    "open": 2,
+    "open": 1,
     "security": 0,
     "website": 0,
-    "tool": 2,
+    "tool": 1,
     "critical": 0,
-    "high": 2
+    "high": 1
   },
   "lastAuditFiles": {
     "js": 43,
@@ -2138,6 +2139,6 @@
     "tested": 29,
     "mounted": 29,
     "interacted": 29,
-    "failures": 2
+    "failures": 1
   }
 }

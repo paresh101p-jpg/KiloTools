@@ -45,8 +45,10 @@ async function ensureJSDOM() {
 
 const TARGETED = {
   'age-calculator': async ({ document, container }) => {
+    const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');
     if (!inp) return { ok: true, message: 'skipped: no birthdate input' };
+    if (modeAge) modeAge.click();
     inp.value = '2000-01-01';
     inp.dispatchEvent(new windowEvent(document, 'input'));
     const out = container.querySelector('#res-years');
