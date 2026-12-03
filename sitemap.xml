@@ -155,6 +155,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/tools/us-federal-income-tax-calculator/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -237,6 +244,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html</loc>

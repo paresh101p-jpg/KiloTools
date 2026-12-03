@@ -131,6 +131,20 @@
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
+      "title": "Broken link \"../../assets/og/tool-us-federal-income-tax-calculator.png\"",
+      "file": "tools/us-federal-income-tax-calculator/index.html",
+      "evidence": "Target not found: assets/og/tool-us-federal-income-tax-calculator.png",
+      "fix": "Fix or remove the link.",
+      "id": "8629e24454c8",
+      "status": "fixed",
+      "foundAt": "2026-12-03T05:28:26.869Z",
+      "lastSeenAt": "2026-12-03T05:28:26.869Z",
+      "fixedAt": "2026-12-03T05:29:01.401Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
       "title": "Broken link \"../../blog/age-calculator.html\"",
       "file": "tools/age-calculator/index.html",
       "evidence": "Target not found: blog/age-calculator.html",
@@ -272,10 +286,10 @@
       "severity": "medium",
       "rule": "broken-link",
       "title": "Broken link \"../assets/og/tip-calculator.png\"",
-      "file": "blog/index.html",
+      "file": "blog/tip-calculator.html",
       "evidence": "Target not found: assets/og/tip-calculator.png",
       "fix": "Fix or remove the link.",
-      "id": "2a137b8917db",
+      "id": "02b62790c529",
       "status": "fixed",
       "foundAt": "2026-12-03T05:16:41.024Z",
       "lastSeenAt": "2026-12-03T05:18:30.492Z",
@@ -285,15 +299,30 @@
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
-      "title": "Broken link \"../assets/og/tip-calculator.png\"",
-      "file": "blog/tip-calculator.html",
-      "evidence": "Target not found: assets/og/tip-calculator.png",
+      "title": "Broken link \"../assets/og/tool-us-federal-income-tax-calculator.png\"",
+      "file": "blog/index.html",
+      "evidence": "Target not found: assets/og/tool-us-federal-income-tax-calculator.png",
       "fix": "Fix or remove the link.",
-      "id": "02b62790c529",
+      "id": "2a137b8917db",
       "status": "fixed",
       "foundAt": "2026-12-03T05:16:41.024Z",
-      "lastSeenAt": "2026-12-03T05:18:30.492Z",
-      "fixedAt": "2026-12-03T05:19:23.596Z"
+      "lastSeenAt": "2026-12-03T05:28:26.869Z",
+      "reopenedAt": "2026-12-03T05:28:26.869Z",
+      "fixedAt": "2026-12-03T05:29:01.401Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
+      "title": "Broken link \"../assets/og/tool-us-federal-income-tax-calculator.png\"",
+      "file": "blog/us-federal-income-tax-calculator.html",
+      "evidence": "Target not found: assets/og/tool-us-federal-income-tax-calculator.png",
+      "fix": "Fix or remove the link.",
+      "id": "c12bdaa142e5",
+      "status": "fixed",
+      "foundAt": "2026-12-03T05:28:26.869Z",
+      "lastSeenAt": "2026-12-03T05:28:26.869Z",
+      "fixedAt": "2026-12-03T05:29:01.401Z"
     },
     {
       "type": "website",
@@ -674,7 +703,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T05:24:54.329Z",
+  "updatedAt": "2026-12-03T05:29:01.401Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -684,7 +713,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 25,
-    "html": 40
+    "js": 26,
+    "html": 42
   }
 }

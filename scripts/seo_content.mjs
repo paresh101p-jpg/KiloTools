@@ -371,6 +371,33 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'us-federal-income-tax-calculator': {
+    tagline: 'Estimate 2026 federal income tax, refund or amount owed from IRS brackets.',
+    intro: [
+      'Federal income tax is calculated in brackets, not as one flat rate on everything you earn. This calculator applies the 2026 tax brackets for Single, Married Filing Jointly, and Head of Household, subtracts the standard deduction (plus the extra amount for age 65+ or blindness), and estimates credits such as the Child Tax Credit — so you see your net federal tax, likely refund, or amount owed.',
+      'Enter your annual income, filing status, pre-tax retirement contributions, dependents and any tax already withheld. Everything calculates locally in your browser — your income and personal details are never uploaded or stored. Use it for planning; it is an estimate, not tax advice.'
+    ],
+    features: [
+      ['2026 IRS tax brackets', 'Applies the Single, Married Filing Jointly and Head of Household brackets with the standard deduction for tax year 2026 (filed in 2027).'],
+      ['Refund or amount owed', 'Subtracts federal tax already withheld from your net tax, so you know whether to expect a refund or a balance due.'],
+      ['Credits and deductions', 'Includes the standard deduction, the 65+/blind addition, Child Tax Credit and credit for other dependents.'],
+      ['Bracket breakdown', 'Shows exactly how much income falls into each tax bracket and the tax at each rate.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Enter your gross annual income (or convert from monthly, bi-weekly or weekly).',
+      'Choose your filing status: Single, Married Filing Jointly, or Head of Household.',
+      'Add pre-tax 401(k)/Traditional IRA contributions and any dependents.',
+      'Enter federal tax already withheld, then review your net tax, effective rate, and refund or amount owed.'
+    ],
+    faqs: [
+      ['Is this the same as filing my tax return?', 'No. It is an estimate for planning using 2026 brackets and standard rules. Actual tax depends on your full situation — confirm with a tax professional or IRS forms before filing.'],
+      ['Are my income details uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server and nothing is stored.'],
+      ['Does it include state tax or FICA?', 'No. It estimates federal income tax only. State tax, Social Security and Medicare are not included.'],
+      ['What is the effective tax rate?', 'It is your net federal tax divided by your gross income — the average rate you actually pay, which is usually lower than your top (marginal) bracket.']
+    ]
+  },
+
   'qr-code-generator': {
     tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
     intro: [
