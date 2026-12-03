@@ -172,6 +172,34 @@
     {
       "type": "website",
       "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"Bulk Image Compressor & WebP/AVIF Converter\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "bulk-webp-avif-converter",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:29.485Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"Fraction to Decimal & Inch to MM Converter\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "fraction-to-decimal",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:29.485Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
       "rule": "catalog-icon",
       "title": "Tool \"Image EXIF & GPS Metadata Stripper\" has no icon",
       "file": "tools_catalog.json",
@@ -182,6 +210,76 @@
       "foundAt": "2026-12-02T18:54:17.920Z",
       "lastSeenAt": "2026-12-02T18:54:17.920Z",
       "fixedAt": "2026-12-02T18:54:39.698Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"Local PDF Redactor (Zero Upload)\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "local-pdf-redactor",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:29.485Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"Mortgage & HOA Payment Simulator\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "mortgage-hoa-simulator",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:29.485Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"Passport & Visa Photo Maker\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "us-passport-photo-maker",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:29.485Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"QR Code Generator (Logo, No Expiry)\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "qr-code-generator",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:29.485Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-tool",
+      "title": "Tool \"QR Code Generator (Logo, No Expiry)\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "qr-code-generator",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "562d67bb5e54",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:49:29.485Z",
+      "lastSeenAt": "2026-12-03T03:49:38.301Z",
+      "fixedAt": "2026-12-03T03:49:51.519Z"
     },
     {
       "type": "website",
@@ -212,7 +310,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T03:37:50.600Z",
+  "updatedAt": "2026-12-03T03:49:57.135Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -222,7 +320,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 13,
-    "html": 14
+    "js": 17,
+    "html": 21
   }
 }

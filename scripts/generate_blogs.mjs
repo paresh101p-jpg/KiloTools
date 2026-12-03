@@ -240,3 +240,7 @@ for (const tool of liveTools) {
   fs.writeFileSync(outPath, html, 'utf8');
   console.log(`Generated/Updated blog: blog/${tool.slug}.html`);
 }
+
+// Keep sitemap, feeds, static tool pages and head tags in sync after content changes.
+await import('./build_seo.mjs');
+

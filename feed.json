@@ -1,0 +1,144 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "KiloTools Blog — Free Browser Tool Guides",
+  "home_page_url": "https://kilotools.krishnavibez.in/blog/",
+  "feed_url": "https://kilotools.krishnavibez.in/feed.json",
+  "description": "Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.",
+  "language": "en-US",
+  "icon": "https://kilotools.krishnavibez.in/assets/og/logo.png",
+  "favicon": "https://kilotools.krishnavibez.in/icon-192.png",
+  "authors": [
+    {
+      "name": "KiloTools",
+      "url": "https://kilotools.krishnavibez.in/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html",
+      "url": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html",
+      "title": "Bulk Image Compressor & WebP/AVIF Converter Guide & FAQ",
+      "summary": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. No signup, no uploads, no limits.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/bulk-webp-avif-converter.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html",
+      "url": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html",
+      "title": "Fraction to Decimal & Inch to MM Converter: Free Guide",
+      "summary": "Convert fractions, decimals, inches, feet and millimeters instantly — tape-measure fractions to 1/64, metric charts, 100% local, no uploads.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/fraction-to-decimal.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html",
+      "url": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html",
+      "title": "Mortgage & HOA Simulator: PMI, Escrow & Payoff Guide",
+      "summary": "See your full mortgage payment with tax, insurance, HOA and PMI, then test extra payments, PMI drop-off, 15 vs 30 year terms and affordability.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/mortgage-hoa-simulator.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Finance"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html",
+      "url": "https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html",
+      "title": "Passport & Visa Photo Maker: Free 300 DPI Print Guide",
+      "summary": "Make passport and visa photos for 7 countries at exact 300 DPI. Crop, align the head guide and print a 4x6 sheet - all offline with no uploads.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/us-passport-photo-maker.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/strong-password-generator.html",
+      "url": "https://kilotools.krishnavibez.in/blog/strong-password-generator.html",
+      "title": "Strong Password, Passphrase & PIN Generator Guide & FAQ",
+      "summary": "Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/strong-password-generator.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html",
+      "url": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html",
+      "title": "Local PDF Redactor (Zero Upload) Guide | KiloTools",
+      "summary": "Redact real PDFs & images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/local-pdf-redactor.png",
+      "date_published": "2026-12-02T09:00:00Z",
+      "date_modified": "2026-12-02T09:00:00Z",
+      "tags": [
+        "Privacy & PDF"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/qr-code-generator.html",
+      "url": "https://kilotools.krishnavibez.in/blog/qr-code-generator.html",
+      "title": "QR Code Generator (Logo, No Expiry) Guide | KiloTools",
+      "summary": "Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/qr-code-generator.png",
+      "date_published": "2026-12-02T09:00:00Z",
+      "date_modified": "2026-12-02T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    }
+  ]
+}

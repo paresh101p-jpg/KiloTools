@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>KiloTools Blog — Free Browser Tool Guides</title>
+  <link>https://kilotools.krishnavibez.in/blog/</link>
+  <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
+  <language>en-US</language>
+  <copyright>© 2026 KiloTools</copyright>
+  <lastBuildDate>Thu, 03 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <generator>KiloTools build_seo.mjs</generator>
+  <atom:link href="https://kilotools.krishnavibez.in/feed.xml" rel="self" type="application/rss+xml" />
+  <image>
+    <url>https://kilotools.krishnavibez.in/assets/og/blog.png</url>
+    <title>KiloTools Blog</title>
+    <link>https://kilotools.krishnavibez.in/blog/</link>
+  </image>
+  <item>
+    <title>Bulk Image Compressor &amp; WebP/AVIF Converter Guide &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Image &amp; Media</category>
+    <description>Compress &amp; convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. No signup, no uploads, no limits.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/bulk-webp-avif-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/bulk-webp-avif-converter.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>Fraction to Decimal &amp; Inch to MM Converter: Free Guide</title>
+    <link>https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>US Converters</category>
+    <description>Convert fractions, decimals, inches, feet and millimeters instantly — tape-measure fractions to 1/64, metric charts, 100% local, no uploads.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/fraction-to-decimal.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/fraction-to-decimal.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>Mortgage &amp; HOA Simulator: PMI, Escrow &amp; Payoff Guide</title>
+    <link>https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Finance</category>
+    <description>See your full mortgage payment with tax, insurance, HOA and PMI, then test extra payments, PMI drop-off, 15 vs 30 year terms and affordability.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/mortgage-hoa-simulator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/mortgage-hoa-simulator.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>Passport &amp; Visa Photo Maker: Free 300 DPI Print Guide</title>
+    <link>https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Image &amp; Media</category>
+    <description>Make passport and visa photos for 7 countries at exact 300 DPI. Crop, align the head guide and print a 4x6 sheet - all offline with no uploads.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/us-passport-photo-maker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/us-passport-photo-maker.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>Strong Password, Passphrase &amp; PIN Generator Guide &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/strong-password-generator.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/strong-password-generator.html</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally. Free and private.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/strong-password-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/strong-password-generator.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>Local PDF Redactor (Zero Upload) Guide | KiloTools</title>
+    <link>https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Privacy &amp; PDF</category>
+    <description>Redact real PDFs &amp; images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/local-pdf-redactor.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/local-pdf-redactor.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>QR Code Generator (Logo, No Expiry) Guide | KiloTools</title>
+    <link>https://kilotools.krishnavibez.in/blog/qr-code-generator.html</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/qr-code-generator.html</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Image &amp; Media</category>
+    <description>Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/qr-code-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/qr-code-generator.png" width="1200" height="630" />
+  </item>
+</channel>
+</rss>

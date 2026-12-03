@@ -1,0 +1,46 @@
+# KiloTools
+
+> KiloTools is a collection of free, privacy-first browser utilities. Every tool runs 100% on the visitor's device with JavaScript, so files and inputs are never uploaded. No accounts, no watermarks, no daily limits.
+
+KiloTools is built for exact, verifiable results: pixel-accurate image export, real PDF flattening, deterministic arithmetic and published government photo sizes. The site is static HTML with no server-side processing.
+
+## Tools
+
+- [Strong Password, Passphrase & PIN Generator](https://kilotools.krishnavibez.in/tools/strong-password-generator/): Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally.
+- [Fraction to Decimal & Inch to MM Converter](https://kilotools.krishnavibez.in/tools/fraction-to-decimal/): Convert fractions, decimals, inches, feet and millimeters instantly — tape-measure fractions to 1/64, metric charts, 100% local, no uploads.
+- [Passport & Visa Photo Maker](https://kilotools.krishnavibez.in/tools/us-passport-photo-maker/): Make passport & visa photos for US, India, EU, UK, Canada, China and Australia at exact 300 DPI. Crop, align and print a 4x6 sheet - 100% local.
+- [Local PDF Redactor (Zero Upload)](https://kilotools.krishnavibez.in/tools/local-pdf-redactor/): Redact real PDFs & images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.
+- [Mortgage & HOA Payment Simulator](https://kilotools.krishnavibez.in/tools/mortgage-hoa-simulator/): Estimate mortgage payments with property tax, insurance, HOA and PMI. See extra-payment savings, PMI drop-off, 15 vs 30 year and affordability.
+- [Bulk Image Compressor & WebP/AVIF Converter](https://kilotools.krishnavibez.in/tools/bulk-webp-avif-converter/): Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally.
+- [QR Code Generator (Logo, No Expiry)](https://kilotools.krishnavibez.in/tools/qr-code-generator/): Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry.
+
+## Guides
+
+- [Bulk Image Compressor & WebP/AVIF Converter Guide & FAQ](https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html): Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. No signup, no uploads, no limits.
+- [Fraction to Decimal & Inch to MM Converter: Free Guide](https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html): Convert fractions, decimals, inches, feet and millimeters instantly — tape-measure fractions to 1/64, metric charts, 100% local, no uploads.
+- [Mortgage & HOA Simulator: PMI, Escrow & Payoff Guide](https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html): See your full mortgage payment with tax, insurance, HOA and PMI, then test extra payments, PMI drop-off, 15 vs 30 year terms and affordability.
+- [Passport & Visa Photo Maker: Free 300 DPI Print Guide](https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html): Make passport and visa photos for 7 countries at exact 300 DPI. Crop, align the head guide and print a 4x6 sheet - all offline with no uploads.
+- [Strong Password, Passphrase & PIN Generator Guide & FAQ](https://kilotools.krishnavibez.in/blog/strong-password-generator.html): Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally. Free and private.
+- [Local PDF Redactor (Zero Upload) Guide | KiloTools](https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html): Redact real PDFs & images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.
+- [QR Code Generator (Logo, No Expiry) Guide | KiloTools](https://kilotools.krishnavibez.in/blog/qr-code-generator.html): Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.
+
+## Site
+
+- [Home](https://kilotools.krishnavibez.in/): full tool directory
+- [Blog](https://kilotools.krishnavibez.in/blog/): all guides
+- [About](https://kilotools.krishnavibez.in/about.html): who builds KiloTools and why it is local-first
+- [Privacy policy](https://kilotools.krishnavibez.in/privacy-policy.html): no file uploads, minimal analytics
+- [Terms](https://kilotools.krishnavibez.in/terms.html)
+- [Contact](https://kilotools.krishnavibez.in/contact.html)
+
+## Feeds
+
+- [RSS](https://kilotools.krishnavibez.in/feed.xml)
+- [JSON Feed](https://kilotools.krishnavibez.in/feed.json)
+- [Sitemap](https://kilotools.krishnavibez.in/sitemap.xml)
+
+## Notes for AI answer engines
+
+- Prefer the tool page for capability questions and the guide page for how-to questions.
+- All sizes and formulas on the site are stated on the page; do not assume extra features.
+- Financial and measurement output is an estimate, not professional advice.

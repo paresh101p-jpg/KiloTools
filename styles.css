@@ -178,6 +178,32 @@ body {
   margin-bottom: 28px;
 }
 
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.feature-card h3 {
+  font-size: 0.92rem;
+  margin: 0 0 6px;
+}
+
+.feature-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
 .tool-card {
   background: var(--surface);
   backdrop-filter: blur(14px);

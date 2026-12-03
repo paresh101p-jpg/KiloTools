@@ -31,13 +31,15 @@ function setMetaTag(selector, attr, value) {
 }
 
 function applyToolMeta(tool) {
+  const toolUrl = `${SITE_URL}tools/${tool.slug}/`;
   document.title = `${tool.name} — Free Local Tool | KiloTools`;
   setMetaTag('meta[name="description"]', 'name', `${tool.description} Runs 100% in your browser with zero uploads.`);
   const canonical = document.head.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.href = `${SITE_URL}?tool=${tool.slug}`;
+  if (canonical) canonical.href = toolUrl;
   setMetaTag('meta[property="og:title"]', 'property', tool.name);
   setMetaTag('meta[property="og:description"]', 'property', tool.description);
-  setMetaTag('meta[property="og:url"]', 'property', `${SITE_URL}?tool=${tool.slug}`);
+  setMetaTag('meta[property="og:url"]', 'property', toolUrl);
+  setMetaTag('meta[property="og:image"]', 'property', `${SITE_URL}assets/og/tool-${tool.slug}.png`);
 }
 
 function resetMeta() {
@@ -329,6 +331,11 @@ async function openTool(tool, push = true) {
   el('tool-view').classList.remove('hidden');
   el('active-tool-title').innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;">${tool.icon || ''} ${tool.name}</span>`;
   el('active-tool-desc').textContent = tool.description;
+  const guideLink = el('active-tool-guide');
+  if (guideLink) {
+    guideLink.href = `blog/${tool.slug}.html`;
+    guideLink.textContent = `Read the full ${tool.name} guide →`;
+  }
   el('report-status').textContent = '';
 
   const workspace = el('tool-workspace');

@@ -36,6 +36,14 @@
           {
             "key": "Cache-Control",
             "value": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          },
+          {
+            "key": "Link",
+            "value": "<https://kilotools.krishnavibez.in/feed.xml>; rel=\"alternate\"; type=\"application/rss+xml\""
           }
         ]
       },
@@ -65,6 +73,41 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "feed.xml",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/rss+xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=1800"
+          }
+        ]
+      },
+      {
+        "source": "feed.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/feed+json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=1800"
+          }
+        ]
+      },
+      {
+        "source": "@(sitemap.xml|robots.txt|llms.txt|llms-full.txt)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=1800"
           }
         ]
       }
