@@ -195,7 +195,7 @@ function logIssue(slug, message) {
 function renderLatestBlogs() {
   const wrap = el('latest-blogs-grid');
   if (!wrap) return;
-  const latest = catalog.tools.filter((t) => t.status === 'live').slice(-3).reverse();
+  const latest = catalog.tools.filter((t) => t.status === 'live').slice(-4).reverse();
   wrap.innerHTML = '';
   latest.forEach((t) => {
     const a = document.createElement('a');

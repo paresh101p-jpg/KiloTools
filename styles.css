@@ -214,11 +214,16 @@ body {
   border-radius: 14px;
   padding: 18px;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   gap: 8px;
   animation: fadeInUp 0.25s ease both;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: var(--cat-color, var(--accent));
 }
 .tool-card:hover .use-tool-btn {
   background: var(--cat-color, var(--accent));
@@ -239,7 +244,7 @@ body {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--text);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease;
 }
 .use-tool-arrow { transition: transform 0.2s ease; }
 .tool-icon-badge {
@@ -266,8 +271,8 @@ body {
   color: var(--muted);
 }
 
-.tool-card h3 { font-size: 1rem; font-weight: 600; }
-.tool-card p { font-size: 0.85rem; color: var(--muted); }
+.tool-card h3 { font-size: 1.15rem; font-weight: 700; }
+.tool-card p { font-size: 0.9rem; color: var(--muted); }
 
 .pagination {
   display: flex;
