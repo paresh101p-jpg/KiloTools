@@ -2075,9 +2075,10 @@
       "evidence": "SyntaxError: Invalid or unexpected token\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:329:12)\n    at async runToolTests (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:462:20)\n    at async file:///home/run",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "b2e74397a554",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-03T18:27:01.147Z",
-      "lastSeenAt": "2026-12-03T18:27:01.147Z"
+      "lastSeenAt": "2026-12-03T18:27:01.147Z",
+      "fixedAt": "2026-12-03T18:33:01.272Z"
     },
     {
       "type": "tool",
@@ -2150,23 +2151,23 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-03T18:27:01.147Z",
+  "updatedAt": "2026-12-03T18:56:46.466Z",
   "summary": {
-    "open": 1,
+    "open": 0,
     "security": 0,
     "website": 0,
-    "tool": 1,
-    "critical": 1,
+    "tool": 0,
+    "critical": 0,
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 44,
-    "html": 40
+    "js": 45,
+    "html": 41
   },
   "lastFunctionalTests": {
-    "tested": 30,
-    "mounted": 29,
-    "interacted": 29,
-    "failures": 1
+    "tested": 31,
+    "mounted": 31,
+    "interacted": 31,
+    "failures": 0
   }
 }

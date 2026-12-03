@@ -325,6 +325,22 @@
       ],
       "status": "live",
       "updatedAt": "2026-12-03"
+    },
+    {
+      "id": 31,
+      "slug": "net-worth-calculator",
+      "name": "Net Worth Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='2' y='7' width='20' height='14' rx='2' ry='2'/><path d='M16 21V5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2z'/></svg>",
+      "description": "Add assets (cash, investments, property, vehicles) and liabilities (credit card, loan, mortgage, other) to compute total assets, total debt and net worth. 100% local, no uploads.",
+      "features": [
+        "5 asset fields and 5 liability fields.",
+        "Total assets, total liabilities and net worth breakdown.",
+        "Debt-to-assets progress bar and plain-language status.",
+        "Copy, print and clear controls — 100% local, no signup."
+      ],
+      "status": "live",
+      "updatedAt": "2026-12-03"
     }
   ]
 }

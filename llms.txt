@@ -36,6 +36,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [UUID Generator](https://kilotools.krishnavibez.in/?tool=uuid): Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.
 - [HTTP Request Tester](https://kilotools.krishnavibez.in/?tool=http-request-tester): Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.
 - [Emergency Fund Calculator](https://kilotools.krishnavibez.in/?tool=emergency-fund-calculator): Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for inflation and see the goal date. 100% local, no uploads.
+- [Net Worth Calculator](https://kilotools.krishnavibez.in/?tool=net-worth-calculator): Add assets (cash, investments, property, vehicles) and liabilities (credit card, loan, mortgage, other) to compute total assets, total debt and net worth. 100% local, no uploads.
 
 ## Guides
 
@@ -56,6 +57,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Local PDF Redactor (Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/local-pdf-redactor): Redact real PDFs & images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.
 - [Meta Tag Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/meta-tags): Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local. Free and private.
 - [Mortgage & HOA Payment Simulator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator): Estimate mortgage payments with property tax, insurance, HOA and PMI. See extra-payment savings, PMI drop-off, 15 vs 30 year and affordability.
+- [Net Worth Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/net-worth-calculator): Add assets (cash, investments, property, vehicles) and liabilities (credit card, loan, mortgage, other) to compute total assets, total debt and net worth..
 - [Passport & Visa Photo Maker Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/us-passport-photo-maker): Make passport & visa photos for US, India, EU, UK, Canada, China and Australia at exact 300 DPI. Crop, align and print a 4x6 sheet - 100% local.
 - [QR Code Generator (Logo, No Expiry) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/qr-code-generator): Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.
 - [Robots.txt Generator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/robots-txt): Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay — 100% local, nothing leaves your browser. Free and private.

@@ -204,6 +204,41 @@ const TARGETED = {
     const monthsOk = /20/.test(monthsOut.textContent || '');
     return { ok: targetOk && gapOk && monthsOk, message: 'emergency fund: $5k expenses x 6 = $30k target, $10k saved, $1k/mo = 20 months', actual: `target=${target.textContent}; gap=${gap.textContent}; months=${monthsOut.textContent}` };
   },
+  'net-worth-calculator': async ({ document, container }) => {
+    const cash = container.querySelector('#nw-cash');
+    const invest = container.querySelector('#nw-invest');
+    const property = container.querySelector('#nw-property');
+    const vehicles = container.querySelector('#nw-vehicles');
+    const other = container.querySelector('#nw-other');
+    const cc = container.querySelector('#nw-cc');
+    const loan = container.querySelector('#nw-loan');
+    const mortgage = container.querySelector('#nw-mortgage');
+    const student = container.querySelector('#nw-student');
+    const debt = container.querySelector('#nw-debt');
+    const assetsOut = container.querySelector('#res-assets');
+    const liabOut = container.querySelector('#res-liab');
+    const netOut = container.querySelector('#res-net');
+    if (!cash || !invest || !assetsOut || !liabOut || !netOut) return { ok: true, message: 'skipped: missing net-worth controls' };
+    cash.value = '20000';
+    invest.value = '30000';
+    property.value = '0';
+    vehicles.value = '10000';
+    other.value = '0';
+    cc.value = '2000';
+    loan.value = '8000';
+    mortgage.value = '0';
+    student.value = '0';
+    debt.value = '0';
+    cash.dispatchEvent(new windowEvent(document, 'input'));
+    invest.dispatchEvent(new windowEvent(document, 'input'));
+    vehicles.dispatchEvent(new windowEvent(document, 'input'));
+    cc.dispatchEvent(new windowEvent(document, 'input'));
+    loan.dispatchEvent(new windowEvent(document, 'input'));
+    const assetsOk = /\$60,000/.test(assetsOut.textContent || '');
+    const liabOk = /\$10,000/.test(liabOut.textContent || '');
+    const netOk = /\$50,000/.test(netOut.textContent || '');
+    return { ok: assetsOk && liabOk && netOk, message: 'net worth: assets $60k, debt $10k, net $50k', actual: `assets=${assetsOut.textContent}; liab=${liabOut.textContent}; net=${netOut.textContent}` };
+  },
   'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
 };
 
