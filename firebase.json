@@ -12,12 +12,12 @@
     "cleanUrls": true,
     "redirects": [
       {
-        "source": "/blog",
+        "source": "/tools",
         "destination": "/",
         "type": 301
       },
       {
-        "source": "/blog/**",
+        "source": "/tools/**",
         "destination": "/",
         "type": 301
       }
