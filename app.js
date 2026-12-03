@@ -334,7 +334,7 @@ function renderCategories() {
 }
 
 function getFilteredTools() {
-  const issueSlugs = new Set((catalog.issues || []).map((i) => i.slug));
+  const issueSlugs = new Set((loggedIssues || []).map((i) => i.slug));
   let filtered = catalog.tools.filter((t) => {
     if (t.status !== 'live') return false;
     const isBeta = t.status === 'needs_fix' || issueSlugs.has(t.slug);
