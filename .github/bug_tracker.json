@@ -33,6 +33,20 @@
       "type": "security",
       "severity": "high",
       "rule": "eval-usage",
+      "title": "eval() used in tools/json-formatter.js",
+      "file": "tools/json-formatter.js",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "f0f9c0cb04f0",
+      "status": "fixed",
+      "foundAt": "2026-12-03T07:14:29.572Z",
+      "lastSeenAt": "2026-12-03T07:14:29.572Z",
+      "fixedAt": "2026-12-03T07:14:54.990Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
       "title": "eval() used in tools/jwt-decoder.js",
       "file": "tools/jwt-decoder.js",
       "evidence": "eval executes arbitrary strings.",
@@ -745,7 +759,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T07:10:38.990Z",
+  "updatedAt": "2026-12-03T07:14:54.990Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -755,7 +769,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 30,
-    "html": 47
+    "js": 31,
+    "html": 48
   }
 }

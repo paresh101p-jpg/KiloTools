@@ -200,6 +200,16 @@
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>"
+    },
+    {
+      "id": 20,
+      "slug": "json-formatter",
+      "name": "JSON Formatter & Validator",
+      "category": "Developer & Security",
+      "description": "Paste JSON and format, minify or validate it with a syntax-colored tree, line numbers and per-node copy — 100% local, JSON never leaves your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>"
     }
   ]
 }
