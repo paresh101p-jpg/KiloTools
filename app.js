@@ -305,6 +305,19 @@ function renderCategories() {
         renderGrid();
       };
       wrap.appendChild(latestBtn);
+
+      const betaBtn = document.createElement('button');
+      betaBtn.className = `cat-tab ${activeCategory === 'Beta' ? 'active' : ''}`;
+      betaBtn.textContent = 'Beta';
+      betaBtn.title = 'Show Beta tools';
+      betaBtn.onclick = () => {
+        activeCategory = 'Beta';
+        activeSort = 'popular';
+        currentPage = 1;
+        renderCategories();
+        renderGrid();
+      };
+      wrap.appendChild(betaBtn);
     }
   });
 
@@ -321,9 +334,13 @@ function renderCategories() {
 }
 
 function getFilteredTools() {
+  const issueSlugs = new Set((catalog.issues || []).map((i) => i.slug));
   let filtered = catalog.tools.filter((t) => {
     if (t.status !== 'live') return false;
-    const matchCat = activeCategory === 'All' || t.category === activeCategory;
+    const isBeta = t.status === 'needs_fix' || issueSlugs.has(t.slug);
+    const matchCat =
+      activeCategory === 'All' ||
+      (activeCategory === 'Beta' ? isBeta : t.category === activeCategory);
     const matchSearch =
       !searchQuery ||
       t.name.toLowerCase().includes(searchQuery) ||
