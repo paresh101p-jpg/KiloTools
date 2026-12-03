@@ -134,7 +134,7 @@ for (const tool of liveTools) {
   const related = [...sameCat, ...diffCat].slice(0, 4);
 
   const relatedToolsHtml = related.map((t) => `
-    <a href="../index.html?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
+    <a href="../?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;">
       <div class="tool-card-top"><span>${t.category}</span><span>Open Tool</span></div>
       <h3>${t.name}</h3>
       <p>${t.description}</p>
@@ -170,13 +170,13 @@ for (const tool of liveTools) {
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="../index.html" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <a href="../" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
       <div class="topbar-actions">
-        <a href="../index.html" class="btn-ghost" style="text-decoration:none;">All Tools</a>
-        <a href="index.html" class="btn-ghost" style="text-decoration:none;">Blog</a>
+        <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="./" class="btn-ghost" style="text-decoration:none;">Blog</a>
         <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
         <a href="../contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
-        <a href="../index.html?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+        <a href="../?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
       </div>
     </div>
   </header>
@@ -186,7 +186,7 @@ for (const tool of liveTools) {
         <span class="badge-local">${tool.category}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${tool.name}: Complete Guide, Benefits &amp; Best Practices</h1>
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${today} &middot; 100% Local-First Browser Utility</p>
-        <a href="../index.html?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${tool.name} &rarr;</a>
+        <a href="../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${tool.name} &rarr;</a>
       </div>
 
       <section>
@@ -202,7 +202,7 @@ for (const tool of liveTools) {
       <section>
         <h2>3. Step-by-Step: How to Use ${tool.name}</h2>
         <ol style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li>Open <a href="../index.html">KiloTools</a> and select <strong>${tool.name}</strong> from the ${tool.category} category.</li>
+          <li>Open <a href="../">KiloTools</a> and select <strong>${tool.name}</strong> from the ${tool.category} category.</li>
           <li>Provide your input or select your file directly from your phone or computer.</li>
           <li>Adjust any interactive sliders, presets, or options to match your exact requirement.</li>
           <li>Copy or download your final output immediately—no watermarks or sign-up gates.</li>
