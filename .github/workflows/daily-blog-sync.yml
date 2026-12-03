@@ -1,6 +1,11 @@
 name: Daily KiloTools Blog Sync
 
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'tools_catalog.json'
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
