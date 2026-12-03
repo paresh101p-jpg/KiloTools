@@ -159,76 +159,104 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/roth-ira-401k-visualizer.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-roth-ira-401k-visualizer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/age-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-age-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/bulk-webp-avif-converter.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-bulk-webp-avif-converter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/fraction-to-decimal.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/fraction-to-decimal.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-fraction-to-decimal.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html</loc>
+    <loc>https://kilotools.krishnavibez.in/blog/exif-metadata-remover.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/hourly-to-salary-overtime.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/mortgage-hoa-simulator.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-mortgage-hoa-simulator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/us-passport-photo-maker.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/us-passport-photo-maker.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/qr-code-generator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/strong-password-generator.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/strong-password-generator.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-strong-password-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/us-freelance-invoice-generator.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-freelance-invoice-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-hourly-to-salary-overtime.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/us-sales-tax-calculator.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/blog/local-pdf-redactor.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://kilotools.krishnavibez.in/blog/tip-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/local-pdf-redactor.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://kilotools.krishnavibez.in/blog/qr-code-generator.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/qr-code-generator.png</image:loc></image:image>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png</image:loc></image:image>
   </url>
 </urlset>

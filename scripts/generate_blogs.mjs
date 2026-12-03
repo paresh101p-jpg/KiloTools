@@ -9,16 +9,19 @@ const liveTools = catalog.tools.filter((t) => t.status === 'live');
 const today = new Date().toISOString().split('T')[0];
 
 function makeTitle(name) {
-  let title = `${name} Guide | KiloTools`;
-  if (title.length > 60) title = `${name} Guide`;
-  if (title.length > 60) {
-    const avail = 60 - ' Guide'.length;
-    let short = name.slice(0, avail);
-    short = short.slice(0, short.lastIndexOf(' ')) || short;
-    title = `${short} Guide`;
+  const s1 = ' Complete Guide, Benefits & FAQ';   // 33 chars
+  const s2 = ' Complete Guide & FAQ';            // 23 chars
+  const s3 = ' Guide | KiloTools';               // 18 chars
+  const s4 = ' Complete Guide, Benefits & FAQ | KiloTools'; // 45 chars
+  const c = [`${name}${s1}`, `${name}${s2}`, `${name}${s3}`, `${name}${s4}`];
+  let title = c.find((x) => x.length >= 50 && x.length <= 60);
+  if (!title) {
+    // Truncate long names to fit the shortest useful suffix.
+    let t = name.slice(0, 60 - s2.length);
+    t = t.slice(0, t.lastIndexOf(' ')) || t;
+    title = `${t}${s2}`;
+    if (title.length < 50) title = `${name}${s4}`;
   }
-  if (title.length < 50) title = `${name} Guide & FAQ`;
-  if (title.length < 50) title = `${name} Complete Guide & FAQ`;
   return title;
 }
 

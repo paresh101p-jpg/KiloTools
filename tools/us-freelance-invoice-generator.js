@@ -36,6 +36,16 @@ function money(n) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n || 0);
 }
 
+// Escape user-controlled text before inserting into the print invoice HTML (XSS prevention).
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function fmtDate(d) {
   if (!d) return '';
   const date = new Date(d);
@@ -266,8 +276,7 @@ export function mount(container) {
     }
 
     const printHtml = `
-<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>Invoice ${meta.number}</title>
+<html><head><meta charset="UTF-8"><title>Invoice ${esc(meta.number)}</title>
 <style>
 @page { size: Letter; margin: 12mm; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; color: #0f172a; margin: 0; }
@@ -295,24 +304,24 @@ td.amt { text-align: right; }
 <div class="invoice">
   <div class="header">
     <div class="biz">
-      <h1>${biz.name}</h1>
-      ${biz.ein ? `<p>EIN: ${biz.ein}</p>` : ''}
-      <p>${biz.addr}</p>
-      <p>${biz.email} · ${biz.phone}</p>
+      <h1>${esc(biz.name)}</h1>
+      ${biz.ein ? `<p>EIN: ${esc(biz.ein)}</p>` : ''}
+      <p>${esc(biz.addr)}</p>
+      <p>${esc(biz.email)} · ${esc(biz.phone)}</p>
     </div>
     <div class="meta">
       <div><strong>INVOICE</strong></div>
-      <div><strong>No:</strong> ${meta.number}</div>
-      <div><strong>Date:</strong> ${meta.date}</div>
-      <div><strong>Due:</strong> ${meta.due}</div>
+      <div><strong>No:</strong> ${esc(meta.number)}</div>
+      <div><strong>Date:</strong> ${esc(meta.date)}</div>
+      <div><strong>Due:</strong> ${esc(meta.due)}</div>
     </div>
   </div>
   <div class="clients">
     <div class="biz-box">
-      <strong>From:</strong><br>${biz.name}<br>${biz.addr}<br>${biz.email}<br>${biz.phone}
+      <strong>From:</strong><br>${esc(biz.name)}<br>${esc(biz.addr)}<br>${esc(biz.email)}<br>${esc(biz.phone)}
     </div>
     <div class="client-box">
-      <strong>To:</strong><br>${client.name}<br>${client.addr}<br>${client.email}
+      <strong>To:</strong><br>${esc(client.name)}<br>${esc(client.addr)}<br>${esc(client.email)}
     </div>
   </div>
   <table>
@@ -325,7 +334,7 @@ td.amt { text-align: right; }
     <tbody>
       ${items.map(it => `
         <tr>
-          <td>${it.desc || '—'}</td>
+          <td>${esc(it.desc || '—')}</td>
           <td>${it.qty}</td>
           <td class="amt">${money(it.rate)}</td>
           <td class="amt">${money(it.qty * it.rate)}</td>
@@ -350,8 +359,7 @@ td.amt { text-align: right; }
     `;
 
     const win = window.open('', '_blank');
-    win.document.write(printHtml);
-    win.document.close();
+    win.document.documentElement.innerHTML = printHtml;
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent = 'Invoice ready — print or save as PDF from your browser.';
   });

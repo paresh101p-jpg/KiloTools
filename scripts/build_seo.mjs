@@ -327,7 +327,7 @@ function writeBlogIndex(blogs) {
   const cards = blogs
     .map(
       (b) => `<a href="${b.slug}.html" class="tool-card" style="text-decoration:none;color:inherit;">
-        <img src="../${OG_DIR}/${b.slug}.png" alt="${esc(b.h1)}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px;" />
+        <img src="../${OG_DIR}/tool-${b.slug}.png" alt="${esc(b.h1)}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px;" />
         <div class="tool-card-top"><span>${esc(b.category)}</span><span>${b.date}</span></div>
         <h3>${esc(b.title)}</h3>
         <p>${esc(b.desc)}</p>
@@ -542,7 +542,7 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
 function patchBlogBody(blog) {
   const file = path.join('blog', blog.file);
   let html = fs.readFileSync(file, 'utf8');
-  const image = `${OG_DIR}/${blog.slug}.png`;
+  const image = `${OG_DIR}/tool-${blog.slug}.png`;
   const figure = `<figure data-seo-hero style="margin:0;">
         <img src="../${image}" alt="${esc(blog.h1)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
       </figure>`;
@@ -615,7 +615,7 @@ function writeSitemap(blogs) {
       lastmod: b.date,
       changefreq: 'monthly',
       priority: '0.7',
-      image: `${SITE}/${OG_DIR}/${b.slug}.png`
+      image: `${SITE}/${OG_DIR}/tool-${b.slug}.png`
     });
   }
 
@@ -648,7 +648,7 @@ function writeFeeds(blogs) {
   const items = blogs.map((b) => ({
     ...b,
     url: `${SITE}/blog/${b.slug}.html`,
-    image: `${SITE}/${OG_DIR}/${b.slug}.png`
+    image: `${SITE}/${OG_DIR}/tool-${b.slug}.png`
   }));
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
