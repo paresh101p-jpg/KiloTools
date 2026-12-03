@@ -1,5 +1,16 @@
 {
-  "generatedAt": "2026-12-03T18:24:54.807Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-03T18:27:04.490Z",
+  "count": 1,
+  "tools": {
+    "mortgage-hoa-simulator": {
+      "name": "Mortgage & HOA Payment Simulator",
+      "category": "US Finance & Tax",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool module fails to load: Mortgage & HOA Payment Simulator"
+      ]
+    }
+  }
 }
