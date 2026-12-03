@@ -334,7 +334,12 @@ function getFilteredTools() {
   const clicks = JSON.parse(localStorage.getItem('kilotools_tool_clicks') || '{}');
 
   if (activeSort === 'latest') {
-    filtered.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+    const indexMap = new Map(catalog.tools.map((t, i) => [t.slug, i]));
+    filtered.sort((a, b) => {
+      const dateDiff = new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
+      if (dateDiff !== 0) return dateDiff;
+      return (indexMap.get(b.slug) ?? 0) - (indexMap.get(a.slug) ?? 0);
+    });
   } else {
     filtered.sort((a, b) => (clicks[b.slug] || 0) - (clicks[a.slug] || 0));
   }
