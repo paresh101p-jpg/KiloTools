@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { execFileSync } from 'child_process';
+import { runToolTests } from './run_tool_tests.mjs';
 import { buildToolStatus } from './build_tool_status.mjs';
 
 const root = process.cwd();
@@ -157,7 +158,9 @@ for (const file of textFiles) {
 }
 
 for (const file of [path.join(root, 'app.js'), ...walk(path.join(root, 'tools'), ['.js']), ...walk(path.join(root, 'scripts'), ['.mjs'])]) {
-  if (!fs.existsSync(file) || rel(file) === 'scripts/audit_site.mjs' || rel(file).startsWith('tools/vendor/')) continue;
+  const relFile = rel(file);
+  // run_tool_tests.mjs is a dev-only jsdom harness, not shipped page code.
+  if (!fs.existsSync(file) || relFile === 'scripts/audit_site.mjs' || relFile === 'scripts/run_tool_tests.mjs' || relFile.startsWith('tools/vendor/')) continue;
   const body = fs.readFileSync(file, 'utf8');
   if (/\beval\s*\(/.test(body)) add('security', 'high', 'eval-usage', `eval() used in ${rel(file)}`, rel(file), 'eval executes arbitrary strings.', 'Replace eval with explicit logic.');
   if (/new\s+Function\s*\(/.test(body)) add('security', 'high', 'new-function', `new Function() used in ${rel(file)}`, rel(file), 'Dynamic code execution.', 'Remove dynamic code construction.');
@@ -219,7 +222,15 @@ for (const file of [...walk(path.join(root, 'tools'), ['.js']), path.join(root, 
   }
 }
 
-/* 9. Merge into tracker ------------------------------------------------- */
+/* 9. Functional tool tests (jsdom mount + interaction + calculations) --- */
+// Every run auto-tests every non-pending tool. Failed tests become tool bugs,
+// which buildToolStatus() below turns into Beta badges for users.
+const functionalTests = await runToolTests({ quiet: true });
+for (const finding of functionalTests.findings) {
+  add(finding.type, finding.severity, finding.rule, finding.title, finding.file, finding.evidence, finding.fix);
+}
+
+/* 10. Merge into tracker ------------------------------------------------- */
 let tracker = { version: 1, bugs: [] };
 if (fs.existsSync(trackerPath)) {
   try {
@@ -278,6 +289,7 @@ tracker.summary = {
   high: open.filter((b) => b.severity === 'high').length
 };
 tracker.lastAuditFiles = { js: jsFiles.length, html: htmlFiles.length };
+tracker.lastFunctionalTests = functionalTests.summary;
 
 fs.mkdirSync(path.dirname(trackerPath), { recursive: true });
 fs.writeFileSync(trackerPath, `${JSON.stringify(tracker, null, 2)}\n`);
@@ -291,6 +303,7 @@ if (process.argv.includes('--json')) {
   const icon = { critical: '🔴', high: '🟠', medium: '🟡', low: '⚪' };
   console.log(`KiloTools audit — ${now}`);
   console.log(`Open bugs: ${tracker.summary.open} (security ${tracker.summary.security}, website ${tracker.summary.website}, tool ${tracker.summary.tool})`);
+  console.log(`Functional tests: ${functionalTests.summary.tested} tested, ${functionalTests.summary.mounted} mounted, ${functionalTests.summary.failures} failure(s)`);
   console.log(`Beta tools: ${toolStatus.count}${toolStatus.count ? ` — ${Object.keys(toolStatus.tools).join(', ')}` : ''}`);
   if (!open.length) console.log('✅ No open bugs.');
   for (const bug of open) {

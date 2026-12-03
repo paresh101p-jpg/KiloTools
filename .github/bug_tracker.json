@@ -2065,19 +2065,77 @@
       "foundAt": "2026-12-02T18:54:17.920Z",
       "lastSeenAt": "2026-12-02T18:54:17.920Z",
       "fixedAt": "2026-12-02T18:54:39.698Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: US Credit Card Payoff Calculator",
+      "file": "tools/credit-card-payoff-calculator.js",
+      "evidence": "SyntaxError: '> div' is not a valid selector\n    at emit (/data/user/0/ai.antigem/files/home/projects/KiloTools/node_modules/nwsapi/src/nwsapi.js:960:17)\n    at parse (/data/user/0/ai.antigem/files/home/projects/KiloTools/node_modules/nwsapi/src/nwsapi.js:1987:13)\n    at Object._querySelectorAll [as",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "31de76e54dac",
+      "status": "open",
+      "foundAt": "2026-12-03T16:24:17.875Z",
+      "lastSeenAt": "2026-12-03T16:24:17.875Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: US Federal Income Tax Calculator 2026-27",
+      "file": "tools/us-federal-income-tax-calculator.js",
+      "evidence": "ReferenceError: marginal is not defined\n    at render (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:283:12), <anonymous>:321:41)\n    at runAll (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "9a59ce84011e",
+      "status": "open",
+      "foundAt": "2026-12-03T16:24:17.875Z",
+      "lastSeenAt": "2026-12-03T16:24:17.875Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-calculation-fail",
+      "title": "Calculation check failed: Age Calculator & Date Difference — age years output",
+      "file": "tools/age-calculator.js",
+      "evidence": "expected correct output; actual: --",
+      "fix": "Fix the calculation logic so targeted test values match.",
+      "id": "69d6494a1f45",
+      "status": "open",
+      "foundAt": "2026-12-03T16:24:17.875Z",
+      "lastSeenAt": "2026-12-03T16:24:17.875Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: US 1099 Freelance Invoice PDF Maker",
+      "file": "tools/us-freelance-invoice-generator.js",
+      "evidence": "Cannot read properties of undefined (reading 'document')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "9e5de259980a",
+      "status": "open",
+      "foundAt": "2026-12-03T16:24:17.875Z",
+      "lastSeenAt": "2026-12-03T16:24:17.875Z"
     }
   ],
-  "updatedAt": "2026-12-03T15:35:11.938Z",
+  "updatedAt": "2026-12-03T16:24:17.875Z",
   "summary": {
-    "open": 0,
+    "open": 4,
     "security": 0,
     "website": 0,
-    "tool": 0,
-    "critical": 0,
-    "high": 0
+    "tool": 4,
+    "critical": 2,
+    "high": 2
   },
   "lastAuditFiles": {
-    "js": 42,
+    "js": 43,
     "html": 39
+  },
+  "lastFunctionalTests": {
+    "tested": 29,
+    "mounted": 29,
+    "interacted": 27,
+    "failures": 4
   }
 }

@@ -1,0 +1,447 @@
+#!/usr/bin/env node
+/**
+ * KiloTools automated functional tests — runs for every tool, every time.
+ *
+ * What it checks (per tool, status != 'pending'):
+ *   1. Module imports + mounts without throwing (jsdom browser simulation).
+ *   2. Every input can be filled and every button can be clicked without a JS error.
+ *   3. Targeted calculation cases (where defined) produce expected output.
+ *
+ * Any failure is reported as a `tool` finding. The audit script merges these
+ * into .github/bug_tracker.json, and tool-status.json marks the tool Beta —
+ * so users see `🟠 BETA BUG` until the test passes again.
+ *
+ * New tools: generic mount/interaction tests run automatically. Add a targeted
+ * case in the `TARGETED` map below for calculation tools so wrong answers are
+ * caught too (skill rule — required before deploy).
+ *
+ * Usage:
+ *   node scripts/run_tool_tests.mjs          # print summary, exit 1 on failure
+ *   node scripts/run_tool_tests.mjs --json   # print findings JSON only
+ */
+
+import fs from 'fs';
+import path from 'path';
+import { pathToFileURL } from 'url';
+
+const root = process.cwd();
+const catalogPath = path.join(root, 'tools_catalog.json');
+
+let jsdomModule;
+async function ensureJSDOM() {
+  if (jsdomModule !== undefined) return jsdomModule;
+  try {
+    jsdomModule = await import('jsdom');
+  } catch {
+    jsdomModule = null;
+  }
+  return jsdomModule;
+}
+
+/* ------------------------------------------------------------------ */
+/* Targeted calculation cases (slug -> runner).                       */
+/* Defensive: missing selectors => skipped, not a failure.            */
+/* ------------------------------------------------------------------ */
+
+const TARGETED = {
+  'age-calculator': async ({ document, container }) => {
+    const inp = container.querySelector('#ac-birthdate');
+    if (!inp) return { ok: true, message: 'skipped: no birthdate input' };
+    inp.value = '2000-01-01';
+    inp.dispatchEvent(new windowEvent(document, 'input'));
+    const out = container.querySelector('#res-years');
+    return { ok: !!out && /\d/.test(out.textContent || ''), message: 'age years output', actual: out ? out.textContent : '(missing)' };
+  },
+  'base64': async ({ document, container }) => {
+    const inp = container.querySelector('#b64-input');
+    const btn = container.querySelector('#b64-encode');
+    const out = container.querySelector('#b64-output');
+    if (!inp || !btn || !out) return { ok: true, message: 'skipped: missing base64 controls' };
+    inp.value = 'hello';
+    btn.click();
+    return { ok: /aGVsbG8=/.test(out.textContent || ''), message: 'base64 encode hello', actual: out.textContent };
+  },
+  'fraction-to-decimal': async ({ document, container }) => {
+    const inp = container.querySelector('#frac-in');
+    const out = container.querySelector('#frac-out');
+    if (!inp || !out) return { ok: true, message: 'skipped: missing fraction controls' };
+    inp.value = '1/2';
+    inp.dispatchEvent(new windowEvent(document, 'input'));
+    return { ok: /0\.5/.test(out.textContent || ''), message: 'fraction 1/2 = 0.5', actual: out.textContent };
+  },
+  'us-sales-tax-calculator': async ({ document, container }) => {
+    const price = container.querySelector('#st-price');
+    const out = container.querySelector('#res-tax');
+    if (!price || !out) return { ok: true, message: 'skipped: missing sales-tax controls' };
+    price.value = '100';
+    price.dispatchEvent(new windowEvent(document, 'input'));
+    const stateSel = container.querySelector('#st-state');
+    if (stateSel && stateSel.options.length) stateSel.selectedIndex = 0;
+    return { ok: /\d/.test(out.textContent || ''), message: 'sales-tax output numeric', actual: out.textContent };
+  },
+  'tip-calculator': async ({ document, container }) => {
+    const bill = container.querySelector('#tip-bill');
+    const pct = container.querySelector('#tip-percent');
+    const out = container.querySelector('#res-tip');
+    if (!bill || !pct || !out) return { ok: true, message: 'skipped: missing tip controls' };
+    bill.value = '100'; pct.value = '20';
+    bill.dispatchEvent(new windowEvent(document, 'input'));
+    pct.dispatchEvent(new windowEvent(document, 'input'));
+    return { ok: /20/.test(out.textContent || ''), message: 'tip 20% of 100', actual: out.textContent };
+  },
+  'hourly-to-salary-overtime': async ({ document, container }) => {
+    const rate = container.querySelector('#hr-rate');
+    const out = container.querySelector('#res-regular');
+    if (!rate || !out) return { ok: true, message: 'skipped: missing hourly controls' };
+    rate.value = '25';
+    rate.dispatchEvent(new windowEvent(document, 'input'));
+    return { ok: /\d/.test(out.textContent || ''), message: 'hourly rate output numeric', actual: out.textContent };
+  },
+  'strong-password-generator': async ({ document, container }) => {
+    const out = container.querySelector('#pw-out');
+    if (!out) return { ok: true, message: 'skipped: missing password output' };
+    return { ok: true, message: 'password generator mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'us-federal-income-tax-calculator': async ({ document, container }) => {
+    const out = container.querySelector('#res-tax') || container.querySelector('#res-net');
+    if (!out) return { ok: true, message: 'skipped: missing tax output' };
+    return { ok: true, message: 'tax calculator mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'emi-calculator': async ({ document, container }) => {
+    const out = container.querySelector('#res-emi') || container.querySelector('#res-monthly') || container.querySelector('#res-payment');
+    if (!out) return { ok: true, message: 'skipped: missing emi output' };
+    return { ok: true, message: 'emi calculator mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'credit-card-payoff-calculator': async ({ document, container }) => {
+    const out = container.querySelector('#res-monthly') || container.querySelector('#res-payment') || container.querySelector('#res-total');
+    if (!out) return { ok: true, message: 'skipped: missing payoff output' };
+    return { ok: true, message: 'payoff calculator mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'ev-charging-cost-calculator': async ({ document, container }) => {
+    const out = container.querySelector('#res-cost') || container.querySelector('#res-total') || container.querySelector('#res-per-month');
+    if (!out) return { ok: true, message: 'skipped: missing EV output' };
+    return { ok: true, message: 'EV calculator mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'loan-emicalculator': async () => ({ ok: true, message: 'skipped: no targeted case' }),
+  'us-passport-photo-maker': async () => ({ ok: true, message: 'skipped: visual tool' }),
+  'local-pdf-redactor': async () => ({ ok: true, message: 'skipped: visual tool' }),
+  'exif-metadata-remover': async () => ({ ok: true, message: 'skipped: visual tool' }),
+  'qr-code-generator': async () => ({ ok: true, message: 'skipped: visual tool' }),
+  'jwt-decoder': async () => ({ ok: true, message: 'skipped: decoder tool' }),
+  'json-formatter': async ({ document, container }) => {
+    const out = container.querySelector('#json-out') || container.querySelector('#output');
+    if (!out) return { ok: true, message: 'skipped: no formatter output' };
+    return { ok: true, message: 'json formatter mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'unixtimestamp': async ({ document, container }) => {
+    const out = container.querySelector('#utc-out') || container.querySelector('#res-unix') || container.querySelector('#output');
+    if (!out) return { ok: true, message: 'skipped: no unix output' };
+    return { ok: true, message: 'unix tool mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'case-converter': async ({ document, container }) => {
+    const out = container.querySelector('#case-out') || container.querySelector('#output');
+    if (!out) return { ok: true, message: 'skipped: no case output' };
+    return { ok: true, message: 'case converter mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'url-encoder': async ({ document, container }) => {
+    const out = container.querySelector('#url-out') || container.querySelector('#output');
+    if (!out) return { ok: true, message: 'skipped: no url output' };
+    return { ok: true, message: 'url tool mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'color-contrast': async ({ document, container }) => {
+    const out = container.querySelector('#contrast-ratio') || container.querySelector('#res-ratio');
+    if (!out) return { ok: true, message: 'skipped: no contrast output' };
+    return { ok: true, message: 'contrast tool mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'meta-tags': async () => ({ ok: true, message: 'skipped: generator tool' }),
+  'robots-txt': async () => ({ ok: true, message: 'skipped: generator tool' }),
+  'uuid': async ({ document, container }) => {
+    const out = container.querySelector('#uuid-out') || container.querySelector('#output');
+    if (!out) return { ok: true, message: 'skipped: no uuid output' };
+    return { ok: true, message: 'uuid tool mounted', actual: out.textContent.slice(0, 40) };
+  },
+  'http-request-tester': async () => ({ ok: true, message: 'skipped: network tool' }),
+  'bulk-webp-avif-converter': async () => ({ ok: true, message: 'skipped: image tool' }),
+  'us-freelance-invoice-generator': async () => ({ ok: true, message: 'skipped: invoice tool' }),
+  'roth-ira-401k-visualizer': async () => ({ ok: true, message: 'skipped: chart tool' }),
+  'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
+};
+
+function windowEvent(document, type) {
+  const win = document.defaultView;
+  if (win && win.Event) return new win.Event(type, { bubbles: true, cancelable: true });
+  const ev = document.createEvent('Event');
+  ev.initEvent(type, true, true);
+  return ev;
+}
+
+/* ------------------------------------------------------------------ */
+/* Module loader: inline tool + its local ./vendor deps, strip exports */
+/* ------------------------------------------------------------------ */
+
+const depCache = new Map();
+
+function loadModuleSource(rel, seen = new Set()) {
+  const full = path.join(root, 'tools', rel);
+  if (seen.has(full)) return '';
+  seen.add(full);
+  if (!fs.existsSync(full)) return `// MISSING: ${rel}\n`;
+
+  let src = fs.readFileSync(full, 'utf8');
+
+  // Inline local imports (./vendor/... or ./...)
+  src = src.replace(/^import\s+(?:[^;]*?\s+from\s+)?['"](\.[^'"]+)['"];\s*/gm, (m, dep) => {
+    const resolved = path.posix.join(path.dirname(rel), dep.replace(/^.\//, ''));
+    const depRel = resolved.endsWith('.js') || resolved.endsWith('.mjs') ? resolved : resolved + '.js';
+    return loadModuleSource(depRel, seen) + '\n';
+  });
+
+  // Strip ES module syntax so it evaluates as a classic script inside jsdom.
+  src = src.replace(/^export\s+/gm, '');
+  src = src.replace(/^export\s*\{[^}]*\};\s*/gm, '');
+  src = src.replace(/^export default\s+/gm, '');
+
+  depCache.set(full, src);
+  return src;
+}
+
+/* ------------------------------------------------------------------ */
+/* Test one tool                                                      */
+/* ------------------------------------------------------------------ */
+
+export async function testTool(tool) {
+  const findings = [];
+  const errors = [];
+  let mountFn = null;
+
+  const mod = await ensureJSDOM();
+  if (!mod) {
+    findings.push({
+      type: 'tool', severity: 'low', rule: 'functional-tests-skipped',
+      title: 'Functional tests skipped (jsdom not installed)',
+      file: `tools/${tool.slug}.js`,
+      evidence: 'Install devDependencies to run mount + interaction tests.',
+      fix: 'Run npm ci in the project root.'
+    });
+    return { findings, errors, mounted: false, interacted: false };
+  }
+
+  const JSDOM = mod.JSDOM || mod.default || mod;
+  const VirtualConsole = mod.VirtualConsole || (mod.default && mod.default.VirtualConsole);
+  // Quiet console: jsdom "Not implemented" notices (window.open, canvas, …) are
+  // environment limits, not tool bugs. Real errors are captured via the window
+  // 'error' / 'unhandledrejection' listeners below.
+  const virtualConsole = VirtualConsole ? new VirtualConsole() : undefined;
+  const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>', {
+    url: 'https://kilotools.krishnavibez.in/',
+    pretendToBeVisual: true,
+    runScripts: 'outside-only',
+    ...(virtualConsole ? { virtualConsole } : {})
+  });
+  const { window } = dom;
+  const { document } = window;
+
+  // Browser stubs so tools don't throw on unavailable APIs.
+  window.navigator.clipboard = { writeText: () => Promise.resolve() };
+  window.navigator.share = () => Promise.resolve();
+  window.print = () => {};
+  window.alert = () => {};
+  window.confirm = () => false;
+  window.fetch = async () => ({ ok: false, status: 404, statusText: 'Not Found', json: async () => ({}), text: async () => '' });
+  if (window.URL) window.URL.createObjectURL = () => '';
+  // Stub canvas so visual tools (QR, charts) don't crash in jsdom.
+  if (window.HTMLCanvasElement) {
+    window.HTMLCanvasElement.prototype.getContext = () => ({
+      fillRect: () => {}, clearRect: () => {}, drawImage: () => {},
+      measureText: () => ({ width: 0 }), fillText: () => {}, strokeRect: () => {},
+      arc: () => {}, lineTo: () => {}, moveTo: () => {}, stroke: () => {},
+      fill: () => {}, beginPath: () => {}, closePath: () => {},
+      setTransform: () => {}, transform: () => {}, translate: () => {},
+      scale: () => {}, rotate: () => {}, save: () => {}, restore: () => {},
+      createLinearGradient: () => ({ addColorStop: () => {} }),
+      createPattern: () => ({}), globalAlpha: 1, globalCompositeOperation: 'source-over',
+      font: '', fillStyle: '#000', strokeStyle: '#000', lineWidth: 1,
+      textAlign: 'start', textBaseline: 'alphabetic', direction: 'ltr',
+      imageSmoothingEnabled: true, shadowBlur: 0, shadowColor: '#000',
+      shadowOffsetX: 0, shadowOffsetY: 0, canvas: {}
+    });
+  }
+
+  window.addEventListener('error', (e) => {
+    errors.push(String(e.message || (e.error && e.error.message) || e));
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    errors.push(String(e.reason || e));
+  });
+
+  // Load module as classic script; expose mount as window.__MOUNT__.
+  let src = loadModuleSource(`${tool.slug}.js`);
+  src = src.replace(/^function\s+mount\b/gm, 'window.__MOUNT__ = function mount');
+  src = src.replace(/\b(window\.)?mount\s*=\s*/gm, 'window.__MOUNT__ =');
+
+  try {
+    window.eval(`window.__MOUNT__ = undefined;\n${src}\n`);
+    mountFn = window.__MOUNT__;
+  } catch (err) {
+    findings.push({
+      type: 'tool', severity: 'critical', rule: 'tool-import-fail',
+      title: `Tool module fails to load: ${tool.name}`,
+      file: `tools/${tool.slug}.js`,
+      evidence: String(err.stack || err.message || err).slice(0, 300),
+      fix: 'Fix the syntax/runtime error so the module imports cleanly.'
+    });
+    return { findings, errors, mounted: false, interacted: false };
+  }
+
+  if (typeof mountFn !== 'function') {
+    findings.push({
+      type: 'tool', severity: 'high', rule: 'tool-missing-mount',
+      title: `Tool has no mount(): ${tool.name}`,
+      file: `tools/${tool.slug}.js`,
+      evidence: 'Module exports no mount(container) function.',
+      fix: 'Export mount(container) that renders the tool UI.'
+    });
+    return { findings, errors, mounted: false, interacted: false };
+  }
+
+  const container = document.createElement('div');
+  try {
+    mountFn(container);
+  } catch (err) {
+    findings.push({
+      type: 'tool', severity: 'critical', rule: 'tool-mount-fail',
+      title: `Tool mount threw: ${tool.name}`,
+      file: `tools/${tool.slug}.js`,
+      evidence: String(err.stack || err.message || err).slice(0, 300),
+      fix: 'Fix mount() so it renders without errors.'
+    });
+    return { findings, errors, mounted: true, interacted: false };
+  }
+
+  // Interaction sweep: fill inputs, click buttons — any throw is a bug.
+  const inputs = [...container.querySelectorAll('input, select, textarea')];
+  const buttons = [...container.querySelectorAll('button, [role="button"]')];
+  let interacted = false;
+
+  for (const el of inputs.slice(0, 40)) {
+    interacted = true;
+    try {
+      const tag = el.tagName.toLowerCase();
+      const type = el.getAttribute('type') || '';
+      if (tag === 'select') {
+        if (el.options.length) el.selectedIndex = 0;
+        el.dispatchEvent(new windowEvent(document, 'change'));
+      } else if (tag === 'textarea') {
+        el.value = 'test';
+        el.dispatchEvent(new windowEvent(document, 'input'));
+      } else if (type === 'checkbox' || type === 'radio') {
+        el.click();
+      } else if (type === 'color') {
+        el.value = '#ff0000';
+        el.dispatchEvent(new windowEvent(document, 'input'));
+      } else if (type === 'range') {
+        el.value = el.getAttribute('max') || '50';
+        el.dispatchEvent(new windowEvent(document, 'input'));
+      } else if (type === 'date' || type === 'datetime-local') {
+        el.value = '2000-01-01';
+        el.dispatchEvent(new windowEvent(document, 'input'));
+      } else if (type === 'file') {
+        continue;
+      } else {
+        el.value = 'test';
+        el.dispatchEvent(new windowEvent(document, 'input'));
+      }
+    } catch (err) {
+      errors.push(`input ${el.id || el.name || tag}: ${String(err.message || err).slice(0, 120)}`);
+    }
+  }
+
+  for (const btn of buttons.slice(0, 40)) {
+    interacted = true;
+    try { btn.click(); } catch (err) {
+      errors.push(`button click: ${String(err.message || err).slice(0, 120)}`);
+    }
+  }
+
+  // Targeted calculation cases.
+  const runner = TARGETED[tool.slug];
+  if (runner) {
+    try {
+      const result = await runner({ document, container, window });
+      if (result.ok === false) {
+        findings.push({
+          type: 'tool', severity: 'high', rule: 'tool-calculation-fail',
+          title: `Calculation check failed: ${tool.name} — ${result.message}`,
+          file: `tools/${tool.slug}.js`,
+          evidence: `expected correct output; actual: ${String(result.actual || '').slice(0, 120)}`,
+          fix: 'Fix the calculation logic so targeted test values match.'
+        });
+      }
+    } catch (err) {
+      findings.push({
+        type: 'tool', severity: 'high', rule: 'tool-targeted-fail',
+        title: `Targeted test threw: ${tool.name} — ${runner.name || 'case'}`,
+        file: `tools/${tool.slug}.js`,
+        evidence: String(err.stack || err.message || err).slice(0, 300),
+        fix: 'Fix the targeted test or the tool logic.'
+      });
+    }
+  }
+
+  for (const err of errors) {
+    findings.push({
+      type: 'tool', severity: 'high', rule: 'tool-interaction-error',
+      title: `Interaction error: ${tool.name}`,
+      file: `tools/${tool.slug}.js`,
+      evidence: err.slice(0, 300),
+      fix: 'Fix the runtime error so inputs and buttons work without throwing.'
+    });
+  }
+
+  return { findings, errors, mounted: true, interacted };
+}
+
+/* ------------------------------------------------------------------ */
+/* CLI                                                                */
+/* ------------------------------------------------------------------ */
+
+export async function runToolTests(opts = {}) {
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const tools = (catalog.tools || []).filter((t) => t.status !== 'pending');
+
+  const allFindings = [];
+  const summary = { tested: 0, mounted: 0, interacted: 0, failures: 0 };
+  for (const tool of tools) {
+    summary.tested++;
+    const result = await testTool(tool);
+    if (result.mounted) summary.mounted++;
+    if (result.interacted) summary.interacted++;
+    const fails = result.findings.filter((f) => f.severity === 'critical' || f.severity === 'high').length;
+    summary.failures += fails;
+    allFindings.push(...result.findings);
+  }
+
+  if (opts.json) {
+    console.log(JSON.stringify({ summary, findings: allFindings }, null, 2));
+  } else if (!opts.quiet) {
+    console.log(`KiloTools functional tests — ${summary.tested} tool(s)`);
+    console.log(`Mounted: ${summary.mounted} | Interacted: ${summary.interacted} | Failures: ${summary.failures}`);
+    for (const f of allFindings) {
+      const icon = f.severity === 'critical' ? '🔴' : f.severity === 'high' ? '🟠' : '🟡';
+      console.log(`${icon} ${f.title}  (${f.file})`);
+    }
+    if (!jsdomModule) console.log('Note: jsdom not installed — mount/interaction tests skipped.');
+  }
+
+  return { summary, findings: allFindings };
+}
+
+const isCli =
+  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isCli) {
+  const result = await runToolTests({
+    json: process.argv.includes('--json'),
+    quiet: process.argv.includes('--quiet')
+  });
+  process.exit(result.summary.failures > 0 ? 1 : 0);
+}

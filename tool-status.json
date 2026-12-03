@@ -1,5 +1,46 @@
 {
-  "generatedAt": "2026-12-03T15:35:23.145Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-03T16:24:42.395Z",
+  "count": 4,
+  "tools": {
+    "us-freelance-invoice-generator": {
+      "name": "US 1099 Freelance Invoice PDF Maker",
+      "category": "US Finance & Tax",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: US 1099 Freelance Invoice PDF Maker"
+      ]
+    },
+    "credit-card-payoff-calculator": {
+      "name": "US Credit Card Payoff Calculator",
+      "category": "US Finance & Tax",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: US Credit Card Payoff Calculator"
+      ]
+    },
+    "age-calculator": {
+      "name": "Age Calculator & Date Difference",
+      "category": "General Utilities",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: Calculation check failed: Age Calculator & Date Difference — age years output"
+      ]
+    },
+    "us-federal-income-tax-calculator": {
+      "name": "US Federal Income Tax Calculator 2026-27",
+      "category": "US Finance & Tax",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: US Federal Income Tax Calculator 2026-27"
+      ]
+    }
+  }
 }

@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: npm ci
       - run: node scripts/generate_blogs.mjs
       - run: node scripts/audit_site.mjs
       - name: Commit updated blogs, SEO files and bug tracker
