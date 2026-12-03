@@ -130,6 +130,20 @@
     {
       "type": "website",
       "severity": "low",
+      "rule": "seo-desc-length",
+      "title": "Meta description length 137 (need 140-160)",
+      "file": "blog/mortgage-hoa-simulator.html",
+      "evidence": "See your full mortgage payment with tax, insurance, HOA and PMI, then test extra…",
+      "fix": "Rewrite the description to 140-160 characters.",
+      "id": "34ab84d01e7d",
+      "status": "fixed",
+      "foundAt": "2026-12-03T03:36:19.046Z",
+      "lastSeenAt": "2026-12-03T03:36:19.046Z",
+      "fixedAt": "2026-12-03T03:37:41.111Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
       "rule": "favicon-missing",
       "title": "No favicon declared (browser requests /favicon.ico → 404)",
       "file": "index.html",
@@ -198,7 +212,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T03:25:28.407Z",
+  "updatedAt": "2026-12-03T03:37:50.600Z",
   "summary": {
     "open": 0,
     "security": 0,
