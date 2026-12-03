@@ -10,16 +10,14 @@
       "**/node_modules/**"
     ],
     "cleanUrls": true,
-    "redirects": [
+    "rewrites": [
       {
-        "source": "/tools",
-        "destination": "/",
-        "type": 301
+        "source": "/blog/",
+        "destination": "/blog/index.html"
       },
       {
-        "source": "/tools/**",
-        "destination": "/",
-        "type": 301
+        "source": "/blog/:slug",
+        "destination": "/blog/:slug.html"
       }
     ],
     "headers": [
