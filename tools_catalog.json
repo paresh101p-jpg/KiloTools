@@ -65,7 +65,7 @@
       "slug": "us-freelance-invoice-generator",
       "name": "US 1099 Freelance Invoice PDF Maker",
       "category": "US Finance & Tax",
-      "description": "Create clean, print-ready US invoices with state sales tax and instant PDF download.",
+      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details and instant PDF download — 100% local, no uploads, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><polyline points=\"8 13 12 17 16 13\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"13\"/></svg>"
@@ -85,7 +85,7 @@
       "slug": "roth-ira-401k-visualizer",
       "name": "401(k) & Roth IRA Retirement Visualizer",
       "category": "US Finance & Tax",
-      "description": "Project US retirement savings with employer match, inflation, and compound growth.",
+      "description": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
@@ -95,7 +95,7 @@
       "slug": "hourly-to-salary-overtime",
       "name": "US Hourly to Salary & Overtime Calculator",
       "category": "US Finance & Tax",
-      "description": "Convert hourly wage to annual salary with 1.5x overtime and federal bracket estimates.",
+      "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"8\" x2=\"16\" y2=\"16\"/><line x1=\"16\" y1=\"8\" x2=\"8\" y2=\"16\"/></svg>"
@@ -125,7 +125,7 @@
       "slug": "us-sales-tax-calculator",
       "name": "US Sales Tax Calculator",
       "category": "US Finance & Tax",
-      "description": "Calculate state sales tax for any US state, tax-inclusive or tax-exclusive pricing. 100% local, no uploads.",
+      "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"

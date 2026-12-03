@@ -189,6 +189,110 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'us-freelance-invoice-generator': {
+    tagline: 'Print-ready US invoices with state sales tax and instant PDF download.',
+    intro: [
+      'Freelancers and 1099 contractors send invoices constantly, but most free tools either watermark the output, force a subscription, or upload your client data to a server. This invoice maker builds a clean, print-ready PDF right in your browser with your business details, line items, state sales tax and a unique invoice number — nothing is uploaded.',
+      'Pick your US state to apply the correct sales tax rate, choose tax-inclusive or tax-exclusive pricing, add as many line items as you need, and download a professional PDF invoice. The whole form runs locally, so client names, amounts and payment terms stay on your device.'
+    ],
+    features: [
+      ['State sales tax', 'Select any US state and the correct sales tax rate is applied automatically to each line item.'],
+      ['Print-ready PDF', 'Download a clean, branded PDF invoice with invoice number, dates, totals and payment terms.'],
+      ['Tax-inclusive or exclusive', 'Toggle whether your prices already include tax or need tax added on top.'],
+      ['Nothing uploaded', 'The invoice is built and exported in your browser — client details never leave your device.']
+    ],
+    steps: [
+      'Enter your business name, address and the client details.',
+      'Add line items with description, quantity and unit price.',
+      'Pick your state for sales tax and choose tax-inclusive or exclusive pricing.',
+      'Download the finished PDF invoice and send it to your client.'
+    ],
+    faqs: [
+      ['Is this free for 1099 freelancers?', 'Yes. Every feature — state tax, line items, PDF download — is free with no watermark, no account and no usage limit.'],
+      ['Which states does it support?', 'All 50 US states plus DC, each with its own sales tax rate. If your state has no sales tax, the rate shows as 0%.'],
+      ['Is my client data uploaded?', 'No. The invoice is generated entirely in your browser. Nothing is sent to a server and nothing is stored after you close the tab.'],
+      ['Can I edit the invoice after downloading?', 'The PDF is a finished document. Edit the fields in the tool and download a new PDF if you need to make changes.']
+    ]
+  },
+
+  'roth-ira-401k-visualizer': {
+    tagline: 'Project US retirement savings with employer match, inflation and compound growth.',
+    intro: [
+      'Retirement calculators often show a single big number without explaining how you got there. This visualizer projects your 401(k) and Roth IRA balance year by year, layering in your contributions, employer match, expected returns and inflation so you can see the real purchasing power of your savings at retirement.',
+      'Adjust contribution rates, employer match formulas, salary growth and investment returns with sliders, then watch the chart and table update live. Everything calculates locally — your salary and savings figures are never uploaded or stored.'
+    ],
+    features: [
+      ['401(k) and Roth IRA side by side', 'Compare traditional pre-tax savings with Roth after-tax growth in the same view.'],
+      ['Employer match modeling', 'Enter your employer match formula (for example 50% up to 6% of salary) and see the free money added each year.'],
+      ['Inflation-adjusted projections', 'Toggle inflation on to see your retirement balance in today\'s purchasing power, not just nominal dollars.'],
+      ['Year-by-year table', 'Scroll through every year of contributions, growth and balance, then export the full schedule.']
+    ],
+    steps: [
+      'Enter your current age, retirement age, starting balance and annual salary.',
+      'Set your contribution rate and your employer match formula.',
+      'Adjust expected investment return, salary growth and inflation.',
+      'Review the chart and table, then export the year-by-year schedule.'
+    ],
+    faqs: [
+      ['Is this financial advice?', 'No. It is an educational projection tool. Actual returns, tax rules and match formulas vary — confirm with a financial advisor before making decisions.'],
+      ['What is the difference between 401(k) and Roth IRA?', 'A 401(k) is typically pre-tax through your employer with possible matching; a Roth IRA is after-tax with tax-free qualified withdrawals in retirement.'],
+      ['Are my numbers uploaded?', 'No. All calculations run in your browser. Your salary and savings figures never leave the device.'],
+      ['Can I export the projection?', 'Yes. The year-by-year table can be exported as a CSV for your own records or spreadsheet.']
+    ]
+  },
+
+  'hourly-to-salary-overtime': {
+    tagline: 'Convert hourly wage to annual salary with 1.5x overtime and federal brackets.',
+    intro: [
+      'Converting an hourly wage to an annual salary is more than multiplying by 40 and 52 — overtime at time-and-a-half, unpaid time off and federal tax brackets all change what actually lands in your bank account. This calculator shows gross annual pay, overtime-adjusted earnings and estimated take-home after federal withholding.',
+      'Enter your hourly rate, typical weekly hours and overtime frequency, then see the annual, monthly and weekly breakdown. Everything runs locally, so your wage details stay on your device.'
+    ],
+    features: [
+      ['Hourly to annual conversion', 'See your gross annual, monthly and weekly salary at a glance from your hourly rate.'],
+      ['1.5x overtime modeling', 'Add overtime hours per week and watch the annual total adjust at time-and-a-half.'],
+      ['Federal bracket estimates', 'An approximate federal tax withholding estimate shows likely take-home pay.'],
+      ['Nothing uploaded', 'All wage math happens in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Enter your hourly wage and typical hours worked per week.',
+      'Add average overtime hours per week if you regularly work beyond 40 hours.',
+      'Review the gross annual, monthly and weekly breakdown.',
+      'Check the estimated federal withholding and take-home pay.'
+    ],
+    faqs: [
+      ['Is the overtime rate always 1.5x?', 'Under US federal rules, non-exempt employees earn 1.5x for hours over 40 in a workweek. Some states and contracts differ — confirm your specific arrangement.'],
+      ['Does this include state tax?', 'No. It estimates federal withholding only. State tax, FICA, health insurance and 401(k) contributions vary by state and employer.'],
+      ['Is my wage data uploaded?', 'No. The calculation runs entirely in your browser tab and nothing is sent to a server.'],
+      ['Can I use this for salary negotiations?', 'Yes. It gives you a clear annual gross figure to reference, but always confirm the final offer in writing with your employer.']
+    ]
+  },
+
+  'us-sales-tax-calculator': {
+    tagline: 'Calculate state sales tax for any US state, tax-inclusive or exclusive.',
+    intro: [
+      'Sales tax varies by state — and whether your price already includes tax or needs it added changes the math entirely. This calculator works for every US state and DC, letting you switch between tax-inclusive and tax-exclusive pricing so you always know the exact total.',
+      'Enter an amount, pick your state, and get the tax amount and final total instantly. Everything runs locally in your browser, so no purchase details are ever uploaded.'
+    ],
+    features: [
+      ['All 50 states plus DC', 'Select any US state and the correct sales tax rate is applied.'],
+      ['Tax-inclusive or exclusive', 'Choose whether your entered price already includes tax or needs tax added on top.'],
+      ['Instant total', 'See the tax amount and the final total side by side as you type.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Enter the purchase amount.',
+      'Select the US state where the purchase is made.',
+      'Toggle tax-inclusive or tax-exclusive pricing if needed.',
+      'Read the tax amount and final total.'
+    ],
+    faqs: [
+      ['Does it cover all US states?', 'Yes — all 50 states and Washington, DC, each with its own sales tax rate. States with no sales tax show a 0% rate.'],
+      ['What is tax-inclusive vs exclusive?', 'Tax-exclusive means tax is added to your price. Tax-inclusive means your price already contains the tax and the tool works backward to show the tax portion.'],
+      ['Are local city taxes included?', 'No. This uses state-level rates only. Some cities and counties add their own local sales tax on top.'],
+      ['Is my purchase amount uploaded?', 'No. The calculation runs entirely in your browser. Nothing is sent to a server.']
+    ]
+  },
+
   'qr-code-generator': {
     tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
     intro: [

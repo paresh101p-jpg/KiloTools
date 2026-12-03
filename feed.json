@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer.html",
+      "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer.html",
+      "title": "401(k) & Roth IRA Retirement Visualizer — Free Guide & FAQ",
+      "summary": "Project US retirement savings year by year with employer match, inflation, and compound growth. 100% free, no sign-up, local-first browser tool.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/roth-ira-401k-visualizer.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html",
       "url": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter.html",
       "title": "Bulk Image Compressor & WebP/AVIF Converter Guide & FAQ",
@@ -42,6 +60,24 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html",
+      "url": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime.html",
+      "title": "Hourly to Salary & Overtime Calculator — Free Guide & FAQ",
+      "summary": "Convert hourly wage to annual salary with 1.5x overtime and federal bracket estimates, plus take-home pay. 100% free, no sign-up, local-first browser tool.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/hourly-to-salary-overtime.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
       ],
       "authors": [
         {
@@ -96,6 +132,42 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator.html",
+      "url": "https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator.html",
+      "title": "US 1099 Freelance Invoice PDF Maker — Free Guide & FAQ",
+      "summary": "Create clean, print-ready US invoices with state sales tax and instant PDF download. 100% free, no sign-up, local-first browser tool for freelancers.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/us-freelance-invoice-generator.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator.html",
+      "url": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator.html",
+      "title": "US Sales Tax Calculator — Free State Tax Guide & FAQ",
+      "summary": "Calculate state sales tax for any US state and DC, tax-inclusive or tax-exclusive pricing, instantly. 100% free, no sign-up, local-first browser tool.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/us-sales-tax-calculator.png",
+      "date_published": "2026-12-03T09:00:00Z",
+      "date_modified": "2026-12-03T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
       ],
       "authors": [
         {
