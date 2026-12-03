@@ -163,6 +163,32 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'exif-metadata-remover': {
+    tagline: 'Strip hidden GPS and camera data from photos before you share them.',
+    intro: [
+      'Every photo you take carries invisible baggage: where it was shot, what camera took it, when, and sometimes which direction you faced. That EXIF data stays in the file when you upload it to social media or send it in a message, which is how locations leak from photos that look perfectly ordinary.',
+      'This tool re-encodes the pixels onto a canvas and exports a fresh image, so the EXIF segment — GPS coordinates, camera make and model, date and time, orientation — is not merely hidden behind a strip, it is gone from the file. Everything runs in your browser; the photo is never uploaded.',
+    ],
+    features: [
+      ['GPS coordinates removed', 'Latitude and longitude embedded by your phone are stripped, so a stripped photo cannot be geolocated from its file.'],
+      ['Camera and date removed', 'Make, model, serial-adjacent data and the shot date are dropped with the rest of the EXIF block.'],
+      ['Works with JPG, PNG and WebP', 'Open any common image format; the output is a clean PNG with no metadata block at all.'],
+      ['Nothing uploaded', 'Decoding and re-encoding happen entirely on your device. No server sees the photo.']
+    ],
+    steps: [
+      'Select a photo from your device with the file picker.',
+      'See the metadata the tool found — GPS, camera, date — listed on the left.',
+      'Click "Strip metadata & download" to get a clean PNG with the EXIF block removed.',
+      'Verify the stripped image has no location data before sharing it online.'
+    ],
+    faqs: [
+      ['Does this really remove the data, or just hide it?', 'It removes it. The image is drawn onto a canvas and saved as a new PNG, which has no EXIF segment at all. The original characters and coordinates are not present in the output.'],
+      ['Can someone still recover the location from the stripped image?', 'Not from the stripped file. The GPS bytes are never written to the output. Keep the original safe and share only the cleaned copy.'],
+      ['What formats does it support?', 'JPG, JPEG, PNG and WebP as input; the output is always a PNG so there is no format that can silently re-attach metadata.'],
+      ['Is my photo uploaded anywhere?', 'No. FileReader and canvas work in your browser tab. The file never crosses the internet, and nothing is stored after you close the tab.']
+    ]
+  },
+
   'qr-code-generator': {
     tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
     intro: [
