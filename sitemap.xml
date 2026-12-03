@@ -196,4 +196,18 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/hourly-to-salary-overtime.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/tools/us-sales-tax-calculator/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/us-sales-tax-calculator.png</image:loc></image:image>
+  </url>
 </urlset>

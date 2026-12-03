@@ -119,6 +119,16 @@
       "description": "Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry.",
       "status": "live",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": 12,
+      "slug": "us-sales-tax-calculator",
+      "name": "US Sales Tax Calculator",
+      "category": "US Finance & Tax",
+      "description": "Calculate state sales tax for any US state, tax-inclusive or tax-exclusive pricing. 100% local, no uploads.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"
     }
   ]
 }
