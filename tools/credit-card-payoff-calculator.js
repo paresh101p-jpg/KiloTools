@@ -157,7 +157,7 @@ export function mount(container) {
   }
 
   function getCards() {
-    const rows = cardsEl.querySelectorAll('> div');
+    const rows = [...cardsEl.children];
     const out = [];
     rows.forEach(row => {
       const bal = Number(row.querySelector('.cc-bal').value) || 0;

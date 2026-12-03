@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T16:24:42.395Z",
-  "count": 4,
+  "generatedAt": "2026-12-03T16:41:10.648Z",
+  "count": 3,
   "tools": {
     "us-freelance-invoice-generator": {
       "name": "US 1099 Freelance Invoice PDF Maker",
@@ -10,16 +10,6 @@
       "reason": "1 open issue(s)",
       "issues": [
         "HIGH: Interaction error: US 1099 Freelance Invoice PDF Maker"
-      ]
-    },
-    "credit-card-payoff-calculator": {
-      "name": "US Credit Card Payoff Calculator",
-      "category": "US Finance & Tax",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: US Credit Card Payoff Calculator"
       ]
     },
     "age-calculator": {
