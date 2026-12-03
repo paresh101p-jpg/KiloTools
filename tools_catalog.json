@@ -270,6 +270,16 @@
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19l-7-7 7-7m7 7v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2m-7-7v7'/></svg>"
+    },
+    {
+      "id": 27,
+      "slug": "robots-txt",
+      "name": "Robots.txt Generator",
+      "category": "Developer & Security",
+      "description": "Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay — 100% local, nothing leaves your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M18 18.6a4 4 0 0 0 0-5.286v-4.243a2 2 0 0 0-1.414-1.414L13.343 4.343a2 2 0 0 0-2.828 0L7.172 8.586a4 4 0 0 0 0 5.657v4.243a4 4 0 0 0 0 5.286M6 18h.01M16 18h.01M6 6h.01M12 18h.01M12 12h.01M12 6h.01M9 15h.01M9 9h.01M15 15h.01M15 9h.01'/></svg>"
     }
   ]
 }
