@@ -61,6 +61,20 @@
       "type": "security",
       "severity": "high",
       "rule": "eval-usage",
+      "title": "eval() used in tools/unixtimestamp.js",
+      "file": "tools/unixtimestamp.js",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "4eeb0cd8ed2a",
+      "status": "fixed",
+      "foundAt": "2026-12-03T07:20:00.932Z",
+      "lastSeenAt": "2026-12-03T07:20:00.932Z",
+      "fixedAt": "2026-12-03T07:20:18.365Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
       "title": "eval() used in tools/vendor/pdfjs/pdf.min.js",
       "file": "tools/vendor/pdfjs/pdf.min.js",
       "evidence": "eval executes arbitrary strings.",
@@ -759,7 +773,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T07:14:54.990Z",
+  "updatedAt": "2026-12-03T07:20:18.365Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -769,7 +783,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 31,
-    "html": 48
+    "js": 32,
+    "html": 49
   }
 }

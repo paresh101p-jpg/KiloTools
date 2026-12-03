@@ -210,6 +210,16 @@
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>"
+    },
+    {
+      "id": 21,
+      "slug": "unixtimestamp",
+      "name": "Unix Timestamp Converter",
+      "category": "Developer & Security",
+      "description": "Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-03",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>"
     }
   ]
 }
