@@ -75,5 +75,13 @@
       "size/lines/keys/depth stats",
       "format/minify/validate"
     ]
+  },
+  "http-request-tester": {
+    "lastCheckedCommit": "feat(new tool): http-request-tester",
+    "knownFeatures": [
+      "GET/POST/PUT/DELETE",
+      "cURL generator",
+      "Header/Body inspect"
+    ]
   }
 }

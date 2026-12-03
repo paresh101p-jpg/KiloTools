@@ -313,6 +313,20 @@
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
+      "title": "Broken link \"../assets/og/tool-http-request-tester.png\"",
+      "file": "blog/http-request-tester.html",
+      "evidence": "Target not found: assets/og/tool-http-request-tester.png",
+      "fix": "Fix or remove the link.",
+      "id": "a7e80374a89f",
+      "status": "fixed",
+      "foundAt": "2026-12-03T12:07:03.698Z",
+      "lastSeenAt": "2026-12-03T12:07:03.698Z",
+      "fixedAt": "2026-12-03T12:07:50.091Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
       "title": "Broken link \"age-calculator\"",
       "file": "blog/emi-calculator.html",
       "evidence": "Target not found: blog/age-calculator",
@@ -1606,6 +1620,20 @@
     {
       "type": "website",
       "severity": "medium",
+      "rule": "seo-canonical",
+      "title": "Missing canonical tag",
+      "file": "blog/http-request-tester.html",
+      "evidence": "",
+      "fix": "Add a canonical URL.",
+      "id": "25ce360d7f87",
+      "status": "fixed",
+      "foundAt": "2026-12-03T12:03:15.577Z",
+      "lastSeenAt": "2026-12-03T12:03:15.577Z",
+      "fixedAt": "2026-12-03T12:07:03.698Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
       "rule": "blog-missing",
       "title": "No guide page for \"Age Calculator & Date Difference\"",
       "file": "blog/age-calculator.html",
@@ -1761,6 +1789,34 @@
     {
       "type": "website",
       "severity": "low",
+      "rule": "seo-breadcrumb",
+      "title": "Missing BreadcrumbList schema",
+      "file": "blog/http-request-tester.html",
+      "evidence": "",
+      "fix": "Add BreadcrumbList JSON-LD.",
+      "id": "b40ef3840039",
+      "status": "fixed",
+      "foundAt": "2026-12-03T12:03:15.577Z",
+      "lastSeenAt": "2026-12-03T12:03:15.577Z",
+      "fixedAt": "2026-12-03T12:07:03.698Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "seo-app-schema",
+      "title": "Missing SoftwareApplication schema",
+      "file": "blog/http-request-tester.html",
+      "evidence": "",
+      "fix": "Add SoftwareApplication JSON-LD.",
+      "id": "a06ae7ee1144",
+      "status": "fixed",
+      "foundAt": "2026-12-03T12:03:15.577Z",
+      "lastSeenAt": "2026-12-03T12:03:15.577Z",
+      "fixedAt": "2026-12-03T12:07:03.698Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
       "rule": "favicon-missing",
       "title": "No favicon declared (browser requests /favicon.ico → 404)",
       "file": "index.html",
@@ -1841,6 +1897,20 @@
       "foundAt": "2026-12-03T05:20:04.191Z",
       "lastSeenAt": "2026-12-03T05:20:04.191Z",
       "fixedAt": "2026-12-03T05:21:34.372Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "seo-title-length",
+      "title": "Title length 66 (need 50-60)",
+      "file": "blog/json-formatter.html",
+      "evidence": "JSON Formatter & Validator - Format, Sort, Minify JSON | KiloTools",
+      "fix": "Rewrite the title to 50-60 characters.",
+      "id": "4970de687fee",
+      "status": "fixed",
+      "foundAt": "2026-12-03T12:03:15.577Z",
+      "lastSeenAt": "2026-12-03T12:03:15.577Z",
+      "fixedAt": "2026-12-03T12:07:03.698Z"
     },
     {
       "type": "website",
@@ -1997,7 +2067,7 @@
       "fixedAt": "2026-12-02T18:54:39.698Z"
     }
   ],
-  "updatedAt": "2026-12-03T08:37:39.202Z",
+  "updatedAt": "2026-12-03T12:07:50.091Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2007,7 +2077,7 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 39,
-    "html": 56
+    "js": 41,
+    "html": 57
   }
 }

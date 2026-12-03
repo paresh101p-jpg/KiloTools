@@ -441,4 +441,16 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-uuid.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/tools/http-request-tester/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/http-request-tester</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
