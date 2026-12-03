@@ -1,6 +1,7 @@
 const PAGE_SIZE = 12;
 let catalog = { categories: [], tools: [] };
 let activeCategory = 'All';
+let activeSort = 'popular';
 let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
@@ -221,6 +222,13 @@ function bumpCatUsage(cat) {
   localStorage.setItem('kilotools_cat_clicks', JSON.stringify(counts));
 }
 
+function bumpToolUsage(slug) {
+  if (!slug) return;
+  const counts = JSON.parse(localStorage.getItem('kilotools_tool_clicks') || '{}');
+  counts[slug] = (counts[slug] || 0) + 1;
+  localStorage.setItem('kilotools_tool_clicks', JSON.stringify(counts));
+}
+
 function renderCategories() {
   const wrap = el('category-tabs');
   wrap.innerHTML = '';
@@ -236,6 +244,7 @@ function renderCategories() {
     btn.textContent = cat;
     btn.onclick = () => {
       bumpCatUsage(cat);
+      activeSort = 'popular';
       activeCategory = cat;
       currentPage = 1;
       renderCategories();
@@ -243,6 +252,20 @@ function renderCategories() {
     };
     wrap.appendChild(btn);
   });
+
+  // Latest / New filter button next to All
+  const latestBtn = document.createElement('button');
+  latestBtn.className = `cat-tab ${activeSort === 'latest' ? 'active' : ''}`;
+  latestBtn.textContent = 'Latest';
+  latestBtn.title = 'Show newest tools first';
+  latestBtn.onclick = () => {
+    activeSort = 'latest';
+    activeCategory = 'All';
+    currentPage = 1;
+    renderCategories();
+    renderGrid();
+  };
+  wrap.appendChild(latestBtn);
 
   if (liveCats.length > 6) {
     const moreBtn = document.createElement('button');
@@ -257,7 +280,7 @@ function renderCategories() {
 }
 
 function getFilteredTools() {
-  return catalog.tools.filter((t) => {
+  let filtered = catalog.tools.filter((t) => {
     if (t.status !== 'live') return false;
     const matchCat = activeCategory === 'All' || t.category === activeCategory;
     const matchSearch =
@@ -266,6 +289,16 @@ function getFilteredTools() {
       t.description.toLowerCase().includes(searchQuery);
     return matchCat && matchSearch;
   });
+
+  const clicks = JSON.parse(localStorage.getItem('kilotools_tool_clicks') || '{}');
+
+  if (activeSort === 'latest') {
+    filtered.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+  } else {
+    filtered.sort((a, b) => (clicks[b.slug] || 0) - (clicks[a.slug] || 0));
+  }
+
+  return filtered;
 }
 
 function renderGrid() {
@@ -325,6 +358,7 @@ function renderPagination(totalPages) {
 async function openTool(tool, push = true) {
   if (push) history.pushState({ slug: tool.slug }, '', `?tool=${tool.slug}`);
   bumpCatUsage(tool.category);
+  bumpToolUsage(tool.slug);
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
   el('directory-view').classList.add('hidden');
