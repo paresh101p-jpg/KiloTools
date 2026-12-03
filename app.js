@@ -119,6 +119,7 @@ async function init() {
 
   renderCategories();
   renderGrid();
+  renderHomeLatestBlogs();
   bindEvents();
 
   const params = new URLSearchParams(window.location.search);
@@ -363,6 +364,39 @@ function createToolCard(tool, issueSlugs) {
     card.onclick = () => openTool(tool);
   }
   return card;
+}
+
+function renderHomeLatestBlogs() {
+  const wrap = el('home-latest-blogs');
+  if (!wrap) return;
+  const latest = catalog.tools
+    .filter((t) => t.status === 'live')
+    .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
+    .slice(0, 4);
+
+  wrap.innerHTML = '';
+  latest.forEach((t) => {
+    const c1 = getCatColor(t.category);
+    const c2 = getCatColor2(t.category);
+    const card = document.createElement('a');
+    card.href = `blog/${t.slug}`;
+    card.className = 'tool-card';
+    card.style.cssText = `text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;`;
+    card.innerHTML = `
+      <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+        <img src="assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none';" />
+      </div>
+      <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
+        <div>
+          <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.72rem;padding:3px 9px;display:inline-block;">${t.category}</span>
+        </div>
+        <h3 style="margin:2px 0;font-size:1rem;">${t.name}</h3>
+        <p style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description}</p>
+        <span class="btn-primary btn-sm" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>ब्लॉग पढ़ें</span><span>&rarr;</span></span>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
 }
 
 function renderGrid() {
