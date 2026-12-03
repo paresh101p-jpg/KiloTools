@@ -206,7 +206,7 @@
       "slug": "json-formatter",
       "name": "JSON Formatter & Validator",
       "category": "Developer & Security",
-      "description": "Paste JSON and format, minify or validate it with a syntax-colored tree, line numbers and per-node copy — 100% local, JSON never leaves your browser.",
+      "description": "Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>"

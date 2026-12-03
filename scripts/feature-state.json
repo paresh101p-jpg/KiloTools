@@ -64,5 +64,16 @@
       "Fix Bulk Converter: real AVIF",
       "Add Bulk Image Compressor &"
     ]
+  },
+  "json-formatter": {
+    "lastCheckedCommit": "upgrade: sort keys, search, upload, download, stats",
+    "knownFeatures": [
+      "sort keys",
+      "search/filter output",
+      "file upload",
+      "download json",
+      "size/lines/keys/depth stats",
+      "format/minify/validate"
+    ]
   }
 }

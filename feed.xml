@@ -120,7 +120,7 @@
     <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
-    <description>Paste JSON and format, minify or validate it with a syntax-colored tree, line numbers and per-node copy — 100% local, JSON never leaves your browser.</description>
+    <description>Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, JSON never leaves your browser.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" width="1200" height="630" />
   </item>
