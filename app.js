@@ -11,9 +11,19 @@ const CAT_COLORS = {
   'US Converters': '#f59e0b',
   'Image & Media': '#ec4899',
   'Privacy & PDF': '#10b981',
-  'US Finance & Tax': '#3b82f6'
+  'US Finance & Tax': '#3b82f6',
+  'General Utilities': '#8b5cf6'
 };
-const getCatColor = (cat) => CAT_COLORS[cat] || '#8b5cf6';
+const CAT_COLORS_2 = {
+  'Developer & Security': '#8b5cf6',
+  'US Converters': '#f97316',
+  'Image & Media': '#f43f5e',
+  'Privacy & PDF': '#06b6d4',
+  'US Finance & Tax': '#06b6d4',
+  'General Utilities': '#ec4899'
+};
+const getCatColor = (cat) => CAT_COLORS[cat] || '#6366f1';
+const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
 
 const el = (id) => document.getElementById(id);
 
@@ -268,6 +278,8 @@ function renderCategories() {
     const btn = document.createElement('button');
     btn.className = `cat-tab ${cat === activeCategory ? 'active' : ''}`;
     btn.textContent = cat;
+    btn.style.setProperty('--cat-color', getCatColor(cat));
+    btn.style.setProperty('--cat-color-2', getCatColor2(cat));
     btn.onclick = () => {
       bumpCatUsage(cat);
       activeSort = 'popular';
@@ -346,6 +358,7 @@ function renderGrid() {
     const card = document.createElement('div');
     card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
     card.style.setProperty('--cat-color', getCatColor(tool.category));
+    card.style.setProperty('--cat-color-2', getCatColor2(tool.category));
     card.innerHTML = `
       <div class="tool-card-top">
         <span style="display:inline-flex;align-items:center;gap:8px;">
@@ -390,10 +403,14 @@ async function openTool(tool, push = true) {
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
   el('directory-view').classList.add('hidden');
-  el('tool-view').classList.remove('hidden');
+  const toolView = el('tool-view');
+  toolView.classList.remove('hidden');
+  toolView.style.setProperty('--cat-color', getCatColor(tool.category));
+  toolView.style.setProperty('--cat-color-2', getCatColor2(tool.category));
   el('active-tool-title').textContent = tool.name;
   el('active-tool-desc').textContent = tool.description;
   el('report-status').textContent = '';
+  renderRelatedTools(tool);
 
   const workspace = el('tool-workspace');
   workspace.innerHTML = '<p>Loading tool...</p>';
@@ -421,6 +438,8 @@ function renderRelatedTools(current) {
   picks.forEach((t) => {
     const card = document.createElement('div');
     card.className = 'tool-card';
+    card.style.setProperty('--cat-color', getCatColor(t.category));
+    card.style.setProperty('--cat-color-2', getCatColor2(t.category));
     card.innerHTML = `
       <div class="tool-card-top">
         <span style="display:inline-flex;align-items:center;gap:6px;">${t.icon || ''} ${t.category}</span>

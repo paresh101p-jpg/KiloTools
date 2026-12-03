@@ -1,29 +1,37 @@
 :root {
-  --bg: #eef2f7;
-  --surface: rgba(255, 255, 255, 0.72);
-  --border: rgba(255, 255, 255, 0.65);
-  --border-outer: rgba(15, 23, 42, 0.08);
+  --bg: #f1f5ff;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-variant: rgba(255, 255, 255, 0.96);
+  --border: rgba(255, 255, 255, 0.85);
+  --border-outer: rgba(99, 102, 241, 0.14);
   --text: #0f172a;
   --muted: #475569;
-  --accent: #0f172a;
+  --accent: #6366f1;
+  --accent-2: #ec4899;
   --accent-text: #ffffff;
+  --cat-color: #6366f1;
+  --cat-color-2: #ec4899;
   --badge-bg: rgba(16, 185, 129, 0.14);
-  --badge-text: #065f46;
-  --shadow-3d: 0 10px 30px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --badge-text: #047857;
+  --shadow-3d: 0 12px 32px -10px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 [data-theme="dark"] {
-  --bg: #090c12;
-  --surface: rgba(22, 27, 36, 0.72);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-outer: rgba(255, 255, 255, 0.08);
+  --bg: #090d16;
+  --surface: rgba(20, 27, 45, 0.82);
+  --surface-variant: rgba(30, 41, 66, 0.92);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-outer: rgba(129, 140, 248, 0.18);
   --text: #f8fafc;
   --muted: #94a3b8;
-  --accent: #f8fafc;
-  --accent-text: #090c12;
+  --accent: #818cf8;
+  --accent-2: #f472b6;
+  --accent-text: #ffffff;
+  --cat-color: #818cf8;
+  --cat-color-2: #f472b6;
   --badge-bg: rgba(16, 185, 129, 0.2);
   --badge-text: #6ee7b7;
-  --shadow-3d: 0 12px 32px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-3d: 0 14px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,9 +43,11 @@ html, body {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background: radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.08), transparent 40%),
-              radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.08), transparent 40%),
+  background: radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.18), transparent 42%),
+              radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.15), transparent 40%),
+              radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
               var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -77,14 +87,16 @@ body {
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-text);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #ffffff;
   display: grid;
   place-items: center;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
 }
 
 .badge-local {
@@ -113,30 +125,57 @@ body {
 }
 
 .btn-ghost {
-  background: transparent;
-  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 22%, var(--border-outer));
   color: var(--text);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
-.btn-ghost:hover { border-color: var(--text); }
-.btn-sm { font-size: 0.78rem; padding: 4px 10px; }
+.btn-ghost:hover {
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--surface));
+  color: var(--cat-color, var(--accent));
+}
+.btn-sm { font-size: 0.78rem; padding: 5px 11px; }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)), var(--cat-color-2, var(--accent-2)));
+  color: #ffffff;
   border: none;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cat-color, var(--accent)) 35%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--cat-color, var(--accent)) 45%, transparent);
+}
+.btn-primary:active { transform: scale(0.98); }
 
 .hero { padding: 40px 0 24px; max-width: 680px; }
-.hero h1 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero h1 {
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #4f46e5 0%, #ec4899 55%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"] .hero h1 {
+  background: linear-gradient(135deg, #a5b4fc 0%, #f472b6 55%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 .hero p { color: var(--muted); margin-bottom: 20px; }
 
 .search-wrap input {
@@ -157,26 +196,28 @@ body {
 }
 
 .cat-tab {
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 25%, var(--border-outer));
   background: var(--surface);
-  color: var(--muted);
+  color: var(--text);
   cursor: pointer;
   font-size: 0.85rem;
+  font-weight: 600;
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 .cat-tab:hover:not(.active) {
   transform: translateY(-1.5px);
-  border-color: var(--accent);
-  background: var(--surface-variant, var(--surface));
-  color: var(--text);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 12%, var(--surface));
+  color: var(--cat-color, var(--accent));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--cat-color, var(--accent)) 18%, transparent);
 }
 .cat-tab.active {
-  background: var(--accent);
-  color: var(--accent-text);
-  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)), var(--cat-color-2, var(--accent-2)));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cat-color, var(--accent)) 35%, transparent);
 }
 .cat-tab:active {
   transform: scale(0.96);
@@ -305,19 +346,35 @@ body {
 
 .tool-workspace {
   background: var(--surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-3d);
-  border-radius: 14px;
-  padding: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 22%, var(--border-outer));
+  border-top: 4px solid var(--cat-color, var(--accent));
+  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--cat-color, var(--accent)) 22%, transparent), var(--shadow-3d);
+  border-radius: 16px;
+  padding: 22px;
   margin-bottom: 16px;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
 }
-.tool-workspace input, .tool-workspace select, .tool-workspace button {
+.tool-workspace input, .tool-workspace select, .tool-workspace button, .tool-workspace textarea {
   max-width: 100%;
+  accent-color: var(--cat-color, var(--accent));
+}
+.tool-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+.tool-workspace select,
+.tool-workspace textarea {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 24%, var(--border-outer));
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tool-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
+.tool-workspace select:focus,
+.tool-workspace textarea:focus {
+  outline: none;
+  border-color: var(--cat-color, var(--accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--accent)) 20%, transparent);
 }
 
 .site-footer {
