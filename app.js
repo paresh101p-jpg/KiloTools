@@ -392,7 +392,7 @@ function renderHomeLatestBlogs() {
         </div>
         <h3 style="margin:2px 0;font-size:1rem;">${t.name}</h3>
         <p style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description}</p>
-        <span class="btn-primary btn-sm" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>ब्लॉग पढ़ें</span><span>&rarr;</span></span>
+        <span class="btn-primary btn-sm" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
       </div>
     `;
     wrap.appendChild(card);
