@@ -8,8 +8,17 @@ let activeToolSlug = null;
 // Slug -> status entry from tool-status.json (shared Beta source of truth).
 let betaInfo = new Map();
 
-const localIssueSlugs = () =>
-  new Set(JSON.parse(localStorage.getItem('kilotools_issues') || '[]').map((i) => i.slug));
+// A user report marks the tool Beta for 24h only, so a fixed tool does not
+// stay Beta forever on that visitor's device.
+const LOCAL_ISSUE_TTL_MS = 24 * 60 * 60 * 1000;
+const localIssueSlugs = () => {
+  const now = Date.now();
+  const fresh = JSON.parse(localStorage.getItem('kilotools_issues') || '[]').filter((i) => {
+    const at = Date.parse(i.at || 0);
+    return Number.isFinite(at) && now - at < LOCAL_ISSUE_TTL_MS;
+  });
+  return new Set(fresh.map((i) => i.slug));
+};
 
 function isToolBeta(tool) {
   return tool.status !== 'live' || betaInfo.has(tool.slug) || localIssueSlugs().has(tool.slug);
@@ -227,11 +236,14 @@ function bindEvents() {
 
   el('report-issue-btn').addEventListener('click', () => {
     logIssue(activeToolSlug, 'User reported layout/functional issue');
-    el('report-status').textContent = 'Issue logged locally. Thank you!';
+    markActiveToolBeta('User report — fix in progress');
+    el('report-status').textContent = 'Bug logged. This tool is marked Beta until it is fixed. Thank you!';
   });
 
   window.addEventListener('error', (e) => {
-    if (activeToolSlug) logIssue(activeToolSlug, e.message);
+    if (!activeToolSlug) return;
+    logIssue(activeToolSlug, e.message);
+    markActiveToolBeta('Runtime error detected — fix in progress');
   });
 
   window.addEventListener('popstate', () => {
@@ -261,6 +273,22 @@ function bindEvents() {
     deferredPrompt = null;
     el('install-btn')?.classList.add('hidden');
   });
+}
+
+function markActiveToolBeta(reason) {
+  const slug = activeToolSlug;
+  if (!slug) return;
+  const badge = el('tool-badge');
+  if (badge) {
+    badge.textContent = 'Beta';
+    badge.style.background = 'rgba(245,158,11,0.18)';
+    badge.style.color = '#b45309';
+    badge.title = `Beta: ${reason}`;
+  }
+  // Refresh the grid and related cards so the Beta label shows immediately.
+  const current = catalog.tools.find((t) => t.slug === slug);
+  if (current) renderRelatedTools(current);
+  renderGrid();
 }
 
 function logIssue(slug, message) {
