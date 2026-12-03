@@ -33,12 +33,12 @@
     {
       "id": 3,
       "slug": "us-passport-photo-maker",
-      "name": "US Passport & Visa Photo Maker (2x2 Inch)",
+      "name": "Passport & Visa Photo Maker",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='10' r='3'/><path d='M7 21v-1a5 5 0 0 1 10 0v1'/></svg>",
-      "description": "Crop and resize any photo to exact 2x2 inch (600x600px) US State Dept specs locally.",
+      "description": "Make passport & visa photos for US, India, EU, UK, Canada, China and Australia at exact 300 DPI. Crop, align and print a 4x6 sheet - 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     {
       "id": 4,
