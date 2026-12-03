@@ -341,6 +341,30 @@ function getFilteredTools() {
   return filtered;
 }
 
+function createToolCard(tool, issueSlugs) {
+  const isBeta = tool.status === 'needs_fix' || issueSlugs.has(tool.slug);
+  const card = document.createElement('div');
+  card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
+  card.style.setProperty('--cat-color', getCatColor(tool.category));
+  card.style.setProperty('--cat-color-2', getCatColor2(tool.category));
+  card.innerHTML = `
+      <div class="tool-card-top">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="tool-icon-badge">${tool.icon || ''}</span>
+          <span>${tool.category}</span>
+        </span>
+        <span class="badge-local" style="${isBeta ? 'background:rgba(245,158,11,0.18);color:#b45309;' : ''}">${isBeta ? 'Beta' : 'Ready'}</span>
+      </div>
+      <h3>${tool.name}</h3>
+      <p>${tool.description}</p>
+      <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
+    `;
+  if (tool.status === 'live') {
+    card.onclick = () => openTool(tool);
+  }
+  return card;
+}
+
 function renderGrid() {
   const filtered = getFilteredTools();
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -354,27 +378,7 @@ function renderGrid() {
   const issueSlugs = new Set(loggedIssues.map((i) => i.slug));
 
   pageItems.forEach((tool) => {
-    const isBeta = tool.status === 'needs_fix' || issueSlugs.has(tool.slug);
-    const card = document.createElement('div');
-    card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
-    card.style.setProperty('--cat-color', getCatColor(tool.category));
-    card.style.setProperty('--cat-color-2', getCatColor2(tool.category));
-    card.innerHTML = `
-      <div class="tool-card-top">
-        <span style="display:inline-flex;align-items:center;gap:8px;">
-          <span class="tool-icon-badge">${tool.icon || ''}</span>
-          <span>${tool.category}</span>
-        </span>
-        <span class="badge-local" style="${isBeta ? 'background:rgba(245,158,11,0.18);color:#b45309;' : ''}">${isBeta ? 'Beta' : 'Ready'}</span>
-      </div>
-      <h3>${tool.name}</h3>
-      <p>${tool.description}</p>
-      <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
-    `;
-    if (tool.status === 'live') {
-      card.onclick = () => openTool(tool);
-    }
-    grid.appendChild(card);
+    grid.appendChild(createToolCard(tool, issueSlugs));
   });
 
   renderPagination(totalPages);
@@ -435,21 +439,10 @@ function renderRelatedTools(current) {
 
   const grid = el('related-tools-grid');
   grid.innerHTML = '';
+  const loggedIssues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
+  const issueSlugs = new Set(loggedIssues.map((i) => i.slug));
   picks.forEach((t) => {
-    const card = document.createElement('div');
-    card.className = 'tool-card';
-    card.style.setProperty('--cat-color', getCatColor(t.category));
-    card.style.setProperty('--cat-color-2', getCatColor2(t.category));
-    card.innerHTML = `
-      <div class="tool-card-top">
-        <span style="display:inline-flex;align-items:center;gap:6px;">${t.icon || ''} ${t.category}</span>
-        <span>Ready</span>
-      </div>
-      <h3>${t.name}</h3>
-      <p>${t.description}</p>
-    `;
-    card.onclick = () => openTool(t);
-    grid.appendChild(card);
+    grid.appendChild(createToolCard(t, issueSlugs));
   });
 }
 
