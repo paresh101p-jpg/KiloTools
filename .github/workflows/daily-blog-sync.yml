@@ -23,12 +23,12 @@ jobs:
           node-version: '20'
       - run: node scripts/generate_blogs.mjs
       - run: node scripts/audit_site.mjs
-      - name: Commit updated blogs and bug tracker
+      - name: Commit updated blogs, SEO files and bug tracker
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog/ .github/bug_tracker.json
-          git diff --cached --quiet || git commit -m "Auto-update tool blogs and bug tracker"
+          git add blog/ .github/bug_tracker.json sitemap.xml feed.xml feed.json llms.txt llms-full.txt index.html
+          git diff --cached --quiet || git commit -m "Auto-update tool blogs, SEO files and bug tracker"
           git push
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
