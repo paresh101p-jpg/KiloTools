@@ -2112,24 +2112,39 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
+      "file": "tools/strong-password-generator.js",
+      "evidence": "win.addEventListener is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d4f7014784ca",
+      "status": "fixed",
+      "foundAt": "2026-12-03T17:31:51.303Z",
+      "lastSeenAt": "2026-12-03T17:31:51.303Z",
+      "fixedAt": "2026-12-03T17:34:47.516Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: US 1099 Freelance Invoice PDF Maker",
       "file": "tools/us-freelance-invoice-generator.js",
       "evidence": "Cannot read properties of undefined (reading 'document')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "9e5de259980a",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T17:23:02.637Z"
+      "lastSeenAt": "2026-12-03T17:23:02.637Z",
+      "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-03T17:23:02.637Z",
+  "updatedAt": "2026-12-03T17:34:47.516Z",
   "summary": {
-    "open": 1,
+    "open": 0,
     "security": 0,
     "website": 0,
-    "tool": 1,
+    "tool": 0,
     "critical": 0,
-    "high": 1
+    "high": 0
   },
   "lastAuditFiles": {
     "js": 43,
@@ -2139,6 +2154,6 @@
     "tested": 29,
     "mounted": 29,
     "interacted": 29,
-    "failures": 1
+    "failures": 0
   }
 }

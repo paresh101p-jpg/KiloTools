@@ -1,16 +1,5 @@
 {
-  "generatedAt": "2026-12-03T17:23:29.356Z",
-  "count": 1,
-  "tools": {
-    "us-freelance-invoice-generator": {
-      "name": "US 1099 Freelance Invoice PDF Maker",
-      "category": "US Finance & Tax",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: US 1099 Freelance Invoice PDF Maker"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-03T17:35:13.953Z",
+  "count": 0,
+  "tools": {}
 }

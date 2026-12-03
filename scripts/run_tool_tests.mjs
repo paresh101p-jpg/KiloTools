@@ -262,6 +262,12 @@ export async function testTool(tool) {
   window.print = () => {};
   window.alert = () => {};
   window.confirm = () => false;
+  // jsdom does not implement window.open; return a minimal print-window stub.
+  window.open = () => ({
+    document: { documentElement: { innerHTML: '' } },
+    print: () => {}, focus: () => {}, close: () => {},
+    addEventListener: () => {}, removeEventListener: () => {}
+  });
   window.fetch = async () => ({ ok: false, status: 404, statusText: 'Not Found', json: async () => ({}), text: async () => '' });
   if (window.URL) window.URL.createObjectURL = () => '';
   // Stub canvas so visual tools (QR, charts) don't crash in jsdom.
