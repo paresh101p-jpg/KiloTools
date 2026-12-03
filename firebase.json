@@ -9,13 +9,7 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "redirects": [
-      {
-        "source": "/blog/:slug.html",
-        "destination": "/blog/:slug",
-        "type": 301
-      }
-    ],
+    "cleanUrls": true,
     "headers": [
       {
         "source": "**",
@@ -51,35 +45,6 @@
           {
             "key": "Link",
             "value": "<https://kilotools.krishnavibez.in/feed.xml>; rel=\"alternate\"; type=\"application/rss+xml\""
-          }
-        ]
-      },
-      {
-        "source": "**/*.@(png|jpg|jpeg|webp|avif|ico|woff2)",
-        "headers": [
-          {
-            "key": "X-Content-Type-Options",
-            "value": "nosniff"
-          },
-          {
-            "key": "X-Frame-Options",
-            "value": "DENY"
-          },
-          {
-            "key": "Referrer-Policy",
-            "value": "strict-origin-when-cross-origin"
-          },
-          {
-            "key": "Permissions-Policy",
-            "value": "camera=(), microphone=(), geolocation=()"
-          },
-          {
-            "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-          },
-          {
-            "key": "Cache-Control",
-            "value": "public, max-age=604800"
           }
         ]
       },

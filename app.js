@@ -107,7 +107,6 @@ async function init() {
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
   if (el('search-input')) el('search-input').placeholder = `Search ${liveCount} tools (e.g. password, fraction, PDF, passport)...`;
 
-  renderLatestBlogs();
   renderCategories();
   renderGrid();
   bindEvents();
@@ -238,26 +237,6 @@ function logIssue(slug, message) {
     at: new Date().toISOString()
   });
   localStorage.setItem('kilotools_issues', JSON.stringify(issues));
-}
-
-function renderLatestBlogs() {
-  const wrap = el('latest-blogs-grid');
-  if (!wrap) return;
-  const latest = catalog.tools.filter((t) => t.status === 'live').slice(-4).reverse();
-  wrap.innerHTML = '';
-  latest.forEach((t) => {
-    const a = document.createElement('a');
-    a.href = `blog/${t.slug}.html`;
-    a.className = 'tool-card';
-    a.style.textDecoration = 'none';
-    a.style.color = 'inherit';
-    a.innerHTML = `
-      <div class="tool-card-top"><span>${t.category}</span><span>Guide</span></div>
-      <h3>${t.name} Guide</h3>
-      <p>${t.description}</p>
-    `;
-    wrap.appendChild(a);
-  });
 }
 
 let showAllCategories = false;
@@ -414,11 +393,6 @@ async function openTool(tool, push = true) {
   el('tool-view').classList.remove('hidden');
   el('active-tool-title').textContent = tool.name;
   el('active-tool-desc').textContent = tool.description;
-  const guideLink = el('active-tool-guide');
-  if (guideLink) {
-    guideLink.href = `blog/${tool.slug}.html`;
-    guideLink.textContent = `Read the full ${tool.name} guide →`;
-  }
   el('report-status').textContent = '';
 
   const workspace = el('tool-workspace');
