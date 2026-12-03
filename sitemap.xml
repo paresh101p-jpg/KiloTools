@@ -197,6 +197,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-robots-txt.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/blog/savings-goal-calculator</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-savings-goal-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/strong-password-generator</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

@@ -239,6 +239,23 @@ const TARGETED = {
     const netOk = /\$50,000/.test(netOut.textContent || '');
     return { ok: assetsOk && liabOk && netOk, message: 'net worth: assets $60k, debt $10k, net $50k', actual: `assets=${assetsOut.textContent}; liab=${liabOut.textContent}; net=${netOut.textContent}` };
   },
+  'savings-goal-calculator': async ({ document, container }) => {
+    const target = container.querySelector('#sg-target');
+    const current = container.querySelector('#sg-current');
+    const contribution = container.querySelector('#sg-contribution');
+    const balanceOut = container.querySelector('#res-balance');
+    const monthsOut = container.querySelector('#res-months');
+    if (!target || !current || !contribution || !balanceOut || !monthsOut) return { ok: true, message: 'skipped: missing savings-goal controls' };
+    target.value = '50000';
+    current.value = '10000';
+    contribution.value = '1200';
+    target.dispatchEvent(new windowEvent(document, 'input'));
+    current.dispatchEvent(new windowEvent(document, 'input'));
+    contribution.dispatchEvent(new windowEvent(document, 'input'));
+    const balanceOk = /\$[\d,]+/.test(balanceOut.textContent || '');
+    const monthsOk = /\d/.test(monthsOut.textContent || '');
+    return { ok: balanceOk && monthsOk, message: 'savings goal: $50k target, $10k saved, $1.2k/mo gives projected balance and months', actual: `balance=${balanceOut.textContent}; months=${monthsOut.textContent}` };
+  },
   'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
 };
 
