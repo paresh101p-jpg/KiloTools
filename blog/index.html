@@ -3,10 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KiloTools Blog — Guides, Tutorials &amp; Tool Updates</title>
-  <meta name="description" content="In-depth guides, benefits, and tutorials for all KiloTools local-first browser utilities." />
+  <title>KiloTools Blog — Guides for All Free Browser Tools</title>
+  <meta name="description" content="In-depth guides, tutorials and updates for every KiloTools browser utility — PDF redaction, image conversion, finance calculators and US converters." />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KiloTools" />
+  <meta property="og:title" content="KiloTools Blog — Guides for All Free Browser Tools" />
+  <meta property="og:description" content="In-depth guides, tutorials and updates for every KiloTools browser utility — PDF redaction, image conversion, finance calculators and US converters." />
+  <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f172a" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"KiloTools Blog","url":"https://kilotools.krishnavibez.in/blog/","description":"In-depth guides, tutorials and updates for every KiloTools browser utility \u2014 PDF redaction, image conversion, finance calculators and US converters.","isPartOf":{"@type":"WebSite","name":"KiloTools","url":"https://kilotools.krishnavibez.in/"},"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kilotools.krishnavibez.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kilotools.krishnavibez.in/blog/"}]}</script>
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -38,18 +48,42 @@
     </div>
   </footer>
   <script type="module">
-    const res = await fetch('../tools_catalog.json');
-    const data = await res.json();
     const list = document.getElementById('blog-list');
-    data.tools.filter(t => t.status === 'live').forEach(t => {
-      const a = document.createElement('a');
-      a.href = `${t.slug}.html`;
-      a.className = 'tool-card';
-      a.style.textDecoration = 'none';
-      a.style.color = 'inherit';
-      a.innerHTML = `<div class="tool-card-top"><span>${t.category}</span><span>Guide</span></div><h3>${t.name}</h3><p>${t.description}</p>`;
-      list.appendChild(a);
-    });
+
+    const buildCard = (tool) => {
+      const card = document.createElement('a');
+      card.href = `${tool.slug}.html`;
+      card.className = 'tool-card';
+      card.style.textDecoration = 'none';
+      card.style.color = 'inherit';
+
+      const top = document.createElement('div');
+      top.className = 'tool-card-top';
+      const category = document.createElement('span');
+      category.textContent = tool.category;
+      const label = document.createElement('span');
+      label.textContent = 'Guide';
+      top.append(category, label);
+
+      const title = document.createElement('h3');
+      title.textContent = tool.name;
+      const description = document.createElement('p');
+      description.textContent = tool.description;
+
+      card.append(top, title, description);
+      return card;
+    };
+
+    try {
+      const res = await fetch('../tools_catalog.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const live = data.tools.filter((t) => t.status === 'live');
+      live.forEach((tool) => list.appendChild(buildCard(tool)));
+      if (!live.length) list.textContent = 'No guides published yet — check back soon.';
+    } catch (err) {
+      list.textContent = 'Guides could not load. Please refresh the page.';
+    }
   </script>
 </body>
 </html>
