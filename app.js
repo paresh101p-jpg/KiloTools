@@ -382,7 +382,7 @@ async function openTool(tool, push = true) {
     workspace.innerHTML = '';
     mod.mount(workspace);
   } catch (err) {
-    workspace.innerHTML = `<p>Failed to load tool: ${err.message}</p>`;
+    workspace.innerHTML = '<p>Failed to load tool.</p>';
     logIssue(tool.slug, err.message);
   }
 
