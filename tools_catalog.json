@@ -175,6 +175,14 @@
       "name": "US Federal Income Tax Calculator 2026-27",
       "category": "US Finance & Tax",
       "description": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and state tax rates — 100% local, no signup.",
+      "features": [
+        "Federal + state income tax estimate for tax year 2026 using IRS brackets.",
+        "Side-by-side comparison of two tax scenarios with a difference column.",
+        "Standard deduction with 65+ / blind additions and Child Tax Credit.",
+        "Effective rate, marginal bracket and bracket-by-bracket breakdown.",
+        "Refund vs amount owed based on tax already withheld.",
+        "Runs 100% in your browser — no uploads, no sign-up, no data leaves your device."
+      ],
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
