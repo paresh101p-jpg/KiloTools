@@ -41,9 +41,10 @@
       <h1 style="font-size:1.5rem;margin-bottom:8px;">KiloTools Blog — All Tools Guide</h1>
     </div>
 
-    <div class="search-wrap" style="position:relative;margin-bottom:24px;">
+    <div class="search-wrap" style="position:relative;margin-bottom:16px;">
       <input type="search" id="blog-search" placeholder="Search blogs..." autocomplete="off" style="width:100%;padding:12px 16px;font-size:0.95rem;border:1px solid var(--border-outer);border-radius:10px;background:var(--surface);color:var(--text);" />
     </div>
+    <div id="blog-filter-bar" style="display:none;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;"></div>
 
     <div id="blog-grid" class="tools-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;"></div>
   </main>
@@ -79,6 +80,25 @@
           'General Utilities': ['#8b5cf6', '#ec4899']
         };
 
+        let activeBlogCategory = 'All';
+
+        function updateFilterBar() {
+          const bar = document.getElementById('blog-filter-bar');
+          if (!bar) return;
+          if (activeBlogCategory === 'All') {
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+            return;
+          }
+          const [c1, c2] = CAT_COLORS[activeBlogCategory] || ['#6366f1', '#ec4899'];
+          bar.style.display = 'flex';
+          bar.innerHTML = `
+            <span style="font-size:0.85rem;color:var(--muted);">Category:</span>
+            <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};cursor:default;">${activeBlogCategory}</span>
+            <button type="button" onclick="window.filterByCategory('All')" class="btn-ghost btn-sm">✕ Show All</button>
+          `;
+        }
+
         function render(tools) {
           grid.innerHTML = '';
           tools.forEach((tool) => {
@@ -97,7 +117,7 @@
               </div>
               <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
                 <div>
-                  <button onclick="filterByCategory('${tool.category}', event)" class="badge-local" style="border:none;cursor:pointer;">${tool.category}</button>
+                  <button type="button" onclick="window.filterByCategory('${tool.category}', event)" class="cat-tab ${activeBlogCategory === tool.category ? 'active' : ''}" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.78rem;padding:5px 12px;">${tool.category}</button>
                 </div>
                 <h3 style="margin:2px 0;font-size:1.08rem;">${tool.name}</h3>
                 <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${tool.description}</p>
@@ -108,11 +128,15 @@
           });
         }
         
-        function filterByCategory(cat, e) {
-          if (e) e.stopPropagation(); // कार्ड क्लिक होने से रोके
-          const filtered = liveTools.filter(t => t.category === cat);
+        window.filterByCategory = function(cat, e) {
+          if (e) e.stopPropagation();
+          activeBlogCategory = (cat === activeBlogCategory || cat === 'All') ? 'All' : cat;
+          updateFilterBar();
+          const filtered = activeBlogCategory === 'All'
+            ? liveTools
+            : liveTools.filter(t => t.category === activeBlogCategory);
           render(filtered);
-        }
+        };
 
         render(liveTools);
         
