@@ -332,3 +332,29 @@ body {
   gap: 12px;
 }
 .report-status { font-size: 0.82rem; color: var(--muted); }
+
+/* Tool-workspace interactive highlights — applies to every tool */
+.tool-workspace button,
+.tool-workspace .tool-card,
+.tool-workspace .cat-tab,
+.tool-workspace .btn-ghost,
+.tool-workspace .btn-primary {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tool-workspace button:hover,
+.tool-workspace .tool-card:hover,
+.tool-workspace .cat-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -6px rgba(0, 0, 0, 0.1);
+}
+
+.tool-workspace .cat-tab:hover {
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 8%, transparent);
+}
+
+.tool-workspace .btn-ghost:hover {
+  border-color: var(--cat-color, var(--accent));
+  color: var(--cat-color, var(--accent));
+}
