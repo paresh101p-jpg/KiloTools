@@ -251,21 +251,23 @@ function renderCategories() {
       renderGrid();
     };
     wrap.appendChild(btn);
-  });
 
-  // Latest / New filter button next to All
-  const latestBtn = document.createElement('button');
-  latestBtn.className = `cat-tab ${activeSort === 'latest' ? 'active' : ''}`;
-  latestBtn.textContent = 'Latest';
-  latestBtn.title = 'Show newest tools first';
-  latestBtn.onclick = () => {
-    activeSort = 'latest';
-    activeCategory = 'All';
-    currentPage = 1;
-    renderCategories();
-    renderGrid();
-  };
-  wrap.appendChild(latestBtn);
+    // Latest / New filter button right after "All"
+    if (cat === 'All') {
+      const latestBtn = document.createElement('button');
+      latestBtn.className = `cat-tab ${activeSort === 'latest' ? 'active' : ''}`;
+      latestBtn.textContent = 'Latest';
+      latestBtn.title = 'Show newest tools first';
+      latestBtn.onclick = () => {
+        activeSort = 'latest';
+        activeCategory = 'All';
+        currentPage = 1;
+        renderCategories();
+        renderGrid();
+      };
+      wrap.appendChild(latestBtn);
+    }
+  });
 
   if (liveCats.length > 6) {
     const moreBtn = document.createElement('button');
