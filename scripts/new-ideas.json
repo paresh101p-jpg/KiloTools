@@ -1,17 +1,7 @@
 {
   "version": 1,
   "lastChecked": "2026-12-04",
-  "ideas": [
-    {
-      "idea": "Image Resizer",
-      "slug": "image-resizer",
-      "source": "auto waterfall research",
-      "category": "Image & Media",
-      "date": "2026-12-04",
-      "volume": "high (image resizer ~hundreds of thousands/month)",
-      "gap": "Competitors upload to server, add watermarks, limit file size and are ad-heavy; no local canvas-based resize with quality, format and dimension controls"
-    }
-  ],
+  "ideas": [],
   "notifiedIdeas": [
     {
       "idea": "PDF Merger (Local, Zero Upload)",
@@ -60,6 +50,16 @@
       "date": "2026-12-04",
       "volume": "high (color picker ~hundreds of thousands/month)",
       "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no live preview, no HEX/RGB/HSL/HSV/CMYK conversions, no palette or copy controls",
+      "built": true
+    },
+    {
+      "idea": "Image Resizer",
+      "slug": "image-resizer",
+      "source": "auto waterfall research",
+      "category": "Image & Media",
+      "date": "2026-12-04",
+      "volume": "high (image resizer ~hundreds of thousands/month)",
+      "gap": "Competitors upload to server, add watermarks, limit file size and are ad-heavy; no local canvas-based resize with quality, format and dimension controls",
       "built": true
     }
   ]
