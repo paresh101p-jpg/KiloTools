@@ -15,35 +15,42 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/blog.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/about.html</loc>
+    <loc>https://kilotools.krishnavibez.in/about</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/contact.html</loc>
+    <loc>https://kilotools.krishnavibez.in/contact</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/privacy-policy.html</loc>
+    <loc>https://kilotools.krishnavibez.in/privacy-policy</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/terms.html</loc>
+    <loc>https://kilotools.krishnavibez.in/terms</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kilotools.krishnavibez.in/disclaimer.html</loc>
+    <loc>https://kilotools.krishnavibez.in/disclaimer</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/faq</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

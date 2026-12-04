@@ -584,10 +584,11 @@ ${guideLines}
 
 - [Home](${SITE}/): full tool directory
 - [Blog](${SITE}/blog/): all guides
-- [About](${SITE}/about.html): who builds KiloTools and why it is local-first
-- [Privacy policy](${SITE}/privacy-policy.html): no file uploads, minimal analytics
-- [Terms](${SITE}/terms.html)
-- [Contact](${SITE}/contact.html)
+- [About](${SITE}/about): who builds KiloTools and why it is local-first
+- [Privacy policy](${SITE}/privacy-policy): no file uploads, minimal analytics
+- [Terms](${SITE}/terms)
+- [Contact](${SITE}/contact)
+- [FAQ](${SITE}/faq)
 
 ## Feeds
 
@@ -623,12 +624,56 @@ function writeIndexNowKey() {
   }
 }
 
+/* --------------------------- no-JS fallback ----------------------------- */
+
+const NOJS_START = '<!-- nojs:start -->';
+const NOJS_END = '<!-- nojs:end -->';
+
+/*
+ * The tool directory is rendered client-side from tools_catalog.json. Search
+ * crawlers that do not execute JavaScript would see an empty grid, so we keep
+ * a real, static list of every guide inside <noscript>. It is genuine fallback
+ * navigation for no-JS visitors, not hidden keyword text.
+ */
+function patchHomeNoJs(blogs) {
+  const file = 'index.html';
+  if (!fs.existsSync(file)) return;
+  let html = fs.readFileSync(file, 'utf8');
+
+  const items = blogs
+    .map((b) => `          <li><a href="blog/${b.slug}">${esc(b.h1)}</a></li>`)
+    .join('\n');
+  const block = `${NOJS_START}
+    <noscript>
+      <section aria-label="All KiloTools tool guides">
+        <h2>All Tools &amp; Guides</h2>
+        <ul>
+${items}
+        </ul>
+      </section>
+    </noscript>
+    ${NOJS_END}`;
+
+  const start = html.indexOf(NOJS_START);
+  const end = html.indexOf(NOJS_END);
+  if (start !== -1 && end !== -1) {
+    html = html.slice(0, start) + block + html.slice(end + NOJS_END.length);
+  } else {
+    const close = html.lastIndexOf('</main>');
+    if (close === -1) return;
+    html = `${html.slice(0, close)}    ${block}\n  ${html.slice(close)}`;
+  }
+  fs.writeFileSync(file, html);
+  console.log(`noscript fallback: ${blogs.length} guide links`);
+}
+
 /* -------------------------------- main ---------------------------------- */
 
 const blogs = readBlogs();
 writeBlogIndex(blogs);
 for (const blog of blogs) patchBlogBody(blog);
 patchCorePages();
+patchHomeNoJs(blogs);
 writeSitemap(blogs);
 writeFeeds(blogs);
 writeLlms(blogs);

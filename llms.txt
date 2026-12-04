@@ -118,10 +118,11 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 
 - [Home](https://kilotools.krishnavibez.in/): full tool directory
 - [Blog](https://kilotools.krishnavibez.in/blog/): all guides
-- [About](https://kilotools.krishnavibez.in/about.html): who builds KiloTools and why it is local-first
-- [Privacy policy](https://kilotools.krishnavibez.in/privacy-policy.html): no file uploads, minimal analytics
-- [Terms](https://kilotools.krishnavibez.in/terms.html)
-- [Contact](https://kilotools.krishnavibez.in/contact.html)
+- [About](https://kilotools.krishnavibez.in/about): who builds KiloTools and why it is local-first
+- [Privacy policy](https://kilotools.krishnavibez.in/privacy-policy): no file uploads, minimal analytics
+- [Terms](https://kilotools.krishnavibez.in/terms)
+- [Contact](https://kilotools.krishnavibez.in/contact)
+- [FAQ](https://kilotools.krishnavibez.in/faq)
 
 ## Feeds
 

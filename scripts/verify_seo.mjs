@@ -88,8 +88,9 @@ if (locs.length !== locSet.size) errors.push('sitemap.xml: duplicate <loc> entri
 if (locs.some((l) => l.includes('?tool='))) errors.push('sitemap.xml: still lists ?tool= URLs');
 if (locs.some((l) => l.includes('/tools/'))) errors.push('sitemap.xml: still lists /tools/ landing pages');
 if (locs.some((l) => !l.startsWith(SITE))) errors.push('sitemap.xml: non-absolute loc');
-// 1 home + 1 blog index + 5 core pages + one URL per guide.
-const expectedSitemap = guideCount + 7;
+// 1 home + 1 blog index + 6 core pages (about, contact, privacy, terms,
+// disclaimer, faq) + one URL per guide.
+const expectedSitemap = guideCount + 8;
 if (locs.length !== expectedSitemap) warns.push(`sitemap.xml: ${locs.length} URLs (expected ${expectedSitemap})`);
 
 const sitemapFile = (loc) => {
@@ -98,7 +99,10 @@ const sitemapFile = (loc) => {
   if (p.endsWith('/')) return `${p.slice(1)}index.html`;
   // Firebase cleanUrls serves /blog/<slug> from blog/<slug>.html.
   if (p.startsWith('/blog/')) return `blog/${p.slice('/blog/'.length)}.html`;
-  return p.slice(1);
+  // Core pages use clean, extensionless URLs but live in <name>.html.
+  const clean = p.slice(1);
+  if (!p.endsWith('.html') && fs.existsSync(`${clean}.html`)) return `${clean}.html`;
+  return clean;
 };
 for (const loc of locs) {
   const file = sitemapFile(loc);
@@ -178,7 +182,8 @@ for (const core of [
   'contact.html',
   'privacy-policy.html',
   'terms.html',
-  'disclaimer.html'
+  'disclaimer.html',
+  'faq.html'
 ]) {
   checkPage(core);
 }
