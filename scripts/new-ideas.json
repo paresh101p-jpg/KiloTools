@@ -111,6 +111,16 @@
       "volume": "very high (wheel of names / spinner wheel ~millions/month globally)",
       "gap": "Wheelofnames shows ads and paywalls saving features; ours is 100% free, no sign-up, no ads, local-only with weights, elimination and offline use",
       "built": true
+    },
+    {
+      "idea": "Percentage Calculator with step-by-step working",
+      "slug": "percentage-calculator",
+      "source": "auto waterfall research (known search demand)",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "very high (percentage calculator ~5-10M/month globally)",
+      "gap": "Competitors are ad-heavy and show only the answer; ours explains every step, all four modes, no sign-up, local-only",
+      "built": true
     }
   ]
 }

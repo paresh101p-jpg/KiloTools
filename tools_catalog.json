@@ -733,6 +733,24 @@
         "Mobile-first responsive canvas wheel with zero ads and zero sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/></svg>"
+    },
+    {
+      "id": "percentage-calculator",
+      "slug": "percentage-calculator",
+      "name": "Percentage Calculator",
+      "category": "General Utilities",
+      "description": "Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Four modes: X% of Y, X is what percent of Y, percentage increase/decrease and reverse percentage.",
+        "Step-by-step working for every answer, not just the final number.",
+        "Live calculation as you type, with comma, decimal and percent-sign support.",
+        "One-tap examples, recent calculations, copy result and clear history.",
+        "Handles negatives, zero guards and rounds cleanly to 4 decimals.",
+        "100% client-side, mobile-first, zero ads, zero sign-up, works offline after first load."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='19' y1='5' x2='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/></svg>"
     }
   ]
 }

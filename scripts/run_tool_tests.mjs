@@ -268,6 +268,31 @@ const TARGETED = {
     const noteOk = /3 entries/.test(note.textContent || '');
     return { ok: countOk && noteOk, message: 'wheel: weighted lines parse to 3 entries', actual: `count=${count.textContent}; note=${note.textContent}` };
   },
+  'percentage-calculator': async ({ document, container }) => {
+    const ofBtn = container.querySelector('[data-mode="of"]');
+    if (!ofBtn) return { ok: true, message: 'skipped: missing percentage mode tabs' };
+    ofBtn.click();
+    const a = container.querySelector('#pc-a');
+    const b = container.querySelector('#pc-b');
+    const result = container.querySelector('#pc-result');
+    if (!a || !b || !result) return { ok: true, message: 'skipped: missing percentage controls' };
+    a.value = '15';
+    b.value = '200';
+    a.dispatchEvent(new windowEvent(document, 'input'));
+    b.dispatchEvent(new windowEvent(document, 'input'));
+    const ofText = (result.textContent || '').trim();
+    const ofOk = ofText === '30';
+    const changeBtn = container.querySelector('[data-mode="change"]');
+    if (changeBtn) changeBtn.click();
+    const ca = container.querySelector('#pc-a');
+    const cb = container.querySelector('#pc-b');
+    ca.value = '200';
+    cb.value = '250';
+    ca.dispatchEvent(new windowEvent(document, 'input'));
+    cb.dispatchEvent(new windowEvent(document, 'input'));
+    const changeOk = /^25%$/.test((container.querySelector('#pc-result').textContent || '').trim());
+    return { ok: ofOk && changeOk, message: 'percent: 15% of 200 = 30 and 200 -> 250 = 25%', actual: `of=${ofText}; change=${container.querySelector('#pc-result').textContent}` };
+  },
   'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
 };
 

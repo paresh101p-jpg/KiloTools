@@ -2169,6 +2169,20 @@
     {
       "type": "tool",
       "severity": "high",
+      "rule": "tool-calculation-fail",
+      "title": "Calculation check failed: Percentage Calculator — percent: 15% of 200 = 30 and 200 -> 250 = 25%",
+      "file": "tools/percentage-calculator.js",
+      "evidence": "expected correct output; actual: of=7.5; change=25%",
+      "fix": "Fix the calculation logic so targeted test values match.",
+      "id": "baa40b58f4b1",
+      "status": "fixed",
+      "foundAt": "2026-12-04T17:58:53.946Z",
+      "lastSeenAt": "2026-12-04T18:00:20.166Z",
+      "fixedAt": "2026-12-04T18:01:35.430Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
       "rule": "catalog-duplicate-id",
       "title": "Duplicate tool id undefined",
       "file": "tools_catalog.json",
@@ -2265,7 +2279,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T17:53:20.202Z",
+  "updatedAt": "2026-12-04T18:01:35.430Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2275,13 +2289,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 70,
-    "html": 63
+    "js": 71,
+    "html": 64
   },
   "lastFunctionalTests": {
-    "tested": 53,
-    "mounted": 53,
-    "interacted": 53,
+    "tested": 54,
+    "mounted": 54,
+    "interacted": 54,
     "failures": 0
   }
 }
