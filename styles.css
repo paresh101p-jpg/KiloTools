@@ -428,15 +428,16 @@ body {
 }
 
 /* Global Form Alignment Fix: keep all tool inputs aligned even when labels wrap */
-#tool-stage [style*="grid-template-columns"],
-#tool-stage .form-grid,
-#tool-stage .field-grid,
-#tool-stage .input-grid,
-#tool-stage .row {
+[style*="grid-template-columns"],
+.form-grid,
+.field-grid,
+.input-grid,
+.row {
   align-items: end !important;
 }
-#tool-stage .field,
-#tool-stage .form-group {
+[style*="grid-template-columns"] > div:has(> label),
+.field,
+.form-group {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
