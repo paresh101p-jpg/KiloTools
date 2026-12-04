@@ -1,18 +1,19 @@
 {
   "strong-password-generator": {
-    "lastCheckedCommit": "182e0cf fix: document.write XSS + clean-URL audit + title length",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
-      "Upgrade all 4 live tools"
+      "Upgrade all 4 live tools",
+      "feat(tool): add Print + Web"
     ]
   },
   "fraction-to-decimal": {
-    "lastCheckedCommit": "e38cf0f Upgrade fraction converter: feet+inch parsing, 1/2 to 1/64 precision, copy buttons, reference charts",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "Upgrade all 4 live tools"
     ]
   },
   "us-passport-photo-maker": {
-    "lastCheckedCommit": "ba03f94 Fix passport photo tool: keep aspect ratio on 4x6 sheet, embed 300 DPI, add 7 country presets with head guides",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "Fix passport photo tool: keep",
       "Upgrade all 4 live tools",
@@ -20,7 +21,7 @@
     ]
   },
   "local-pdf-redactor": {
-    "lastCheckedCommit": "5d780cb Security: apply CSP and security headers to all routes including root",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "Fix PDF Redactor: real PDF",
       "Upgrade all 4 live tools",
@@ -28,45 +29,47 @@
     ]
   },
   "exif-metadata-remover": {
-    "lastCheckedCommit": "cfa86bc Add Image EXIF & GPS Metadata Stripper tool",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "Add Image EXIF & GPS"
     ]
   },
   "us-freelance-invoice-generator": {
-    "lastCheckedCommit": "c77f694 P4: Add state tax estimation to US Federal Income Tax Calculator; P5: Add EV Charging Cost Calculator tool (+blog guide, OG image, sitemap entries)",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "P4: Add state tax estimation",
       "feat(new tool): us-freelance-invoice-generator — live"
     ]
   },
   "mortgage-hoa-simulator": {
-    "lastCheckedCommit": "0c46aca Upgrade mortgage simulator: payment breakdown chart, PMI drop-off month, extra-payment savings, 15/20/30 year comparison, affordability ratio, monthly/yearly schedule and CSV export",
+    "lastCheckedCommit": "608da491e4defbb3f69b181ed6d19b4d1d51b967",
     "knownFeatures": [
-      "Add US Mortgage + Property"
+      "Add US Mortgage + Property",
+      "feat: add Savings Goal Calculator",
+      "Upgrade mortgage simulator: add biweekly"
     ]
   },
   "roth-ira-401k-visualizer": {
-    "lastCheckedCommit": "ae463bd feat(new tool): roth-ira-401k-visualizer — retirement projection with employer match, tax comparison, full SEO",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "feat(new tool): roth-ira-401k-visualizer — retirement"
     ]
   },
   "hourly-to-salary-overtime": {
-    "lastCheckedCommit": "3fd8a02 feat(new tool): hourly-to-salary-overtime — salary & OT calculator, federal tax, full SEO",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "feat(new tool): hourly-to-salary-overtime — salary"
     ]
   },
   "bulk-webp-avif-converter": {
-    "lastCheckedCommit": "7d98b56 Fix Bulk Converter: real AVIF support with encoder detection, thumbnails, drag & drop, download all",
+    "lastCheckedCommit": "4eac4a1be3c4c458f946cdd3ff8b606af4a2b856",
     "knownFeatures": [
       "Fix Bulk Converter: real AVIF",
       "Add Bulk Image Compressor &"
     ]
   },
   "json-formatter": {
-    "lastCheckedCommit": "upgrade: sort keys, search, upload, download, stats",
+    "lastCheckedCommit": null,
     "knownFeatures": [
       "sort keys",
       "search/filter output",
@@ -77,7 +80,7 @@
     ]
   },
   "http-request-tester": {
-    "lastCheckedCommit": "feat(new tool): http-request-tester",
+    "lastCheckedCommit": null,
     "knownFeatures": [
       "GET/POST/PUT/DELETE",
       "cURL generator",

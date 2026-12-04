@@ -37,7 +37,7 @@ function saveState(state) {
 function getLastCommitForTool(toolSlug) {
   try {
     const out = execSync(
-      `git log --oneline -1 -- tools/${toolSlug}.js`,
+      `git log --format=%H -1 -- tools/${toolSlug}.js`,
       { encoding: 'utf8', cwd: ROOT }
     ).trim();
     return out || null;
