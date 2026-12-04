@@ -465,6 +465,24 @@
         "Interactive year-by-year growth schedule with visual breakdown bar",
         "One-click CSV export and summary copy — 100% private in your browser"
       ]
+    },
+    {
+      "id": "us-rmd-calculator",
+      "slug": "us-rmd-calculator",
+      "name": "US Required Minimum Distribution (RMD) Calculator",
+      "category": "US Finance & Tax",
+      "description": "Calculate your annual Required Minimum Distribution (RMD) from age and prior-year IRA balance using IRS tables, with SECURE 2.0 age-73 rule, inherited IRA 10-year rule, missed-RMD penalties and QCD offset.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><path d='M9 12l2 2 4-4'/></svg>",
+      "features": [
+        "Annual RMD from age and prior-year Dec 31 balance using IRS Uniform Lifetime Table",
+        "SECURE 2.0 rule: RMDs begin at age 73 (rising to 75 in 2033), no RMD before age 73",
+        "Joint & Last Survivor table when a spouse is the sole beneficiary 10+ years younger",
+        "Inherited IRA 10-year rule guidance and missed-RMD penalty (25%, or 10% if corrected)",
+        "Qualified Charitable Distribution (QCD) offset up to $108,000 (2026)",
+        "Projected 10-year RMD schedule with deadlines — 100% local, no uploads"
+      ]
     }
   ]
 }
