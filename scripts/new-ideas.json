@@ -3,13 +3,13 @@
   "lastChecked": "2026-12-04",
   "ideas": [
     {
-      "idea": "Color Picker",
-      "slug": "color-picker",
+      "idea": "Image Resizer",
+      "slug": "image-resizer",
       "source": "auto waterfall research",
-      "category": "Developer & Security",
+      "category": "Image & Media",
       "date": "2026-12-04",
-      "volume": "high (color picker ~hundreds of thousands/month)",
-      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no live preview, no HEX/RGB/HSL/HSV/CMYK conversions, no palette or copy controls"
+      "volume": "high (image resizer ~hundreds of thousands/month)",
+      "gap": "Competitors upload to server, add watermarks, limit file size and are ad-heavy; no local canvas-based resize with quality, format and dimension controls"
     }
   ],
   "notifiedIdeas": [
@@ -50,6 +50,16 @@
       "date": "2026-12-04",
       "volume": "high (random number generator ~hundreds of thousands/month)",
       "gap": "Competitors lack custom range/step, history, unique-only toggle, copy and seed options; ad-heavy and poor on mobile",
+      "built": true
+    },
+    {
+      "idea": "Color Picker",
+      "slug": "color-picker",
+      "source": "auto waterfall research",
+      "category": "Developer & Security",
+      "date": "2026-12-04",
+      "volume": "high (color picker ~hundreds of thousands/month)",
+      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no live preview, no HEX/RGB/HSL/HSV/CMYK conversions, no palette or copy controls",
       "built": true
     }
   ]

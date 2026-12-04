@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/image-resizer",
+      "url": "https://kilotools.krishnavibez.in/blog/image-resizer",
+      "title": "Image Resizer Complete Guide, Benefits & FAQ | KiloTools",
+      "summary": "Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-image-resizer.png",
+      "date_published": "2026-12-04T09:00:00Z",
+      "date_modified": "2026-12-04T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/pdf-merger",
       "url": "https://kilotools.krishnavibez.in/blog/pdf-merger",
       "title": "PDF Merger (Local, Zero Upload) Complete Guide & FAQ",
