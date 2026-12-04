@@ -7,6 +7,7 @@
  * in the startup popup (and never duplicates already-pending tools).
  */
 import fs from 'fs';
+import { google } from 'googleapis';
 
 const API_KEY = process.env.GEMINI_API_KEY;
 if (!API_KEY) {
@@ -16,12 +17,50 @@ if (!API_KEY) {
 
 const CATALOG_FILE = 'tools_catalog.json';
 const PENDING_FILE = 'scripts/pending-upgrades.json';
+const SITE_URL = 'https://kilotools.krishnavibez.in/';
 
+async function getRealTrafficMap() {
+  const map = {};
+  const saJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+  if (!saJson) return map;
+  try {
+    const tmpFile = '/tmp/gcp-sa-gsc.json';
+    fs.writeFileSync(tmpFile, saJson, { mode: 0o600 });
+    const auth = new google.auth.GoogleAuth({
+      keyFile: tmpFile,
+      scopes: ['https://www.googleapis.com/auth/webmasters.readonly']
+    });
+    const sc = google.searchconsole({ version: 'v1', auth });
+    const end = new Date().toISOString().slice(0, 10);
+    const start = new Date(Date.now() - 28 * 86400000).toISOString().slice(0, 10);
+    const res = await sc.searchanalytics.query({
+      siteUrl: SITE_URL,
+      requestBody: { startDate: start, endDate: end, dimensions: ['page'], rowLimit: 1000 }
+    });
+    for (const row of res.data.rows || []) {
+      const page = row.keys?.[0] || '';
+      const m = page.match(/[?&]tool=([a-z0-9-]+)|\/blog\/([a-z0-9-]+)/i);
+      const slug = m?.[1] || m?.[2];
+      if (!slug) continue;
+      if (!map[slug]) map[slug] = { clicks: 0, impressions: 0 };
+      map[slug].clicks += row.clicks || 0;
+      map[slug].impressions += row.impressions || 0;
+    }
+    console.log(`Loaded GSC real traffic for ${Object.keys(map).length} tool(s).`);
+  } catch (e) {
+    console.warn('GSC traffic fetch skipped:', e.message);
+  }
+  return map;
+}
+
+const trafficMap = await getRealTrafficMap();
 const catalog = JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8'));
 const tools = (catalog.tools || []).slice().sort((a, b) => {
-  const da = a.updatedAt || '1970-01-01';
-  const db = b.updatedAt || '1970-01-01';
-  return da.localeCompare(db);
+  const ta = trafficMap[a.slug] || { clicks: 0, impressions: 0 };
+  const tb = trafficMap[b.slug] || { clicks: 0, impressions: 0 };
+  if (tb.clicks !== ta.clicks) return tb.clicks - ta.clicks;
+  if (tb.impressions !== ta.impressions) return tb.impressions - ta.impressions;
+  return (a.updatedAt || '1970-01-01').localeCompare(b.updatedAt || '1970-01-01');
 });
 
 let pendingData = { tools: [], checkedToday: {} };

@@ -551,12 +551,67 @@ async function openTool(tool, push = true) {
     const mod = await import(`./tools/${tool.slug}.js`);
     workspace.innerHTML = '';
     mod.mount(workspace);
+    attachShareAndEmbed(tool, workspace);
   } catch (err) {
     workspace.innerHTML = '<p>Failed to load tool.</p>';
     logIssue(tool.slug, err.message);
   }
 
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.querySelectorAll('header, footer, #back-btn, .related-section').forEach(n => { n.style.display = 'none'; });
+  }
+
 window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function attachShareAndEmbed(tool, workspace) {
+  const params = new URLSearchParams(location.search);
+  const rawState = params.get('s');
+  if (rawState) {
+    try {
+      const vals = JSON.parse(decodeURIComponent(escape(atob(rawState))));
+      const fields = workspace.querySelectorAll('input, select, textarea');
+      fields.forEach((f, i) => {
+        if (vals[i] === undefined) return;
+        if (f.type === 'checkbox' || f.type === 'radio') f.checked = Boolean(vals[i]);
+        else f.value = vals[i];
+        f.dispatchEvent(new Event('input', { bubbles: true }));
+        f.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    } catch {}
+  }
+
+  const bar = document.createElement('div');
+  bar.className = 'kilo-share-bar';
+  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border,rgba(128,128,128,.2));align-items:center;';
+  const shareBtn = document.createElement('button');
+  shareBtn.type = 'button';
+  shareBtn.className = 'btn btn-secondary';
+  shareBtn.textContent = '🔗 Copy Result Link';
+  shareBtn.onclick = () => {
+    const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
+      (f.type === 'checkbox' || f.type === 'radio') ? f.checked : f.value
+    );
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(vals))));
+    const url = `${location.origin}/?tool=${tool.slug}&s=${encodeURIComponent(encoded)}`;
+    navigator.clipboard?.writeText(url);
+    shareBtn.textContent = '✅ Link Copied!';
+    setTimeout(() => { shareBtn.textContent = '🔗 Copy Result Link'; }, 2000);
+  };
+
+  const embedBtn = document.createElement('button');
+  embedBtn.type = 'button';
+  embedBtn.className = 'btn btn-secondary';
+  embedBtn.textContent = '</> Embed Widget';
+  embedBtn.onclick = () => {
+    const code = `<iframe src="${location.origin}/?tool=${tool.slug}&embed=1" width="100%" height="560" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"></iframe>`;
+    navigator.clipboard?.writeText(code);
+    embedBtn.textContent = '✅ Embed Code Copied!';
+    setTimeout(() => { embedBtn.textContent = '</> Embed Widget'; }, 2000);
+  };
+
+  bar.append(shareBtn, embedBtn);
+  workspace.appendChild(bar);
 }
 
 function renderRelatedTools(current) {

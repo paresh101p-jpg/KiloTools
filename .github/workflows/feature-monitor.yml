@@ -23,9 +23,10 @@ jobs:
       - name: Run feature monitor
         run: node scripts/github-feature-monitor.js
 
-      - name: Discover missing competitor features (oldest tool)
+      - name: Discover missing competitor features (top traffic tool first)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/discover_tool_upgrades.mjs
 
       - name: Commit and push state changes
