@@ -51,4 +51,4 @@ jobs:
       - name: Commit submitted Google Indexing URLs
         run: |
           git add scripts/submitted-urls.json
-          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing URLs [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing URLs [skip ci]" && git pull --rebase && git push)
