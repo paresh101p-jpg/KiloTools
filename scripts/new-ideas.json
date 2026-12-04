@@ -1,6 +1,16 @@
 {
   "version": 1,
-  "lastChecked": null,
+  "lastChecked": "2026-12-04",
   "ideas": [],
-  "notifiedIdeas": []
+  "notifiedIdeas": [
+    {
+      "idea": "PDF Merger (Local, Zero Upload)",
+      "slug": "pdf-merger",
+      "source": "auto waterfall research",
+      "category": "Privacy & PDF",
+      "date": "2026-12-04",
+      "volume": "high (merge pdf ~hundreds of thousands/month)",
+      "gap": "SmallPDF/ILovePDF require sign-up, watermark and limits on free merge"
+    }
+  ]
 }
