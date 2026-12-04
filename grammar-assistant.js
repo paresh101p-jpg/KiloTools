@@ -1,6 +1,8 @@
 /**
- * KiloTools Full Grammarly-style Writing Assistant
- * Powered by LanguageTool Free API (no API key) + 100% Local Fallback.
+ * KiloTools Pro Grammarly-style Writing Assistant
+ * - LanguageTool Free API (no key) + Local Fallback
+ * - Individual clickable fix chips (e.g. "yourr -> your") + Fix All
+ * - Live Word & Character counter
  */
 (function () {
   if (window.__kiloGrammarInit) return;
@@ -24,7 +26,7 @@
   };
 
   function localAnalyzeAndFix(text) {
-    if (!text || !text.trim()) return { matches: [], fixed: text };
+    if (!text || !text.trim()) return { count: 0, fixed: text };
     let fixed = text;
     let count = 0;
 
@@ -49,7 +51,6 @@
 
   function applyLanguageToolMatches(text, matches) {
     if (!matches || !matches.length) return text;
-    // Apply from end to start so offsets stay valid
     const sorted = [...matches]
       .filter((m) => m.replacements && m.replacements.length > 0)
       .sort((a, b) => b.offset - a.offset);
@@ -62,6 +63,12 @@
       lastStart = m.offset;
     }
     return out;
+  }
+
+  function countStats(val) {
+    const trimmed = val.trim();
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    return `${words}w • ${val.length}c`;
   }
 
   function attachAssistant(ta) {
@@ -77,9 +84,25 @@
       'font-size:12px;line-height:1.35;background:rgba(16,185,129,0.12);' +
       'border:1px solid rgba(16,185,129,0.35);color:#059669;';
 
+    const left = document.createElement('div');
+    left.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:0;';
+
     const status = document.createElement('span');
     status.textContent = '✓ Grammar Assistant Ready';
     status.style.cssText = 'font-weight:600;color:#059669;';
+
+    const chipsWrap = document.createElement('span');
+    chipsWrap.style.cssText = 'display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;';
+
+    left.appendChild(status);
+    left.appendChild(chipsWrap);
+
+    const right = document.createElement('div');
+    right.style.cssText = 'display:flex;align-items:center;gap:8px;flex-shrink:0;';
+
+    const stats = document.createElement('span');
+    stats.textContent = countStats(ta.value || '');
+    stats.style.cssText = 'font-size:11px;opacity:0.75;color:var(--muted,#64748b);font-weight:500;';
 
     const fixBtn = document.createElement('button');
     fixBtn.type = 'button';
@@ -88,28 +111,64 @@
       'display:none;padding:4px 12px;border-radius:6px;border:none;cursor:pointer;' +
       'font-size:11.5px;font-weight:700;background:#6366f1;color:#fff;';
 
-    bar.appendChild(status);
-    bar.appendChild(fixBtn);
+    right.appendChild(stats);
+    right.appendChild(fixBtn);
+    bar.appendChild(left);
+    bar.appendChild(right);
     ta.insertAdjacentElement('afterend', bar);
 
     let lastFixed = ta.value;
     let timer = null;
     let reqSeq = 0;
 
+    function setGreen(msg) {
+      bar.style.background = 'rgba(16,185,129,0.12)';
+      bar.style.borderColor = 'rgba(16,185,129,0.35)';
+      status.textContent = msg;
+      status.style.color = '#059669';
+      chipsWrap.innerHTML = '';
+      fixBtn.style.display = 'none';
+    }
+
+    function renderChips(val, matches) {
+      chipsWrap.innerHTML = '';
+      const fixable = matches.filter((m) => m.replacements && m.replacements.length > 0).slice(0, 4);
+      for (const m of fixable) {
+        const orig = val.slice(m.offset, m.offset + m.length);
+        const rep = m.replacements[0].value;
+        if (!orig || orig === rep) continue;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.title = m.message || 'Click to fix';
+        chip.textContent = `${orig} → ${rep}`;
+        chip.style.cssText =
+          'padding:2px 8px;border-radius:999px;border:1px solid rgba(217,119,6,0.4);' +
+          'background:#fff;color:#b45309;font-size:11px;font-weight:600;cursor:pointer;';
+        chip.onclick = () => {
+          const cur = ta.value;
+          if (cur.slice(m.offset, m.offset + m.length) === orig) {
+            ta.value = cur.slice(0, m.offset) + rep + cur.slice(m.offset + m.length);
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
+            ta.dispatchEvent(new Event('change', { bubbles: true }));
+            runCheck();
+          }
+        };
+        chipsWrap.appendChild(chip);
+      }
+    }
+
     async function runCheck() {
       const val = ta.value;
+      stats.textContent = countStats(val || '');
       if (!val || !val.trim()) {
-        bar.style.background = 'rgba(16,185,129,0.12)';
-        bar.style.borderColor = 'rgba(16,185,129,0.35)';
-        status.textContent = '✓ Grammar Assistant Ready';
-        status.style.color = '#059669';
-        fixBtn.style.display = 'none';
+        setGreen('✓ Grammar Assistant Ready');
         return;
       }
 
       const mySeq = ++reqSeq;
-      status.textContent = 'Checking grammar...';
+      status.textContent = 'Checking...';
       status.style.color = '#6366f1';
+      chipsWrap.innerHTML = '';
 
       try {
         const body = new URLSearchParams({ text: val.slice(0, 15000), language: 'en-US' });
@@ -128,17 +187,13 @@
         if (matches.length > 0 && lastFixed !== val) {
           bar.style.background = 'rgba(245,158,11,0.12)';
           bar.style.borderColor = 'rgba(245,158,11,0.35)';
-          const firstMsg = matches[0].shortMessage || matches[0].message || 'Grammar/spelling issue';
-          status.textContent = `⚠ ${matches.length} ${matches.length === 1 ? 'issue' : 'issues'}: ${firstMsg}`;
+          status.textContent = `⚠ ${matches.length} ${matches.length === 1 ? 'issue' : 'issues'}:`;
           status.style.color = '#b45309';
+          renderChips(val, fixable);
           fixBtn.style.display = 'inline-block';
           return;
         }
-        bar.style.background = 'rgba(16,185,129,0.12)';
-        bar.style.borderColor = 'rgba(16,185,129,0.35)';
-        status.textContent = '✓ Looks good (0 issues)';
-        status.style.color = '#059669';
-        fixBtn.style.display = 'none';
+        setGreen('✓ Looks good (0 issues)');
       } catch {
         if (mySeq !== reqSeq) return;
         const res = localAnalyzeAndFix(val);
@@ -150,11 +205,7 @@
           status.style.color = '#b45309';
           fixBtn.style.display = 'inline-block';
         } else {
-          bar.style.background = 'rgba(16,185,129,0.12)';
-          bar.style.borderColor = 'rgba(16,185,129,0.35)';
-          status.textContent = '✓ Looks good (0 issues)';
-          status.style.color = '#059669';
-          fixBtn.style.display = 'none';
+          setGreen('✓ Looks good (0 issues)');
         }
       }
     }
@@ -167,8 +218,9 @@
     });
 
     ta.addEventListener('input', () => {
+      stats.textContent = countStats(ta.value || '');
       clearTimeout(timer);
-      timer = setTimeout(runCheck, 650);
+      timer = setTimeout(runCheck, 600);
     });
 
     if (ta.value && ta.value.trim()) runCheck();
