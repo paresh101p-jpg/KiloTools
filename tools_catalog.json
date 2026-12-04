@@ -417,6 +417,22 @@
         "100% client-side in your browser — no sign-up or paywall"
       ],
       "id": "us-rent-vs-buy-calculator"
+    },
+    {
+      "id": "us-student-loan-payoff-calculator",
+      "slug": "us-student-loan-payoff-calculator",
+      "name": "US Student Loan Payoff Calculator",
+      "category": "US Finance & Tax",
+      "description": "Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 10v6M2 10l10-5 10 5-10 5z\"/><path d=\"M6 12v5c3 3 9 3 12 0v-5\"/></svg>",
+      "features": [
+        "Compares standard payoff vs extra monthly payment timeline",
+        "Shows exact months saved and total interest saved",
+        "Built-in refinance rate comparison for extra savings",
+        "100% client-side in your browser — no sign-up or ads"
+      ]
     }
   ]
 }
