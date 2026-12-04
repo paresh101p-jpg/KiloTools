@@ -53,7 +53,6 @@ if (!target) {
 }
 
 console.log(`Checking oldest tool: ${target.slug} (updatedAt: ${target.updatedAt || 'none'})`);
-pendingData.checkedToday[target.slug] = today;
 
 const existingFeatures = Array.isArray(target.features) && target.features.length
   ? target.features.join(', ')
@@ -69,7 +68,7 @@ Return ONLY valid JSON in this exact format (no markdown, no explanation):
 If the tool already has all major competitor features, return:
 {"missingFeatures": []}`;
 
-const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
+const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`;
 
 try {
   const res = await fetch(url, {
@@ -88,6 +87,7 @@ try {
   }
 
   const data = await res.json();
+  pendingData.checkedToday[target.slug] = today;
   const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
   const jsonMatch = rawText.match(/\{[\s\S]*\}/);
   if (!jsonMatch) {
