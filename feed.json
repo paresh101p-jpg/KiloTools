@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-text-summarizer",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-text-summarizer",
+      "title": "AI Text Summarizer & Rewriter (BYOK Complete Guide & FAQ",
+      "summary": "Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-text-summarizer.png",
+      "date_published": "2026-12-04T09:00:00Z",
+      "date_modified": "2026-12-04T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
       "title": "Compound Interest Calculator Complete Guide, Benefits & FAQ",

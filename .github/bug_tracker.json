@@ -33,6 +33,20 @@
       "type": "security",
       "severity": "high",
       "rule": "eval-usage",
+      "title": "eval() used in tools/ai-text-summarizer.js",
+      "file": "tools/ai-text-summarizer.js",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "e1cf3b0143e8",
+      "status": "fixed",
+      "foundAt": "2026-12-04T09:11:02.556Z",
+      "lastSeenAt": "2026-12-04T09:11:02.556Z",
+      "fixedAt": "2026-12-04T09:11:53.023Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
       "title": "eval() used in tools/case-converter.js",
       "file": "tools/case-converter.js",
       "evidence": "eval executes arbitrary strings.",
@@ -2208,7 +2222,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T08:58:53.328Z",
+  "updatedAt": "2026-12-04T09:11:53.023Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2218,13 +2232,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 55,
-    "html": 50
+    "js": 56,
+    "html": 51
   },
   "lastFunctionalTests": {
-    "tested": 40,
-    "mounted": 40,
-    "interacted": 40,
+    "tested": 41,
+    "mounted": 41,
+    "interacted": 41,
     "failures": 0
   }
 }
