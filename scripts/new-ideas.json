@@ -101,6 +101,16 @@
       "volume": "high (password strength checker ~hundreds of thousands/month)",
       "gap": "Competitors are ad-heavy and require sign-up; no local entropy/strength meter with pattern detection and improvement tips",
       "built": true
+    },
+    {
+      "idea": "Random Wheel Spinner (Wheel of Names)",
+      "slug": "random-wheel-spinner",
+      "source": "auto waterfall research (known competitor traffic)",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "very high (wheel of names / spinner wheel ~millions/month globally)",
+      "gap": "Wheelofnames shows ads and paywalls saving features; ours is 100% free, no sign-up, no ads, local-only with weights, elimination and offline use",
+      "built": true
     }
   ]
 }

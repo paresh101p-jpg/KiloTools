@@ -58,6 +58,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Discount Calculator](https://kilotools.krishnavibez.in/?tool=discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 - [Text to Speech](https://kilotools.krishnavibez.in/?tool=text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
 - [Password Strength Checker](https://kilotools.krishnavibez.in/?tool=password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.
+- [Random Wheel Spinner](https://kilotools.krishnavibez.in/?tool=random-wheel-spinner): Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.
 
 ## Guides
 
@@ -72,6 +73,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Password Strength Checker Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere. Free and private.
 - [PDF Merger (Local, Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
 - [Random Number Generator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/random-number-generator): Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free and private.
+- [Random Wheel Spinner Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/random-wheel-spinner): Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.
 - [TDEE & Calorie Macro Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain. Free and private.
 - [Text to Speech Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
 - [Unit Converter Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/unit-converter): Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no.

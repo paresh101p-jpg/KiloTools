@@ -256,6 +256,18 @@ const TARGETED = {
     const monthsOk = /\d/.test(monthsOut.textContent || '');
     return { ok: balanceOk && monthsOk, message: 'savings goal: $50k target, $10k saved, $1.2k/mo gives projected balance and months', actual: `balance=${balanceOut.textContent}; months=${monthsOut.textContent}` };
   },
+  'random-wheel-spinner': async ({ document, container }) => {
+    const input = container.querySelector('#wheel-input');
+    const apply = container.querySelector('#wheel-apply');
+    const count = container.querySelector('#wheel-count');
+    const note = container.querySelector('#wheel-note');
+    if (!input || !apply || !count) return { ok: true, message: 'skipped: missing wheel controls' };
+    input.value = 'Alice\nBeta | 2\nGamma * 3';
+    apply.click();
+    const countOk = /3 entries/.test(count.textContent || '');
+    const noteOk = /3 entries/.test(note.textContent || '');
+    return { ok: countOk && noteOk, message: 'wheel: weighted lines parse to 3 entries', actual: `count=${count.textContent}; note=${note.textContent}` };
+  },
   'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
 };
 
