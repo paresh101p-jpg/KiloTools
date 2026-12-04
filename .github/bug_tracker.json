@@ -2169,6 +2169,20 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Compound Interest Calculator",
+      "file": "tools/compound-interest-calculator.js",
+      "evidence": "URL.revokeObjectURL is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "0ad5ff0afc4f",
+      "status": "fixed",
+      "foundAt": "2026-12-04T08:28:00.902Z",
+      "lastSeenAt": "2026-12-04T08:28:00.902Z",
+      "fixedAt": "2026-12-04T08:28:50.767Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
       "file": "tools/strong-password-generator.js",
       "evidence": "win.addEventListener is not a function",
@@ -2194,7 +2208,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T08:23:03.780Z",
+  "updatedAt": "2026-12-04T08:28:50.767Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2204,13 +2218,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 52,
-    "html": 47
+    "js": 53,
+    "html": 48
   },
   "lastFunctionalTests": {
-    "tested": 37,
-    "mounted": 37,
-    "interacted": 37,
+    "tested": 38,
+    "mounted": 38,
+    "interacted": 38,
     "failures": 0
   }
 }

@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
+      "title": "Compound Interest Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-compound-interest-calculator.png",
+      "date_published": "2026-12-04T09:00:00Z",
+      "date_modified": "2026-12-04T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator",
       "title": "TDEE & Calorie Macro Calculator Complete Guide & FAQ",

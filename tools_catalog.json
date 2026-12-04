@@ -449,6 +449,22 @@
         "Goal presets for fat loss, maintenance, and lean muscle gain",
         "Visual daily macro split bar (30% protein, 40% carbs, 30% fat)"
       ]
+    },
+    {
+      "id": "compound-interest-calculator",
+      "slug": "compound-interest-calculator",
+      "name": "Compound Interest Calculator",
+      "category": "US Finance & Tax",
+      "description": "Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",
+      "features": [
+        "Supports daily, monthly, quarterly, semi-annual, and annual compounding",
+        "Calculates inflation-adjusted real purchasing power over 1 to 60 years",
+        "Interactive year-by-year growth schedule with visual breakdown bar",
+        "One-click CSV export and summary copy — 100% private in your browser"
+      ]
     }
   ]
 }
