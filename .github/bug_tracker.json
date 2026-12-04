@@ -2183,6 +2183,48 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: BMI Calculator (Metric & Imperial)",
+      "file": "tools/bmi-calculator.js",
+      "evidence": "Cannot read properties of null (reading 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "2d9796847a6b",
+      "status": "fixed",
+      "foundAt": "2026-12-04T10:45:38.330Z",
+      "lastSeenAt": "2026-12-04T10:45:38.330Z",
+      "fixedAt": "2026-12-04T10:50:09.804Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: BMI Calculator (Metric & Imperial)",
+      "file": "tools/bmi-calculator.js",
+      "evidence": "Cannot read properties of null (reading 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "2d9796847a6b",
+      "status": "fixed",
+      "foundAt": "2026-12-04T10:45:38.330Z",
+      "lastSeenAt": "2026-12-04T10:45:38.330Z",
+      "fixedAt": "2026-12-04T10:50:09.804Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: BMI Calculator (Metric & Imperial)",
+      "file": "tools/bmi-calculator.js",
+      "evidence": "Cannot set properties of null (setting 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "2d9796847a6b",
+      "status": "fixed",
+      "foundAt": "2026-12-04T10:45:38.330Z",
+      "lastSeenAt": "2026-12-04T10:45:38.330Z",
+      "fixedAt": "2026-12-04T10:50:09.804Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: Compound Interest Calculator",
       "file": "tools/compound-interest-calculator.js",
       "evidence": "URL.revokeObjectURL is not a function",
@@ -2222,7 +2264,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T10:12:21.440Z",
+  "updatedAt": "2026-12-04T10:50:09.804Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2232,13 +2274,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 57,
-    "html": 51
+    "js": 59,
+    "html": 53
   },
   "lastFunctionalTests": {
-    "tested": 41,
-    "mounted": 41,
-    "interacted": 41,
+    "tested": 43,
+    "mounted": 43,
+    "interacted": 43,
     "failures": 0
   }
 }

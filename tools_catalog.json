@@ -536,6 +536,23 @@
         "Output is a flattened PDF (each page rendered as an image) — ideal for scans, forms, and documents."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='14' rx='1'/><rect x='14' y='3' width='7' height='14' rx='1'/><path d='M12 10l2 2 2-2'/><line x1='12' y1='16' x2='12' y2='22'/></svg>"
+    },
+    {
+      "id": "bmi-calculator",
+      "slug": "bmi-calculator",
+      "name": "BMI Calculator (Metric & Imperial)",
+      "category": "General Utilities",
+      "description": "Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100% locally.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "BMI value with WHO adult category (Underweight, Normal, Overweight, Obese).",
+        "Metric (kg/cm) and Imperial (lbs/ft) unit toggle with live conversion.",
+        "Color-coded gauge needle showing where your BMI falls on the scale.",
+        "Healthy weight range for your height plus a plain-language note.",
+        "Copy result, print, and clear controls — 100% local, no sign-up."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M9 12l2 2 4-4M12 22V2'/></svg>"
     }
   ]
 }

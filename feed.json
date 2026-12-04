@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/bmi-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/bmi-calculator",
+      "title": "BMI Calculator (Metric & Imperial) Complete Guide & FAQ",
+      "summary": "Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100%.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-bmi-calculator.png",
+      "date_published": "2026-12-04T09:00:00Z",
+      "date_modified": "2026-12-04T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
       "title": "Compound Interest Calculator Complete Guide, Benefits & FAQ",

@@ -57,6 +57,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-ai-text-summarizer.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/blog/bmi-calculator</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-bmi-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/compound-interest-calculator</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
