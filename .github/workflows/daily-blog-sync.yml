@@ -47,3 +47,8 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/submit_google_indexing.mjs
+
+      - name: Commit submitted Google Indexing URLs
+        run: |
+          git add scripts/submitted-urls.json
+          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing URLs [skip ci]" && git push)
