@@ -152,8 +152,8 @@
           chip.title = m.message || 'Click to replace';
           chip.textContent = rep;
           chip.style.cssText =
-            'padding:1px 7px;border-radius:999px;border:1px solid rgba(99,102,241,0.35);' +
-            'background:#fff;color:#4f46e5;font-size:11px;font-weight:700;cursor:pointer;';
+            'padding:1px 7px;border-radius:999px;border:1px solid rgba(16,185,129,0.45);' +
+            'background:rgba(16,185,129,0.14);color:#047857;font-size:11px;font-weight:700;cursor:pointer;';
           chip.onclick = () => {
             const cur = ta.value;
             if (cur.slice(m.offset, m.offset + m.length) === orig) {
