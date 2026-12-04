@@ -40,9 +40,11 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Savings Goal Calculator](https://kilotools.krishnavibez.in/?tool=savings-goal-calculator): Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, and whether you will hit the goal. 100% local, no uploads.
 - [US Capital Gains Tax Calculator 2026-27](https://kilotools.krishnavibez.in/?tool=us-capital-gains-tax-calculator): Calculate capital gains tax on stock, crypto & real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no uploads.
 - [US Self-Employment Tax Calculator 2026](https://kilotools.krishnavibez.in/?tool=us-self-employment-tax-calculator): Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.
+- [US Rent vs Buy Calculator](https://kilotools.krishnavibez.in/?tool=us-rent-vs-buy-calculator): Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.
 
 ## Guides
 
+- [US Rent vs Buy Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/us-rent-vs-buy-calculator): Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.
 - [US Self-Employment Tax Calculator 2026 Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator): Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.
 - [401(k) & Roth IRA Retirement Visualizer Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer): Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.
 - [Age Calculator & Date Difference Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/age-calculator): Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.

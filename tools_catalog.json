@@ -398,7 +398,25 @@
         "Q1-Q4 2026 IRS quarterly estimated tax payment schedule with exact due dates",
         "100% client-side in your browser — no sign-up or data uploads"
       ],
-      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>"
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>",
+      "id": "us-self-employment-tax-calculator"
+    },
+    {
+      "slug": "us-rent-vs-buy-calculator",
+      "name": "US Rent vs Buy Calculator",
+      "category": "US Finance & Tax",
+      "description": "Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
+      "features": [
+        "Compares Buy Net Wealth vs Rent + Invest Portfolio over 1-30 years",
+        "Calculates exact Break-Even Year for buying vs renting",
+        "Factors in mortgage P&I, property tax, HOA/maintenance, and 6% selling costs",
+        "Models investment opportunity cost of down payment and monthly cash-flow differences",
+        "100% client-side in your browser — no sign-up or paywall"
+      ],
+      "id": "us-rent-vs-buy-calculator"
     }
   ]
 }

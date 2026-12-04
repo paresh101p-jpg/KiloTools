@@ -2126,6 +2126,20 @@
     {
       "type": "tool",
       "severity": "high",
+      "rule": "catalog-duplicate-id",
+      "title": "Duplicate tool id undefined",
+      "file": "tools_catalog.json",
+      "evidence": "us-rent-vs-buy-calculator",
+      "fix": "Give every tool a unique id.",
+      "id": "f3e699597766",
+      "status": "fixed",
+      "foundAt": "2026-12-04T06:23:56.529Z",
+      "lastSeenAt": "2026-12-04T06:23:56.529Z",
+      "fixedAt": "2026-12-04T06:24:38.111Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
       "rule": "tool-interaction-error",
       "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
       "file": "tools/strong-password-generator.js",
@@ -2152,7 +2166,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T06:21:34.052Z",
+  "updatedAt": "2026-12-04T06:24:38.111Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2162,13 +2176,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 47,
-    "html": 44
+    "js": 48,
+    "html": 45
   },
   "lastFunctionalTests": {
-    "tested": 34,
-    "mounted": 34,
-    "interacted": 34,
+    "tested": 35,
+    "mounted": 35,
+    "interacted": 35,
     "failures": 0
   }
 }
