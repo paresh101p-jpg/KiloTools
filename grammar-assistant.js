@@ -144,13 +144,13 @@
     bar.className = 'kilo-grammar-bar';
     bar.style.cssText =
       'display:flex;align-items:center;justify-content:space-between;gap:8px;' +
-      'margin-top:6px;margin-bottom:4px;padding:4px 10px;border-radius:8px;' +
-      'font-size:12px;line-height:1.3;background:rgba(99,102,241,0.08);' +
-      'border:1px solid rgba(99,102,241,0.22);color:var(--text,#1e293b);';
+      'margin-top:6px;margin-bottom:4px;padding:5px 10px;border-radius:8px;' +
+      'font-size:12px;line-height:1.3;background:rgba(16,185,129,0.12);' +
+      'border:1px solid rgba(16,185,129,0.35);color:#059669;';
 
     const status = document.createElement('span');
     status.textContent = '✓ Grammar Assistant Ready (Local)';
-    status.style.cssText = 'opacity:0.85;font-weight:500;';
+    status.style.cssText = 'font-weight:600;color:#059669;';
 
     const fixBtn = document.createElement('button');
     fixBtn.type = 'button';
@@ -170,7 +170,7 @@
       const val = ta.value;
       if (!val || !val.trim()) {
         status.textContent = '✓ Grammar Assistant Ready (Local)';
-        status.style.color = '';
+        status.style.color = '#059669';
         fixBtn.style.display = 'none';
         return;
       }
