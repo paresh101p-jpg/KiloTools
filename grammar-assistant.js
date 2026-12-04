@@ -132,28 +132,40 @@
 
     function renderChips(val, matches) {
       chipsWrap.innerHTML = '';
-      const fixable = matches.filter((m) => m.replacements && m.replacements.length > 0).slice(0, 4);
+      const fixable = matches.filter((m) => m.replacements && m.replacements.length > 0).slice(0, 3);
       for (const m of fixable) {
         const orig = val.slice(m.offset, m.offset + m.length);
-        const rep = m.replacements[0].value;
-        if (!orig || orig === rep) continue;
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.title = m.message || 'Click to fix';
-        chip.textContent = `${orig} → ${rep}`;
-        chip.style.cssText =
-          'padding:2px 8px;border-radius:999px;border:1px solid rgba(217,119,6,0.4);' +
-          'background:#fff;color:#b45309;font-size:11px;font-weight:600;cursor:pointer;';
-        chip.onclick = () => {
-          const cur = ta.value;
-          if (cur.slice(m.offset, m.offset + m.length) === orig) {
-            ta.value = cur.slice(0, m.offset) + rep + cur.slice(m.offset + m.length);
-            ta.dispatchEvent(new Event('input', { bubbles: true }));
-            ta.dispatchEvent(new Event('change', { bubbles: true }));
-            runCheck();
-          }
-        };
-        chipsWrap.appendChild(chip);
+        const reps = m.replacements.slice(0, 3).map((r) => r.value).filter((r) => r && r !== orig);
+        if (!orig || !reps.length) continue;
+
+        const grp = document.createElement('span');
+        grp.style.cssText = 'display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,0.75);padding:2px 6px;border-radius:999px;border:1px solid rgba(217,119,6,0.35);';
+
+        const lbl = document.createElement('span');
+        lbl.textContent = `${orig} →`;
+        lbl.style.cssText = 'font-size:11px;color:#92400e;font-weight:600;margin-right:2px;';
+        grp.appendChild(lbl);
+
+        for (const rep of reps) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.title = m.message || 'Click to replace';
+          chip.textContent = rep;
+          chip.style.cssText =
+            'padding:1px 7px;border-radius:999px;border:1px solid rgba(99,102,241,0.35);' +
+            'background:#fff;color:#4f46e5;font-size:11px;font-weight:700;cursor:pointer;';
+          chip.onclick = () => {
+            const cur = ta.value;
+            if (cur.slice(m.offset, m.offset + m.length) === orig) {
+              ta.value = cur.slice(0, m.offset) + rep + cur.slice(m.offset + m.length);
+              ta.dispatchEvent(new Event('input', { bubbles: true }));
+              ta.dispatchEvent(new Event('change', { bubbles: true }));
+              runCheck();
+            }
+          };
+          grp.appendChild(chip);
+        }
+        chipsWrap.appendChild(grp);
       }
     }
 
