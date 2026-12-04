@@ -44,7 +44,6 @@ jobs:
         run: node scripts/ping_indexnow.mjs
 
       - name: Submit URLs to Google Indexing API
-        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/submit_google_indexing.mjs
