@@ -1,7 +1,17 @@
 {
   "version": 1,
   "lastChecked": "2026-12-04",
-  "ideas": [],
+  "ideas": [
+    {
+      "idea": "Word Counter & Text Analyzer",
+      "slug": "word-counter",
+      "source": "auto waterfall research",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "high (word counter / character count ~hundreds of thousands/month)",
+      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no reading-time, speaking-time or keyword-density insights"
+    }
+  ],
   "notifiedIdeas": [
     {
       "idea": "PDF Merger (Local, Zero Upload)",

@@ -553,6 +553,23 @@
         "Copy result, print, and clear controls — 100% local, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M9 12l2 2 4-4M12 22V2'/></svg>"
+    },
+    {
+      "id": "word-counter",
+      "slug": "word-counter",
+      "name": "Word Counter & Text Analyzer",
+      "category": "General Utilities",
+      "description": "Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Word, character (with and without spaces), sentence and paragraph counts in real time.",
+        "Reading time and speaking time estimates based on average speeds.",
+        "Top keyword frequency and density as you type.",
+        "Uppercase/lowercase letter breakdown.",
+        "Copy, clear and sample-text controls — 100% local, no sign-up."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M4 12h16M4 18h16M12 18h-8M12 6h-6'/></svg>"
     }
   ]
 }

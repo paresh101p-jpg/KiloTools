@@ -49,6 +49,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [AI Text Summarizer & Rewriter (BYOK Gemini)](https://kilotools.krishnavibez.in/?tool=ai-text-summarizer): Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.
 - [PDF Merger (Local, Zero Upload)](https://kilotools.krishnavibez.in/?tool=pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
 - [BMI Calculator (Metric & Imperial)](https://kilotools.krishnavibez.in/?tool=bmi-calculator): Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100% locally.
+- [Word Counter & Text Analyzer](https://kilotools.krishnavibez.in/?tool=word-counter): Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.
 
 ## Guides
 
@@ -62,6 +63,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [US Required Minimum Distribution (RMD) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-rmd-calculator): Calculate your annual Required Minimum Distribution (RMD) from age and prior-year IRA balance using IRS tables, with SECURE 2.0 age-73 rule, inherited IRA.
 - [US Self-Employment Tax Calculator 2026 Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator): Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.
 - [US Student Loan Payoff Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator): Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings. No signup, no uploads, no limits.
+- [Word Counter & Text Analyzer Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/word-counter): Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.
 - [401(k) & Roth IRA Retirement Visualizer Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer): Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.
 - [Age Calculator & Date Difference Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/age-calculator): Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.
 - [Base64 Encode & Decode Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/base64): Convert text to and from Base64 live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser. Free and private.
