@@ -2114,6 +2114,20 @@
       "type": "tool",
       "severity": "critical",
       "rule": "tool-import-fail",
+      "title": "Tool module fails to load: Hash & Checksum Generator",
+      "file": "tools/hash-checksum-generator.js",
+      "evidence": "ReferenceError: TextEncoder is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:437:12), <anonymous>:10:18)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/script",
+      "fix": "Fix the syntax/runtime error so the module imports cleanly.",
+      "id": "1417ca10b5a0",
+      "status": "fixed",
+      "foundAt": "2026-12-04T19:40:53.760Z",
+      "lastSeenAt": "2026-12-04T19:40:53.760Z",
+      "fixedAt": "2026-12-04T19:43:05.882Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-import-fail",
       "title": "Tool module fails to load: Mortgage & HOA Payment Simulator",
       "file": "tools/mortgage-hoa-simulator.js",
       "evidence": "SyntaxError: Invalid or unexpected token\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:329:12)\n    at async runToolTests (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:462:20)\n    at async file:///home/run",
@@ -2279,7 +2293,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T18:18:56.497Z",
+  "updatedAt": "2026-12-04T19:43:05.882Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2289,13 +2303,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 72,
-    "html": 65
+    "js": 73,
+    "html": 66
   },
   "lastFunctionalTests": {
-    "tested": 55,
-    "mounted": 55,
-    "interacted": 55,
+    "tested": 56,
+    "mounted": 56,
+    "interacted": 56,
     "failures": 0
   }
 }

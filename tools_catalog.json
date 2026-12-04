@@ -769,6 +769,24 @@
         "Mobile-friendly invisible input, zero ads, zero sign-up, fully client-side."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6'/></svg>"
+    },
+    {
+      "slug": "hash-checksum-generator",
+      "id": "hash-checksum-generator",
+      "name": "Hash & Checksum Generator",
+      "category": "Developer & Security",
+      "description": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads.",
+      "features": [
+        "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests for any text input",
+        "File hashing — select a file and get checksums without uploading it",
+        "Live hashing as you type with selectable algorithms",
+        "Copy individual results or download all hashes as a text file",
+        "Verify checksum mode — paste an expected hash to compare",
+        "100% client-side via Web Crypto API — nothing leaves your browser"
+      ],
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><rect x='3' y='13' width='18' height='7' rx='2' ry='2'/><path d='M7 17h10M7 13h10'/></svg>"
     }
   ]
 }

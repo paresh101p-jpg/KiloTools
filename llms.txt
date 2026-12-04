@@ -61,6 +61,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Random Wheel Spinner](https://kilotools.krishnavibez.in/?tool=random-wheel-spinner): Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.
 - [Percentage Calculator](https://kilotools.krishnavibez.in/?tool=percentage-calculator): Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.
 - [Typing Speed Test](https://kilotools.krishnavibez.in/?tool=typing-speed-test): Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.
+- [Hash & Checksum Generator](https://kilotools.krishnavibez.in/?tool=hash-checksum-generator): Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads.
 
 ## Guides
 
@@ -69,6 +70,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Color Picker Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/color-picker): Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.
 - [Compound Interest Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
 - [Discount Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
+- [Hash & Checksum Generator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/hash-checksum-generator): Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads. 100% in-browser, no uploads.
 - [Image Compressor Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Resizer Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Local PDF Redactor (Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/local-pdf-redactor): Redact real PDFs & images in your browser. Auto-detect SSNs, emails, phones and card numbers, search & redact, and download a flattened PDF where the hidden.
