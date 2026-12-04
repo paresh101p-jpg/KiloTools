@@ -212,6 +212,7 @@ function writeBlogIndex(blogs) {
   <main class="container" style="padding:32px 16px;">
     <h1>KiloTools Guides &amp; Blog</h1>
     <p style="color:var(--muted);margin:8px 0 24px;max-width:720px;">Step-by-step guides, real examples and FAQs for every KiloTools utility. Updated ${blogs[0] ? blogs[0].date : TODAY}.</p>
+    <h2 style="font-size:1.25rem;margin:0 0 14px;">Browse KiloTools guides by category</h2>
     <div class="tools-grid">
       ${cards}
     </div>
