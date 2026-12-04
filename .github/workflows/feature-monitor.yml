@@ -23,10 +23,16 @@ jobs:
       - name: Run feature monitor
         run: node scripts/github-feature-monitor.js
 
+      - name: Discover missing competitor features (oldest tool)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/discover_tool_upgrades.mjs
+
       - name: Commit and push state changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add scripts/feature-state.json scripts/new-ideas.json
+          [ -f scripts/pending-upgrades.json ] && git add scripts/pending-upgrades.json || true
           git commit -m "chore: update feature monitor state [skip ci]" || echo "No changes to commit"
           git push
