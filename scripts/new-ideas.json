@@ -3,13 +3,13 @@
   "lastChecked": "2026-12-04",
   "ideas": [
     {
-      "idea": "Random Number Generator",
-      "slug": "random-number-generator",
+      "idea": "Color Picker",
+      "slug": "color-picker",
       "source": "auto waterfall research",
-      "category": "General Utilities",
+      "category": "Developer & Security",
       "date": "2026-12-04",
-      "volume": "high (random number generator ~hundreds of thousands/month)",
-      "gap": "Competitors lack custom range/step, history, unique-only toggle, copy and seed options; ad-heavy and poor on mobile"
+      "volume": "high (color picker ~hundreds of thousands/month)",
+      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no live preview, no HEX/RGB/HSL/HSV/CMYK conversions, no palette or copy controls"
     }
   ],
   "notifiedIdeas": [
@@ -40,6 +40,16 @@
       "date": "2026-12-04",
       "volume": "high (unit conversion ~hundreds of thousands/month)",
       "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no instant categorized conversion (length, weight, temperature, speed, area, volume, data, energy, fuel, pressure) with zero ads/sign-up",
+      "built": true
+    },
+    {
+      "idea": "Random Number Generator",
+      "slug": "random-number-generator",
+      "source": "auto waterfall research",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "high (random number generator ~hundreds of thousands/month)",
+      "gap": "Competitors lack custom range/step, history, unique-only toggle, copy and seed options; ad-heavy and poor on mobile",
       "built": true
     }
   ]

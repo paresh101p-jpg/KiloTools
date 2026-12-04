@@ -2099,15 +2099,16 @@
       "type": "website",
       "severity": "low",
       "rule": "catalog-category",
-      "title": "Unknown category \"Health & Fitness\"",
+      "title": "Unknown category \"Design & Developer Tools\"",
       "file": "tools_catalog.json",
-      "evidence": "tdee-calorie-calculator",
+      "evidence": "color-picker",
       "fix": "Use a category listed in catalog.categories.",
       "id": "705fd210d5f3",
       "status": "fixed",
       "foundAt": "2026-12-04T08:20:30.977Z",
-      "lastSeenAt": "2026-12-04T08:20:30.977Z",
-      "fixedAt": "2026-12-04T08:21:29.291Z"
+      "lastSeenAt": "2026-12-04T11:39:35.540Z",
+      "reopenedAt": "2026-12-04T11:37:53.781Z",
+      "fixedAt": "2026-12-04T11:56:01.516Z"
     },
     {
       "type": "tool",
@@ -2264,7 +2265,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T11:27:24.641Z",
+  "updatedAt": "2026-12-04T11:56:01.516Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2274,13 +2275,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 62,
-    "html": 56
+    "js": 64,
+    "html": 57
   },
   "lastFunctionalTests": {
-    "tested": 46,
-    "mounted": 46,
-    "interacted": 46,
+    "tested": 47,
+    "mounted": 47,
+    "interacted": 47,
     "failures": 0
   }
 }

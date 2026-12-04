@@ -604,6 +604,23 @@
         "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6l0 4M12 14l0 4M9 12l2 2M15 12l-2 2'/></svg>"
+    },
+    {
+      "id": "color-picker",
+      "slug": "color-picker",
+      "name": "Color Picker",
+      "category": "Developer & Security",
+      "description": "Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Pick any color with live HEX input and instant swatch preview.",
+        "Converts to RGB, HSL, HSV and CMYK in real time.",
+        "One-tap copy for HEX, RGB, or all formats at once.",
+        "Save recent colors as swatches; clear palette anytime.",
+        "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='20' height='20' rx='2' ry='2'/><path d='M12 4l2 8 4 4M9 12l2 2 4-4'/></svg>"
     }
   ]
 }
