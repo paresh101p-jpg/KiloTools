@@ -519,6 +519,23 @@
         "Copy, clear, and sample-text helpers built in",
         "Privacy-first: your text and key never leave your browser"
       ]
+    },
+    {
+      "id": 42,
+      "slug": "pdf-merger",
+      "name": "PDF Merger (Local, Zero Upload)",
+      "category": "Privacy & PDF",
+      "description": "Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Merge multiple PDF files into a single PDF — all inside your browser.",
+        "Drag files to reorder them before merging; remove any file with one click.",
+        "Page count shown for every file plus a total before download.",
+        "100% client-side: no uploads, no sign-up, no file-size limits, no watermark.",
+        "Output is a flattened PDF (each page rendered as an image) — ideal for scans, forms, and documents."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='14' rx='1'/><rect x='14' y='3' width='7' height='14' rx='1'/><path d='M12 10l2 2 2-2'/><line x1='12' y1='16' x2='12' y2='22'/></svg>"
     }
   ]
 }
