@@ -586,6 +586,24 @@
         "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='2' x2='12' y2='22'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M17 21h-2.43a.18.18 0 0 1-.165-.108l-1.6-4.7a.18.18 0 0 1 .03-.22l2.23-1.12a.18.18 0 0 1 .225.03l.84 2.53a.18.18 0 0 0 .165.108H17a.18.18 0 0 1 0 .36M6 9l1.88 5.63a.18.18 0 0 0 .165.108h4.91a.18.18 0 0 0 .165-.108l1.88-5.63a.18.18 0 0 1 .225-.03h1.82a.18.18 0 0 1 .165.108l-1.6 4.7a.18.18 0 0 0 .03.22l2.23 1.12a.18.18 0 0 1 .225-.03z'/></svg>"
+    },
+    {
+      "id": "random-number-generator",
+      "slug": "random-number-generator",
+      "name": "Random Number Generator",
+      "category": "General Utilities",
+      "description": "Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Custom min/max range and step size.",
+        "Generate single or multiple numbers at once.",
+        "Unique-only toggle — no repeated values within a generation.",
+        "Optional seed for reproducible results.",
+        "History of recent results with copy support.",
+        "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6l0 4M12 14l0 4M9 12l2 2M15 12l-2 2'/></svg>"
     }
   ]
 }

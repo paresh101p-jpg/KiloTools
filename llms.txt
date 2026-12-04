@@ -51,6 +51,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [BMI Calculator (Metric & Imperial)](https://kilotools.krishnavibez.in/?tool=bmi-calculator): Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100% locally.
 - [Word Counter & Text Analyzer](https://kilotools.krishnavibez.in/?tool=word-counter): Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.
 - [Unit Converter](https://kilotools.krishnavibez.in/?tool=unit-converter): Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no sign-up, no ads.
+- [Random Number Generator](https://kilotools.krishnavibez.in/?tool=random-number-generator): Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads.
 
 ## Guides
 
@@ -58,6 +59,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [BMI Calculator (Metric & Imperial) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/bmi-calculator): Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100%.
 - [Compound Interest Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
 - [PDF Merger (Local, Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
+- [Random Number Generator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/random-number-generator): Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free and private.
 - [TDEE & Calorie Macro Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain. Free and private.
 - [Unit Converter Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/unit-converter): Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no.
 - [US HSA & FSA Savings Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator): Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal.

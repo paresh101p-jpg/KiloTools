@@ -78,6 +78,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-pdf-merger.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/blog/random-number-generator</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-random-number-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
