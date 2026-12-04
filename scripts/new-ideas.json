@@ -61,6 +61,16 @@
       "volume": "high (image resizer ~hundreds of thousands/month)",
       "gap": "Competitors upload to server, add watermarks, limit file size and are ad-heavy; no local canvas-based resize with quality, format and dimension controls",
       "built": true
+    },
+    {
+      "idea": "Image Compressor",
+      "slug": "image-compressor",
+      "source": "auto waterfall research",
+      "category": "Image & Media",
+      "date": "2026-12-04",
+      "volume": "high (image compressor ~hundreds of thousands/month)",
+      "gap": "Competitors upload to server, add watermarks, limit file size and are ad-heavy; no local canvas-based compression with quality, max-dimension and format controls",
+      "built": true
     }
   ]
 }
