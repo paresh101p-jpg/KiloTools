@@ -370,6 +370,19 @@ function renderCategories() {
         renderGrid();
       };
       wrap.appendChild(betaBtn);
+
+      const trendBtn = document.createElement('button');
+      trendBtn.className = `cat-tab ${activeCategory === 'All' && activeSort === 'popular' ? 'active' : ''}`;
+      trendBtn.textContent = 'Top Trending Tools';
+      trendBtn.title = 'Show top trending tools';
+      trendBtn.onclick = () => {
+        activeCategory = 'All';
+        activeSort = 'popular';
+        currentPage = 1;
+        renderCategories();
+        renderGrid();
+      };
+      wrap.appendChild(trendBtn);
     }
   });
 
