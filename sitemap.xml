@@ -9,7 +9,7 @@
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/blog.png</image:loc></image:image>
@@ -48,6 +48,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-self-employment-tax-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer</loc>

@@ -2056,15 +2056,16 @@
       "type": "website",
       "severity": "low",
       "rule": "catalog-icon",
-      "title": "Tool \"US Hourly to Salary & Overtime Calculator\" has no icon",
+      "title": "Tool \"US Self-Employment Tax Calculator 2026\" has no icon",
       "file": "tools_catalog.json",
-      "evidence": "hourly-to-salary-overtime",
+      "evidence": "us-self-employment-tax-calculator",
       "fix": "Add an inline SVG icon.",
       "id": "2bf53254a37f",
       "status": "fixed",
       "foundAt": "2026-12-02T18:54:17.920Z",
-      "lastSeenAt": "2026-12-02T18:54:17.920Z",
-      "fixedAt": "2026-12-02T18:54:39.698Z"
+      "lastSeenAt": "2026-12-04T06:19:20.493Z",
+      "reopenedAt": "2026-12-04T06:19:20.493Z",
+      "fixedAt": "2026-12-04T06:20:02.659Z"
     },
     {
       "type": "tool",
@@ -2151,7 +2152,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T03:02:31.611Z",
+  "updatedAt": "2026-12-04T06:20:02.659Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2161,13 +2162,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 46,
-    "html": 43
+    "js": 47,
+    "html": 44
   },
   "lastFunctionalTests": {
-    "tested": 33,
-    "mounted": 33,
-    "interacted": 33,
+    "tested": 34,
+    "mounted": 34,
+    "interacted": 34,
     "failures": 0
   }
 }
