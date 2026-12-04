@@ -73,6 +73,16 @@
     im: "I'm",
     ive: "I've",
     ill: "I'll",
+    howw: 'how',
+    helo: 'hello',
+    heloo: 'hello',
+    helllo: 'hello',
+    whyy: 'why',
+    thx: 'thanks',
+    pls: 'please',
+    plz: 'please',
+    u: 'you',
+    ur: 'your',
   };
 
   function analyzeAndFix(text) {
@@ -92,6 +102,12 @@
         return rep;
       }
       return word;
+    });
+
+    // 1b. Collapse 3+ identical consecutive letters (e.g. "helllo" -> "hello", "goood" -> "good")
+    fixed = fixed.replace(/([a-zA-Z])\1{2,}/g, (m, ch) => {
+      issues++;
+      return ch + ch;
     });
 
     // 2. Repeated consecutive words ("the the")
