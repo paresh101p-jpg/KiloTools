@@ -483,6 +483,24 @@
         "Qualified Charitable Distribution (QCD) offset up to $108,000 (2026)",
         "Projected 10-year RMD schedule with deadlines — 100% local, no uploads"
       ]
+    },
+    {
+      "id": "us-hsa-fsa-calculator",
+      "slug": "us-hsa-fsa-calculator",
+      "name": "US HSA & FSA Savings Calculator",
+      "category": "US Finance & Tax",
+      "description": "Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal rate, and multi-year projected balance growth — plus FSA use-it-or-lose-it limits.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><path d='M9 12l2 2 4-4M16 12l2 2 4-4'/></svg>",
+      "features": [
+        "2026 IRS HSA limits: $4,300 self-only, $8,550 family, plus $1,000 catch-up at age 55+",
+        "Employer match included in total contribution and tax-savings math",
+        "Tax savings computed from your marginal tax rate",
+        "Multi-year projected balance with expected annual return",
+        "FSA mode: $3,300 limit with up to $660 carryover and use-it-or-lose-it warning",
+        "100% local, no uploads, no sign-up"
+      ]
     }
   ]
 }
