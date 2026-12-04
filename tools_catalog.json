@@ -688,6 +688,23 @@
         "Mobile-first UI, zero ads, zero sign-up, nothing uploads."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5L6 9v2a6 6 0 0 0 6 6v6a6 6 0 0 0 6-6V9l-5-4z'/><path d='M19 9v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z'/></svg>"
+    },
+    {
+      "id": "password-strength-checker",
+      "slug": "password-strength-checker",
+      "name": "Password Strength Checker",
+      "category": "Developer & Security",
+      "description": "Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Strength score 0/5 with color-coded meter (very weak to very strong).",
+        "Entropy estimate plus length, uppercase/lowercase/digit/symbol checks.",
+        "Flags sequential patterns (abc, 123, qwerty) and repeated characters.",
+        "Flags common/guessable passwords (password, 123456, admin…).",
+        "Actionable tips to improve a weak password; show/hide toggle."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4M7 11v4a5 5 0 0 0 10 0v-4'/></svg>"
     }
   ]
 }

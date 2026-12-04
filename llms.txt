@@ -57,6 +57,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Image Compressor](https://kilotools.krishnavibez.in/?tool=image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Discount Calculator](https://kilotools.krishnavibez.in/?tool=discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 - [Text to Speech](https://kilotools.krishnavibez.in/?tool=text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
+- [Password Strength Checker](https://kilotools.krishnavibez.in/?tool=password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.
 
 ## Guides
 
@@ -67,6 +68,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Discount Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 - [Image Compressor Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Resizer Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
+- [Password Strength Checker Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere. Free and private.
 - [PDF Merger (Local, Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
 - [Random Number Generator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/random-number-generator): Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free and private.
 - [TDEE & Calorie Macro Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain. Free and private.
