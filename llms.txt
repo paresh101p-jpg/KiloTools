@@ -42,9 +42,11 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [US Self-Employment Tax Calculator 2026](https://kilotools.krishnavibez.in/?tool=us-self-employment-tax-calculator): Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.
 - [US Rent vs Buy Calculator](https://kilotools.krishnavibez.in/?tool=us-rent-vs-buy-calculator): Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.
 - [US Student Loan Payoff Calculator](https://kilotools.krishnavibez.in/?tool=us-student-loan-payoff-calculator): Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings.
+- [TDEE & Calorie Macro Calculator](https://kilotools.krishnavibez.in/?tool=tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.
 
 ## Guides
 
+- [TDEE & Calorie Macro Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain. Free and private.
 - [US Rent vs Buy Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/us-rent-vs-buy-calculator): Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.
 - [US Self-Employment Tax Calculator 2026 Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator): Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.
 - [US Student Loan Payoff Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator): Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings. No signup, no uploads, no limits.

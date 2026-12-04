@@ -327,6 +327,35 @@
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
+      "title": "Broken link \"../assets/og/tool-tdee-calorie-calculator.png\"",
+      "file": "blog/index.html",
+      "evidence": "Target not found: assets/og/tool-tdee-calorie-calculator.png",
+      "fix": "Fix or remove the link.",
+      "id": "2a137b8917db",
+      "status": "fixed",
+      "foundAt": "2026-12-03T05:16:41.024Z",
+      "lastSeenAt": "2026-12-04T08:20:30.977Z",
+      "reopenedAt": "2026-12-04T08:20:30.977Z",
+      "fixedAt": "2026-12-04T08:21:29.291Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
+      "title": "Broken link \"../assets/og/tool-tdee-calorie-calculator.png\"",
+      "file": "blog/tdee-calorie-calculator.html",
+      "evidence": "Target not found: assets/og/tool-tdee-calorie-calculator.png",
+      "fix": "Fix or remove the link.",
+      "id": "36b5695ca51e",
+      "status": "fixed",
+      "foundAt": "2026-12-04T08:20:30.977Z",
+      "lastSeenAt": "2026-12-04T08:20:30.977Z",
+      "fixedAt": "2026-12-04T08:21:29.291Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
       "title": "Broken link \"age-calculator\"",
       "file": "blog/emi-calculator.html",
       "evidence": "Target not found: blog/age-calculator",
@@ -1591,21 +1620,6 @@
     {
       "type": "website",
       "severity": "medium",
-      "rule": "broken-link",
-      "title": "Broken link \"uuid\"",
-      "file": "blog/index.html",
-      "evidence": "Target not found: blog/uuid",
-      "fix": "Fix or remove the link.",
-      "id": "2a137b8917db",
-      "status": "fixed",
-      "foundAt": "2026-12-03T05:16:41.024Z",
-      "lastSeenAt": "2026-12-03T08:24:26.283Z",
-      "reopenedAt": "2026-12-03T08:24:26.283Z",
-      "fixedAt": "2026-12-03T08:25:03.232Z"
-    },
-    {
-      "type": "website",
-      "severity": "medium",
       "rule": "pwa-icons",
       "title": "Manifest has no icons (install prompt will not fire)",
       "file": "manifest.webmanifest",
@@ -2068,6 +2082,20 @@
       "fixedAt": "2026-12-04T06:20:02.659Z"
     },
     {
+      "type": "website",
+      "severity": "low",
+      "rule": "catalog-category",
+      "title": "Unknown category \"Health & Fitness\"",
+      "file": "tools_catalog.json",
+      "evidence": "tdee-calorie-calculator",
+      "fix": "Use a category listed in catalog.categories.",
+      "id": "705fd210d5f3",
+      "status": "fixed",
+      "foundAt": "2026-12-04T08:20:30.977Z",
+      "lastSeenAt": "2026-12-04T08:20:30.977Z",
+      "fixedAt": "2026-12-04T08:21:29.291Z"
+    },
+    {
       "type": "tool",
       "severity": "critical",
       "rule": "tool-import-fail",
@@ -2166,7 +2194,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-04T06:29:00.997Z",
+  "updatedAt": "2026-12-04T08:21:29.291Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2176,13 +2204,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 49,
-    "html": 46
+    "js": 52,
+    "html": 47
   },
   "lastFunctionalTests": {
-    "tested": 36,
-    "mounted": 36,
-    "interacted": 36,
+    "tested": 37,
+    "mounted": 37,
+    "interacted": 37,
     "failures": 0
   }
 }
