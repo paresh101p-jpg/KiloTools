@@ -1,23 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "local-pdf-redactor",
-      "name": "Local PDF Redactor (Zero Upload)",
-      "category": "Privacy & PDF",
-      "updatedAt": "2026-12-02",
-      "missingFeatures": [
-        "Auto-Redact Regex Support: Automatically detect and black out patterns like SSNs, email addresses, phone numbers, and credit card numbers using regular expressions.",
-        "Multi-Page Batch Redaction: Apply the same redaction coordinates or search-and-destroy rules across multiple pages or multiple PDF files simultaneously.",
-        "Redaction Reason Codes: Add customizable FOIA-style exemption codes or custom text labels over the redaction boxes.",
-        "Password-Protected PDF Support: Unlock, decrypt, and redact password-protected PDFs directly in the browser using a user-provided password.",
-        "Search and Redact UI: A keyword search sidebar that lists all instances of a searched word, allowing users to select and redact all matches with one click.",
-        "Undo/Redo History Stack: A full undo and redo management system for precise adjustment of drawn redaction boxes.",
-        "Customizable Redaction Colors: Option to change the redaction box color from solid black to white, custom hex codes, or pixelated blur.",
-        "Export Audit Log: Generate a summary report of all redaction actions performed on the document for compliance purposes."
-      ],
-      "discoveredAt": "2026-12-04T16:25:01.477Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "local-pdf-redactor": "2026-12-04"
   }

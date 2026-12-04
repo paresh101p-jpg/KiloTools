@@ -93,21 +93,28 @@ export const TOOL_CONTENT = {
     ],
     features: [
       ['True flattening', 'Every page becomes an image in the exported PDF, so redacted text cannot be copied or searched.'],
-      ['PDF and images', 'Works with multi-page PDFs plus JPG, PNG and WebP screenshots.'],
-      ['Page-level control', 'Move between pages, add or remove boxes, and export a single page as PNG for a quick check.'],
-      ['Nothing uploaded', 'The file is read locally by pdf.js. No server sees the document.']
+      ['Regex auto-redaction', 'Find SSNs, emails, phone numbers, Luhn-checked credit cards and your own regex patterns without drawing a single box.'],
+      ['Search and redact', 'Search a word or phrase, review every match by page, then redact one match or all of them at once.'],
+      ['Multi-file batch', 'Load several PDFs, apply the same boxes or rules across pages and files, and export one combined PDF.'],
+      ['Undo, redo and labels', 'Step backward or forward through every change, and stamp FOIA-style reason codes or custom labels on each bar.'],
+      ['Colours and pixelate', 'Use black, white, any custom hex colour, or a pixelate mode that destroys the pixels instead of covering them.'],
+      ['Encrypted PDFs', 'Unlock password-protected PDFs in memory and redact them without sending the password anywhere.'],
+      ['Audit log', 'Download a timestamped report of every file, page, box and reason code for compliance records.']
     ],
     steps: [
-      'Open a PDF or image file from your device.',
-      'Draw a box over each sensitive area; drag the corners to adjust it.',
-      'Move through the pages and redact everything that must not be shared.',
-      'Download the redacted PDF and reopen it to confirm the text is no longer selectable.'
+      'Open one or more PDFs or images from your device.',
+      'Draw boxes over sensitive areas, or tick the patterns and click Auto-Redact.',
+      'Use Search and Redact when you need every instance of a word or number.',
+      'Pick a colour, mode and reason label; use undo/redo to fine-tune the boxes.',
+      'Download the redacted PDF (or all files), then reopen it to confirm the text is no longer selectable.',
+      'Download the audit log if you need a record of what was redacted.'
     ],
     faqs: [
       ['Does it remove the text or just cover it?', 'It removes it. The export is a flattened image-based PDF with no text layer, so the original characters are not present.'],
       ['Can someone recover the redacted content?', 'Not from the exported file, because the text is not stored. Keep the original file safe and share only the flattened copy.'],
-      ['Is my document uploaded to a server?', 'No. pdf.js and the canvas work run in your browser, so the file never leaves the device.'],
-      ['Does it work with scanned PDFs?', 'Yes. A scan is already an image, so the same box-and-flatten workflow applies.']
+      ['Is my document uploaded to a server?', 'No. pdf.js and the canvas work run in your browser, so the file never leaves the device. Passwords are held in memory only.'],
+      ['Does it work with scanned PDFs?', 'Yes. A scan is already an image, so draw boxes as usual. Regex auto-redaction needs a PDF with a real text layer, which scans do not have.'],
+      ['What does the audit log contain?', 'A timestamped list of the files, page counts, box counts, reason labels and actions. It is generated locally as a text file and never uploaded.']
     ]
   },
 

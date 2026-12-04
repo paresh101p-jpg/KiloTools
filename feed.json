@@ -141,6 +141,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
+      "url": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
+      "title": "Local PDF Redactor (Zero Upload) Complete Guide & FAQ",
+      "summary": "Redact real PDFs & images in your browser. Auto-detect SSNs, emails, phones and card numbers, search & redact, and download a flattened PDF where the hidden.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png",
+      "date_published": "2026-12-04T09:00:00Z",
+      "date_modified": "2026-12-04T09:00:00Z",
+      "tags": [
+        "Privacy & PDF"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/password-strength-checker",
       "url": "https://kilotools.krishnavibez.in/blog/password-strength-checker",
       "title": "Password Strength Checker Complete Guide, Benefits & FAQ",
@@ -600,24 +618,6 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
-      "url": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
-      "title": "Local PDF Redactor (Zero Upload) Complete Guide & FAQ",
-      "summary": "Redact real PDFs & images in your browser. Drag boxes over SSN or bank details and download a flattened PDF where the hidden text is permanently removed.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Privacy & PDF"
       ],
       "authors": [
         {
