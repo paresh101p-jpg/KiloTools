@@ -39,3 +39,34 @@ jobs:
           channelId: live
           projectId: krishna-vibez
           target: kilotools-web
+
+      - name: Submit URLs to IndexNow (Bing, Yandex, Seznam, Naver)
+        run: node scripts/ping_indexnow.mjs
+
+      - name: Submit URLs to Google Indexing API
+        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
+        run: |
+          echo "${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}" > /tmp/gcp-sa.json
+          node -e "
+            const { google } = require('googleapis');
+            const fs = require('fs');
+            const auth = new google.auth.GoogleAuth({
+              keyFile: '/tmp/gcp-sa.json',
+              scopes: ['https://www.googleapis.com/auth/indexing']
+            });
+            const indexing = google.indexing({ version: 'v3', auth });
+            const sitemap = require('fs').readFileSync('sitemap.xml', 'utf8');
+            const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+            (async () => {
+              for (const url of urls) {
+                try {
+                  await indexing.urlNotifications.publish({
+                    requestBody: { url, type: 'URL_UPDATED' }
+                  });
+                  console.log('Google: submitted', url);
+                } catch (e) {
+                  console.warn('Google: failed for', url, e.message);
+                }
+              }
+            })();
+          "
