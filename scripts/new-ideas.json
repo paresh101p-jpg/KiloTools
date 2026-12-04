@@ -3,13 +3,13 @@
   "lastChecked": "2026-12-04",
   "ideas": [
     {
-      "idea": "Word Counter & Text Analyzer",
-      "slug": "word-counter",
+      "idea": "Unit Converter",
+      "slug": "unit-converter",
       "source": "auto waterfall research",
       "category": "General Utilities",
       "date": "2026-12-04",
-      "volume": "high (word counter / character count ~hundreds of thousands/month)",
-      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no reading-time, speaking-time or keyword-density insights"
+      "volume": "high (unit conversion ~hundreds of thousands/month)",
+      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no instant categorized conversion (length, weight, temperature, speed, area, volume, data, energy, fuel, pressure) with zero ads/sign-up"
     }
   ],
   "notifiedIdeas": [
@@ -21,6 +21,16 @@
       "date": "2026-12-04",
       "volume": "high (merge pdf ~hundreds of thousands/month)",
       "gap": "SmallPDF/ILovePDF require sign-up, watermark and limits on free merge"
+    },
+    {
+      "idea": "Word Counter & Text Analyzer",
+      "slug": "word-counter",
+      "source": "auto waterfall research",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "high (word counter / character count ~hundreds of thousands/month)",
+      "gap": "Competitors are ad-heavy, cluttered and poor on mobile; no reading-time, speaking-time or keyword-density insights",
+      "built": true
     }
   ]
 }
