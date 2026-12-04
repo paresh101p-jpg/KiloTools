@@ -55,6 +55,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Color Picker](https://kilotools.krishnavibez.in/?tool=color-picker): Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.
 - [Image Resizer](https://kilotools.krishnavibez.in/?tool=image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Compressor](https://kilotools.krishnavibez.in/?tool=image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
+- [Discount Calculator](https://kilotools.krishnavibez.in/?tool=discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 
 ## Guides
 
@@ -62,6 +63,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [BMI Calculator (Metric & Imperial) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/bmi-calculator): Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100%.
 - [Color Picker Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/color-picker): Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.
 - [Compound Interest Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
+- [Discount Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 - [Image Compressor Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Resizer Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [PDF Merger (Local, Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
