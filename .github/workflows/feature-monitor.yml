@@ -2,7 +2,7 @@ name: KiloTools Feature Monitor
 
 on:
   schedule:
-    - cron: '0 * * * *'  # Every hour
+    - cron: '17 * * * *'  # Every hour (off-peak minute to avoid :00 GitHub queue delays)
   workflow_dispatch:      # Manual run also allowed
 
 permissions:
