@@ -442,9 +442,14 @@ function createToolCard(tool, issueSlugs) {
 function renderHomeLatestBlogs() {
   const wrap = el('home-latest-blogs');
   if (!wrap) return;
+  const indexMap = new Map(catalog.tools.map((t, i) => [t.slug, i]));
   const latest = catalog.tools
     .filter((t) => isToolVisible(t))
-    .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
+    .sort((a, b) => {
+      const dateDiff = new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
+      if (dateDiff !== 0) return dateDiff;
+      return (indexMap.get(b.slug) ?? 0) - (indexMap.get(a.slug) ?? 0);
+    })
     .slice(0, 4);
 
   wrap.innerHTML = '';
