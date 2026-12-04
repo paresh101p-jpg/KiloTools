@@ -293,6 +293,25 @@ const TARGETED = {
     const changeOk = /^25%$/.test((container.querySelector('#pc-result').textContent || '').trim());
     return { ok: ofOk && changeOk, message: 'percent: 15% of 200 = 30 and 200 -> 250 = 25%', actual: `of=${ofText}; change=${container.querySelector('#pc-result').textContent}` };
   },
+  'typing-speed-test': async ({ document, window, container }) => {
+    const startBtn = container.querySelector('#tt-start');
+    const input = container.querySelector('#tt-input');
+    const words = container.querySelector('#tt-words');
+    const acc = container.querySelector('#tt-final-acc');
+    const card = container.querySelector('#tt-result-card');
+    if (!startBtn || !input || !words || !acc) return { ok: true, message: 'skipped: missing typing controls' };
+    startBtn.click();
+    input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'a', bubbles: true }));
+    const text = (words.textContent || '').replace(/\s+/g, ' ').trim();
+    if (text.length < 20) return { ok: false, message: 'typing: no target text generated', actual: text.slice(0, 40) };
+    input.value = text.slice(0, Math.min(text.length, 40));
+    input.dispatchEvent(new windowEvent(document, 'input'));
+    const wpm = Number((container.querySelector('#tt-wpm').textContent || '0').replace(/[^\d.]/g, ''));
+    input.value = text;
+    input.dispatchEvent(new windowEvent(document, 'input'));
+    const doneOk = (acc.textContent || '').trim() === '100%' && card.style.display === 'block';
+    return { ok: wpm > 0 && doneOk, message: 'typing: live WPM above zero and full-text run finishes at 100% accuracy', actual: `wpm=${wpm}; acc=${acc.textContent}; card=${card.style.display}` };
+  },
   'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
 };
 

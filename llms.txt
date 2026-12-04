@@ -60,6 +60,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Password Strength Checker](https://kilotools.krishnavibez.in/?tool=password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.
 - [Random Wheel Spinner](https://kilotools.krishnavibez.in/?tool=random-wheel-spinner): Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.
 - [Percentage Calculator](https://kilotools.krishnavibez.in/?tool=percentage-calculator): Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.
+- [Typing Speed Test](https://kilotools.krishnavibez.in/?tool=typing-speed-test): Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.
 
 ## Guides
 
@@ -78,6 +79,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Random Wheel Spinner Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/random-wheel-spinner): Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.
 - [TDEE & Calorie Macro Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain. Free and private.
 - [Text to Speech Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
+- [Typing Speed Test Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/typing-speed-test): Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.
 - [Unit Converter Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/unit-converter): Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no.
 - [US HSA & FSA Savings Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator): Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal.
 - [US Rent vs Buy Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/us-rent-vs-buy-calculator): Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.

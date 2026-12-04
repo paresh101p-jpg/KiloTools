@@ -121,6 +121,16 @@
       "volume": "very high (percentage calculator ~5-10M/month globally)",
       "gap": "Competitors are ad-heavy and show only the answer; ours explains every step, all four modes, no sign-up, local-only",
       "built": true
+    },
+    {
+      "idea": "Typing Speed Test with live WPM and accuracy",
+      "slug": "typing-speed-test",
+      "source": "auto waterfall research (known search demand)",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "high (typing test / typing speed test ~3-5M/month globally)",
+      "gap": "Competitors are ad-heavy; ours has clean mobile UI, character highlighting, personal bests, no signup and paste blocking",
+      "built": true
     }
   ]
 }

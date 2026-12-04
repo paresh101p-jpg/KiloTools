@@ -751,6 +751,24 @@
         "100% client-side, mobile-first, zero ads, zero sign-up, works offline after first load."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='19' y1='5' x2='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/></svg>"
+    },
+    {
+      "id": "typing-speed-test",
+      "slug": "typing-speed-test",
+      "name": "Typing Speed Test",
+      "category": "General Utilities",
+      "description": "Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "15, 30 and 60 second timed tests with a live countdown.",
+        "Real-time WPM, accuracy and raw WPM calculated from correct characters.",
+        "Character-level highlighting for correct letters, mistakes and the cursor.",
+        "Personal best per duration saved locally on your device.",
+        "Paste and drop are blocked so every score is genuinely typed.",
+        "Mobile-friendly invisible input, zero ads, zero sign-up, fully client-side."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6'/></svg>"
     }
   ]
 }
