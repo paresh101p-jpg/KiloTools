@@ -81,6 +81,16 @@
       "volume": "high (discount calculator ~hundreds of thousands/month)",
       "gap": "Competitors are ad-heavy and poor on mobile; no instant percent-off or flat-amount sale price with savings and multi-item totals",
       "built": true
+    },
+    {
+      "idea": "Text to Speech",
+      "slug": "text-to-speech",
+      "source": "auto waterfall research",
+      "category": "General Utilities",
+      "date": "2026-12-04",
+      "volume": "high (text to speech ~hundreds of thousands/month)",
+      "gap": "Competitors are ad-heavy, require sign-up or impose character limits; no local Web Speech API TTS with voice/rate/pitch/volume controls",
+      "built": true
     }
   ]
 }

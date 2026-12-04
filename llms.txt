@@ -56,6 +56,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Image Resizer](https://kilotools.krishnavibez.in/?tool=image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Compressor](https://kilotools.krishnavibez.in/?tool=image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Discount Calculator](https://kilotools.krishnavibez.in/?tool=discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
+- [Text to Speech](https://kilotools.krishnavibez.in/?tool=text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
 
 ## Guides
 
@@ -69,6 +70,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [PDF Merger (Local, Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
 - [Random Number Generator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/random-number-generator): Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free and private.
 - [TDEE & Calorie Macro Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain. Free and private.
+- [Text to Speech Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
 - [Unit Converter Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/unit-converter): Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no.
 - [US HSA & FSA Savings Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator): Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal.
 - [US Rent vs Buy Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/us-rent-vs-buy-calculator): Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.

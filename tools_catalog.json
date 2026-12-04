@@ -671,6 +671,23 @@
         "Instant client-side calculation, mobile-first UI, zero ads, zero sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
+    },
+    {
+      "id": "text-to-speech",
+      "slug": "text-to-speech",
+      "name": "Text to Speech",
+      "category": "General Utilities",
+      "description": "Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.",
+      "status": "live",
+      "updatedAt": "2026-12-04",
+      "features": [
+        "Web Speech API — all processing happens locally in your browser.",
+        "Choose from all installed system voices (Hindi/Indian preferred first).",
+        "Adjustable speech rate, pitch and volume.",
+        "Play, pause, resume and stop controls with live status.",
+        "Mobile-first UI, zero ads, zero sign-up, nothing uploads."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5L6 9v2a6 6 0 0 0 6 6v6a6 6 0 0 0 6-6V9l-5-4z'/><path d='M19 9v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z'/></svg>"
     }
   ]
 }
