@@ -27,6 +27,19 @@
         "Visual Interest vs Principal Charts: Interactive graphs showing loan balance and cumulative interest over time"
       ],
       "discoveredAt": "2026-12-05T18:30:34.650Z"
+    },
+    {
+      "slug": "roth-ira-401k-visualizer",
+      "name": "401(k) & Roth IRA Retirement Visualizer",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Tax-Bracket & Withdrawal Modeling: Compare pre-tax 401(k) vs post-tax Roth withdrawals in retirement to estimate actual take-home income.",
+        "Required Minimum Distribution (RMD) Calculator: Visualize mandatory taxable withdrawals from traditional 401(k) accounts starting at age 73.",
+        "Roth Conversion Ladder Simulator: Model the tax impact and long-term growth of converting traditional 401(k) funds to a Roth IRA during early retirement or low-income years.",
+        "Catch-up Contribution Toggle: Automatically factor in higher IRS contribution limits for users aged 50 and older."
+      ],
+      "discoveredAt": "2026-12-05T20:30:40.934Z"
     }
   ],
   "checkedToday": {
@@ -35,6 +48,7 @@
     "us-passport-photo-maker": "2026-12-05",
     "exif-metadata-remover": "2026-12-05",
     "us-freelance-invoice-generator": "2026-12-05",
-    "mortgage-hoa-simulator": "2026-12-05"
+    "mortgage-hoa-simulator": "2026-12-05",
+    "roth-ira-401k-visualizer": "2026-12-05"
   }
 }
