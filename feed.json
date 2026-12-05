@@ -396,7 +396,7 @@
       "id": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover",
       "url": "https://kilotools.krishnavibez.in/blog/exif-metadata-remover",
       "title": "Image EXIF & GPS Metadata Stripper Complete Guide & FAQ",
-      "summary": "Remove hidden GPS location and camera metadata from photos before sharing online. Re-encodes pixels on canvas so EXIF data is gone for real.",
+      "summary": "Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",

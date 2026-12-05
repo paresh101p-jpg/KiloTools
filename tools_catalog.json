@@ -90,9 +90,17 @@
       "name": "Image EXIF & GPS Metadata Stripper",
       "category": "Privacy & PDF",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='12' r='4'/><path d='M21 21l-4.3-4.3'/></svg>",
-      "description": "Remove hidden GPS location and camera metadata from photos before sharing online. Re-encodes pixels on canvas so EXIF data is gone for real.",
+      "description": "Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.",
       "status": "live",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Batch processing for up to 30 photos at once, with per-file status and previews.",
+        "Metadata inspector shows camera, date, copyright and decoded GPS coordinates before stripping.",
+        "Choose full removal or selective stripping that keeps camera, date and copyright while dropping GPS.",
+        "Original pixels preserved in selective JPEG mode, so image quality stays identical.",
+        "One-click ZIP download for the whole cleaned batch, plus individual downloads.",
+        "Drag-and-drop upload area, mobile-friendly layout and zero uploads or sign-ups."
+      ]
     },
     {
       "id": 6,

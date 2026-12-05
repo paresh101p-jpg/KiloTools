@@ -376,6 +376,22 @@ const TARGETED = {
       actual: `gpa=${gpaOut.textContent}; final=${finalOut.textContent}; target=${targetOut.textContent}`
     };
   },
+  'exif-metadata-remover': async ({ document, container }) => {
+    const input = container.querySelector('#em-file');
+    const drop = container.querySelector('#em-drop');
+    const modes = container.querySelectorAll('input[name="em-mode"]');
+    if (!input || !drop) return { ok: true, message: 'skipped: missing EXIF controls' };
+    const multi = input.hasAttribute('multiple');
+    const roles = drop.getAttribute('role') === 'button';
+    const modeValues = Array.from(modes).map((m) => m.value).join(',');
+    const gpsRadio = container.querySelector('input[name="em-mode"][value="gps"]');
+    if (gpsRadio) gpsRadio.dispatchEvent(new windowEvent(document, 'change'));
+    return {
+      ok: multi && roles && modes.length === 3 && modeValues === 'all,gps,gpsdates',
+      message: 'EXIF: batch input, drag-drop zone, 3 strip modes',
+      actual: `multiple=${multi}; role=${drop.getAttribute('role')}; modes=${modeValues}`
+    };
+  },
   'paycheck-calculator': async ({ document, container }) => {
     const country = container.querySelector('#pc-country');
     const gross = container.querySelector('#pc-gross');

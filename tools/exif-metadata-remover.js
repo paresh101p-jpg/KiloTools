@@ -1,28 +1,52 @@
 /*
  * Image EXIF & GPS Metadata Stripper — 100% client-side.
- * Reads hidden EXIF/GPS data from a photo (location, camera, date, orientation),
- * shows what is inside, then strips it by redrawing the pixels onto a canvas
- * and exporting a clean image. The original file never leaves the device and
- * nothing is uploaded anywhere.
+ * Inspector for hidden EXIF/GPS fields, batch processing with drag-and-drop,
+ * selective stripping (keep camera and copyright, drop GPS and dates) and a
+ * ZIP download for the whole batch. Nothing is uploaded: every byte stays in
+ * the browser.
  */
 
 const EXIF_TAGS = {
+  0x0100: 'ImageWidth',
+  0x0101: 'ImageLength',
+  0x010e: 'ImageDescription',
   0x010f: 'Make',
   0x0110: 'Model',
+  0x0112: 'Orientation',
+  0x011a: 'XResolution',
+  0x011b: 'YResolution',
+  0x0128: 'ResolutionUnit',
+  0x0131: 'Software',
   0x0132: 'DateTime',
+  0x013b: 'Artist',
+  0x8298: 'Copyright',
+  0x8769: 'Exif IFD',
   0x8825: 'GPS IFD'
 };
 const GPS_TAGS = {
+  0: 'GPSVersionID',
   1: 'GPSLatitudeRef',
   2: 'GPSLatitude',
   3: 'GPSLongitudeRef',
   4: 'GPSLongitude',
   5: 'GPSAltitudeRef',
-  6: 'GPSAltitude'
+  6: 'GPSAltitude',
+  7: 'GPSTimeStamp',
+  8: 'GPSSatellites',
+  9: 'GPSStatus',
+  11: 'GPSDOP',
+  12: 'GPSSpeedRef',
+  13: 'GPSSpeed',
+  29: 'GPSDateStamp'
 };
+
+const KEEP_ALLOWED = new Set([0x010e, 0x010f, 0x0110, 0x0112, 0x0131, 0x0132, 0x013b, 0x8298]);
+const STRIP_DATES = new Set([0x0132]);
 
 const inputStyle =
   'width:100%;padding:10px;margin-top:4px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
+const cardStyle =
+  'background:var(--surface);border:1px solid var(--border-outer);border-radius:14px;padding:14px;min-width:0;';
 
 function bytesToString(buf, start, len) {
   let out = '';
@@ -40,16 +64,21 @@ function getUint32(buf, o, little) {
     : (buf[o] << 24) | (buf[o + 1] << 16) | (buf[o + 2] << 8) | buf[o + 3];
 }
 
-// Reads a TIFF-style rational (two uint32s) and returns a decimal number.
-function readRational(buf, o, little) {
-  const num = getUint32(buf, o, little);
-  const den = getUint32(buf, o + 4, little);
-  return den === 0 ? 0 : num / den;
+const TYPE_SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+
+function readRationals(buf, o, count, little) {
+  const parts = [];
+  for (let i = 0; i < count; i += 1) {
+    const num = getUint32(buf, o + i * 8, little);
+    const den = getUint32(buf, o + i * 8 + 4, little);
+    parts.push(den === 0 ? 0 : num / den);
+  }
+  return parts;
 }
 
-// Parses an IFD (Image File Directory) chain starting at a given offset.
-function parseIFD(buf, base, offset, little, out, maxDepth = 8) {
-  if (maxDepth <= 0 || offset + 2 > buf.length) return;
+// Parses an IFD chain and returns readable tag/value rows.
+function parseIFD(buf, base, offset, little, out, options = {}, depth = 0) {
+  if (depth > 6 || offset + 2 > buf.length) return;
   const entries = getUint16(buf, offset, little);
   let p = offset + 2;
   for (let i = 0; i < entries; i += 1) {
@@ -58,32 +87,36 @@ function parseIFD(buf, base, offset, little, out, maxDepth = 8) {
     const type = getUint16(buf, p + 2, little);
     const count = getUint32(buf, p + 4, little);
     const valOffset = getUint32(buf, p + 8, little);
+    const size = (TYPE_SIZE[type] || 1) * count;
+    const valueStart = size <= 4 ? p + 8 : base + valOffset;
     let value = '';
     if (type === 2) {
-      // ASCII string
-      const strStart = count <= 4 ? p + 8 : base + valOffset;
-      const strLen = Math.min(count, 256);
-      value = bytesToString(buf, strStart, strLen).replace(/\0+$/, '');
+      value = bytesToString(buf, valueStart, Math.min(count, 512)).replace(/\0+$/, '');
     } else if (type === 3) {
-      value = String(getUint16(buf, count <= 2 ? p + 8 : base + valOffset, little));
+      const list = [];
+      for (let k = 0; k < Math.min(count, 8); k += 1) list.push(getUint16(buf, valueStart + k * 2, little));
+      value = list.join(', ');
     } else if (type === 4) {
-      value = String(getUint32(buf, count <= 1 ? p + 8 : base + valOffset, little));
-    } else if (type === 5) {
-      value = String(readRational(buf, count <= 1 ? base + valOffset : base + valOffset, little).toFixed(3));
+      const list = [];
+      for (let k = 0; k < Math.min(count, 8); k += 1) list.push(getUint32(buf, valueStart + k * 4, little));
+      value = list.join(', ');
+    } else if (type === 5 || type === 10) {
+      value = readRationals(buf, valueStart, Math.min(count, 4), little).map((n) => n.toFixed(6)).join(', ');
+    } else if (type === 7 || type === 1) {
+      value = bytesToString(buf, valueStart, Math.min(count, 32)).replace(/\0+$/, '');
     }
-    const name = EXIF_TAGS[tag] || `0x${tag.toString(16)}`;
-    if (value) out.push({ tag, name, value });
+    const name = options.gps ? (GPS_TAGS[tag] || `GPS 0x${tag.toString(16)}`) : (EXIF_TAGS[tag] || `0x${tag.toString(16)}`);
+    if (value !== '' && name !== 'GPS IFD' && name !== 'Exif IFD') out.push({ tag, name, value });
     p += 12;
   }
-  // Follow next-IFD pointer (last 4 bytes of the IFD).
   const next = offset + 2 + entries * 12;
   if (next + 4 <= buf.length) {
     const nOff = getUint32(buf, next, little);
-    if (nOff) parseIFD(buf, base, base + nOff, little, out, maxDepth - 1);
+    if (nOff) parseIFD(buf, base, base + nOff, little, out, options, depth + 1);
   }
 }
 
-// Extracts readable EXIF fields from a JPEG ArrayBuffer.
+// Extracts readable fields plus a decimal GPS point from a JPEG buffer.
 function parseJpegExif(buffer) {
   const buf = new Uint8Array(buffer);
   const found = [];
@@ -91,279 +124,783 @@ function parseJpegExif(buffer) {
   while (o + 4 < buf.length) {
     const marker = (buf[o] << 8) | buf[o + 1];
     const len = (buf[o + 2] << 8) | buf[o + 3];
-    if (marker === 0xffe1 && o + 10 < buf.length) {
-      // APP1: check for "Exif\0\0" prefix.
-      const prefix = bytesToString(buf, o + 4, 6);
-      if (prefix === 'Exif\0\0') {
-        const tiffStart = o + 10;
-        const bo = buf[tiffStart] === 0x49 ? true : false; // 'I' = little-endian
-        const magic = getUint16(buf, tiffStart + 2, bo);
-        if (magic === 42) {
-          const ifdOff = getUint32(buf, tiffStart + 4, bo);
-          parseIFD(buf, tiffStart, tiffStart + ifdOff, bo, found);
-          // GPS sub-IFD.
-          const gpsIdx = found.findIndex((f) => f.tag === 0x8825);
-          if (gpsIdx >= 0) {
-            const gpsOff = parseInt(found[gpsIdx].value, 10);
-            if (gpsOff) {
-              const gps = [];
-              parseIFD(buf, tiffStart, tiffStart + gpsOff, bo, gps, 3);
-              found.push(...gps.map((g) => ({ ...g, name: GPS_TAGS[g.tag] || g.name })));
-            }
-          }
+    if (marker === 0xffe1 && o + 10 < buf.length && bytesToString(buf, o + 4, 6) === 'Exif\0\0') {
+      const tiffStart = o + 10;
+      const little = buf[tiffStart] === 0x49;
+      if (getUint16(buf, tiffStart + 2, little) === 42) {
+        const ifdOff = getUint32(buf, tiffStart + 4, little);
+        parseIFD(buf, tiffStart, tiffStart + ifdOff, little, found);
+        const gpsOffset = readExifSubIfdOffset(buf, tiffStart, little, 0x8825);
+        if (gpsOffset) {
+          const gps = [];
+          parseIFD(buf, tiffStart, tiffStart + gpsOffset, little, gps, { gps: true }, 1);
+          found.push(...gps);
         }
+        break;
       }
     }
-    if (marker === 0xffd8 || marker === 0xffd9) o += 2;
-    else o += 2 + (len > 0 ? len : 0);
+    if (marker === 0xffd8) { o += 2; continue; }
+    if (marker === 0xffd9) break;
     if (len <= 0) break;
+    o += 2 + len;
   }
   return found;
 }
 
+function readExifSubIfdOffset(buf, tiffStart, little, wantedTag) {
+  const ifdOff = getUint32(buf, tiffStart + 4, little);
+  const p = tiffStart + ifdOff;
+  if (p + 2 > buf.length) return 0;
+  const entries = getUint16(buf, p, little);
+  for (let i = 0; i < entries; i += 1) {
+    const e = p + 2 + i * 12;
+    if (e + 12 > buf.length) return 0;
+    if (getUint16(buf, e, little) === wantedTag) return getUint32(buf, e + 8, little);
+  }
+  return 0;
+}
+
 // Converts GPS degrees/minutes/seconds rationals + ref into a signed decimal.
-function gpsToDecimal(gpsFields) {
-  const refLat = gpsFields.find((f) => f.name === 'GPSLatitudeRef');
-  const lat = gpsFields.find((f) => f.name === 'GPSLatitude');
-  const refLon = gpsFields.find((f) => f.name === 'GPSLongitudeRef');
-  const lon = gpsFields.find((f) => f.name === 'GPSLongitude');
+function gpsToDecimal(fields) {
+  const refLat = fields.find((f) => f.name === 'GPSLatitudeRef');
+  const lat = fields.find((f) => f.name === 'GPSLatitude');
+  const refLon = fields.find((f) => f.name === 'GPSLongitudeRef');
+  const lon = fields.find((f) => f.name === 'GPSLongitude');
   if (!lat || !lon) return null;
   const toDec = (parts) => {
     const nums = parts.split(',').map((n) => Number(n.trim()));
-    if (nums.length < 3) return 0;
+    if (nums.length < 3 || nums.some((n) => !Number.isFinite(n))) return 0;
     return nums[0] + nums[1] / 60 + nums[2] / 3600;
   };
   let dLat = toDec(lat.value);
   let dLon = toDec(lon.value);
   if (refLat && refLat.value.toUpperCase() === 'S') dLat = -dLat;
   if (refLon && refLon.value.toUpperCase() === 'W') dLon = -dLon;
+  if (!dLat && !dLon) return null;
   return { lat: dLat, lon: dLon };
 }
 
+/* ---------- Selective EXIF rewriting (JPEG, no re-encode) ---------- */
+
+// Reads the raw IFD0 entries of the first Exif APP1 segment.
+function readExifSegment(buf) {
+  let o = 0;
+  while (o + 4 < buf.length) {
+    const marker = (buf[o] << 8) | buf[o + 1];
+    const len = (buf[o + 2] << 8) | buf[o + 3];
+    if (marker === 0xffe1 && o + 10 < buf.length && bytesToString(buf, o + 4, 6) === 'Exif\0\0') {
+      const tiffStart = o + 10;
+      const little = buf[tiffStart] === 0x49;
+      if (getUint16(buf, tiffStart + 2, little) !== 42) return null;
+      const ifdOff = getUint32(buf, tiffStart + 4, little);
+      const p = tiffStart + ifdOff;
+      if (p + 2 > buf.length) return null;
+      const count = getUint16(buf, p, little);
+      const entries = [];
+      for (let i = 0; i < count; i += 1) {
+        const e = p + 2 + i * 12;
+        if (e + 12 > buf.length) break;
+        const tag = getUint16(buf, e, little);
+        const type = getUint16(buf, e + 2, little);
+        const n = getUint32(buf, e + 4, little);
+        const size = (TYPE_SIZE[type] || 1) * n;
+        const valueStart = size <= 4 ? e + 8 : tiffStart + getUint32(buf, e + 8, little);
+        if (valueStart + size > buf.length) continue;
+        entries.push({ tag, type, count: n, raw: buf.slice(valueStart, valueStart + size) });
+      }
+      return { start: o, end: o + 2 + len, little, entries };
+    }
+    if (marker === 0xffd8) { o += 2; continue; }
+    if (marker === 0xffd9 || marker === 0xffda) break;
+    if (len <= 0) break;
+    o += 2 + len;
+  }
+  return null;
+}
+
+function buildExifSegment(entries, little, keepDates) {
+  const kept = entries.filter((e) => KEEP_ALLOWED.has(e.tag) && (keepDates || !STRIP_DATES.has(e.tag)));
+  const dataStart = 8 + 2 + kept.length * 12 + 4;
+  let dataLength = 0;
+  kept.forEach((e) => {
+    const size = (TYPE_SIZE[e.type] || 1) * e.count;
+    if (size > 4) dataLength += size;
+  });
+  const tiff = new Uint8Array(dataStart + dataLength);
+  const view = new DataView(tiff.buffer);
+  tiff[0] = little ? 0x49 : 0x4d;
+  tiff[1] = little ? 0x49 : 0x4d;
+  view.setUint16(2, 42, little);
+  view.setUint32(4, 8, little);
+  view.setUint16(8, kept.length, little);
+  let dataOffset = dataStart;
+  kept.forEach((entry, index) => {
+    const p = 10 + index * 12;
+    view.setUint16(p, entry.tag, little);
+    view.setUint16(p + 2, entry.type, little);
+    view.setUint32(p + 4, entry.count, little);
+    const size = (TYPE_SIZE[entry.type] || 1) * entry.count;
+    if (size <= 4) {
+      tiff.set(entry.raw, p + 8);
+    } else {
+      view.setUint32(p + 8, dataOffset, little);
+      tiff.set(entry.raw, dataOffset);
+      dataOffset += size;
+    }
+  });
+  view.setUint32(10 + kept.length * 12, 0, little);
+
+  const app1 = new Uint8Array(10 + tiff.length);
+  app1[0] = 0xff;
+  app1[1] = 0xe1;
+  const segLen = 2 + 6 + tiff.length;
+  app1[2] = (segLen >> 8) & 0xff;
+  app1[3] = segLen & 0xff;
+  app1.set([0x45, 0x78, 0x69, 0x66, 0x00, 0x00], 4);
+  app1.set(tiff, 10);
+  return app1;
+}
+
+// Replaces EXIF (and drops XMP/IPTC) while keeping the original JPEG pixels.
+function stripSelective(buffer, keepDates) {
+  const src = new Uint8Array(buffer);
+  const exif = readExifSegment(src);
+  if (!exif) return null;
+  const app1 = buildExifSegment(exif.entries, exif.little, keepDates);
+  const chunks = [new Uint8Array([0xff, 0xd8]), app1];
+  let o = 2;
+  let inserted = false;
+  while (o + 4 <= src.length) {
+    const marker = (src[o] << 8) | src[o + 1];
+    if (marker === 0xffda) { chunks.push(src.slice(o)); break; }
+    const len = (src[o + 2] << 8) | src[o + 3];
+    if (len <= 0) break;
+    const end = o + 2 + len;
+    const isExif = marker === 0xffe1 && bytesToString(src, o + 4, 6) === 'Exif\0\0';
+    const isXmp = marker === 0xffe1 && bytesToString(src, o + 4, 28).startsWith('http://ns.adobe.com/xap/1.0/');
+    const isIptc = marker === 0xffed;
+    if (!isExif && !isXmp && !isIptc) chunks.push(src.slice(o, end));
+    o = end;
+    if (!inserted) inserted = true;
+  }
+  // Copy trailing EOI if the scan loop never reached SOS.
+  if (o >= src.length && src.length > 2) chunks.push(src.slice(-2));
+  let total = 0;
+  chunks.forEach((c) => { total += c.length; });
+  const out = new Uint8Array(total);
+  let at = 0;
+  chunks.forEach((c) => { out.set(c, at); at += c.length; });
+  return out;
+}
+
+/* ---------- ZIP writer (store only, no dependencies) ---------- */
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i += 1) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function dosStamp(date = new Date()) {
+  const time = ((date.getHours() & 31) << 11) | ((date.getMinutes() & 63) << 5) | ((date.getSeconds() / 2) & 31);
+  const day = (((date.getFullYear() - 1980) & 127) << 9) | (((date.getMonth() + 1) & 15) << 5) | (date.getDate() & 31);
+  return { time, day };
+}
+
+function buildZip(files) {
+  const encoder = new TextEncoder();
+  const entries = [];
+  const parts = [];
+  let offset = 0;
+  const { time, day } = dosStamp();
+
+  files.forEach((file) => {
+    const nameBytes = encoder.encode(file.name);
+    const data = file.bytes;
+    const crc = crc32(data);
+    const local = new Uint8Array(30 + nameBytes.length + data.length);
+    const view = new DataView(local.buffer);
+    view.setUint32(0, 0x04034b50, true);
+    view.setUint16(4, 20, true);
+    view.setUint16(6, 0, true);
+    view.setUint16(8, 0, true);
+    view.setUint16(10, time, true);
+    view.setUint16(12, day, true);
+    view.setUint32(14, crc, true);
+    view.setUint32(18, data.length, true);
+    view.setUint32(22, data.length, true);
+    view.setUint16(26, nameBytes.length, true);
+    view.setUint16(28, 0, true);
+    local.set(nameBytes, 30);
+    local.set(data, 30 + nameBytes.length);
+    parts.push(local);
+    entries.push({ nameBytes, crc, size: data.length, offset });
+    offset += local.length;
+  });
+
+  const centralStart = offset;
+  entries.forEach((entry) => {
+    const header = new Uint8Array(46 + entry.nameBytes.length);
+    const view = new DataView(header.buffer);
+    view.setUint32(0, 0x02014b50, true);
+    view.setUint16(4, 20, true);
+    view.setUint16(6, 20, true);
+    view.setUint16(8, 0, true);
+    view.setUint16(10, 0, true);
+    view.setUint16(12, time, true);
+    view.setUint16(14, day, true);
+    view.setUint32(16, entry.crc, true);
+    view.setUint32(20, entry.size, true);
+    view.setUint32(24, entry.size, true);
+    view.setUint16(28, entry.nameBytes.length, true);
+    view.setUint32(42, entry.offset, true);
+    header.set(entry.nameBytes, 46);
+    parts.push(header);
+    offset += header.length;
+  });
+
+  const end = new Uint8Array(22);
+  const endView = new DataView(end.buffer);
+  endView.setUint32(0, 0x06054b50, true);
+  endView.setUint16(8, entries.length, true);
+  endView.setUint16(10, entries.length, true);
+  endView.setUint32(12, offset - centralStart, true);
+  endView.setUint32(16, centralStart, true);
+  parts.push(end);
+
+  let total = 0;
+  parts.forEach((p) => { total += p.length; });
+  const out = new Uint8Array(total);
+  let at = 0;
+  parts.forEach((p) => { out.set(p, at); at += p.length; });
+  return out;
+}
+
+/* ---------- UI ---------- */
+
 export function mount(container) {
   container.innerHTML = `
-    <div style="display:grid;gap:14px;width:100%;min-width:0;">
+    <div id="em-root" style="display:grid;gap:14px;width:100%;min-width:0;">
 
-      <div id="em-drop" style="border:2px dashed var(--border);border-radius:12px;background:var(--surface);padding:26px 12px;text-align:center;min-width:0;">
+      <div id="em-drop" tabindex="0" role="button" aria-label="Add images by dragging or selecting"
+        style="border:2px dashed var(--border);border-radius:14px;background:var(--surface);padding:26px 14px;text-align:center;min-width:0;transition:border-color 160ms ease,background 160ms ease;">
         <div style="font-size:2.4rem;margin-bottom:8px;">📷</div>
-        <div style="font-weight:600;font-size:1.05rem;">Choose a photo to inspect</div>
-        <div style="color:var(--muted);font-size:0.85rem;margin-top:4px;">JPG, PNG or WebP — nothing leaves your device</div>
-        <label style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer;">
-          <input id="em-file" type="file" accept="image/*" style="position:absolute;opacity:0;width:0.1px;height:0.1px;" />
-          <span class="btn-ghost" style="text-decoration:none;">Select image</span>
-        </label>
-      </div>
-
-      <div id="em-result" class="hidden" style="display:grid;gap:14px;min-width:0;">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;min-width:0;">
-          <div class="feature-card" style="grid-column:1 / -1;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-              <span style="font-size:1.2rem;">🔍</span>
-              <strong style="font-size:0.9rem;">Hidden metadata found</strong>
-            </div>
-            <div id="em-meta-list" style="display:grid;gap:6px;font-size:0.82rem;color:var(--muted);line-height:1.5;min-width:0;"></div>
-          </div>
-          <div class="feature-card">
-            <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">Original</div>
-            <div id="em-size-orig" style="font-family:ui-monospace,monospace;font-size:0.82rem;"></div>
-            <img id="em-img-orig" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border-outer);display:block;" />
-          </div>
-          <div class="feature-card">
-            <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">After stripping</div>
-            <div id="em-size-strip" style="font-family:ui-monospace,monospace;font-size:0.82rem;"></div>
-            <img id="em-img-strip" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border-outer);display:block;" />
-          </div>
-        </div>
-
-        <div id="em-gps" class="hidden feature-card" style="border-left:3px solid #f59e0b;">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-            <span style="font-size:1.2rem;">📍</span>
-            <strong style="font-size:0.9rem;">GPS location detected</strong>
-          </div>
-          <div id="em-gps-text" style="font-family:ui-monospace,monospace;font-size:0.85rem;color:var(--muted);"></div>
-          <div style="margin-top:8px;font-size:0.78rem;color:var(--muted);">This photo carries exact coordinates. Strip it before sharing online.</div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0;">
-          <button id="em-strip" class="btn-primary" type="button" style="flex:1 1 200px;min-width:0;">Strip metadata & download</button>
-          <button id="em-reset" class="btn-ghost" type="button" style="flex:0 0 auto;">Start over</button>
-        </div>
-
-        <p id="em-status" role="status" style="font-size:0.8rem;min-height:1.1em;margin:0;color:var(--muted);"></p>
-
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <span class="badge-local">No upload</span>
-          <span class="badge-local">Canvas re-encode</span>
-          <span class="badge-local">Works offline</span>
+        <div style="font-weight:700;font-size:1.05rem;">Drop photos here or choose files</div>
+        <div style="color:var(--muted);font-size:0.85rem;margin-top:4px;line-height:1.5;">Batch up to 30 JPG, PNG or WebP files · nothing leaves your device</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="em-file" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:0.1px;height:0.1px;" />
+            <span class="btn-ghost" style="text-decoration:none;">Select images</span>
+          </label>
+          <button id="em-clear" class="btn-ghost hidden" type="button">Clear all</button>
         </div>
       </div>
 
+      <div id="em-options" class="${'hidden'}" style="${cardStyle}">
+        <strong style="font-size:0.9rem;">What should be removed?</strong>
+        <div style="display:grid;gap:8px;margin-top:10px;min-width:0;">
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.85rem;line-height:1.45;cursor:pointer;">
+            <input type="radio" name="em-mode" value="all" checked style="margin-top:3px;" />
+            <span><strong>Everything (safest)</strong><br /><span style="color:var(--muted);font-size:0.78rem;">Re-encodes pixels, so EXIF, GPS, XMP and IPTC are all gone.</span></span>
+          </label>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.85rem;line-height:1.45;cursor:pointer;">
+            <input type="radio" name="em-mode" value="gps" style="margin-top:3px;" />
+            <span><strong>GPS only — keep camera, date and copyright</strong><br /><span style="color:var(--muted);font-size:0.78rem;">JPEG only. Original pixels are kept; GPS and location-bearing XMP are removed.</span></span>
+          </label>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.85rem;line-height:1.45;cursor:pointer;">
+            <input type="radio" name="em-mode" value="gpsdates" style="margin-top:3px;" />
+            <span><strong>GPS and dates — keep camera and copyright</strong><br /><span style="color:var(--muted);font-size:0.78rem;">JPEG only. Removes when the photo was taken along with its location.</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div id="em-summary" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;min-width:0;">
+        <div style="${cardStyle}text-align:center;">
+          <div style="font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Images</div>
+          <div id="em-count" style="font-size:1.5rem;font-weight:900;">—</div>
+        </div>
+        <div style="${cardStyle}text-align:center;">
+          <div style="font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">GPS found</div>
+          <div id="em-gps-count" style="font-size:1.5rem;font-weight:900;color:#f59e0b;">—</div>
+        </div>
+        <div style="${cardStyle}text-align:center;">
+          <div style="font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Original size</div>
+          <div id="em-size-orig" style="font-size:1.5rem;font-weight:900;">—</div>
+        </div>
+        <div style="${cardStyle}text-align:center;">
+          <div style="font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Clean size</div>
+          <div id="em-size-clean" style="font-size:1.5rem;font-weight:900;color:#10b981;">—</div>
+        </div>
+      </div>
+
+      <div id="em-list" style="display:grid;gap:10px;min-width:0;"></div>
+
+      <div id="em-actions" class="hidden" style="display:flex;flex-wrap:wrap;gap:8px;min-width:0;">
+        <button id="em-zip" class="btn-primary" type="button" style="flex:1 1 220px;min-width:0;">Download all as ZIP</button>
+        <button id="em-clean" class="btn-ghost" type="button" style="flex:0 0 auto;">Download each file</button>
+      </div>
+
+      <p id="em-status" role="status" aria-live="polite" style="font-size:0.8rem;min-height:1.1em;margin:0;color:var(--muted);line-height:1.5;"></p>
+
+      <details style="border:1px solid var(--border-outer);border-radius:12px;padding:10px 12px;min-width:0;background:var(--surface);">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">How the stripping works</summary>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;margin-top:8px;">
+          The inspector reads EXIF, GPS, camera, date and copyright fields from JPEG files. “Everything” redraws the
+          image on a canvas, which removes every metadata block — the image itself is re-encoded. The two selective
+          modes rewrite the JPEG EXIF header instead, keeping the original pixels and the fields you choose while
+          dropping GPS, XMP and IPTC location data. PNG and WebP files always use the safe re-encode path.
+        </div>
+      </details>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge-local">No upload</span>
+        <span class="badge-local">Batch + ZIP</span>
+        <span class="badge-local">Works offline</span>
+      </div>
     </div>
   `;
 
   const q = (sel) => container.querySelector(sel);
   const drop = q('#em-drop');
-  const result = q('#em-result');
   const fileIn = q('#em-file');
-  const metaList = q('#em-meta-list');
-  const sizeOrig = q('#em-size-orig');
-  const sizeStrip = q('#em-size-strip');
-  const imgOrig = q('#em-img-orig');
-  const imgStrip = q('#em-img-strip');
-  const gpsBox = q('#em-gps');
-  const gpsText = q('#em-gps-text');
+  const optionsCard = q('#em-options');
+  const list = q('#em-list');
+  const summary = q('#em-summary');
+  const actions = q('#em-actions');
   const status = q('#em-status');
+  const zipBtn = q('#em-zip');
+  const cleanBtn = q('#em-clean');
+  const clearBtn = q('#em-clear');
 
-  let srcFile = null;
-  let srcUrl = null;
+  let entries = [];
+  let seq = 0;
+  let runId = 0;
 
   const showStatus = (msg, color = 'var(--muted)') => {
     status.textContent = msg;
     status.style.color = color;
   };
 
-  const reset = () => {
-    srcFile = null;
-    srcUrl = null;
-    if (srcUrl) URL.revokeObjectURL(srcUrl);
-    drop.classList.remove('hidden');
-    result.classList.add('hidden');
-    metaList.innerHTML = '';
-    gpsBox.classList.add('hidden');
-    showStatus('');
-  };
-
   const humanSize = (bytes) => {
     if (!bytes && bytes !== 0) return '—';
-    const u = ['B', 'KB', 'MB', 'GB'];
+    const units = ['B', 'KB', 'MB', 'GB'];
     let i = 0;
     let n = bytes;
-    while (n >= 1024 && i < u.length - 1) { n /= 1024; i += 1; }
-    return `${n.toFixed(i === 0 ? 0 : 1)} ${u[i]}`;
+    while (n >= 1024 && i < units.length - 1) { n /= 1024; i += 1; }
+    return `${n.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
   };
 
-  const toDataUrl = (file) =>
+  const readArrayBuffer = (file) =>
     new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onload = () => resolve(r.result);
-      r.onerror = () => reject(r.error);
-      r.readAsArrayBuffer(file);
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error || new Error('Could not read the file.'));
+      reader.readAsArrayBuffer(file);
     });
 
-  const loadImageFromUrl = (url) =>
+  const loadImage = (url) =>
     new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error('Could not read the image file.'));
+      img.onerror = () => reject(new Error('This image could not be decoded.'));
       img.src = url;
     });
 
-  const stripExif = async (imgEl) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = imgEl.naturalWidth || imgEl.width;
-    canvas.height = imgEl.naturalHeight || imgEl.height;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(imgEl, 0, 0);
-    const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
-    return URL.createObjectURL(blob);
+  const mode = () => {
+    const checked = container.querySelector('input[name="em-mode"]:checked');
+    return checked ? checked.value : 'all';
   };
 
-  const renderMeta = (exif) => {
-    const rows = exif
-      .filter((f) => f.name && f.value && f.name !== 'GPS IFD')
-      .map((f) => {
-        const k = document.createElement('span');
-        k.style.cssText = 'font-weight:600;color:var(--text);';
-        k.textContent = f.name + ': ';
-        const v = document.createElement('span');
-        v.style.cssText = 'overflow-wrap:anywhere;';
-        v.textContent = f.value;
-        const row = document.createElement('div');
-        row.style.cssText = 'display:flex;justify-content:space-between;border-bottom:1px solid var(--border-outer);padding:4px 0;min-width:0;';
-        row.append(k, v);
-        return row;
-      });
-    if (!rows.length) {
-      metaList.textContent = 'No readable EXIF metadata in this file.';
-    } else {
-      metaList.replaceChildren(...rows);
+  const cleanName = (file, extension) => {
+    const base = (file.name || 'photo').replace(/\.[^/.]+$/, '').replace(/[^\w-]+/g, '-').slice(0, 60) || 'photo';
+    return `kilotools-clean-${base}.${extension}`;
+  };
+
+  const processEntry = async (entry) => {
+    const { file } = entry;
+    entry.status = 'working';
+    entry.error = '';
+    entry.cleanBlob = null;
+    if (entry.cleanUrl) URL.revokeObjectURL(entry.cleanUrl);
+    entry.cleanUrl = null;
+    renderEntry(entry);
+
+    try {
+      const buffer = await readArrayBuffer(file);
+      const isJpeg = /jpe?g/.test(file.type);
+      const gps = entry.gps;
+      const selected = mode();
+
+      if (isJpeg && selected !== 'all' && gps !== null) {
+        const stripped = stripSelective(buffer, selected === 'gps');
+        if (stripped) {
+          entry.cleanBlob = new Blob([stripped], { type: 'image/jpeg' });
+          entry.outputName = cleanName(file, 'jpg');
+          entry.method = selected === 'gpsdates' ? 'EXIF rewritten — GPS and dates removed' : 'EXIF rewritten — GPS removed, camera and dates kept';
+          entry.cleanUrl = URL.createObjectURL(entry.cleanBlob);
+          entry.status = 'ready';
+          renderEntry(entry);
+          return;
+        }
+      }
+
+      if (isJpeg && selected !== 'all' && gps === null) {
+        // Nothing to remove from the EXIF header: keep the original file untouched.
+        entry.cleanBlob = new Blob([buffer], { type: file.type });
+        entry.outputName = cleanName(file, 'jpg');
+        entry.method = 'No GPS found — original file copied';
+        entry.cleanUrl = URL.createObjectURL(entry.cleanBlob);
+        entry.status = 'ready';
+        renderEntry(entry);
+        return;
+      }
+
+      const img = await loadImage(entry.origUrl);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      const type = isJpeg ? 'image/jpeg' : file.type === 'image/webp' ? 'image/webp' : 'image/png';
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, type, 0.92));
+      if (!blob) throw new Error('Could not re-encode this image.');
+      entry.cleanBlob = blob;
+      const ext = type === 'image/jpeg' ? 'jpg' : type === 'image/webp' ? 'webp' : 'png';
+      entry.outputName = cleanName(file, ext);
+      entry.method = 'Re-encoded — all metadata removed';
+      entry.cleanUrl = URL.createObjectURL(blob);
+      entry.status = 'ready';
+    } catch (err) {
+      entry.status = 'error';
+      entry.error = err.message || 'Processing failed.';
     }
+    renderEntry(entry);
   };
 
-  fileIn.addEventListener('change', async (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showStatus('Please select an image file (JPG, PNG, WebP).', '#ef4444');
+  const renderEntry = (entry) => {
+    let node = list.querySelector(`[data-entry="${entry.id}"]`);
+    if (!node) {
+      node = document.createElement('div');
+      node.dataset.entry = String(entry.id);
+      node.style.cssText = `${cardStyle}display:grid;gap:10px;`;
+      list.appendChild(node);
+      node.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-action]');
+        if (!target) return;
+        const item = entries.find((x) => x.id === entry.id);
+        if (!item) return;
+        if (target.dataset.action === 'remove') removeEntry(item);
+        if (target.dataset.action === 'download') downloadEntry(item);
+      });
+    }
+    node.replaceChildren();
+
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;min-width:0;';
+
+    const title = document.createElement('div');
+    title.style.cssText = 'min-width:0;flex:1 1 180px;';
+    const name = document.createElement('div');
+    name.textContent = entry.file.name;
+    name.style.cssText = 'font-weight:700;font-size:0.88rem;overflow-wrap:anywhere;';
+    const meta = document.createElement('div');
+    meta.style.cssText = 'font-size:0.75rem;color:var(--muted);margin-top:2px;';
+    meta.textContent = `${humanSize(entry.file.size)} · ${entry.exif.length} metadata field${entry.exif.length === 1 ? '' : 's'}${entry.gps ? ' · GPS' : ''}`;
+    title.append(name, meta);
+
+    const badge = document.createElement('span');
+    badge.className = 'badge-local';
+    badge.style.cssText += 'white-space:nowrap;';
+    if (entry.status === 'working') { badge.textContent = 'Processing…'; }
+    else if (entry.status === 'ready') { badge.textContent = 'Clean ready'; }
+    else if (entry.status === 'error') { badge.textContent = 'Error'; badge.style.color = '#ef4444'; }
+    else { badge.textContent = 'Queued'; }
+
+    const buttons = document.createElement('div');
+    buttons.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+    if (entry.status === 'ready') {
+      const dl = document.createElement('button');
+      dl.type = 'button';
+      dl.className = 'btn-ghost btn-sm';
+      dl.textContent = 'Download';
+      dl.dataset.action = 'download';
+      buttons.appendChild(dl);
+    }
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'btn-ghost btn-sm';
+    rm.textContent = 'Remove';
+    rm.dataset.action = 'remove';
+    buttons.appendChild(rm);
+
+    head.append(title, badge, buttons);
+    node.appendChild(head);
+
+    if (entry.status === 'error') {
+      const err = document.createElement('p');
+      err.textContent = entry.error;
+      err.style.cssText = 'font-size:0.8rem;color:#ef4444;margin:0;';
+      node.appendChild(err);
       return;
     }
-    srcFile = file;
-    showStatus('Reading image…');
-    try {
-      const ab = await toDataUrl(file);
-      srcUrl = URL.createObjectURL(file);
-      const img = await loadImageFromUrl(srcUrl);
-      imgOrig.src = srcUrl;
-      sizeOrig.textContent = humanSize(file.size);
-      sizeStrip.textContent = '—';
 
-      // Try EXIF parse only for JPEGs.
-      let exif = [];
-      let gps = null;
-      if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
-        exif = parseJpegExif(ab);
-        gps = gpsToDecimal(exif);
-      }
-      renderMeta(exif);
-      if (gps) {
-        gpsBox.classList.remove('hidden');
-        gpsText.textContent = `${gps.lat.toFixed(6)}, ${gps.lon.toFixed(6)}`;
-      }
-
-      result.classList.remove('hidden');
-      drop.classList.add('hidden');
-      showStatus(`Loaded ${file.name} — ${img.naturalWidth}×${img.naturalHeight}`);
-    } catch (err) {
-      showStatus(err.message || 'Failed to load image.', '#ef4444');
-      console.error(err);
+    if (entry.status === 'ready' && entry.method) {
+      const method = document.createElement('div');
+      method.textContent = entry.method;
+      method.style.cssText = 'font-size:0.76rem;color:var(--muted);';
+      node.appendChild(method);
     }
-  });
 
-  q('#em-strip').addEventListener('click', async () => {
-    if (!srcUrl) return;
-    const btn = q('#em-strip');
-    const old = btn.textContent;
-    btn.textContent = 'Stripping…';
-    btn.disabled = true;
-    try {
-      const img = await loadImageFromUrl(srcUrl);
-      const cleanUrl = await stripExif(img);
-      imgStrip.src = cleanUrl;
-      // Measure stripped size by fetching the blob.
-      const resp = await fetch(cleanUrl);
-      const blob = await resp.blob();
-      sizeStrip.textContent = humanSize(blob.size);
-      URL.revokeObjectURL(cleanUrl);
+    const details = document.createElement('details');
+    details.style.cssText = 'border-top:1px solid var(--border-outer);padding-top:8px;';
+    const summaryEl = document.createElement('summary');
+    summaryEl.textContent = entry.exif.length ? 'Inspect metadata and preview' : 'Preview';
+    summaryEl.style.cssText = 'cursor:pointer;font-weight:700;font-size:0.82rem;';
+    details.appendChild(summaryEl);
 
-      const a = document.createElement('a');
-      a.href = cleanUrl;
-      const name = (srcFile && srcFile.name.replace(/\.[^/.]+$/, '')) || 'photo';
-      a.download = `kilotools-clean-${name}.png`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(cleanUrl), 4000);
+    const body = document.createElement('div');
+    body.style.cssText = 'display:grid;gap:10px;margin-top:10px;min-width:0;';
 
-      showStatus('Metadata stripped. Clean image downloaded.', 'var(--badge-text)');
-    } catch (err) {
-      showStatus(err.message || 'Could not strip metadata.', '#ef4444');
-      console.error(err);
-    } finally {
-      btn.textContent = old;
-      btn.disabled = false;
+    if (entry.exif.length) {
+      const table = document.createElement('div');
+      table.style.cssText = 'display:grid;gap:0;font-size:0.8rem;min-width:0;';
+      entry.exif.slice(0, 24).forEach((field) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--border-outer);padding:4px 0;min-width:0;';
+        const key = document.createElement('span');
+        key.textContent = field.name;
+        key.style.cssText = 'font-weight:700;color:var(--text);';
+        const value = document.createElement('span');
+        value.textContent = field.value;
+        value.style.cssText = 'color:var(--muted);overflow-wrap:anywhere;text-align:right;';
+        row.append(key, value);
+        table.appendChild(row);
+      });
+      body.appendChild(table);
+    } else {
+      const none = document.createElement('div');
+      none.textContent = 'No readable EXIF metadata in this file.';
+      none.style.cssText = 'font-size:0.8rem;color:var(--muted);';
+      body.appendChild(none);
     }
-  });
 
-  q('#em-reset').addEventListener('click', () => {
+    if (entry.gps) {
+      const gps = document.createElement('div');
+      gps.style.cssText = 'border-left:3px solid #f59e0b;background:rgba(245,158,11,0.08);padding:8px 10px;border-radius:8px;font-size:0.8rem;';
+      const label = document.createElement('strong');
+      label.textContent = 'GPS location: ';
+      const coords = document.createElement('span');
+      coords.textContent = `${entry.gps.lat.toFixed(6)}, ${entry.gps.lon.toFixed(6)}`;
+      coords.style.fontFamily = 'ui-monospace,monospace';
+      gps.append(label, coords);
+      body.appendChild(gps);
+    }
+
+    const previews = document.createElement('div');
+    previews.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;min-width:0;';
+    const makePreview = (labelText, url) => {
+      const wrap = document.createElement('div');
+      const label = document.createElement('div');
+      label.textContent = labelText;
+      label.style.cssText = 'font-size:0.72rem;color:var(--muted);margin-bottom:4px;';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = `${labelText} preview`;
+      img.style.cssText = 'width:100%;height:auto;border-radius:8px;border:1px solid var(--border-outer);display:block;';
+      wrap.append(label, img);
+      return wrap;
+    };
+    if (entry.origUrl) previews.appendChild(makePreview('Original', entry.origUrl));
+    if (entry.cleanUrl) previews.appendChild(makePreview('Cleaned', entry.cleanUrl));
+    body.appendChild(previews);
+    details.appendChild(body);
+    node.appendChild(details);
+  };
+
+  const refreshSummary = () => {
+    const total = entries.length;
+    const gpsCount = entries.filter((e) => e.gps).length;
+    const orig = entries.reduce((sum, e) => sum + (e.file ? e.file.size : 0), 0);
+    const clean = entries.reduce((sum, e) => sum + (e.cleanBlob ? e.cleanBlob.size : 0), 0);
+    q('#em-count').textContent = String(total);
+    q('#em-gps-count').textContent = String(gpsCount);
+    q('#em-size-orig').textContent = humanSize(orig);
+    q('#em-size-clean').textContent = clean ? humanSize(clean) : '—';
+    summary.classList.toggle('hidden', total === 0);
+    optionsCard.classList.toggle('hidden', total === 0);
+    actions.classList.toggle('hidden', total === 0);
+    clearBtn.classList.toggle('hidden', total === 0);
+    zipBtn.disabled = !entries.some((e) => e.status === 'ready');
+    cleanBtn.disabled = !entries.some((e) => e.status === 'ready');
+  };
+
+  const downloadEntry = (entry) => {
+    if (!entry.cleanUrl) return;
+    const a = document.createElement('a');
+    a.href = entry.cleanUrl;
+    a.download = entry.outputName || 'kilotools-clean.jpg';
+    a.click();
+  };
+
+  const removeEntry = (entry) => {
+    if (entry.origUrl) URL.revokeObjectURL(entry.origUrl);
+    if (entry.cleanUrl) URL.revokeObjectURL(entry.cleanUrl);
+    entries = entries.filter((e) => e.id !== entry.id);
+    const node = list.querySelector(`[data-entry="${entry.id}"]`);
+    if (node) node.remove();
+    refreshSummary();
+    showStatus(entries.length ? `${entries.length} image${entries.length === 1 ? '' : 's'} in the batch.` : '');
+  };
+
+  const clearAll = () => {
+    entries.forEach((entry) => {
+      if (entry.origUrl) URL.revokeObjectURL(entry.origUrl);
+      if (entry.cleanUrl) URL.revokeObjectURL(entry.cleanUrl);
+    });
+    entries = [];
+    runId += 1;
+    list.replaceChildren();
     fileIn.value = '';
-    reset();
+    refreshSummary();
+    showStatus('');
+  };
+
+  const addFiles = async (files) => {
+    const incoming = Array.from(files || []).filter((file) => file.type.startsWith('image/'));
+    if (!incoming.length) {
+      showStatus('Please choose image files (JPG, PNG or WebP).', '#ef4444');
+      return;
+    }
+    if (entries.length + incoming.length > 30) {
+      showStatus('Batch limit is 30 images. Add the rest after downloading this batch.', '#f59e0b');
+      return;
+    }
+    const currentRun = ++runId;
+    for (const file of incoming) {
+      const entry = {
+        id: ++seq, file, status: 'queued', error: '', origUrl: URL.createObjectURL(file),
+        cleanUrl: null, cleanBlob: null, outputName: '', method: '', exif: [], gps: null
+      };
+      entries.push(entry);
+      renderEntry(entry);
+      try {
+        const buffer = await readArrayBuffer(file);
+        if (/jpe?g/.test(file.type)) {
+          entry.exif = parseJpegExif(buffer);
+          entry.gps = gpsToDecimal(entry.exif);
+        }
+      } catch {
+        entry.exif = [];
+        entry.gps = null;
+      }
+      renderEntry(entry);
+    }
+    refreshSummary();
+
+    for (let i = 0; i < entries.length; i += 1) {
+      if (currentRun !== runId) return;
+      const entry = entries[i];
+      if (entry.status === 'ready' || entry.status === 'error') continue;
+      showStatus(`Processing ${i + 1} of ${entries.length}: ${entry.file.name}`);
+      await processEntry(entry);
+      refreshSummary();
+    }
+    if (currentRun !== runId) return;
+    const failed = entries.filter((e) => e.status === 'error').length;
+    const withGps = entries.filter((e) => e.gps).length;
+    showStatus(
+      failed
+        ? `${entries.length - failed} of ${entries.length} images cleaned · ${failed} failed.`
+        : `${entries.length} image${entries.length === 1 ? '' : 's'} cleaned${withGps ? ` · GPS removed from ${withGps}` : ''}. Download individually or as a ZIP.`,
+      failed ? '#f59e0b' : 'var(--badge-text)'
+    );
+  };
+
+  // Re-process everything when the strip mode changes.
+  container.querySelectorAll('input[name="em-mode"]').forEach((radio) => {
+    radio.addEventListener('change', async () => {
+      if (!entries.length) return;
+      const currentRun = ++runId;
+      for (let i = 0; i < entries.length; i += 1) {
+        if (currentRun !== runId) return;
+        showStatus(`Reprocessing ${i + 1} of ${entries.length}…`);
+        await processEntry(entries[i]);
+        refreshSummary();
+      }
+      showStatus(`Batch re-processed with “${radio.parentElement.querySelector('strong').textContent}”.`, 'var(--badge-text)');
+    });
   });
+
+  drop.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    drop.style.borderColor = 'var(--cat-color, #6366f1)';
+    drop.style.background = 'rgba(99,102,241,0.06)';
+  });
+  drop.addEventListener('dragleave', () => {
+    drop.style.borderColor = 'var(--border)';
+    drop.style.background = 'var(--surface)';
+  });
+  drop.addEventListener('drop', (event) => {
+    event.preventDefault();
+    drop.style.borderColor = 'var(--border)';
+    drop.style.background = 'var(--surface)';
+    if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files);
+  });
+  drop.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      fileIn.click();
+    }
+  });
+  fileIn.addEventListener('change', (event) => {
+    addFiles(event.target.files);
+    event.target.value = '';
+  });
+
+  zipBtn.addEventListener('click', () => {
+    const ready = entries.filter((e) => e.status === 'ready' && e.cleanBlob);
+    if (!ready.length) {
+      showStatus('Nothing to download yet.', '#f59e0b');
+      return;
+    }
+    showStatus('Packing ZIP…');
+    Promise.all(ready.map(async (entry) => ({
+      name: entry.outputName || 'kilotools-clean.jpg',
+      bytes: new Uint8Array(await entry.cleanBlob.arrayBuffer())
+    }))).then((files) => {
+      const zip = buildZip(files);
+      const blob = new Blob([zip], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kilotools-clean-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showStatus(`ZIP with ${files.length} clean image${files.length === 1 ? '' : 's'} downloaded.`, 'var(--badge-text)');
+    }).catch((err) => {
+      showStatus(err.message || 'Could not build the ZIP.', '#ef4444');
+    });
+  });
+
+  cleanBtn.addEventListener('click', () => {
+    const ready = entries.filter((e) => e.status === 'ready');
+    ready.forEach((entry, index) => setTimeout(() => downloadEntry(entry), index * 250));
+    if (ready.length) showStatus(`Downloading ${ready.length} clean image${ready.length === 1 ? '' : 's'}…`);
+  });
+
+  clearBtn.addEventListener('click', clearAll);
+  refreshSummary();
 }
+
+// Exposed for the automated test harness (not used by the app).
+export const __exifTest = { parseJpegExif, gpsToDecimal, stripSelective, buildZip };

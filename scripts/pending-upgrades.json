@@ -1,20 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "exif-metadata-remover",
-      "name": "Image EXIF & GPS Metadata Stripper",
-      "category": "Privacy & PDF",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Batch processing: Ability to strip metadata from multiple images simultaneously",
-        "Metadata viewer/inspector: Preview existing EXIF data, GPS coordinates, and camera specs before removing them",
-        "Zip download: Package all processed images into a single zip archive for bulk downloads",
-        "Custom strip options: Choose which specific metadata tags to remove (e.g., keep copyright while removing GPS)",
-        "Drag-and-drop zone: Expanded UI area for easier file uploading"
-      ],
-      "discoveredAt": "2026-12-05T16:30:33.740Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "strong-password-generator": "2026-12-05",
     "fraction-to-decimal": "2026-12-05",

@@ -252,7 +252,7 @@
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Privacy &amp; PDF</category>
-    <description>Remove hidden GPS location and camera metadata from photos before sharing online. Re-encodes pixels on canvas so EXIF data is gone for real.</description>
+    <description>Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png" width="1200" height="630" />
   </item>
