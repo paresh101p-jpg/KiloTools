@@ -58,7 +58,8 @@ const CAT_COLORS = {
   'Image & Media': '#ec4899',
   'Privacy & PDF': '#10b981',
   'US Finance & Tax': '#3b82f6',
-  'General Utilities': '#8b5cf6'
+  'General Utilities': '#8b5cf6',
+  'Gaming & Fun': '#22c55e'
 };
 const CAT_COLORS_2 = {
   'Developer & Security': '#8b5cf6',
@@ -66,7 +67,8 @@ const CAT_COLORS_2 = {
   'Image & Media': '#f43f5e',
   'Privacy & PDF': '#06b6d4',
   'US Finance & Tax': '#06b6d4',
-  'General Utilities': '#ec4899'
+  'General Utilities': '#ec4899',
+  'Gaming & Fun': '#06b6d4'
 };
 const getCatColor = (cat) => CAT_COLORS[cat] || '#6366f1';
 const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
