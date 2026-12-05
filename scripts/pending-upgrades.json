@@ -40,6 +40,21 @@
         "Catch-up Contribution Toggle: Automatically factor in higher IRS contribution limits for users aged 50 and older."
       ],
       "discoveredAt": "2026-12-05T20:30:40.934Z"
+    },
+    {
+      "slug": "hourly-to-salary-overtime",
+      "name": "US Hourly to Salary & Overtime Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "State and Local Tax Estimator: Add state-specific income tax calculations alongside federal brackets",
+        "Bi-weekly and Semi-monthly Pay Periods: Include breakdowns for 26 bi-weekly or 24 semi-monthly paychecks",
+        "Paid Time Off (PTO) and Holidays: Factor in paid vacation days, sick leave, and holidays into the annual salary calculation",
+        "Custom Overtime Multiplier: Allow users to adjust the overtime rate from standard 1.5x to double time (2x) or custom multipliers",
+        "Annual Bonus and Commission Integration: Include fields for expected bonuses, tips, or commissions to calculate total gross annual compensation",
+        "Paycheck Deductions: Account for pre-tax and post-tax deductions like 401(k) contributions and health insurance premiums"
+      ],
+      "discoveredAt": "2026-12-05T22:30:36.867Z"
     }
   ],
   "checkedToday": {
@@ -49,6 +64,7 @@
     "exif-metadata-remover": "2026-12-05",
     "us-freelance-invoice-generator": "2026-12-05",
     "mortgage-hoa-simulator": "2026-12-05",
-    "roth-ira-401k-visualizer": "2026-12-05"
+    "roth-ira-401k-visualizer": "2026-12-05",
+    "hourly-to-salary-overtime": "2026-12-05"
   }
 }
