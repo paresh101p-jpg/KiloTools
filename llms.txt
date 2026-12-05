@@ -71,6 +71,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [GPA & Final Grade Calculator](https://kilotools.krishnavibez.in/?tool=gpa-grade-calculator): Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target — 100% in your browser.
 - [Hash & Checksum Generator](https://kilotools.krishnavibez.in/?tool=hash-checksum-generator): Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads.
 - [Paycheck & Take-Home Pay Calculator](https://kilotools.krishnavibez.in/?tool=paycheck-calculator): Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
+- [Concrete Calculator](https://kilotools.krishnavibez.in/?tool=concrete-calculator): Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.
 
 ## Guides
 
@@ -86,6 +87,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Color Contrast Checker Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/color-contrast): Pick foreground and background colors and get the WCAG contrast ratio with AA / AAA pass/fail for normal and large text — 100% local. Free and private.
 - [Color Picker Complete Guide, Benefits & FAQ | KiloTools](https://kilotools.krishnavibez.in/blog/color-picker): Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.
 - [Compound Interest Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
+- [Concrete Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/concrete-calculator): Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.
 - [Debt Consolidation Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/debt-consolidation-calculator): Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.
 - [Discount Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 - [Emergency Fund Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/emergency-fund-calculator): Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.

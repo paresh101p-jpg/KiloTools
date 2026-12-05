@@ -995,6 +995,24 @@
         "100% client-side with no sign-up, no ads and no salary data leaving the browser."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='3'/><path d='M2 10h20'/><circle cx='17' cy='15' r='1'/><path d='M6 15h4'/></svg>"
+    },
+    {
+      "id": 66,
+      "slug": "concrete-calculator",
+      "name": "Concrete Calculator",
+      "category": "General Utilities",
+      "description": "Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Slab, footing, round sonotube column, square column and stairs shapes with instant volume.",
+        "Imperial feet/inches and metric metres/centimetres with automatic conversion.",
+        "Bag counts for 40/60/80 lb or 20/25/40 kg bags, plus a ready-mix comparison.",
+        "Waste/overage percentage, editable bag and ready-mix prices, and total weight.",
+        "Rebar grid estimate with spacing, #3/#4/#5 bar sizes, total length and weight.",
+        "Copy-ready summary, full breakdown and step-by-step formulas, all client-side with no sign-up."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'><rect x='3' y='14' width='8' height='6'/><rect x='13' y='14' width='8' height='6'/><rect x='8' y='7' width='8' height='6'/><path d='M3 20h18'/></svg>"
     }
   ]
 }

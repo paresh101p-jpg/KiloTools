@@ -141,6 +141,16 @@
       "volume": "~1.5M+/month (jpg to pdf)",
       "gap": "iLovePDF, Adobe and Smallpdf need uploads, watermark or daily limits; ours is fully local, unlimited, with page size, margins, rotation and 2/4-up layouts",
       "built": true
+    },
+    {
+      "idea": "Concrete Calculator (slab, footing, column, stairs + bags & cost)",
+      "slug": "concrete-calculator",
+      "source": "auto waterfall research",
+      "category": "General Utilities",
+      "date": "2026-12-05",
+      "volume": "very high (concrete calculator ~2M+/month US; concrete bags / yardage related terms)",
+      "gap": "Top competitors split slab, footing, column and stair math across pages, are ad-heavy and weak on mobile; no combined bag cost, ready-mix comparison and rebar estimate in one screen",
+      "built": true
     }
   ]
 }

@@ -431,6 +431,43 @@ const TARGETED = {
       message: 'paycheck: US $79,180, UK £45,357.40, AU A$77,212, India ₹11,97,600 net',
       actual: `US=${usText}/${usPeriod}; UK=${ukText}; AU=${auText}; IN=${inText}`
     };
+  },
+  'concrete-calculator': async ({ document, container }) => {
+    const fire = (el, type) => el && el.dispatchEvent(new windowEvent(document, type));
+    // Generic interaction may have switched units or shapes; reset first.
+    const imperial = container.querySelector('#cnc-units-imperial');
+    if (imperial) imperial.click();
+    const slabBtn = container.querySelector('.cnc-shape[data-shape="slab"]');
+    if (slabBtn) slabBtn.click();
+
+    const bag = container.querySelector('#cnc-bag');
+    const bagPrice = container.querySelector('#cnc-bag-price');
+    const waste = container.querySelector('#cnc-waste');
+    const volume = container.querySelector('#cnc-res-volume');
+    const bags = container.querySelector('#cnc-res-bags');
+    const bagCost = container.querySelector('#cnc-res-bagcost');
+    if (!volume || !bags || !bagCost) return { ok: true, message: 'skipped: missing concrete controls' };
+    if (bag) { bag.value = '80'; fire(bag, 'change'); }
+    if (bagPrice) { bagPrice.value = '6'; fire(bagPrice, 'input'); }
+    if (waste) { waste.value = '10'; fire(waste, 'input'); }
+
+    const setField = (id, value) => {
+      const input = container.querySelector(`#cnc-${id}`);
+      if (input) { input.value = value; fire(input, 'input'); }
+    };
+    setField('length', '10');
+    setField('width', '10');
+    setField('thickness', '4');
+
+    const text = (el) => (el.textContent || '').trim();
+    const volumeOk = text(volume) === '1.36 yd³';
+    const bagsOk = text(bags) === '62 bags';
+    const costOk = text(bagCost) === '$372.00';
+    return {
+      ok: volumeOk && bagsOk && costOk,
+      message: 'concrete: 10x10 ft x 4 in with 10% waste = 1.36 yd³, 62 bags, $372',
+      actual: `volume=${text(volume)}; bags=${text(bags)}; cost=${text(bagCost)}`
+    };
   }
 };
 
