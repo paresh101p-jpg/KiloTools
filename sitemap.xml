@@ -2,59 +2,66 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kilotools.krishnavibez.in/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/blog.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/about</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/contact</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/privacy-policy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/terms</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/disclaimer</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/faq</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/qr-code-generator</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/ai-text-summarizer</loc>
@@ -349,13 +356,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://kilotools.krishnavibez.in/blog/qr-code-generator</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/robots-txt</loc>

@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 KiloTools</copyright>
-  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>KiloTools build_seo.mjs</generator>
   <atom:link href="https://kilotools.krishnavibez.in/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>KiloTools Blog</title>
     <link>https://kilotools.krishnavibez.in/blog/</link>
   </image>
+  <item>
+    <title>QR Code Generator (Logo, No Expiry) Complete Guide &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/qr-code-generator</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/qr-code-generator</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Image &amp; Media</category>
+    <description>Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colors, custom shapes, CTA frames, bulk CSV export and no expiry. Free and private.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png" width="1200" height="630" />
+  </item>
   <item>
     <title>AI Text Summarizer &amp; Rewriter (BYOK Complete Guide &amp; FAQ</title>
     <link>https://kilotools.krishnavibez.in/blog/ai-text-summarizer</link>
@@ -475,17 +486,6 @@
     <description>Make passport &amp; visa photos for US, India, EU, UK, Canada, China and Australia at exact 300 DPI. Crop, align and print a 4x6 sheet - 100% local.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>QR Code Generator (Logo, No Expiry) Complete Guide &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/qr-code-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/qr-code-generator</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>KiloTools</dc:creator>
-    <category>Image &amp; Media</category>
-    <description>Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Robots.txt Generator Complete Guide, Benefits &amp; FAQ</title>

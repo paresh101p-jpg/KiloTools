@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
+      "title": "QR Code Generator (Logo, No Expiry) Complete Guide & FAQ",
+      "summary": "Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colors, custom shapes, CTA frames, bulk CSV export and no expiry. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png",
+      "date_published": "2026-12-05T09:00:00Z",
+      "date_modified": "2026-12-05T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/ai-text-summarizer",
       "url": "https://kilotools.krishnavibez.in/blog/ai-text-summarizer",
       "title": "AI Text Summarizer & Rewriter (BYOK Complete Guide & FAQ",
@@ -758,24 +776,6 @@
       "title": "Passport & Visa Photo Maker Complete Guide, Benefits & FAQ",
       "summary": "Make passport & visa photos for US, India, EU, UK, Canada, China and Australia at exact 300 DPI. Crop, align and print a 4x6 sheet - 100% local.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Image & Media"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
-      "url": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
-      "title": "QR Code Generator (Logo, No Expiry) Complete Guide & FAQ",
-      "summary": "Create high-resolution QR codes for URLs, Wi-Fi, email, SMS and vCards with custom colors, a logo and no expiry. Everything runs locally in your browser.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
