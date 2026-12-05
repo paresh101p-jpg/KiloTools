@@ -1677,6 +1677,34 @@
       "type": "website",
       "severity": "medium",
       "rule": "blog-missing",
+      "title": "No guide page for \"Car Insurance Calculator\"",
+      "file": "blog/car-insurance-calculator.html",
+      "evidence": "Generated blog page missing.",
+      "fix": "Run node scripts/generate_blogs.mjs.",
+      "id": "e66afeeece6d",
+      "status": "fixed",
+      "foundAt": "2026-12-05T04:29:20.926Z",
+      "lastSeenAt": "2026-12-05T04:29:20.926Z",
+      "fixedAt": "2026-12-05T04:30:22.338Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "blog-missing",
+      "title": "No guide page for \"Debt Consolidation Calculator\"",
+      "file": "blog/debt-consolidation-calculator.html",
+      "evidence": "Generated blog page missing.",
+      "fix": "Run node scripts/generate_blogs.mjs.",
+      "id": "7cea392936de",
+      "status": "fixed",
+      "foundAt": "2026-12-05T04:29:20.926Z",
+      "lastSeenAt": "2026-12-05T04:29:20.926Z",
+      "fixedAt": "2026-12-05T04:30:22.338Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "blog-missing",
       "title": "No guide page for \"Image EXIF & GPS Metadata Stripper\"",
       "file": "blog/exif-metadata-remover.html",
       "evidence": "Generated blog page missing.",
@@ -1686,6 +1714,34 @@
       "foundAt": "2026-12-03T05:16:28.095Z",
       "lastSeenAt": "2026-12-03T05:16:28.095Z",
       "fixedAt": "2026-12-03T05:16:41.024Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "blog-missing",
+      "title": "No guide page for \"Personal Loan Calculator\"",
+      "file": "blog/personal-loan-calculator.html",
+      "evidence": "Generated blog page missing.",
+      "fix": "Run node scripts/generate_blogs.mjs.",
+      "id": "ca96cb60b459",
+      "status": "fixed",
+      "foundAt": "2026-12-05T04:29:20.926Z",
+      "lastSeenAt": "2026-12-05T04:29:20.926Z",
+      "fixedAt": "2026-12-05T04:30:22.338Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "blog-missing",
+      "title": "No guide page for \"Refinance Calculator\"",
+      "file": "blog/refinance-calculator.html",
+      "evidence": "Generated blog page missing.",
+      "fix": "Run node scripts/generate_blogs.mjs.",
+      "id": "9431c7e94390",
+      "status": "fixed",
+      "foundAt": "2026-12-05T04:29:20.926Z",
+      "lastSeenAt": "2026-12-05T04:29:20.926Z",
+      "fixedAt": "2026-12-05T04:30:22.338Z"
     },
     {
       "type": "website",
@@ -1733,6 +1789,21 @@
       "type": "website",
       "severity": "low",
       "rule": "sitemap-blog",
+      "title": "Guide \"Debt Consolidation Calculator\" missing from sitemap",
+      "file": "sitemap.xml",
+      "evidence": "debt-consolidation-calculator",
+      "fix": "Regenerate sitemap.xml.",
+      "id": "c45f99724e77",
+      "status": "fixed",
+      "foundAt": "2026-12-03T05:16:28.095Z",
+      "lastSeenAt": "2026-12-05T04:29:20.926Z",
+      "reopenedAt": "2026-12-05T04:29:20.926Z",
+      "fixedAt": "2026-12-05T04:30:22.338Z"
+    },
+    {
+      "type": "website",
+      "severity": "low",
+      "rule": "sitemap-blog",
       "title": "Guide \"Image EXIF & GPS Metadata Stripper\" missing from sitemap",
       "file": "sitemap.xml",
       "evidence": "exif-metadata-remover",
@@ -1756,21 +1827,6 @@
       "foundAt": "2026-12-03T05:16:28.095Z",
       "lastSeenAt": "2026-12-03T05:16:28.095Z",
       "fixedAt": "2026-12-03T05:16:41.024Z"
-    },
-    {
-      "type": "website",
-      "severity": "low",
-      "rule": "sitemap-blog",
-      "title": "Guide \"UUID Generator\" missing from sitemap",
-      "file": "sitemap.xml",
-      "evidence": "uuid",
-      "fix": "Regenerate sitemap.xml.",
-      "id": "c45f99724e77",
-      "status": "fixed",
-      "foundAt": "2026-12-03T05:16:28.095Z",
-      "lastSeenAt": "2026-12-03T08:25:03.232Z",
-      "reopenedAt": "2026-12-03T08:24:26.283Z",
-      "fixedAt": "2026-12-03T08:26:47.265Z"
     },
     {
       "type": "website",
@@ -2293,7 +2349,7 @@
       "fixedAt": "2026-12-03T17:31:51.303Z"
     }
   ],
-  "updatedAt": "2026-12-05T03:56:48.454Z",
+  "updatedAt": "2026-12-05T04:30:22.338Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -2303,13 +2359,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 75,
-    "html": 68
+    "js": 80,
+    "html": 73
   },
   "lastFunctionalTests": {
-    "tested": 58,
-    "mounted": 58,
-    "interacted": 58,
+    "tested": 63,
+    "mounted": 63,
+    "interacted": 63,
     "failures": 0
   }
 }

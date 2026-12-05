@@ -152,6 +152,100 @@
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"
     },
     {
+      "id": 45,
+      "slug": "mortgage-calculator",
+      "name": "Mortgage Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M1 12h4m16 0l-4 4m0 0l-4-4m4 4V3'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10l5-5 5 5'/><path d='M12 5v12'/></svg>",
+      "description": "Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full amortization schedule plus interest saved. 100% local, no uploads.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Down payment: reduce loan amount with upfront cash payment.",
+        "Interest rate: annual percentage rate (APR) for monthly payment.",
+        "Term: loan duration in years (e.g. 15 or 30).",
+        "PMI: private mortgage insurance until 20% equity reached.",
+        "Property tax: monthly escrow amount.",
+        "Home insurance: monthly premium.",
+        "HOA: monthly homeowners association fee.",
+        "Extra payment: optional additional principal payment.",
+        "Amortization schedule: month-by-month breakdown.",
+        "Interest saved: compare with and without extra payments.",
+        "100% local: no data leaves your browser."
+      ]
+    },
+    {
+      "id": 46,
+      "slug": "car-insurance-calculator",
+      "name": "Car Insurance Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M1 12h4m16 0l-4 4m0 0l-4-4m4 4V3'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10l5-5 5 5'/><path d='M12 5v12'/></svg>",
+      "description": "Calculate car insurance annual premium with driver age, vehicle year, violations, mileage, coverage level and discounts. 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Premium calculation: age, vehicle year, violations, miles and coverage level determine rate.",
+        "Age factor: younger and older drivers pay higher premiums.",
+        "Violations impact: each ticket or violation increases the base rate.",
+        "Coverage levels: minimum, basic, full and premium options with different rates.",
+        "Discount entry: enter your discount percentage for immediate savings calculation.",
+        "100% local: no data leaves your browser."
+      ]
+    },
+    {
+      "id": 47,
+      "slug": "refinance-calculator",
+      "name": "Refinance Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
+      "description": "Compare current mortgage with refinance — new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Rate comparison: current mortgage vs refinance rate side by side.",
+        "Term change: extend or shorten loan term to reduce payments.",
+        "Closing costs: enter fees to calculate break-even point.",
+        "Monthly savings: see payment difference immediately.",
+        "Total interest saved: lifetime interest reduction after costs.",
+        "100% local: no data leaves your browser."
+      ]
+    },
+    {
+      "id": 48,
+      "slug": "personal-loan-calculator",
+      "name": "Personal Loan Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
+      "description": "Calculate personal loan monthly payment, total interest, and payoff schedule with loan amount, APR, term, credit score and optional extra payment. 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Monthly payment: calculate based on loan amount, APR and term.",
+        "Credit score factor: score affects APR tier and adjusted rate.",
+        "Extra payment: optional extra payment reduces term and interest.",
+        "Amortization schedule: month-by-month breakdown.",
+        "100% local: no data leaves your browser."
+      ]
+    },
+    {
+      "id": 49,
+      "slug": "debt-consolidation-calculator",
+      "name": "Debt Consolidation Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "description": "Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Multiple debt entry: add up to 20 debts with rate, amount and minimum payment.",
+        "Weighted APR: calculate the combined interest rate across all debts.",
+        "Consolidation loan: compare with new rate and term for refinancing.",
+        "Monthly savings: see payment difference between old and new payments.",
+        "Interest saved: lifetime interest reduction after consolidation fees.",
+        "100% local: no data leaves your browser."
+      ]
+    },
+    {
       "id": 13,
       "slug": "credit-card-payoff-calculator",
       "name": "US Credit Card Payoff Calculator",
