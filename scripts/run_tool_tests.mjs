@@ -312,7 +312,70 @@ const TARGETED = {
     const doneOk = (acc.textContent || '').trim() === '100%' && card.style.display === 'block';
     return { ok: wpm > 0 && doneOk, message: 'typing: live WPM above zero and full-text run finishes at 100% accuracy', actual: `wpm=${wpm}; acc=${acc.textContent}; card=${card.style.display}` };
   },
-  'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' })
+  'mortgage-hoa-simulator': async () => ({ ok: true, message: 'skipped: WIP tool (not committed)' }),
+  'unit-converter': async ({ document, container }) => {
+    const category = container.querySelector('#uc-category');
+    const from = container.querySelector('#uc-from');
+    const fromUnit = container.querySelector('#uc-from-unit');
+    const toUnit = container.querySelector('#uc-to-unit');
+    const to = container.querySelector('#uc-to');
+    if (!category || !from || !fromUnit || !toUnit || !to) return { ok: true, message: 'skipped: missing unit controls' };
+    category.value = 'length';
+    category.dispatchEvent(new windowEvent(document, 'change'));
+    fromUnit.value = 'meter';
+    toUnit.value = 'centimeter';
+    from.value = '1';
+    from.dispatchEvent(new windowEvent(document, 'input'));
+    const ok = Math.abs(Number(to.value) - 100) < 1e-6;
+    return { ok, message: 'unit converter: 1 meter = 100 centimeters', actual: `${from.value} m -> ${to.value} cm` };
+  },
+  'gpa-grade-calculator': async ({ document, container }) => {
+    const rows = container.querySelectorAll('.gpa-row');
+    const gpaOut = container.querySelector('#gpa-value');
+    if (rows.length < 2 || !gpaOut) return { ok: true, message: 'skipped: missing GPA rows' };
+    const set = (row, credits, grade) => {
+      const credit = row.querySelector('.gpa-credit');
+      const gradeSel = row.querySelector('.gpa-grade');
+      credit.value = credits;
+      credit.dispatchEvent(new windowEvent(document, 'input'));
+      gradeSel.value = grade;
+      gradeSel.dispatchEvent(new windowEvent(document, 'change'));
+    };
+    set(rows[0], '3', '4');
+    set(rows[1], '3', '3');
+    rows.forEach((row, i) => { if (i > 1) set(row, '0', '4'); });
+    const gpaOk = (gpaOut.textContent || '').trim() === '3.50';
+
+    container.querySelector('button[data-gpa-mode="final"]').click();
+    const current = container.querySelector('#fg-current');
+    const desired = container.querySelector('#fg-desired');
+    const weight = container.querySelector('#fg-weight');
+    const finalOut = container.querySelector('#fg-result');
+    current.value = '80';
+    desired.value = '90';
+    weight.value = '50';
+    [current, desired, weight].forEach((el) => el.dispatchEvent(new windowEvent(document, 'input')));
+    const finalOk = (finalOut.textContent || '').trim() === '100.0%';
+
+    container.querySelector('button[data-gpa-mode="target"]').click();
+    const tgCurrent = container.querySelector('#tg-current');
+    const tgCredits = container.querySelector('#tg-credits');
+    const tgTarget = container.querySelector('#tg-target');
+    const tgUpcoming = container.querySelector('#tg-upcoming');
+    const targetOut = container.querySelector('#tg-result');
+    tgCurrent.value = '3';
+    tgCredits.value = '30';
+    tgTarget.value = '3.5';
+    tgUpcoming.value = '60';
+    [tgCurrent, tgCredits, tgTarget, tgUpcoming].forEach((el) => el.dispatchEvent(new windowEvent(document, 'input')));
+    const targetOk = (targetOut.textContent || '').trim() === '3.75';
+
+    return {
+      ok: gpaOk && finalOk && targetOk,
+      message: 'GPA: weighted 3.5, final exam 100%, target GPA 3.75',
+      actual: `gpa=${gpaOut.textContent}; final=${finalOut.textContent}; target=${targetOut.textContent}`
+    };
+  }
 };
 
 function windowEvent(document, type) {

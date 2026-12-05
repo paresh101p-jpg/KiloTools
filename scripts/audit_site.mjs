@@ -138,6 +138,34 @@ if (firebase) {
   if (cspBlock && /unsafe-eval/.test(String(cspBlock.value))) {
     add('security', 'high', 'csp-unsafe-eval', 'CSP allows unsafe-eval', 'firebase.json', cspBlock.value, "Remove 'unsafe-eval' from script-src.");
   }
+
+  // Every outbound host a shipped tool calls must be allowed by connect-src,
+  // otherwise the browser blocks the request and the tool silently fails.
+  if (cspBlock) {
+    const connectMatch = String(cspBlock.value).match(/connect-src([^;]*)/i);
+    const connect = connectMatch ? connectMatch[1].trim().split(/\s+/) : [];
+    const allowsAnyHttps = connect.includes('https:') || connect.includes('*');
+    for (const file of walk(path.join(root, 'tools'), ['.js'])) {
+      const relFile = rel(file);
+      if (relFile.startsWith('tools/vendor/')) continue;
+      const body = fs.readFileSync(file, 'utf8');
+      const origins = new Set();
+      for (const m of body.matchAll(/(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(\s*[`'"](https?:\/\/[^`'"/)]+)/g)) {
+        try { origins.add(new URL(m[1]).origin); } catch {}
+      }
+      for (const m of body.matchAll(/(?:API_BASE|API_URL|ENDPOINT)\s*=\s*[`'"](https?:\/\/[^`'"/)]+)/g)) {
+        try { origins.add(new URL(m[1]).origin); } catch {}
+      }
+      for (const origin of origins) {
+        const host = origin.replace(/^https?:\/\//, '');
+        if (allowsAnyHttps || connect.includes(origin) || connect.includes(host)) continue;
+        add('security', 'high', 'csp-connect-blocked', `CSP connect-src blocks ${host}`, 'firebase.json', `${relFile} calls ${origin}, which connect-src does not allow.`, `Add ${host} (or https:) to connect-src.`);
+      }
+      if (/fetch\(\s*(?!['"`.\/]|https?:)[A-Za-z_$][\w$.]*\s*[,)]/.test(body) && !allowsAnyHttps) {
+        add('security', 'medium', 'csp-connect-dynamic', `Dynamic fetch target in ${relFile}`, relFile, 'fetch() receives a runtime URL.', "Allow https: in connect-src or restrict the tool.");
+      }
+    }
+  }
 }
 
 const secretPatterns = [
@@ -176,6 +204,36 @@ for (const file of htmlFiles) {
   }
   for (const match of html.matchAll(/<(?:script|link|img)[^>]+(?:src|href)=["'](http:\/\/[^"']+)["']/gi)) {
     add('security', 'medium', 'mixed-content', `Insecure http:// asset in ${rel(file)}`, rel(file), match[1], 'Use https:// or a local asset.');
+  }
+}
+
+/* 5b. Strict CSP and English-only content -------------------------------- */
+const cspValue = String(
+  (firebase?.hosting?.headers || [])
+    .flatMap((b) => b.headers || [])
+    .find((h) => String(h.key).toLowerCase() === 'content-security-policy')?.value || ''
+);
+const allowsInlineScripts = /script-src[^;]*'unsafe-inline'/.test(cspValue);
+if (allowsInlineScripts) {
+  add('security', 'medium', 'csp-unsafe-inline', "CSP allows inline scripts", 'firebase.json', cspValue, "Remove 'unsafe-inline' from script-src and move inline code to .js files.");
+}
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  const relFile = rel(file);
+  for (const match of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/gi)) {
+    if (/application\/ld\+json/i.test(match[1])) continue;
+    add('security', 'high', 'inline-script', `Inline script in ${relFile}`, relFile, match[0].slice(0, 120), 'Move the script to an external .js file so script-src can stay self-only.');
+  }
+  for (const match of html.matchAll(/\son([a-z]+)=["']/gi)) {
+    add('security', 'medium', 'inline-handler', `Inline ${match[1]} handler in ${relFile}`, relFile, match[0].trim(), 'Attach the listener with addEventListener instead of an inline handler.');
+  }
+}
+const devanagari = /[\u0900-\u097F]/;
+for (const file of walk(root, ['.js', '.mjs', '.html', '.json', '.xml', '.txt'])) {
+  const relFile = rel(file);
+  if (relFile.startsWith('scripts/') || relFile.startsWith('prototypes/') || relFile.startsWith('tools/vendor/')) continue;
+  if (devanagari.test(fs.readFileSync(file, 'utf8'))) {
+    add('website', 'medium', 'non-english-text', `Devanagari text in ${relFile}`, relFile, 'Public pages and tools must be 100% English.', 'Translate the visitor-facing text to English.');
   }
 }
 

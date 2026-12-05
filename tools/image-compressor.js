@@ -15,28 +15,28 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">इमेज अपलोड करें</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Upload images</h3>
         <label id="ic-drop" style="display:block;border:2px dashed var(--border-outer);border-radius:12px;background:var(--bg);color:var(--text);text-align:center;padding:26px 12px;cursor:pointer;font-size:0.9rem;">
-          <div style="font-size:0.8rem;opacity:0.7;margin-bottom:6px;">फ़ाइल चुनें या ड्रैग करें</div>
+          <div style="font-size:0.8rem;opacity:0.7;margin-bottom:6px;">Choose files or drag them here</div>
           <input type="file" id="ic-files" multiple accept="image/*" style="display:none;"/>
-          <div style="margin-top:8px;font-size:0.8rem;opacity:0.6;">PNG · JPG · WEBP · एक या एक से अधिक इमेज</div>
+          <div style="margin-top:8px;font-size:0.8rem;opacity:0.6;">PNG · JPG · WEBP · one or more images</div>
         </label>
         <div id="ic-file-list" style="margin-top:10px;font-size:0.8rem;color:var(--muted);"></div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">कम्प्रेशन सेटिंग्स</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Compression settings</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;">
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">अधिकतम चौड़ाई (px)</label>
-            <input type="number" id="ic-maxw" placeholder="वैकल्पिक" style="${inputStyle}"/>
+            <label style="font-size:0.8rem;opacity:0.8;">Max width (px)</label>
+            <input type="number" id="ic-maxw" placeholder="Optional" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">अधिकतम ऊंचाई (px)</label>
-            <input type="number" id="ic-maxh" placeholder="वैकल्पिक" style="${inputStyle}"/>
+            <label style="font-size:0.8rem;opacity:0.8;">Max height (px)</label>
+            <input type="number" id="ic-maxh" placeholder="Optional" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">क्वालिटी</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Quality</label>
             <input type="range" id="ic-quality" min="0.1" max="1" step="0.1" value="0.7" style="width:100%;margin-top:8px;accent-color:var(--primary);"/>
             <div style="font-size:0.72rem;opacity:0.6;text-align:right;">70%</div>
           </div>
@@ -47,18 +47,18 @@ export function mount(container) {
             <option value="image/webp">WEBP</option>
             <option value="image/png">PNG</option>
           </select>
-          <button type="button" id="ic-compress" style="${bigBtn}">कम्प्रेस करें</button>
+          <button type="button" id="ic-compress" style="${bigBtn}">Compress</button>
         </div>
         <div id="ic-note" style="margin-top:8px;font-size:0.78rem;color:var(--muted);"></div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;">प्रीव्यू</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">Preview</h3>
         <div id="ic-preview" style="display:flex;flex-wrap:wrap;gap:10px;max-height:260px;overflow-y:auto;padding:8px;background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;"></div>
         <div style="margin-top:8px;display:flex;gap:8px;">
-          <button type="button" id="ic-download-one" style="${smallBtn}" disabled>वर्तमान डाउनलोड करें</button>
-          <button type="button" id="ic-download-all" style="${bigBtn}" disabled>सभी डाउनलोड करें</button>
-          <button type="button" id="ic-clear" style="${smallBtn}">साफ़ करें</button>
+          <button type="button" id="ic-download-one" style="${smallBtn}" disabled>Download current</button>
+          <button type="button" id="ic-download-all" style="${bigBtn}" disabled>Download all</button>
+          <button type="button" id="ic-clear" style="${smallBtn}">Clear</button>
         </div>
       </section>
     </div>
@@ -88,13 +88,13 @@ export function mount(container) {
 
   function renderFileList() {
     if (files.length === 0) {
-      $('ic-file-list').innerHTML = '<div style="font-size:0.8rem;opacity:0.6;">कोई इमेज नहीं चुनी गई।</div>';
+      $('ic-file-list').innerHTML = '<div style="font-size:0.8rem;opacity:0.6;">No images selected.</div>';
       return;
     }
     const html = files.map((f, i) => {
       const saved = f.csize ? Math.max(0, ((f.size - f.csize) / f.size) * 100).toFixed(0) : 0;
       return `
-        <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:${i===activeIdx?'var(--bg)':'transparent'};border:1px solid ${i===activeIdx?'var(--border-outer)':'transparent'};border-radius:8px;cursor:pointer;" onclick="window.__icSelect(${i})">
+        <div data-index="${i}" role="button" tabindex="0" style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:${i===activeIdx?'var(--bg)':'transparent'};border:1px solid ${i===activeIdx?'var(--border-outer)':'transparent'};border-radius:8px;cursor:pointer;">
           <img src="${f.url}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;border:1px solid var(--border-outer);"/>
           <div style="flex:1;min-width:0;overflow:hidden;">
             <div style="font-size:0.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
@@ -106,16 +106,27 @@ export function mount(container) {
     $('ic-file-list').innerHTML = html;
   }
 
-  window.__icSelect = (i) => {
+  const selectFile = (i) => {
     activeIdx = i;
     renderFileList();
     updateDownloadButtons();
   };
+  $('ic-file-list').addEventListener('click', (e) => {
+    const row = e.target.closest('[data-index]');
+    if (row) selectFile(Number(row.dataset.index));
+  });
+  $('ic-file-list').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('[data-index]');
+    if (!row) return;
+    e.preventDefault();
+    selectFile(Number(row.dataset.index));
+  });
 
   $('ic-files').addEventListener('change', async (e) => {
     const flist = Array.from(e.target.files || []);
     if (flist.length === 0) return;
-    $('ic-note').textContent = 'इमेज लोड हो रही हैं…';
+    $('ic-note').textContent = 'Loading images…';
     $('ic-note').style.color = 'var(--muted)';
     const loaded = [];
     for (const f of flist) {
@@ -125,7 +136,7 @@ export function mount(container) {
     activeIdx = files.length > 0 ? 0 : null;
     renderFileList();
     updateDownloadButtons();
-    $('ic-note').textContent = `${files.length} इमेज लोड हुईं।`;
+    $('ic-note').textContent = `${files.length} images loaded.`;
     $('ic-note').style.color = 'var(--success)';
   });
 
@@ -179,13 +190,13 @@ export function mount(container) {
 
   $('ic-compress').addEventListener('click', async () => {
     if (files.length === 0) {
-      $('ic-note').textContent = 'पहले इमेज चुनें।';
+      $('ic-note').textContent = 'Choose images first.';
       $('ic-note').style.color = 'var(--danger)';
       return;
     }
     compressing = true;
     $('ic-compress').disabled = true;
-    $('ic-compress').textContent = 'प्रोसेसिंग…';
+    $('ic-compress').textContent = 'Processing…';
     const preview = $('ic-preview');
     preview.innerHTML = '';
     const results = [];
@@ -215,8 +226,8 @@ export function mount(container) {
     updateDownloadButtons();
     compressing = false;
     $('ic-compress').disabled = false;
-    $('ic-compress').textContent = 'कम्प्रेस करें';
-    $('ic-note').textContent = `${results.length} इमेज कम्प्रेस की गईं।`;
+    $('ic-compress').textContent = 'Compress';
+    $('ic-note').textContent = `${results.length} images compressed.`;
     $('ic-note').style.color = 'var(--success)';
   });
 

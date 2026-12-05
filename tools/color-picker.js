@@ -129,11 +129,11 @@ export function mount(container) {
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
           <div id="cp-swatch" style="width:64px;height:64px;border-radius:12px;border:1px solid var(--border-outer);box-shadow:0 2px 8px rgba(0,0,0,0.08);"></div>
           <div style="flex:1;min-width:0;">
-            <label style="font-size:0.8rem;opacity:0.8;">HEX कोड</label>
+            <label style="font-size:0.8rem;opacity:0.8;">HEX code</label>
             <input type="text" id="cp-hex" value="#ff5733" maxlength="7" style="${inputStyle}"/>
             <div style="display:flex;gap:6px;margin-top:8px;">
-              <button type="button" id="cp-copy-hex" style="${smallBtn}">HEX कॉपी करें</button>
-              <button type="button" id="cp-copy-rgb" style="${smallBtn}">RGB कॉपी करें</button>
+              <button type="button" id="cp-copy-hex" style="${smallBtn}">Copy HEX</button>
+              <button type="button" id="cp-copy-rgb" style="${smallBtn}">Copy RGB</button>
             </div>
           </div>
         </div>
@@ -156,17 +156,17 @@ export function mount(container) {
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button type="button" id="cp-copy-all" style="${smallBtn}">सब कॉपी करें</button>
+          <button type="button" id="cp-copy-all" style="${smallBtn}">Copy all</button>
           <button type="button" id="cp-clear" style="${smallBtn}">Clear</button>
         </div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;">कलर स्वैच (हाल के रंग)</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">Color swatches (recent)</h3>
         <div id="cp-swatches" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
         <div style="margin-top:8px;">
-          <button type="button" id="cp-add-swatch" style="${smallBtn}">वर्तमान रंग जोड़ें</button>
-          <button type="button" id="cp-clear-swatches" style="${smallBtn}">सभी साफ़ करें</button>
+          <button type="button" id="cp-add-swatch" style="${smallBtn}">Add current color</button>
+          <button type="button" id="cp-clear-swatches" style="${smallBtn}">Clear all</button>
         </div>
       </section>
     </div>
@@ -229,7 +229,7 @@ export function mount(container) {
       navigator.clipboard.writeText(text).then(() => {
         const btn = $(btnId);
         const old = btn.textContent;
-        btn.textContent = 'कॉपी किया गया!';
+        btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = old; }, 1400);
       });
     });
@@ -255,7 +255,7 @@ export function mount(container) {
   function renderSwatches() {
     $('cp-swatches').innerHTML = '';
     if (swatches.length === 0) {
-      $('cp-swatches').textContent = 'अभी तक कोई स्वैच नहीं।';
+      $('cp-swatches').textContent = 'No swatches yet.';
       $('cp-swatches').style.color = 'var(--muted)';
       return;
     }

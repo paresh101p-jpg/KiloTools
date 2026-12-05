@@ -128,16 +128,6 @@
     </div>
   </footer>
 
-  <script>
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var name = document.getElementById('c-name').value.trim();
-      var topic = document.getElementById('c-topic').value;
-      var msg = document.getElementById('c-msg').value.trim();
-      var subject = encodeURIComponent('[KiloTools] ' + topic + ' — ' + name);
-      var body = encodeURIComponent('Name: ' + name + '\nTopic: ' + topic + '\n\n' + msg);
-      window.location.href = 'mailto:support@krishnavibez.in?subject=' + subject + '&body=' + body;
-    });
-  </script>
+  <script src="contact.js" defer></script>
 </body>
 </html>

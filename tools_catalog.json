@@ -733,7 +733,7 @@
       "category": "General Utilities",
       "description": "Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no sign-up, no ads.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "11 categories: Length, Weight, Temperature, Speed, Area, Volume, Data, Energy, Fuel Economy, Pressure.",
         "Live bidirectional conversion as you type; swap input/output with one tap.",
@@ -749,7 +749,7 @@
       "category": "General Utilities",
       "description": "Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Custom min/max range and step size.",
         "Generate single or multiple numbers at once.",
@@ -767,7 +767,7 @@
       "category": "Developer & Security",
       "description": "Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Pick any color with live HEX input and instant swatch preview.",
         "Converts to RGB, HSL, HSV and CMYK in real time.",
@@ -784,7 +784,7 @@
       "category": "Image & Media",
       "description": "Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Resize by exact width/height or by percentage.",
         "Aspect-ratio lock to keep proportions.",
@@ -801,7 +801,7 @@
       "category": "Image & Media",
       "description": "Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Reduce file size with a quality slider (JPG/WEBP) or dimension downscale (PNG).",
         "Optional max width/height to shrink large images before compression.",
@@ -837,7 +837,7 @@
       "category": "General Utilities",
       "description": "Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Discount by percentage or flat amount.",
         "Multiple items with per-item and total breakdown.",
@@ -853,7 +853,7 @@
       "category": "General Utilities",
       "description": "Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Web Speech API — all processing happens locally in your browser.",
         "Choose from all installed system voices (Hindi/Indian preferred first).",
@@ -870,7 +870,7 @@
       "category": "Developer & Security",
       "description": "Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "features": [
         "Strength score 0/5 with color-coded meter (very weak to very strong).",
         "Entropy estimate plus length, uppercase/lowercase/digit/symbol checks.",

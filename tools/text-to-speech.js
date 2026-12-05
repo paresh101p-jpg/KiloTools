@@ -19,34 +19,34 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">टेक्स्ट से स्पीच</h3>
-        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">टेक्स्ट टाइप करें और ब्राउज़र की बिल्ट-इन वॉइस में सुनें। पूरी तरह लोकल।</p>
-        <textarea id="tts-text" placeholder="यहां टेक्स्ट डालें…" rows="4" style="${inputStyle};resize:vertical;"></textarea>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Text to Speech</h3>
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">Type text and listen with your browser’s built-in voice. Fully local.</p>
+        <textarea id="tts-text" placeholder="Enter text here…" rows="4" style="${inputStyle};resize:vertical;"></textarea>
         <div style="${toggleRow}">
           <input type="checkbox" id="tts-highlight" checked style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer;"/>
-          <label style="margin:0;cursor:pointer;">बोलते समय शब्द हाइलाइट करें</label>
+          <label style="margin:0;cursor:pointer;">Highlight each word while speaking</label>
         </div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">वॉइस सेटिंग्स</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Voice settings</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;">
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">वॉइस</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Voice</label>
             <select id="tts-voice" style="${selectStyle}"></select>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">स्पीड</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Speed</label>
             <input type="range" id="tts-rate" min="0.5" max="2" step="0.1" value="1" style="${rangeStyle}"/>
             <div style="font-size:0.72rem;opacity:0.6;text-align:right;" id="tts-rate-val">1.0×</div>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">पिच</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Pitch</label>
             <input type="range" id="tts-pitch" min="0" max="2" step="0.1" value="1" style="${rangeStyle}"/>
             <div style="font-size:0.72rem;opacity:0.6;text-align:right;" id="tts-pitch-val">1.0</div>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">वॉल्यूम</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Volume</label>
             <input type="range" id="tts-volume" min="0" max="1" step="0.1" value="1" style="${rangeStyle}"/>
             <div style="font-size:0.72rem;opacity:0.6;text-align:right;" id="tts-volume-val">100%</div>
           </div>
@@ -54,13 +54,13 @@ export function mount(container) {
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">कंट्रोल</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Controls</h3>
         <div style="display:flex;gap:8px;">
-          <button type="button" id="tts-play" style="${bigBtn}">प्ले</button>
+          <button type="button" id="tts-play" style="${bigBtn}">Play</button>
         </div>
         <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="button" id="tts-pause" style="${smallBtn}" disabled>पॉज़</button>
-          <button type="button" id="tts-stop" style="${smallBtn}" disabled>स्टॉप</button>
+          <button type="button" id="tts-pause" style="${smallBtn}" disabled>Pause</button>
+          <button type="button" id="tts-stop" style="${smallBtn}" disabled>Stop</button>
         </div>
         <div id="tts-status" style="margin-top:8px;font-size:0.78rem;color:var(--muted);"></div>
       </section>
@@ -73,7 +73,7 @@ export function mount(container) {
 
   function initSpeech() {
     if (!('speechSynthesis' in window)) {
-      $('tts-status').textContent = 'इस ब्राउज़र में स्पीच सिंथेसिस सपोर्ट नहीं है।';
+      $('tts-status').textContent = 'Speech synthesis is not supported in this browser.';
       $('tts-status').style.color = 'var(--danger)';
       $('tts-play').disabled = true;
       return;
@@ -104,7 +104,7 @@ export function mount(container) {
       sel.appendChild(o);
     });
     if (voices.length === 0) {
-      $('tts-status').textContent = 'कोई वॉइस नहीं मिली।';
+      $('tts-status').textContent = 'No voices found.';
       $('tts-status').style.color = 'var(--danger)';
     }
   }
@@ -126,17 +126,17 @@ export function mount(container) {
     // allow resume if paused
     if (paused) {
       $('tts-play').disabled = false;
-      $('tts-play').textContent = 'रिज्यूम करें';
+      $('tts-play').textContent = 'Resume';
     } else {
       $('tts-play').disabled = !speaking && !pend;
-      $('tts-play').textContent = 'प्ले';
+      $('tts-play').textContent = 'Play';
     }
   }
 
   function speak() {
     const text = $('tts-text').value.trim();
     if (!text) {
-      $('tts-status').textContent = 'पहले टेक्स्ट डालें।';
+      $('tts-status').textContent = 'Enter some text first.';
       $('tts-status').style.color = 'var(--danger)';
       return;
     }
@@ -145,7 +145,7 @@ export function mount(container) {
       paused = false;
       synth.resume();
       updateButtons();
-      $('tts-status').textContent = 'बोल रहा है…';
+      $('tts-status').textContent = 'Speaking…';
       $('tts-status').style.color = 'var(--success)';
       return;
     }
@@ -160,21 +160,21 @@ export function mount(container) {
     utterance.lang = sel.options[sel.selectedIndex]?.getAttribute('data-lang') || (v ? v.lang : 'en-US');
     utterance.onstart = () => {
       paused = false;
-      $('tts-status').textContent = 'बोल रहा है…';
+      $('tts-status').textContent = 'Speaking…';
       $('tts-status').style.color = 'var(--success)';
       updateButtons();
     };
     utterance.onend = () => {
       utterance = null;
       paused = false;
-      $('tts-status').textContent = 'खत्म हुआ।';
+      $('tts-status').textContent = 'Finished.';
       $('tts-status').style.color = 'var(--muted)';
       updateButtons();
     };
     utterance.onerror = (e) => {
       utterance = null;
       paused = false;
-      $('tts-status').textContent = 'स्पीच एरर: ' + (e.error || 'unknown');
+      $('tts-status').textContent = 'Speech error: ' + (e.error || 'unknown');
       $('tts-status').style.color = 'var(--danger)';
       updateButtons();
     };
@@ -187,7 +187,7 @@ export function mount(container) {
     if (synth && synth.speaking && !paused) {
       synth.pause();
       paused = true;
-      $('tts-status').textContent = 'पॉज़ किया गया।';
+      $('tts-status').textContent = 'Paused.';
       $('tts-status').style.color = 'var(--muted)';
       updateButtons();
     }

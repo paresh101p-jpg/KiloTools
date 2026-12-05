@@ -187,7 +187,7 @@ for (const tool of targetTools) {
     return `
     <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
       <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="../assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none';" />
+        <img src="../assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
         <div>
@@ -296,6 +296,7 @@ ${featuresSection}
       </nav>
     </div>
   </footer>
+  <script src="../blog.js" defer></script>
 </body>
 </html>`;
 

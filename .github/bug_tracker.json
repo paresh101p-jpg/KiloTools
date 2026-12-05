@@ -18,6 +18,20 @@
     {
       "type": "security",
       "severity": "high",
+      "rule": "csp-connect-blocked",
+      "title": "CSP connect-src blocks generativelanguage.googleapis.com",
+      "file": "firebase.json",
+      "evidence": "tools/ai-text-summarizer.js calls https://generativelanguage.googleapis.com, which connect-src does not allow.",
+      "fix": "Add generativelanguage.googleapis.com (or https:) to connect-src.",
+      "id": "5840848a641a",
+      "status": "fixed",
+      "foundAt": "2026-12-05T15:54:04.837Z",
+      "lastSeenAt": "2026-12-05T15:54:04.837Z",
+      "fixedAt": "2026-12-05T15:55:10.247Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
       "rule": "eval-usage",
       "title": "eval() used in scripts/audit_site.mjs",
       "file": "scripts/audit_site.mjs",
@@ -210,6 +224,34 @@
       "foundAt": "2026-12-03T05:16:28.095Z",
       "lastSeenAt": "2026-12-03T05:16:41.024Z",
       "fixedAt": "2026-12-03T05:18:30.492Z"
+    },
+    {
+      "type": "security",
+      "severity": "medium",
+      "rule": "csp-connect-dynamic",
+      "title": "Dynamic fetch target in tools/exif-metadata-remover.js",
+      "file": "tools/exif-metadata-remover.js",
+      "evidence": "fetch() receives a runtime URL.",
+      "fix": "Allow https: in connect-src or restrict the tool.",
+      "id": "f4eb5b65c6ad",
+      "status": "fixed",
+      "foundAt": "2026-12-05T15:54:04.837Z",
+      "lastSeenAt": "2026-12-05T15:54:04.837Z",
+      "fixedAt": "2026-12-05T15:55:10.247Z"
+    },
+    {
+      "type": "security",
+      "severity": "medium",
+      "rule": "csp-connect-dynamic",
+      "title": "Dynamic fetch target in tools/http-request-tester.js",
+      "file": "tools/http-request-tester.js",
+      "evidence": "fetch() receives a runtime URL.",
+      "fix": "Allow https: in connect-src or restrict the tool.",
+      "id": "f45b112367b7",
+      "status": "fixed",
+      "foundAt": "2026-12-05T15:54:04.837Z",
+      "lastSeenAt": "2026-12-05T15:54:04.837Z",
+      "fixedAt": "2026-12-05T15:55:10.247Z"
     },
     {
       "type": "website",
@@ -2363,7 +2405,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-05T15:46:57.357Z",
+  "updatedAt": "2026-12-05T16:08:05.758Z",
   "summary": {
     "open": 0,
     "security": 0,

@@ -32,51 +32,51 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">सेटिंग्स</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Settings</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;">
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">न्यूनतम (Min)</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Minimum (Min)</label>
             <input type="number" id="rng-min" value="1" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">अधिकतम (Max)</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Maximum (Max)</label>
             <input type="number" id="rng-max" value="100" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">स्टेप (Step)</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Step</label>
             <input type="number" id="rng-step" value="1" min="1" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">गिनती (Count)</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Count</label>
             <input type="number" id="rng-count" value="1" min="1" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">सीड (Seed, वैकल्पिक)</label>
-            <input type="text" id="rng-seed" placeholder="खाली छोड़ें" style="${inputStyle}"/>
+            <label style="font-size:0.8rem;opacity:0.8;">Seed (optional)</label>
+            <input type="text" id="rng-seed" placeholder="Leave empty" style="${inputStyle}"/>
           </div>
         </div>
         <div style="${toggleRow}">
           <input type="checkbox" id="rng-unique" style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer;"/>
-          <label style="margin:0;cursor:pointer;">यूनिक-ऑनली (कोई दोहराना नहीं)</label>
+          <label style="margin:0;cursor:pointer;">Unique only (no repeats)</label>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px;">
-          <button type="button" id="rng-generate" style="${bigBtn}">जेनरेट करें</button>
-          <button type="button" id="rng-copy" style="${smallBtn}">परिणाम कॉपी करें</button>
+          <button type="button" id="rng-generate" style="${bigBtn}">Generate</button>
+          <button type="button" id="rng-copy" style="${smallBtn}">Copy result</button>
         </div>
         <div id="rng-note" style="margin-top:8px;font-size:0.78rem;color:var(--muted);"></div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">परिणाम</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Result</h3>
         <div id="rng-result" style="font-size:2.2rem;font-weight:900;letter-spacing:2px;text-align:center;background:var(--bg);border:1px solid var(--border-outer);border-radius:12px;padding:18px;min-height:72px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--primary);">—</div>
         <p id="rng-result-note" style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);text-align:center;"></p>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;">हिस्ट्री</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">History</h3>
         <div id="rng-history" style="display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow-y:auto;padding:8px;background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;"></div>
         <div style="margin-top:8px;">
-          <button type="button" id="rng-clear-history" style="${smallBtn}">हिस्ट्री साफ़ करें</button>
+          <button type="button" id="rng-clear-history" style="${smallBtn}">Clear history</button>
         </div>
       </section>
     </div>
@@ -96,7 +96,7 @@ export function mount(container) {
   function renderHistory() {
     $('rng-history').innerHTML = '';
     if (history.length === 0) {
-      $('rng-history').textContent = 'अभी तक कोई जनरेशन नहीं।';
+      $('rng-history').textContent = 'No numbers generated yet.';
       $('rng-history').style.color = 'var(--muted)';
       return;
     }
@@ -117,17 +117,17 @@ export function mount(container) {
     const note = $('rng-note');
 
     if (!isFinite(min) || !isFinite(max) || min > max) {
-      note.textContent = 'कृपया वैध रेंज दर्ज करें (मिन ≤ मैक्स)।';
+      note.textContent = 'Enter a valid range (min ≤ max).';
       note.style.color = 'var(--danger)';
       return;
     }
     if (step <= 0 || !isFinite(step)) {
-      note.textContent = 'स्टेप 0 से बड़ा होना चाहिए।';
+      note.textContent = 'Step must be greater than 0.';
       note.style.color = 'var(--danger)';
       return;
     }
     if (count < 1 || count > 10000) {
-      note.textContent = 'गिनती 1 से 10,000 के बीच होनी चाहिए।';
+      note.textContent = 'Count must be between 1 and 10,000.';
       note.style.color = 'var(--danger)';
       return;
     }
@@ -136,13 +136,13 @@ export function mount(container) {
     const span = (max - min) / step;
     const totalSteps = Math.floor(span) + 1;
     if (!isFinite(totalSteps) || totalSteps <= 0) {
-      note.textContent = 'रेंज में कोई मान्य वैल्यू नहीं।';
+      note.textContent = 'No valid values in this range.';
       note.style.color = 'var(--danger)';
       return;
     }
 
     if (unique && count > totalSteps) {
-      note.textContent = `यूनिक-ऑनली मोड में अधिकतम ${fmt(totalSteps)} नंबर संभव हैं इस रेंज में।`;
+      note.textContent = `Unique-only mode allows at most ${fmt(totalSteps)} numbers in this range.`;
       note.style.color = 'var(--warning)';
       return;
     }
@@ -174,14 +174,14 @@ export function mount(container) {
     history = [...clean, ...history].slice(0, 50);
     renderHistory();
 
-    note.textContent = seedRaw ? `सीडेड जनरेशन (सीड: ${seedRaw})` : 'रैंडम जनरेशन';
+    note.textContent = seedRaw ? `Seeded generation (seed: ${seedRaw})` : 'Random generation';
     note.style.color = 'var(--muted)';
 
     $('rng-result').textContent = clean.length === 1 ? fmt(clean[0]) : clean.map(fmt).join(', ');
     $('rng-result').style.fontSize = clean.length === 1 ? '2.2rem' : '1.5rem';
     $('rng-result-note').textContent = clean.length === 1
       ? ''
-      : `${clean.length} नंबर जेनरेट किए गए।`;
+      : `${clean.length} numbers generated.`;
   }
 
   $('rng-generate').addEventListener('click', generate);
@@ -190,7 +190,7 @@ export function mount(container) {
     if (text === '—') return;
     navigator.clipboard.writeText(text).then(() => {
       const old = $('rng-copy').textContent;
-      $('rng-copy').textContent = 'कॉपी किया गया!';
+      $('rng-copy').textContent = 'Copied!';
       setTimeout(() => { $('rng-copy').textContent = old; }, 1400);
     });
   });

@@ -11,33 +11,33 @@ const barTrack = 'height:6px;background:var(--bg);border:1px solid var(--border-
 const barFill = 'height:100%;width:0%;transition:width .25s,background .25s;';
 
 const LEVELS = [
-  { label: 'बहुत कमज़ोर', color: 'var(--danger)' },
-  { label: 'कमज़ोर', color: '#e8944a' },
-  { label: 'मध्यम', color: 'var(--warning)' },
-  { label: 'मज़बूत', color: '#4caf74' },
-  { label: 'बहुत मज़बूत', color: 'var(--success)' },
+  { label: 'Very weak', color: 'var(--danger)' },
+  { label: 'Weak', color: '#e8944a' },
+  { label: 'Moderate', color: 'var(--warning)' },
+  { label: 'Strong', color: '#4caf74' },
+  { label: 'Very strong', color: 'var(--success)' },
 ];
 
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;">पासवर्ड स्ट्रेंथ चेकर</h3>
-        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">पासवर्ड डालें, तुरंत स्ट्रेंथ स्कोर देखें। पासवर्ड कभी पेज से बाहर नहीं जाता।</p>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">Password Strength Checker</h3>
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">Type a password to see its strength score instantly. It never leaves this page.</p>
         <div style="position:relative;">
-          <input type="password" id="psw-password" placeholder="पासवर्ड डालें…" style="${inputStyle}"/>
-          <button type="button" id="psw-toggle" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);${smallBtn}">दिखाएं</button>
+          <input type="password" id="psw-password" placeholder="Enter a password…" style="${inputStyle}"/>
+          <button type="button" id="psw-toggle" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);${smallBtn}">Show</button>
         </div>
         <div style="${toggleRow}">
           <input type="checkbox" id="psw-entropy" checked style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer;"/>
-          <label style="margin:0;cursor:pointer;">एन्ट्रॉपी स्कोर दिखाएं</label>
+          <label style="margin:0;cursor:pointer;">Show entropy score</label>
         </div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">स्ट्रेंथ मीटर</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Strength meter</h3>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="font-size:0.85rem;color:var(--muted);width:70px;">स्ट्रेंथ</div>
+          <div style="font-size:0.85rem;color:var(--muted);width:70px;">Strength</div>
           <div style="${barTrack}"><div id="psw-bar" style="${barFill}"></div></div>
           <span id="psw-level" style="font-weight:800;">—</span>
         </div>
@@ -48,7 +48,7 @@ export function mount(container) {
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;">सुधार के सुझाव</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">Improvement tips</h3>
         <div id="psw-tips" style="font-size:0.8rem;color:var(--muted);line-height:1.6;"></div>
       </section>
     </div>
@@ -63,7 +63,7 @@ export function mount(container) {
   toggle.addEventListener('click', () => {
     showing = !showing;
     pwd.type = showing ? 'text' : 'password';
-    toggle.textContent = showing ? 'छिपाएं' : 'दिखाएं';
+    toggle.textContent = showing ? 'Hide' : 'Show';
   });
 
   const COMMON = [
@@ -130,22 +130,22 @@ export function mount(container) {
   function analyze(p) {
     if (!p || p.length === 0) return null;
     const checks = [];
-    if (p.length >= 8) checks.push({ ok: true, txt: 'कम से कम 8 कैरेक्टर' });
-    else checks.push({ ok: false, txt: 'कम से कम 8 कैरेक्टर जोड़ें' });
-    if (hasLower(p)) checks.push({ ok: true, txt: 'लोअरकेस अक्षर' });
-    else checks.push({ ok: false, txt: 'लोअरकेस अक्षर जोड़ें' });
-    if (hasUpper(p)) checks.push({ ok: true, txt: 'अपरकेस अक्षर' });
-    else checks.push({ ok: false, txt: 'अपरकेस अक्षर जोड़ें' });
-    if (hasDigit(p)) checks.push({ ok: true, txt: 'अंक' });
-    else checks.push({ ok: false, txt: 'अंक जोड़ें' });
-    if (hasSymbol(p)) checks.push({ ok: true, txt: 'विशेष कैरेक्टर' });
-    else checks.push({ ok: false, txt: 'विशेष कैरेक्टर जोड़ें' });
-    if (!isSequential(p)) checks.push({ ok: true, txt: 'कोई क्रमबद्ध अनुक्रम नहीं' });
-    else checks.push({ ok: false, txt: 'क्रमबद्ध / कीबोर्ड अनुक्रम से बचें' });
-    if (repeatedCount(p) < 3) checks.push({ ok: true, txt: 'बार-बार दोहराया कैरेक्टर नहीं' });
-    else checks.push({ ok: false, txt: 'एक ही कैरेक्टर बार-बार न दोहराएं' });
-    if (!commonMatch(p)) checks.push({ ok: true, txt: 'सामान्य पासवर्ड नहीं' });
-    else checks.push({ ok: false, txt: 'सामान्य / अनुमान लगाने योग्य पासवर्ड से बचें' });
+    if (p.length >= 8) checks.push({ ok: true, txt: 'At least 8 characters' });
+    else checks.push({ ok: false, txt: 'Add at least 8 characters' });
+    if (hasLower(p)) checks.push({ ok: true, txt: 'Lowercase letters' });
+    else checks.push({ ok: false, txt: 'Add lowercase letters' });
+    if (hasUpper(p)) checks.push({ ok: true, txt: 'Uppercase letters' });
+    else checks.push({ ok: false, txt: 'Add uppercase letters' });
+    if (hasDigit(p)) checks.push({ ok: true, txt: 'Digits' });
+    else checks.push({ ok: false, txt: 'Add digits' });
+    if (hasSymbol(p)) checks.push({ ok: true, txt: 'Special characters' });
+    else checks.push({ ok: false, txt: 'Add special characters' });
+    if (!isSequential(p)) checks.push({ ok: true, txt: 'No sequential pattern' });
+    else checks.push({ ok: false, txt: 'Avoid sequences and keyboard walks' });
+    if (repeatedCount(p) < 3) checks.push({ ok: true, txt: 'No heavily repeated characters' });
+    else checks.push({ ok: false, txt: 'Avoid repeating the same character' });
+    if (!commonMatch(p)) checks.push({ ok: true, txt: 'Not a common password' });
+    else checks.push({ ok: false, txt: 'Avoid common or guessable passwords' });
 
     const ent = entropy(p);
     let score = 0;
@@ -160,15 +160,15 @@ export function mount(container) {
     const level = LEVELS[Math.min(4, score)];
 
     const tips = [];
-    if (p.length < 8) tips.push('लंबाई 8+ कैरेक्टर रखें।');
-    if (!hasLower(p)) tips.push('लोअरकेस अक्षर शामिल करें।');
-    if (!hasUpper(p)) tips.push('अपरकेस अक्षर शामिल करें।');
-    if (!hasDigit(p)) tips.push('अंक शामिल करें।');
-    if (!hasSymbol(p)) tips.push('विशेष कैरेक्टर (!@#$%…) शामिल करें।');
-    if (isSequential(p)) tips.push('क्रमबद्ध अनुक्रम (abc, 123, qwerty) से बचें।');
-    if (repeatedCount(p) >= 3) tips.push('एक ही कैरेक्टर बार-बार न दोहराएं।');
-    if (commonMatch(p)) tips.push('सामान्य पासवर्ड (password, 123456…) का उपयोग न करें।');
-    if (tips.length === 0) tips.push('यह पासवर्ड मज़बूत लगता है। इसे किसी के साथ शेयर न करें।');
+    if (p.length < 8) tips.push('Use at least 8 characters.');
+    if (!hasLower(p)) tips.push('Include lowercase letters.');
+    if (!hasUpper(p)) tips.push('Include uppercase letters.');
+    if (!hasDigit(p)) tips.push('Include digits.');
+    if (!hasSymbol(p)) tips.push('Include a special character (!@#$%…).');
+    if (isSequential(p)) tips.push('Avoid sequences such as abc, 123 or qwerty.');
+    if (repeatedCount(p) >= 3) tips.push('Do not repeat the same character.');
+    if (commonMatch(p)) tips.push('Do not use common passwords such as password or 123456.');
+    if (tips.length === 0) tips.push('This password looks strong. Never share it with anyone.');
 
     return { checks, score, level, ent, tips };
   }
@@ -188,8 +188,8 @@ export function mount(container) {
     $('psw-bar').style.background = res.level.color;
     $('psw-level').textContent = res.level.label;
     $('psw-level').style.color = res.level.color;
-    const entTxt = $('psw-entropy').checked ? ` • एन्ट्रॉपी: ${Math.round(res.ent)} बिट्स` : '';
-    $('psw-score').textContent = `स्कोर ${res.score}/5${entTxt}`;
+    const entTxt = $('psw-entropy').checked ? ` • Entropy: ${Math.round(res.ent)} bits` : '';
+    $('psw-score').textContent = `Score ${res.score}/5${entTxt}`;
 
     $('psw-checks').innerHTML = res.checks.map(c =>
       `<div style="margin:2px 0;"><span style="color:${c.ok?'var(--success)':'var(--danger)'};">${c.ok?'✔':'✖'}</span> ${c.txt}</div>`

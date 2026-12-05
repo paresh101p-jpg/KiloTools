@@ -1,4 +1,17 @@
 const PAGE_SIZE = 12;
+
+// Hide broken preview tiles without inline event handlers, so the CSP can run
+// with script-src 'self' (no 'unsafe-inline').
+const hideBrokenPreview = (img) => {
+  if (img && img.parentElement) img.parentElement.style.display = 'none';
+};
+document.addEventListener('error', (event) => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.hasAttribute('data-hide-on-error')) hideBrokenPreview(img);
+}, true);
+document.querySelectorAll('img[data-hide-on-error]').forEach((img) => {
+  if (img.complete && img.naturalWidth === 0) hideBrokenPreview(img);
+});
 let catalog = { categories: [], tools: [] };
 let activeCategory = 'All';
 let activeSort = 'popular';
@@ -475,7 +488,7 @@ function renderHomeLatestBlogs() {
     card.style.cssText = `text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;`;
     card.innerHTML = `
       <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none';" />
+        <img src="assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
       </div>
       <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
         <div>

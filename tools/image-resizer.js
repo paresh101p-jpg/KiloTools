@@ -15,39 +15,39 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;">इमेज अपलोड करें</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Upload images</h3>
         <label id="ir-drop" style="display:block;border:2px dashed var(--border-outer);border-radius:12px;background:var(--bg);color:var(--text);text-align:center;padding:26px 12px;cursor:pointer;font-size:0.9rem;">
-          <div style="font-size:0.8rem;opacity:0.7;margin-bottom:6px;">फ़ाइल चुनें या ड्रैग करें</div>
+          <div style="font-size:0.8rem;opacity:0.7;margin-bottom:6px;">Choose files or drag them here</div>
           <input type="file" id="ir-files" multiple accept="image/*" style="display:none;"/>
-          <div style="margin-top:8px;font-size:0.8rem;opacity:0.6;">PNG · JPG · WEBP · एक या एक से अधिक इमेज</div>
+          <div style="margin-top:8px;font-size:0.8rem;opacity:0.6;">PNG · JPG · WEBP · one or more images</div>
         </label>
         <div id="ir-file-list" style="margin-top:10px;font-size:0.8rem;color:var(--muted);"></div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05perm;">रिसाइज़ सेटिंग्स</h3>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Resize settings</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;">
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">चौड़ाई (px)</label>
-            <input type="number" id="ir-width" placeholder="विड्थ" style="${inputStyle}"/>
+            <label style="font-size:0.8rem;opacity:0.8;">Width (px)</label>
+            <input type="number" id="ir-width" placeholder="Width" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">ऊंचाई (px)</label>
-            <input type="number" id="ir-height" placeholder="हाइट" style="${inputStyle}"/>
+            <label style="font-size:0.8rem;opacity:0.8;">Height (px)</label>
+            <input type="number" id="ir-height" placeholder="Height" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">परसेंटेज (%)</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Percentage (%)</label>
             <input type="number" id="ir-pct" value="100" min="1" max="1000" style="${inputStyle}"/>
           </div>
           <div>
-            <label style="font-size:0.8rem;opacity:0.8;">क्वालिटी</label>
+            <label style="font-size:0.8rem;opacity:0.8;">Quality</label>
             <input type="range" id="ir-quality" min="0.1" max="1" step="0.1" value="0.9" style="width:100%;margin-top:8px;accent-color:var(--primary);"/>
             <div style="font-size:0.72rem;opacity:0.6;text-align:right;">90%</div>
           </div>
         </div>
         <div style="${toggleRow}">
           <input type="checkbox" id="ir-aspect" checked style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer;"/>
-          <label style="margin:0;cursor:pointer;">ऐस्पेक्ट रेशियो बनाए रखें</label>
+          <label style="margin:0;cursor:pointer;">Keep aspect ratio</label>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;">
           <select id="ir-format" style="${selectStyle}">
@@ -55,18 +55,18 @@ export function mount(container) {
             <option value="image/jpeg">JPG</option>
             <option value="image/webp">WEBP</option>
           </select>
-          <button type="button" id="ir-resize" style="${bigBtn}">रिसाइज़ करें</button>
+          <button type="button" id="ir-resize" style="${bigBtn}">Resize</button>
         </div>
         <div id="ir-note" style="margin-top:8px;font-size:0.78rem;color:var(--muted);"></div>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;">प्रीव्यू</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">Preview</h3>
         <div id="ir-preview" style="display:flex;flex-wrap:wrap;gap:10px;max-height:260px;overflow-y:auto;padding:8px;background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;"></div>
         <div style="margin-top:8px;display:flex;gap:8px;">
-          <button type="button" id="ir-download-one" style="${smallBtn}" disabled>वर्तमान डाउनलोड करें</button>
-          <button type="button" id="ir-download-all" style="${bigBtn}" disabled>सभी डाउनलोड करें</button>
-          <button type="button" id="ir-clear" style="${smallBtn}">साफ़ करें</button>
+          <button type="button" id="ir-download-one" style="${smallBtn}" disabled>Download current</button>
+          <button type="button" id="ir-download-all" style="${bigBtn}" disabled>Download all</button>
+          <button type="button" id="ir-clear" style="${smallBtn}">Clear</button>
         </div>
       </section>
     </div>
@@ -96,11 +96,11 @@ export function mount(container) {
 
   function renderFileList() {
     if (files.length === 0) {
-      $('ir-file-list').innerHTML = '<div style="font-size:0.8rem;opacity:0.6;">कोई इमेज नहीं चुनी गई।</div>';
+      $('ir-file-list').innerHTML = '<div style="font-size:0.8rem;opacity:0.6;">No images selected.</div>';
       return;
     }
     const html = files.map((f, i) => `
-      <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:${i===activeIdx?'var(--bg)':'transparent'};border:1px solid ${i===activeIdx?'var(--border-outer)':'transparent'};border-radius:8px;cursor:pointer;" onclick="window.__irSelect(${i})">
+      <div data-index="${i}" role="button" tabindex="0" style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:${i===activeIdx?'var(--bg)':'transparent'};border:1px solid ${i===activeIdx?'var(--border-outer)':'transparent'};border-radius:8px;cursor:pointer;">
         <img src="${f.url}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;border:1px solid var(--border-outer);"/>
         <div style="flex:1;min-width:0;overflow:hidden;">
           <div style="font-size:0.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
@@ -111,16 +111,27 @@ export function mount(container) {
     $('ir-file-list').innerHTML = html;
   }
 
-  window.__irSelect = (i) => {
+  const selectFile = (i) => {
     activeIdx = i;
     renderFileList();
     updateDownloadButtons();
   };
+  $('ir-file-list').addEventListener('click', (e) => {
+    const row = e.target.closest('[data-index]');
+    if (row) selectFile(Number(row.dataset.index));
+  });
+  $('ir-file-list').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('[data-index]');
+    if (!row) return;
+    e.preventDefault();
+    selectFile(Number(row.dataset.index));
+  });
 
   $('ir-files').addEventListener('change', async (e) => {
     const flist = Array.from(e.target.files || []);
     if (flist.length === 0) return;
-    $('ir-note').textContent = 'इमेज लोड हो रही हैं…';
+    $('ir-note').textContent = 'Loading images…';
     $('ir-note').style.color = 'var(--muted)';
     const loaded = [];
     for (const f of flist) {
@@ -130,7 +141,7 @@ export function mount(container) {
     activeIdx = files.length > 0 ? 0 : null;
     renderFileList();
     updateDownloadButtons();
-    $('ir-note').textContent = `${files.length} इमेज लोड हुईं।`;
+    $('ir-note').textContent = `${files.length} images loaded.`;
     $('ir-note').style.color = 'var(--success)';
   });
 
@@ -197,13 +208,13 @@ export function mount(container) {
 
   $('ir-resize').addEventListener('click', async () => {
     if (files.length === 0) {
-      $('ir-note').textContent = 'पहले इमेज चुनें।';
+      $('ir-note').textContent = 'Choose images first.';
       $('ir-note').style.color = 'var(--danger)';
       return;
     }
     resizing = true;
     $('ir-resize').disabled = true;
-    $('ir-resize').textContent = 'प्रोसेसिंग…';
+    $('ir-resize').textContent = 'Processing…';
     const preview = $('ir-preview');
     preview.innerHTML = '';
     const results = [];
@@ -233,8 +244,8 @@ export function mount(container) {
     updateDownloadButtons();
     resizing = false;
     $('ir-resize').disabled = false;
-    $('ir-resize').textContent = 'रिसाइज़ करें';
-    $('ir-note').textContent = `${results.length} इमेज रिसाइज़ की गईं।`;
+    $('ir-resize').textContent = 'Resize';
+    $('ir-note').textContent = `${results.length} images resized.`;
     $('ir-note').style.color = 'var(--success)';
   });
 
