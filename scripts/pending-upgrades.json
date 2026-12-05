@@ -1,6 +1,21 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "qr-code-generator",
+      "name": "QR Code Generator (Logo, No Expiry)",
+      "category": "Image & Media",
+      "updatedAt": "2026-12-02",
+      "missingFeatures": [
+        "Dynamic QR Codes: Redirectable QR codes that allow updating the destination URL after printing",
+        "Frame and Call-to-Action Templates: Custom border frames with pre-set CTA text like 'Scan Me' or 'Visit Website'",
+        "Bulk QR Code Generation: Generate multiple unique QR codes simultaneously via CSV or text input",
+        "Gradient Colors: Apply linear or radial multi-color gradients to the QR code modules",
+        "Design Shapes: Customize the pattern dot style (e.g., dots, rounded, smooth) and finder pattern eyes"
+      ],
+      "discoveredAt": "2026-12-05T03:15:19.182Z"
+    }
+  ],
   "checkedToday": {
-    "local-pdf-redactor": "2026-12-04"
+    "qr-code-generator": "2026-12-05"
   }
 }
