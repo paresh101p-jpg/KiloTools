@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/image-to-pdf",
+      "url": "https://kilotools.krishnavibez.in/blog/image-to-pdf",
+      "title": "Image to PDF Converter (JPG & PNG) Complete Guide & FAQ",
+      "summary": "Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-image-to-pdf.png",
+      "date_published": "2026-12-05T09:00:00Z",
+      "date_modified": "2026-12-05T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
       "url": "https://kilotools.krishnavibez.in/blog/qr-code-generator",
       "title": "QR Code Generator (Logo, No Expiry) Complete Guide & FAQ",

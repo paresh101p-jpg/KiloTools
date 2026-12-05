@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastChecked": "2026-12-04",
+  "lastChecked": "2026-12-05",
   "ideas": [],
   "notifiedIdeas": [
     {
@@ -130,6 +130,16 @@
       "date": "2026-12-04",
       "volume": "high (typing test / typing speed test ~3-5M/month globally)",
       "gap": "Competitors are ad-heavy; ours has clean mobile UI, character highlighting, personal bests, no signup and paste blocking",
+      "built": true
+    },
+    {
+      "idea": "Image to PDF Converter",
+      "slug": "image-to-pdf",
+      "source": "auto waterfall research",
+      "category": "Image & Media",
+      "date": "2026-12-05",
+      "volume": "~1.5M+/month (jpg to pdf)",
+      "gap": "iLovePDF, Adobe and Smallpdf need uploads, watermark or daily limits; ours is fully local, unlimited, with page size, margins, rotation and 2/4-up layouts",
       "built": true
     }
   ]

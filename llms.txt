@@ -55,6 +55,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Color Picker](https://kilotools.krishnavibez.in/?tool=color-picker): Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.
 - [Image Resizer](https://kilotools.krishnavibez.in/?tool=image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Compressor](https://kilotools.krishnavibez.in/?tool=image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
+- [Image to PDF Converter (JPG & PNG)](https://kilotools.krishnavibez.in/?tool=image-to-pdf): Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.
 - [Discount Calculator](https://kilotools.krishnavibez.in/?tool=discount-calculator): Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.
 - [Text to Speech](https://kilotools.krishnavibez.in/?tool=text-to-speech): Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.
 - [Password Strength Checker](https://kilotools.krishnavibez.in/?tool=password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.
@@ -65,6 +66,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 
 ## Guides
 
+- [Image to PDF Converter (JPG & PNG) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/image-to-pdf): Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.
 - [QR Code Generator (Logo, No Expiry) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/qr-code-generator): Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colors, custom shapes, CTA frames, bulk CSV export and no expiry. Free and private.
 - [AI Text Summarizer & Rewriter (BYOK Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/ai-text-summarizer): Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.
 - [BMI Calculator (Metric & Imperial) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/bmi-calculator): Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100%.
