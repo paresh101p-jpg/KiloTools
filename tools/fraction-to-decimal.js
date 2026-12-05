@@ -186,6 +186,60 @@ const FRACTION_REFERENCE = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64]
   .map((ticks) => ({ ticks, inches: ticks / 64 }));
 const METRIC_REFERENCE = [1, 2, 3, 5, 6, 8, 10, 12, 12.7, 16, 19, 20, 25, 25.4];
 
+// US Standard Gauge thickness for sheet steel (inches). Used by fabricators to
+// cross-check a decimal callout against the gauge number stamped on the sheet.
+const STEEL_GAUGE = {
+  3: 0.2391, 4: 0.2242, 5: 0.2092, 6: 0.1943, 7: 0.1793, 8: 0.1644,
+  9: 0.1495, 10: 0.1345, 11: 0.1196, 12: 0.1046, 13: 0.0897, 14: 0.0747,
+  15: 0.0673, 16: 0.0598, 17: 0.0538, 18: 0.0478, 19: 0.0418, 20: 0.0359,
+  21: 0.0329, 22: 0.0299, 23: 0.0269, 24: 0.0239, 25: 0.0209, 26: 0.0179,
+  27: 0.0164, 28: 0.0149, 29: 0.0135, 30: 0.0120, 31: 0.0105, 32: 0.0097,
+  33: 0.0090, 34: 0.0082, 35: 0.0075, 36: 0.0067
+};
+
+// Simplifies a fraction written in the input ("4/8" → "1/2", "2 4/8" → "2 1/2").
+const simplifyFractionText = (input) => {
+  const text = String(input || '')
+    .trim()
+    .replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, (char) => {
+      const [n, d] = UNICODE_FRACTIONS[char];
+      return ` ${n}/${d} `;
+    })
+    .replace(/\s+/g, ' ');
+
+  const mixed = text.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  const simple = text.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  let whole = 0;
+  let numerator = 0;
+  let denominator = 0;
+  if (mixed) {
+    whole = Number(mixed[1]);
+    numerator = Number(mixed[2]);
+    denominator = Number(mixed[3]);
+  } else if (simple) {
+    numerator = Number(simple[1]);
+    denominator = Number(simple[2]);
+  } else {
+    return null;
+  }
+  if (!denominator) return null;
+  const sign = numerator < 0 || whole < 0 ? -1 : 1;
+  numerator = Math.abs(numerator);
+  whole = Math.abs(whole);
+  const totalNumerator = whole * denominator + numerator;
+  const divisor = gcd(totalNumerator, denominator) || 1;
+  const n = totalNumerator / divisor;
+  const d = denominator / divisor;
+  const prefix = sign < 0 ? '-' : '';
+  if (n >= d) {
+    const wholePart = Math.floor(n / d);
+    const rest = n % d;
+    return rest ? `${prefix}${wholePart} ${rest}/${d}` : `${prefix}${wholePart}`;
+  }
+  return `${prefix}${n}/${d}`;
+};
+
+
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
@@ -228,9 +282,58 @@ export function mount(container) {
         </div>
       </div>
 
+      <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+        <label style="font-size:0.85rem;">Tolerance mode
+          <select id="frac-tol-mode" style="${inputStyle}">
+            <option value="symmetric">Symmetric (±)</option>
+            <option value="limits">Upper / lower limits</option>
+          </select>
+        </label>
+        <label id="frac-tol-value-wrap" style="font-size:0.85rem;">Tolerance
+          <input id="frac-tol-value" type="number" min="0" step="0.001" value="0.005" style="${inputStyle}" />
+        </label>
+        <label style="font-size:0.85rem;">Tolerance unit
+          <select id="frac-tol-unit" style="${inputStyle}">
+            <option value="in">inches</option>
+            <option value="mm">millimeters</option>
+          </select>
+        </label>
+        <label id="frac-tol-upper-wrap" class="hidden" style="font-size:0.85rem;">Upper limit
+          <input id="frac-tol-upper" type="number" step="0.001" placeholder="e.g. 0.755" style="${inputStyle}" />
+        </label>
+        <label id="frac-tol-lower-wrap" class="hidden" style="font-size:0.85rem;">Lower limit
+          <input id="frac-tol-lower" type="number" step="0.001" placeholder="e.g. 0.745" style="${inputStyle}" />
+        </label>
+      </div>
+
+      <div style="display:grid;gap:8px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+        <strong style="font-size:0.88rem;">Visual ruler — 0 to 12 inches (6 on small screens)</strong>
+        <div style="overflow-x:auto;min-width:0;padding-bottom:4px;">
+          <canvas id="frac-ruler" width="1200" height="86" style="display:block;width:100%;max-width:1200px;height:auto;cursor:crosshair;touch-action:none;"></canvas>
+        </div>
+        <small style="font-size:0.73rem;color:var(--muted);">Click or drag anywhere on the ruler to set a measurement (ticks down to 1/64&quot;).</small>
+      </div>
+
       <p id="frac-msg" role="status" aria-live="polite" style="font-size:0.82rem;min-height:1.2em;margin:0;color:var(--muted);"></p>
 
       <div id="frac-out" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
+
+      <div id="frac-summary-wrap" class="hidden" style="display:grid;gap:8px;min-width:0;">
+        <strong style="font-size:0.88rem;">Multi-unit summary</strong>
+        <div style="overflow-x:auto;min-width:0;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Unit</th>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Value</th>
+              </tr>
+            </thead>
+            <tbody id="frac-summary-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="frac-tol-out" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <span class="badge-local">100% local</span>
@@ -269,6 +372,22 @@ export function mount(container) {
           </table>
         </div>
       </details>
+      <details style="border:1px solid var(--border-outer);border-radius:10px;padding:10px 12px;min-width:0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.9rem;">Sheet metal gauge chart (US Standard, steel)</summary>
+        <div style="overflow-x:auto;margin-top:10px;min-width:0;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Gauge</th>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Inches</th>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Millimeters</th>
+              </tr>
+            </thead>
+            <tbody id="frac-table-gauge"></tbody>
+          </table>
+        </div>
+        <small style="display:block;margin-top:8px;font-size:0.73rem;color:var(--muted);">US Standard Gauge for sheet steel. Aluminium, galvanised and stainless steel use different gauge series — check the supplier datasheet.</small>
+      </details>
     </div>
   `;
 
@@ -277,7 +396,18 @@ export function mount(container) {
   const precisionSelect = q('#frac-prec');
   const message = q('#frac-msg');
   const results = q('#frac-out');
+  const summaryWrap = q('#frac-summary-wrap');
+  const summaryBody = q('#frac-summary-body');
+  const tolOut = q('#frac-tol-out');
+  const ruler = q('#frac-ruler');
+  const tolMode = q('#frac-tol-mode');
+  const tolValue = q('#frac-tol-value');
+  const tolUnit = q('#frac-tol-unit');
+  const tolUpper = q('#frac-tol-upper');
+  const tolLower = q('#frac-tol-lower');
   let copyAllText = '';
+  let currentInches = null;
+  let currentDenominator = 16;
 
   const setMessage = (text, isError = false) => {
     message.textContent = text;
@@ -315,17 +445,159 @@ export function mount(container) {
     rows.forEach((row) => results.appendChild(buildCard(row.label, row.value)));
   };
 
+  const renderSummary = (inches, denominator) => {
+    summaryWrap.classList.remove('hidden');
+    summaryBody.textContent = '';
+    const rows = [
+      ['Fraction', fractionAt(inches, denominator)],
+      ['Fraction (1/64)', fractionAt(inches, 64)],
+      ['Decimal inches', `${trimZeros(inches, 4)} in`],
+      ['Millimeters', `${trimZeros(inches * MM_PER_INCH, 3)} mm`],
+      ['Centimeters', `${trimZeros(inches * 2.54, 4)} cm`],
+      ['Feet & inches', feetInchesAt(inches, denominator)],
+      ['Decimal feet', `${trimZeros(inches / 12, 4)} ft`]
+    ];
+    rows.forEach(([label, value]) => {
+      const row = document.createElement('tr');
+      const head = document.createElement('th');
+      head.scope = 'row';
+      head.textContent = label;
+      head.style.cssText = 'text-align:left;padding:5px 8px;border-bottom:1px solid var(--border-outer);';
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      cell.style.cssText = 'text-align:left;padding:5px 8px;border-bottom:1px solid var(--border-outer);';
+      row.append(head, cell);
+      summaryBody.appendChild(row);
+    });
+  };
+
+  const renderTolerance = (inches) => {
+    const mode = tolMode.value;
+    const unit = tolUnit.value;
+    const factor = unit === 'mm' ? 1 / MM_PER_INCH : 1;
+    tolOut.textContent = '';
+
+    let low = 0;
+    let high = 0;
+    if (mode === 'symmetric') {
+      const tolerance = Math.abs(Number(tolValue.value) || 0) * factor;
+      low = inches - tolerance;
+      high = inches + tolerance;
+    } else {
+      const upperInput = tolUpper.value === '' ? inches : Number(tolUpper.value);
+      const lowerInput = tolLower.value === '' ? inches : Number(tolLower.value);
+      if (!Number.isFinite(upperInput) || !Number.isFinite(lowerInput)) {
+        tolOut.classList.add('hidden');
+        return;
+      }
+      high = upperInput;
+      low = lowerInput;
+    }
+
+    const band = Math.abs(high - low);
+    const cards = [
+      ['Lower limit', `${trimZeros(low, 4)} in · ${trimZeros(low * MM_PER_INCH, 3)} mm`, fractionAt(low, 64)],
+      ['Upper limit', `${trimZeros(high, 4)} in · ${trimZeros(high * MM_PER_INCH, 3)} mm`, fractionAt(high, 64)],
+      ['Total band', `${trimZeros(band, 4)} in · ${trimZeros(band * MM_PER_INCH, 3)} mm`, `${(band * MM_PER_INCH).toFixed(3)} mm`]
+    ];
+    tolOut.classList.remove('hidden');
+    cards.forEach(([label, value, alt]) => {
+      const card = document.createElement('div');
+      card.style.cssText =
+        'display:grid;gap:4px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;';
+      const caption = document.createElement('small');
+      caption.textContent = label;
+      caption.style.cssText = 'font-size:0.74rem;color:var(--muted);';
+      const strong = document.createElement('strong');
+      strong.textContent = value;
+      strong.style.cssText = 'font-family:ui-monospace,monospace;font-size:0.9rem;overflow-wrap:anywhere;';
+      const sub = document.createElement('small');
+      sub.textContent = alt;
+      sub.style.cssText = 'font-size:0.74rem;color:var(--muted);';
+      card.append(caption, strong, sub);
+      tolOut.appendChild(card);
+    });
+  };
+
+
+  const rulerSpan = () => (ruler.clientWidth && ruler.clientWidth < 560 ? 6 : 12);
+
+  const drawRuler = (inches) => {
+    const ctx2d = ruler.getContext('2d');
+    if (!ctx2d) return;
+    const W = ruler.width;
+    const H = ruler.height;
+    const span = rulerSpan();
+    const pxPerInch = W / span;
+
+    ctx2d.clearRect(0, 0, W, H);
+    ctx2d.fillStyle = '#fffdf5';
+    ctx2d.fillRect(0, 0, W, H);
+    ctx2d.strokeStyle = '#c8b98f';
+    ctx2d.lineWidth = 1;
+    ctx2d.strokeRect(0.5, 0.5, W - 1, H - 1);
+
+    const ticks = 64 * span;
+    for (let i = 0; i <= ticks; i += 1) {
+      const x = i * (pxPerInch / 64);
+      let h = 5;
+      if (i % 64 === 0) h = 38;
+      else if (i % 32 === 0) h = 28;
+      else if (i % 16 === 0) h = 22;
+      else if (i % 8 === 0) h = 16;
+      else if (i % 4 === 0) h = 11;
+      else if (i % 2 === 0) h = 8;
+      ctx2d.beginPath();
+      ctx2d.moveTo(x, H - h);
+      ctx2d.lineTo(x, H);
+      ctx2d.strokeStyle = i % 16 === 0 ? '#334155' : '#64748b';
+      ctx2d.stroke();
+    }
+
+    ctx2d.fillStyle = '#334155';
+    ctx2d.font = '600 11px -apple-system, sans-serif';
+    ctx2d.textAlign = 'left';
+    for (let inch = 1; inch <= span; inch += 1) {
+      ctx2d.fillText(`${inch}"`, inch * pxPerInch + 3, 14);
+    }
+
+    if (Number.isFinite(inches)) {
+      const clamped = Math.max(0, Math.min(span, inches));
+      const x = clamped * pxPerInch;
+      ctx2d.strokeStyle = '#dc2626';
+      ctx2d.lineWidth = 2;
+      ctx2d.beginPath();
+      ctx2d.moveTo(x, 0);
+      ctx2d.lineTo(x, H);
+      ctx2d.stroke();
+      ctx2d.fillStyle = '#dc2626';
+      ctx2d.beginPath();
+      ctx2d.moveTo(x - 6, 0);
+      ctx2d.lineTo(x + 6, 0);
+      ctx2d.lineTo(x, 10);
+      ctx2d.closePath();
+      ctx2d.fill();
+    }
+  };
+
   const calc = () => {
     const parsed = parseLength(input.value);
     if (!parsed || parsed.error) {
       results.textContent = '';
       copyAllText = '';
+      currentInches = null;
+      summaryWrap.classList.add('hidden');
+      tolOut.classList.add('hidden');
+      drawRuler(null);
       setMessage(parsed ? parsed.error : 'Enter a value to convert.', true);
       return;
     }
 
     const inches = parsed.inches;
     const denominator = Number(precisionSelect.value);
+    currentInches = inches;
+    currentDenominator = denominator;
+    const simplified = simplifyFractionText(input.value);
     const rows = [
       { label: 'Decimal inches', value: `${trimZeros(inches, 4)}"` },
       { label: `Nearest 1/${denominator}"`, value: fractionAt(inches, denominator) },
@@ -334,8 +606,14 @@ export function mount(container) {
       { label: 'Feet & inches', value: feetInchesAt(inches, denominator) },
       { label: 'Decimal feet', value: `${trimZeros(inches / 12, 4)} ft` }
     ];
+    if (simplified && simplified !== input.value.trim()) {
+      rows.unshift({ label: 'Simplified fraction', value: simplified });
+    }
 
     render(rows);
+    renderSummary(inches, denominator);
+    renderTolerance(inches);
+    drawRuler(inches);
     copyAllText = rows.map((row) => `${row.label}: ${row.value}`).join('\n');
     setMessage(
       `${fractionAt(inches, denominator)} = ${trimZeros(inches * MM_PER_INCH, 2)} mm · converted from "${input.value.trim()}"`
@@ -371,10 +649,62 @@ export function mount(container) {
       });
       metricBody.appendChild(row);
     });
+
+    const gaugeBody = q('#frac-table-gauge');
+    Object.entries(STEEL_GAUGE).forEach(([gauge, inches]) => {
+      const row = document.createElement('tr');
+      [`#${gauge}`, `${trimZeros(inches, 4)}"`, `${trimZeros(inches * MM_PER_INCH, 2)} mm`].forEach((text, index) => {
+        const cell = document.createElement(index === 0 ? 'th' : 'td');
+        if (index === 0) cell.scope = 'row';
+        cell.textContent = text;
+        cell.style.cssText = 'text-align:left;padding:5px 8px;border-bottom:1px solid var(--border-outer);white-space:nowrap;';
+        row.appendChild(cell);
+      });
+      gaugeBody.appendChild(row);
+    });
   };
+
+  const syncToleranceMode = () => {
+    const limits = tolMode.value === 'limits';
+    q('#frac-tol-value-wrap').classList.toggle('hidden', limits);
+    q('#frac-tol-upper-wrap').classList.toggle('hidden', !limits);
+    q('#frac-tol-lower-wrap').classList.toggle('hidden', !limits);
+    if (currentInches !== null) renderTolerance(currentInches);
+  };
+
+  const setFromRuler = (event) => {
+    const rect = ruler.getBoundingClientRect();
+    if (!rect.width) return;
+    const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const inches = ratio * rulerSpan();
+    input.value = fractionAt(inches, 64);
+    calc();
+  };
+
+  let rulerDown = false;
+  ruler.addEventListener('pointerdown', (event) => {
+    rulerDown = true;
+    if (ruler.setPointerCapture) ruler.setPointerCapture(event.pointerId);
+    setFromRuler(event);
+  });
+  ruler.addEventListener('pointermove', (event) => {
+    if (rulerDown) setFromRuler(event);
+  });
+  const endRuler = () => {
+    rulerDown = false;
+  };
+  ruler.addEventListener('pointerup', endRuler);
+  ruler.addEventListener('pointercancel', endRuler);
 
   input.addEventListener('input', calc);
   precisionSelect.addEventListener('change', calc);
+  [tolMode, tolUnit].forEach((el) => el.addEventListener('change', () => {
+    syncToleranceMode();
+    calc();
+  }));
+  [tolValue, tolUpper, tolLower].forEach((el) => el.addEventListener('input', () => {
+    if (currentInches !== null) renderTolerance(currentInches);
+  }));
 
   container.querySelectorAll('.frac-example').forEach((button) => {
     button.addEventListener('click', () => {
@@ -404,10 +734,15 @@ export function mount(container) {
     input.value = '';
     results.textContent = '';
     copyAllText = '';
+    currentInches = null;
+    summaryWrap.classList.add('hidden');
+    tolOut.classList.add('hidden');
+    drawRuler(null);
     setMessage('');
     input.focus();
   });
 
+  syncToleranceMode();
   fillTables();
   calc();
 }

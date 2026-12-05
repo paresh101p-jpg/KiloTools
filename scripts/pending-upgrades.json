@@ -1,34 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "fraction-to-decimal",
-      "name": "Fraction to Decimal & Inch to MM Converter",
-      "category": "US Converters",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Visual ruler graphic: interactive visual measurement display showing fractions down to 1/64 on an inch scale",
-        "Fraction simplification: automatic reduction of raw fractional inputs to their lowest terms",
-        "Engineering tolerances: instant calculation of positive and negative machining limits/clearances",
-        "Sheet metal gauge conversion: cross-referencing thickness gauges with decimal inches and millimeters",
-        "Multi-unit summary table: simultaneous output grid showing fractions, decimals, millimeters, and centimeters instantly"
-      ],
-      "discoveredAt": "2026-12-05T13:33:04.703Z"
-    },
-    {
-      "slug": "us-passport-photo-maker",
-      "name": "Passport & Visa Photo Maker",
-      "category": "Image & Media",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Background Eraser: AI-powered or manual background removal to ensure a pure white or off-white background required by official guidelines",
-        "Biometric Compliance Checker: Automated detection and validation of head position, eye level, mouth closure, and shadows against official passport photo standards",
-        "Multi-Country Dimension Selector: Comprehensive dropdown for dozens of global passport, visa, and ID sizes beyond the core 7 countries",
-        "Smart Face Auto-Alignment: Automatic face detection and centering to align eyes and chin within the required template guidelines",
-        "Multi-Photo Grid Layout: Custom sheet generator to arrange multiple passport photos in various grid sizes (e.g., 2x2, 4x4) on standard print paper"
-      ],
-      "discoveredAt": "2026-12-05T14:30:35.397Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "strong-password-generator": "2026-12-05",
     "fraction-to-decimal": "2026-12-05",

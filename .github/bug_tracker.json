@@ -2347,9 +2347,23 @@
       "foundAt": "2026-12-03T16:24:17.875Z",
       "lastSeenAt": "2026-12-03T17:23:02.637Z",
       "fixedAt": "2026-12-03T17:31:51.303Z"
+    },
+    {
+      "type": "tool",
+      "severity": "low",
+      "rule": "fixed-width",
+      "title": "Fixed 1200px width in tools/fraction-to-decimal.js",
+      "file": "tools/fraction-to-decimal.js",
+      "evidence": "width:1200px",
+      "fix": "Use width:100% / max-width so 360px phones do not overflow.",
+      "id": "6e919873fe9d",
+      "status": "fixed",
+      "foundAt": "2026-12-05T15:28:52.574Z",
+      "lastSeenAt": "2026-12-05T15:28:52.574Z",
+      "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-05T15:15:50.916Z",
+  "updatedAt": "2026-12-05T15:30:52.734Z",
   "summary": {
     "open": 0,
     "security": 0,
