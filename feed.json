@@ -159,6 +159,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/strong-password-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/strong-password-generator",
+      "title": "Strong Password, Passphrase & PIN Complete Guide & FAQ",
+      "summary": "Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export — 100%.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-strong-password-generator.png",
+      "date_published": "2026-12-05T09:00:00Z",
+      "date_modified": "2026-12-05T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/ai-text-summarizer",
       "url": "https://kilotools.krishnavibez.in/blog/ai-text-summarizer",
       "title": "AI Text Summarizer & Rewriter (BYOK Complete Guide & FAQ",
@@ -942,24 +960,6 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/strong-password-generator",
-      "url": "https://kilotools.krishnavibez.in/blog/strong-password-generator",
-      "title": "Strong Password, Passphrase & PIN Complete Guide & FAQ",
-      "summary": "Generate crypto-random passwords, memorable passphrases and PINs with live entropy, crack-time estimates and bulk export — 100% locally. Free and private.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-strong-password-generator.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {

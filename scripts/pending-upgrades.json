@@ -1,21 +1,6 @@
 {
   "tools": [
     {
-      "slug": "strong-password-generator",
-      "name": "Strong Password, Passphrase & PIN Generator",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Memorable Substitution Mode: option to replace common letters with leetspeak symbols (e.g., E to 3, A to @) for custom memorability",
-        "Bulk Generation Options: ability to generate and export hundreds of password variations simultaneously into a CSV or TXT file",
-        "QR Code Export: instantly convert the generated password or passphrase into a scannable QR code for easy mobile transfer",
-        "Pronounceable Password Engine: generate phonetic, pronounceable passwords using syllable rules for easier vocal recall",
-        "Visual Memory Aids: pattern or keyboard walk highlighting to detect easily guessable spatial patterns on QWERTY layouts",
-        "Advanced Character Exclusion: ability to strictly exclude similar-looking characters (like i, l, 1, O, 0) to prevent OCR or manual typing errors"
-      ],
-      "discoveredAt": "2026-12-05T08:59:55.844Z"
-    },
-    {
       "slug": "fraction-to-decimal",
       "name": "Fraction to Decimal & Inch to MM Converter",
       "category": "US Converters",
