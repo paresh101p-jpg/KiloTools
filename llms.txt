@@ -70,6 +70,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Typing Speed Test](https://kilotools.krishnavibez.in/?tool=typing-speed-test): Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.
 - [GPA & Final Grade Calculator](https://kilotools.krishnavibez.in/?tool=gpa-grade-calculator): Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target — 100% in your browser.
 - [Hash & Checksum Generator](https://kilotools.krishnavibez.in/?tool=hash-checksum-generator): Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads.
+- [Paycheck & Take-Home Pay Calculator](https://kilotools.krishnavibez.in/?tool=paycheck-calculator): Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
 
 ## Guides
 
@@ -107,6 +108,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Net Worth Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/net-worth-calculator): Add assets (cash, investments, property, vehicles) and liabilities (credit card, loan, mortgage, other) to compute total assets, total debt and net worth..
 - [Passport & Visa Photo Maker Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/us-passport-photo-maker): Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100%.
 - [Password Strength Checker Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/password-strength-checker): Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere. Free and private.
+- [Paycheck & Take-Home Pay Calculator Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/paycheck-calculator): Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
 - [PDF Merger (Local, Zero Upload) Complete Guide & FAQ](https://kilotools.krishnavibez.in/blog/pdf-merger): Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.
 - [Percentage Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/percentage-calculator): Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.
 - [Personal Loan Calculator Complete Guide, Benefits & FAQ](https://kilotools.krishnavibez.in/blog/personal-loan-calculator): Calculate personal loan monthly payment, total interest, and payoff schedule with loan amount, APR, term, credit score and optional extra payment. 100% local.

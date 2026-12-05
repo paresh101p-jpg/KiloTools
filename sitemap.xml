@@ -295,6 +295,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-password-strength-checker.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/blog/paycheck-calculator</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-paycheck-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/pdf-merger</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>

@@ -375,6 +375,46 @@ const TARGETED = {
       message: 'GPA: weighted 3.5, final exam 100%, target GPA 3.75',
       actual: `gpa=${gpaOut.textContent}; final=${finalOut.textContent}; target=${targetOut.textContent}`
     };
+  },
+  'paycheck-calculator': async ({ document, container }) => {
+    const country = container.querySelector('#pc-country');
+    const gross = container.querySelector('#pc-gross');
+    const netAnnual = container.querySelector('#pc-net-annual');
+    const netPeriod = container.querySelector('#pc-net-period');
+    const msg = container.querySelector('#pc-msg');
+    if (!country || !gross || !netAnnual) return { ok: true, message: 'skipped: missing paycheck controls' };
+
+    const fire = (el, type) => el.dispatchEvent(new windowEvent(document, type));
+    const run = (code, value) => {
+      country.value = code;
+      fire(country, 'change');
+      gross.value = String(value);
+      fire(gross, 'input');
+    };
+    const text = (el) => (el.textContent || '').trim();
+
+    run('US', 100000);
+    const usText = text(netAnnual);
+    const usPeriod = text(netPeriod);
+    const usOk = usText === '$79,180.00' && usPeriod === '$6,598.33';
+
+    run('UK', 60000);
+    const ukText = text(netAnnual);
+    const ukOk = ukText === '£45,357.40';
+
+    run('AU', 100000);
+    const auText = text(netAnnual);
+    const auOk = auText === '$77,212.00';
+
+    run('IN', 1200000);
+    const inText = text(netAnnual);
+    const inOk = inText === '₹11,97,600.00';
+
+    return {
+      ok: usOk && ukOk && auOk && inOk,
+      message: 'paycheck: US $79,180, UK £45,357.40, AU A$77,212, India ₹11,97,600 net',
+      actual: `US=${usText}/${usPeriod}; UK=${ukText}; AU=${auText}; IN=${inText}`
+    };
   }
 };
 
