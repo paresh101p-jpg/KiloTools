@@ -14,9 +14,24 @@
         "Advanced Character Exclusion: ability to strictly exclude similar-looking characters (like i, l, 1, O, 0) to prevent OCR or manual typing errors"
       ],
       "discoveredAt": "2026-12-05T08:59:55.844Z"
+    },
+    {
+      "slug": "fraction-to-decimal",
+      "name": "Fraction to Decimal & Inch to MM Converter",
+      "category": "US Converters",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Visual ruler graphic: interactive visual measurement display showing fractions down to 1/64 on an inch scale",
+        "Fraction simplification: automatic reduction of raw fractional inputs to their lowest terms",
+        "Engineering tolerances: instant calculation of positive and negative machining limits/clearances",
+        "Sheet metal gauge conversion: cross-referencing thickness gauges with decimal inches and millimeters",
+        "Multi-unit summary table: simultaneous output grid showing fractions, decimals, millimeters, and centimeters instantly"
+      ],
+      "discoveredAt": "2026-12-05T13:33:04.703Z"
     }
   ],
   "checkedToday": {
-    "strong-password-generator": "2026-12-05"
+    "strong-password-generator": "2026-12-05",
+    "fraction-to-decimal": "2026-12-05"
   }
 }
