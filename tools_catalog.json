@@ -935,6 +935,24 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6'/></svg>"
     },
     {
+      "id": "gpa-grade-calculator",
+      "slug": "gpa-grade-calculator",
+      "name": "GPA & Final Grade Calculator",
+      "category": "General Utilities",
+      "description": "Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target — 100% in your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-05",
+      "features": [
+        "Weighted GPA with per-course credits on the US 4.0, 10-point and percentage scales.",
+        "US 4.0 equivalent shown for every scale plus a colour-coded performance bar.",
+        "Final Grade mode: the exact final-exam score needed for your target grade.",
+        "Target GPA planner: GPA needed across upcoming credits to hit a cumulative goal.",
+        "Grade reference table, copy-to-clipboard and print-ready summary.",
+        "Mobile-friendly, zero ads, zero sign-up, fully client-side."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10L12 5 2 10l10 5 10-5z'/><path d='M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5'/><path d='M22 10v6'/></svg>"
+    },
+    {
       "slug": "hash-checksum-generator",
       "id": "hash-checksum-generator",
       "name": "Hash & Checksum Generator",
