@@ -79,9 +79,11 @@ async function auditPage(browser, baseUrl, route, viewport) {
         });
       }
 
+      // 1. Small text check (< 11px) & clipped text check
       const smallTexts = [];
-      const elements = document.querySelectorAll('p, span, a, button, li, h1, h2, h3, h4, label');
-      for (const el of elements) {
+      const clippedTexts = [];
+      const textEls = document.querySelectorAll('p, span, a, button, li, h1, h2, h3, h4, label');
+      for (const el of textEls) {
         const style = window.getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
         const rect = el.getBoundingClientRect();
@@ -90,20 +92,56 @@ async function auditPage(browser, baseUrl, route, viewport) {
         if (fontSize < 11 && el.textContent.trim().length > 0) {
           smallTexts.push(`${el.tagName.toLowerCase()}("${el.textContent.trim().slice(0, 25)}": ${fontSize}px)`);
         }
+        if ((style.overflow === 'hidden' || style.overflowX === 'hidden') && el.scrollWidth > el.clientWidth + 4 && style.textOverflow !== 'ellipsis') {
+          clippedTexts.push(`${el.tagName.toLowerCase()}("${el.textContent.trim().slice(0, 25)}")`);
+        }
       }
       if (smallTexts.length > 0) {
+        found.push({ type: 'small-text', detail: smallTexts.slice(0, 5).join(', ') });
+      }
+      if (clippedTexts.length > 0) {
+        found.push({ type: 'clipped-text', detail: clippedTexts.slice(0, 5).join(', ') });
+      }
+
+      // 2. Broken images check
+      const brokenImgs = Array.from(document.querySelectorAll('img')).filter(
+        (img) => img.complete && img.naturalWidth === 0 && img.getAttribute('src')
+      );
+      if (brokenImgs.length > 0) {
         found.push({
-          type: 'small-text',
-          detail: smallTexts.slice(0, 5).join(', '),
+          type: 'broken-images',
+          detail: brokenImgs.slice(0, 5).map((i) => i.getAttribute('src')).join(', '),
         });
       }
 
+      // 3. Card / Box row alignment check
+      const cards = Array.from(document.querySelectorAll('.tool-card, .blog-card, .card, article')).filter((el) => {
+        const r = el.getBoundingClientRect();
+        const s = window.getComputedStyle(el);
+        return r.width > 0 && r.height > 0 && s.display !== 'none';
+      });
+      for (let i = 0; i < Math.min(cards.length, 30); i++) {
+        for (let j = i + 1; j < Math.min(cards.length, 30); j++) {
+          const a = cards[i].getBoundingClientRect();
+          const b = cards[j].getBoundingClientRect();
+          // If cards are in roughly the same row (top within 30px) but misaligned (> 4px)
+          const topDiff = Math.abs(a.top - b.top);
+          if (topDiff > 4 && topDiff < 30 && Math.abs(a.left - b.left) > 20) {
+            found.push({
+              type: 'box-misalignment',
+              detail: `Row cards misaligned vertically by ${Math.round(topDiff)}px`,
+            });
+            break;
+          }
+        }
+      }
+
+      // 4. Interactive element overlap check
       const buttons = Array.from(document.querySelectorAll('a, button')).filter((el) => {
         const r = el.getBoundingClientRect();
         const s = window.getComputedStyle(el);
         return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
       });
-
       for (let i = 0; i < Math.min(buttons.length, 40); i++) {
         for (let j = i + 1; j < Math.min(buttons.length, 40); j++) {
           const a = buttons[i].getBoundingClientRect();
@@ -150,7 +188,7 @@ async function askGeminiForCssFix(issues) {
 The following UI audit issues were detected on KiloTools:
 ${JSON.stringify(issues.slice(0, 15), null, 2)}
 
-Return ONLY a valid JSON object with a single key "css" containing safe, minimal, global CSS rules (e.g. fixing overflow-x, min font-size, button/card spacing) that can be appended to a stylesheet without breaking existing layouts. Do not include markdown fences.`;
+Return ONLY a valid JSON object with a single key "css" containing safe, minimal, global CSS rules (e.g. fixing overflow-x, min font-size, card/box grid alignment, button/card spacing) that can be appended to a stylesheet without breaking existing layouts. Do not include markdown fences.`;
 
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`,
