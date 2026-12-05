@@ -252,6 +252,20 @@ async function main() {
       const fixFile = path.join(ROOT, 'ui-autofix.css');
       fs.writeFileSync(fixFile, `/* Auto-generated UI Audit Fixes */\n${cssFix}\n`, 'utf8');
       console.log('Wrote ui-autofix.css');
+
+      // Ensure ui-autofix.css is linked in index.html and blog/index.html
+      const linkTag = '<link rel="stylesheet" href="/ui-autofix.css">';
+      for (const relHtml of ['index.html', 'blog/index.html']) {
+        const htmlPath = path.join(ROOT, relHtml);
+        if (fs.existsSync(htmlPath)) {
+          let html = fs.readFileSync(htmlPath, 'utf8');
+          if (!html.includes('ui-autofix.css') && html.includes('</head>')) {
+            html = html.replace('</head>', `  ${linkTag}\n</head>`);
+            fs.writeFileSync(htmlPath, html, 'utf8');
+            console.log(`Linked ui-autofix.css in ${relHtml}`);
+          }
+        }
+      }
     }
   } finally {
     await browser.close();
