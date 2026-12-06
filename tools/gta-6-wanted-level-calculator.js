@@ -22,6 +22,10 @@ export function mount(container){
       <h3 style="margin:0 0 12px;font-size:1.0rem;">Your Wanted Level</h3>
       <div id="wl-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
       <p id="wl-tip" style="font-size:0.85rem;color:var(--muted);margin:12px 0 0;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;">Escape Action Plan</div>
+        <div id="wl-plan" style="font-size:0.85rem;color:var(--muted);display:grid;gap:6px;"></div>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="wl-reset" class="btn-ghost btn-sm" type="button">Reset</button><button id="wl-copy" class="btn-ghost btn-sm" type="button">Copy Result</button><button id="wl-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="wl-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
     </section>
@@ -37,6 +41,16 @@ export function mount(container){
     const starStr='★'.repeat(stars)+'☆'.repeat(6-stars);
     cards.innerHTML=[['Wanted level',starStr||'☆☆☆☆☆☆'],['Stars',stars+' / 6'],['Response',responses[stars]],['Cooldown (est.)',cooldown[stars]+' min']].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.0rem;font-weight:700;margin-top:4px;word-break:break-word;">${v}</div></div>`).join('');
     tip.textContent='Tip: '+tips[stars];
+    const plan = [];
+    if(stars===0){ plan.push('✅ No heat. Safe to start a mission or shop.'); }
+    else {
+      plan.push('1) Break line of sight (alley/tunnel/underpass).');
+      if(stars>=2) plan.push('2) Switch vehicle or change outfit/color.');
+      if(stars>=3) plan.push('3) Avoid open roads; use off-road or underground routes.');
+      if(stars>=4) plan.push('4) Stay hidden for ~'+cooldown[stars]+' min cooldown (est.).');
+      if(stars>=5) plan.push('5) Do NOT re-engage; one shot restarts chase.');
+    }
+    container.querySelector('#wl-plan').innerHTML = plan.map(p=>`<div>${p}</div>`).join('');
     return {stars};
   }
   container.addEventListener('change',(e)=>{if(e.target.classList.contains('wl-cb')) render();});

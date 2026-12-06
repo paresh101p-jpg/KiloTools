@@ -34,6 +34,10 @@ export function mount(container){
         <button id="lp-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button>
       </div>
       <p id="lp-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Vehicle Fit Tip</div>
+        <div id="lp-plan" style="font-size:0.85rem;color:var(--muted);"></div>
+      </div>
     </section>
   </div>`;
   const style=container.querySelector('#lp-style'); const text=container.querySelector('#lp-text'); const sub=container.querySelector('#lp-sub'); const svg=container.querySelector('#lp-svg'); const msg=container.querySelector('#lp-msg');
@@ -44,6 +48,8 @@ export function mount(container){
       <text x="210" y="52" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="800" fill="${s.fg}" letter-spacing="6">${s.tag}</text>
       <text x="210" y="130" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="78" font-weight="900" fill="${s.fg}" letter-spacing="6">${t}</text>
       <text x="210" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="${s.fg}" letter-spacing="4">${sb}</text>`;
+    const tips={leonida:'Best fit: beach/supercar builds in Vice City. Pair with bright paint.', liberty:'Best fit: dark sedans/SUVs for city missions.', sanandreas:'Best fit: muscle cars and off-road builds.', vice:'Best fit: neon night builds and tuner cars.'};
+    container.querySelector('#lp-plan').innerHTML = `Plate <strong>${t}</strong> ready. ${tips[style.value]||''} Next: save PNG and use same name in your crew roster.`;
   }
   [style,text,sub].forEach(el=>el.addEventListener('input',render));
   container.querySelector('#lp-dl').addEventListener('click',()=>{

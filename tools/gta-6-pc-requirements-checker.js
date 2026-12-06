@@ -28,6 +28,10 @@ export function mount(container){
       <div id="pc-verdict" style="padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--border-outer);font-size:1rem;font-weight:700;">Enter your specs and click Check.</div>
       <div id="pc-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px;min-width:0;"></div>
       <ul id="pc-tips" style="margin:12px 0 0 18px;color:var(--muted);font-size:0.85rem;display:grid;gap:6px;"></ul>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;">Upgrade Priority Plan (gameplay-ready)</div>
+        <div id="pc-plan" style="font-size:0.85rem;color:var(--muted);"></div>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
         <button id="pc-copy" class="btn-ghost btn-sm" type="button">Copy Result</button>
         <button id="pc-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button>
@@ -68,6 +72,14 @@ export function mount(container){
     if(g < 1) t.push('A GPU like RTX 3060 / RX 6600 or better is recommended for 1080p High.');
     if(t.length===0) t.push('Your setup looks solid. Keep GPU drivers updated before launch.');
     tips.innerHTML=t.map(x=>`<li>${x}</li>`).join('');
+    // gameplay-ready upgrade priority plan
+    const plan=[];
+    if(s < 150) plan.push('1) Free SSD space (required to install/launch).');
+    if(r < 16) plan.push(`${plan.length+1}) Upgrade to 16GB RAM (big stability win).`);
+    if(g < 1) plan.push(`${plan.length+1}) Upgrade GPU (biggest FPS gain).`);
+    if(c < 1) plan.push(`${plan.length+1}) Upgrade CPU (helps crowded city scenes).`);
+    if(plan.length===0) plan.push('✅ No upgrade needed. Action: update GPU driver + set Windows Game Mode before launch.');
+    container.querySelector('#pc-plan').innerHTML = plan.map(p=>`<div style="margin:4px 0;">${p}</div>`).join('');
     return label;
   }
   container.querySelector('#pc-check').addEventListener('click',check);

@@ -24,6 +24,14 @@ export function mount(container){
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="tz-copy" class="btn-ghost btn-sm" type="button">Copy My Time</button><button id="tz-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="tz-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
     </section>
+
+    <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+      <h3 style="margin:0 0 10px;font-size:1.0rem;">Launch Session Planner</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;min-width:0;">
+        <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">How many hours will you play at launch?</label><input id="tz-hours" type="number" min="1" max="24" value="4" style="${inputStyle}"/></div>
+      </div>
+      <div id="tz-plan" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;min-width:0;"></div>
+    </section>
   </div>`;
   const sel=container.querySelector('#tz-sel'); const local=container.querySelector('#tz-local'); const grid=container.querySelector('#tz-grid'); const msg=container.querySelector('#tz-msg');
   function fmtTZ(tz){try{return new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:tz}).format(RELEASE_UTC);}catch(e){return RELEASE_UTC.toUTCString();}}
@@ -31,8 +39,19 @@ export function mount(container){
     const tz=sel.value==='local'?Intl.DateTimeFormat().resolvedOptions().timeZone:sel.value;
     local.textContent=fmtTZ(tz);
     grid.innerHTML=ZONES.map(([v,l])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:10px;min-width:0;"><div style="font-size:0.75rem;color:var(--muted);">${l}</div><div style="font-size:0.9rem;font-weight:600;margin-top:4px;">${fmtTZ(v)}</div></div>`).join('');
+    const hrs = Math.max(1, Math.min(24, Number(container.querySelector('#tz-hours').value)||4));
+    const endStr = new Intl.DateTimeFormat('en-US',{timeZone:tz, weekday:'short', hour:'2-digit', minute:'2-digit', timeZoneName:'short'}).format(new Date(RELEASE_UTC.getTime()+hrs*3600000));
+    const hourStr = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',hour12:false}).format(RELEASE_UTC);
+    const h = parseInt(hourStr,10);
+    const tip = (h>=0 && h<6)?'Nap before launch':(h>=22)?'Sleep early, wake for launch':'Good launch-hour slot';
+    container.querySelector('#tz-plan').innerHTML = [
+      ['Session end', endStr],
+      ['Session length', hrs+' hrs'],
+      ['Plan tip', tip]
+    ].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.05rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
   }
   sel.addEventListener('change',render);
+  container.querySelector('#tz-hours').addEventListener('input',render);
   container.querySelector('#tz-copy').addEventListener('click',async()=>{const tz=sel.value==='local'?Intl.DateTimeFormat().resolvedOptions().timeZone:sel.value; await copyText(`GTA 6 unlocks at ${fmtTZ(tz)} (${tz}). https://kilotools.com/?tool=gta-6-release-timezone-converter`,msg,'Copied.');});
   container.querySelector('#tz-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-release-timezone-converter',msg,'Link copied.');});
   render();

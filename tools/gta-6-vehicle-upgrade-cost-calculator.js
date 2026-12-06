@@ -33,15 +33,24 @@ export function mount(container){
       <div id="vu-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="vu-copy" class="btn-ghost btn-sm" type="button">Copy Build</button><button id="vu-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="vu-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Buy Order (best value first)</div>
+        <div id="vu-plan" style="font-size:0.85rem;color:var(--muted);display:grid;gap:6px;"></div>
+      </div>
     </section>
   </div>`;
   const parts=container.querySelector('#vu-parts'); const cos=container.querySelector('#vu-cos'); const base=container.querySelector('#vu-base'); const cur=container.querySelector('#vu-cur'); const cards=container.querySelector('#vu-cards'); const msg=container.querySelector('#vu-msg');
   parts.innerHTML=PARTS.map((p,i)=>`<div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">${p.name}</label><select class="vu-part" data-i="${i}" style="${inputStyle}">${p.opts.map(([n,v])=>`<option value="${v}">${n} (+${v.toLocaleString()})</option>`).join('')}</select></div>`).join('');
   cos.innerHTML=COSMETIC.map(([n,v],i)=>`<label style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);font-size:0.85rem;cursor:pointer;"><input type="checkbox" class="vu-cos" data-v="${v}" style="width:16px;height:16px;"/> <span>${n} (+${v.toLocaleString()})</span></label>`).join('');
   function render(){
-    const b=+base.value||0; let up=0; container.querySelectorAll('.vu-part').forEach(s=>up+=+s.value); container.querySelectorAll('.vu-cos:checked').forEach(c=>up+=+c.dataset.v);
+    const b=+base.value||0; let up=0; const selected=[];
+    container.querySelectorAll('.vu-part').forEach(s=>{const v=+s.value; up+=v; if(v>0){ const label=s.closest('div').querySelector('label').textContent; selected.push({name:label,cost:v}); }});
+    container.querySelectorAll('.vu-cos:checked').forEach(c=>{const v=+c.dataset.v; up+=v; selected.push({name:c.parentElement.textContent.trim(),cost:v});});
     const total=b+up;
     cards.innerHTML=[['Base price',money(b,cur.value)],['Upgrades',money(up,cur.value)],['Total build',money(total,cur.value)],['Upgrades % of base',b>0?(up/b*100).toFixed(1)+'%':'—']].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
+    const priority=['Armor','Brakes','Engine','Transmission','Turbo','Tires','Suspension'];
+    const order = selected.slice().sort((a,b)=>{const pa=priority.findIndex(p=>a.name.includes(p)); const pb=priority.findIndex(p=>b.name.includes(p)); return (pa<0?99:pa)-(pb<0?99:pb);});
+    container.querySelector('#vu-plan').innerHTML = order.length? order.map((x,i)=>`<div>${i+1}. ${x.name} — ${money(x.cost,cur.value)}</div>`).join('') : '<div>Select upgrades to get a smart buy order.</div>';
     return {b,up,total};
   }
   container.addEventListener('input',render); container.addEventListener('change',render);

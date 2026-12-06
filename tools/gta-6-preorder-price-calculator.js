@@ -25,6 +25,14 @@ export function mount(container){
       <h3 style="margin:0 0 12px;font-size:1.0rem;">Price Breakdown</h3>
       <div id="po-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
       <div id="po-includes" style="margin-top:14px;font-size:0.85rem;color:var(--muted);"></div>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;">Budget Plan (gameplay prep)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+          <div><label style="font-size:0.78rem;color:var(--muted);">Can save per week</label><input id="po-save" type="number" min="1" value="20" style="${inputStyle}"/></div>
+          <div><label style="font-size:0.78rem;color:var(--muted);">Weeks until you buy</label><input id="po-weeks" type="number" min="1" value="8" style="${inputStyle}"/></div>
+        </div>
+        <div id="po-plan" style="margin-top:10px;font-size:0.85rem;color:var(--muted);"></div>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="po-copy" class="btn-ghost btn-sm" type="button">Copy Result</button><button id="po-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="po-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
     </section>
@@ -37,9 +45,17 @@ export function mount(container){
     const base=e.usd*RATES[c]*q; const taxAmt=base*t; const total=base+taxAmt;
     cards.innerHTML=[['Base price',money(base,c)],['Tax',money(taxAmt,c)],['Total',money(total,c)],['Per copy',money(total/q,c)]].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
     inc.innerHTML='<strong style="color:var(--text);">Includes (est.):</strong> '+e.items.join(' · ');
+    const save=Math.max(1,+container.querySelector('#po-save').value||20);
+    const weeks=Math.max(1,+container.querySelector('#po-weeks').value||8);
+    const saved=save*weeks; const gap=total-saved;
+    container.querySelector('#po-plan').innerHTML = gap<=0
+      ? `✅ You can afford it. You'll save ${money(saved,c)} in ${weeks} weeks (extra ${money(saved-total,c)}).`
+      : `⚠️ Short by ${money(gap,c)}. Save ${money(Math.ceil(gap/weeks),c)}/week more, or extend by ${Math.ceil(gap/save)} weeks.`;
     return {e,c,total,q};
   }
   [ed,cur,tax,qty].forEach(el=>el.addEventListener('input',render));
+  container.querySelector('#po-save').addEventListener('input',render);
+  container.querySelector('#po-weeks').addEventListener('input',render);
   container.querySelector('#po-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 ${r.e.name} x${r.q} estimated total: ${money(r.total,r.c)}. https://kilotools.com/?tool=gta-6-preorder-price-calculator`,msg,'Copied.');});
   container.querySelector('#po-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-preorder-price-calculator',msg,'Link copied.');});
   render();

@@ -29,6 +29,10 @@ export function mount(container){
       <p id="fps-tip" style="font-size:0.85rem;color:var(--muted);margin:12px 0 0;"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="fps-copy" class="btn-ghost btn-sm" type="button">Copy Result</button><button id="fps-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="fps-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Settings Action Plan</div>
+        <div id="fps-plan" style="font-size:0.85rem;color:var(--muted);display:grid;gap:6px;"></div>
+      </div>
     </section>
     <p style="font-size:0.75rem;color:var(--muted);margin:0;">Rough fan estimate for planning only. Real GTA 6 performance depends on drivers, optimization, and official PC port.</p>
   </div>`;
@@ -43,6 +47,14 @@ export function mount(container){
     cards.innerHTML=[['Estimated FPS',fps+' FPS'],['Expected range',low+'-'+high+' FPS'],['Verdict',verdict],['Setup',res.value+' / '+pre.value]].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.05rem;font-weight:700;margin-top:4px;word-break:break-word;">${v}</div></div>`).join('');
     const tips=[]; if(r<16) tips.push('Upgrade to 16 GB+ RAM.'); if(gpu.value==='low') tips.push('A modern GPU (RTX 3060 / RX 6600) will help a lot.'); if(res.value==='4K'&&fps<60) tips.push('Try 1440p or use upscaling (DLSS/FSR) for better FPS.'); if(tips.length===0) tips.push('Your setup looks good for this preset. Keep drivers updated.');
     tip.textContent='Tip: '+tips.join(' ');
+    const plan=[];
+    if(fps<60 && pre.value!=='Low') plan.push('Lower preset one step ('+pre.value+' → '+({Ultra:'High',High:'Medium',Medium:'Low',Low:'Low'}[pre.value])+').');
+    if(fps<60 && res.value==='4K') plan.push('Switch to 1440p for a big FPS boost.');
+    else if(fps<60 && res.value==='1440p') plan.push('Switch to 1080p or enable upscaling.');
+    if(r<16) plan.push('Close background apps / upgrade to 16GB RAM.');
+    if(fps>=60) plan.push('✅ You are good. Lock FPS cap to 60 for stable gameplay.');
+    plan.push('Action now: apply these settings before starting a mission.');
+    container.querySelector('#fps-plan').innerHTML = plan.map(p=>`<div>• ${p}</div>`).join('');
     return {fps,low,high,verdict};
   }
   [gpu,cpu,res,pre,ram].forEach(el=>el.addEventListener('input',render));

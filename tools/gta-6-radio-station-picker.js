@@ -29,6 +29,7 @@ export function mount(container){
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;min-width:0;">
         <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Genre</label><select id="rd-genre" style="${inputStyle}"><option value="any">Any</option><option value="pop">Pop</option><option value="hip-hop">Hip-Hop</option><option value="rock">Rock</option><option value="latin">Latin</option><option value="electronic">Electronic</option></select></div>
         <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Era</label><select id="rd-era" style="${inputStyle}"><option value="any">Any</option><option value="70s">70s</option><option value="80s">80s</option><option value="90s">90s</option><option value="modern">Modern</option></select></div>
+        <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Activity</label><select id="rd-act" style="${inputStyle}"><option value="cruise">Cruising</option><option value="heist">Heist/Mission</option><option value="chase">Getaway Chase</option><option value="freeroam">Free Roam</option></select></div>
       </div>
       <button id="rd-spin" class="btn-outline btn-sm" type="button" style="margin-top:14px;">Spin Station</button>
     </section>
@@ -43,9 +44,14 @@ export function mount(container){
   let current=null;
   function spin(){
     let pool=STATIONS.filter(s=>(genre.value==='any'||s.genre===genre.value)&&(era.value==='any'||s.era===era.value));
+    const act=container.querySelector('#rd-act').value;
+    const prefer={cruise:['pop','latin','electronic'],heist:['electronic','hip-hop','rock'],chase:['rock','electronic','hip-hop'],freeroam:['pop','hip-hop','latin']}[act]||[];
+    let pool2=pool.filter(s=>prefer.includes(s.genre));
+    if(pool2.length) pool=pool2;
     if(pool.length===0) pool=STATIONS;
     current=pick(pool);
-    card.innerHTML=`<div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Now tuning</div><div style="font-size:1.8rem;font-weight:800;margin:8px 0;color:#c084fc;">${current.name}</div><div style="font-size:0.9rem;color:var(--muted);">${current.genre.toUpperCase()} · ${current.era.toUpperCase()}</div><p style="margin:12px 0 0;font-size:0.95rem;">${current.vibe}</p>`;
+    const tip={cruise:'Perfect for relaxed driving.',heist:'Keeps focus up during missions.',chase:'High-energy for escapes.',freeroam:'Easy vibe for exploring.'}[act];
+    card.innerHTML=`<div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Now tuning</div><div style="font-size:1.8rem;font-weight:800;margin:8px 0;color:#c084fc;">${current.name}</div><div style="font-size:0.9rem;color:var(--muted);">${current.genre.toUpperCase()} · ${current.era.toUpperCase()}</div><p style="margin:12px 0 0;font-size:0.95rem;">${current.vibe}</p><p style="margin:8px 0 0;font-size:0.82rem;color:#22c55e;">Use for: ${act.toUpperCase()} — ${tip}</p>`;
   }
   container.querySelector('#rd-spin').addEventListener('click',spin);
   container.querySelector('#rd-copy').addEventListener('click',async()=>{ if(!current) spin(); await copyText(`GTA 6 radio vibe: ${current.name} (${current.genre}, ${current.era}) — ${current.vibe} https://kilotools.com/?tool=gta-6-radio-station-picker`,msg,'Copied.');});

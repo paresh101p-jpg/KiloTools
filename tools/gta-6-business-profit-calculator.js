@@ -29,12 +29,22 @@ export function mount(container){
       <div id="bz-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="bz-copy" class="btn-ghost btn-sm" type="button">Copy Result</button><button id="bz-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="bz-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">What to do now</div>
+        <div id="bz-plan" style="font-size:0.85rem;color:var(--muted);display:grid;gap:6px;"></div>
+      </div>
     </section>
   </div>`;
   const type=container.querySelector('#bz-type'); const hrs=container.querySelector('#bz-h'); const cur=container.querySelector('#bz-cur'); const cards=container.querySelector('#bz-cards'); const msg=container.querySelector('#bz-msg');
   function render(){
     const b=BIZ[+type.value]; const h=Math.max(0.5,+hrs.value||1); const netPerHr=Math.max(0,b.rev-b.cost); const netPerDay=netPerHr*h; const roiHrs=netPerHr>0?b.buy/netPerHr:0; const roiDays=netPerHr>0?roiHrs/h:0;
     cards.innerHTML=[['Net / hour',money(netPerHr,cur.value)],['Net / day',money(netPerDay,cur.value)],['ROI time',roiDays.toFixed(1)+' days'],['Investment',money(b.buy,cur.value)]].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
+    const best = BIZ.map(x=>({name:x.name,net:x.rev-x.cost,roi:x.buy/Math.max(1,(x.rev-x.cost)*h)})).sort((a,b)=>a.roi-b.roi)[0];
+    const plan=[];
+    plan.push(`Best ROI (by your hours): <strong>${best.name}</strong> (~${best.roi.toFixed(1)} days).`);
+    plan.push(netPerHr>0 ? `Run this business ${h}h/day to recover investment in ~${roiDays.toFixed(1)} days.` : 'This setup loses money — adjust hours/costs.');
+    plan.push('Action: buy/switch to the best-ROI business first, then reinvest profits.');
+    container.querySelector('#bz-plan').innerHTML=plan.map(p=>`<div>• ${p}</div>`).join('');
     return {b,netPerHr,roiDays};
   }
   [type,hrs,cur].forEach(el=>el.addEventListener('input',render));

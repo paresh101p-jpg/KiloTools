@@ -27,6 +27,10 @@ export function mount(container){
       <div id="ng-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;min-width:0;"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="ng-copy" class="btn-ghost btn-sm" type="button">Copy All</button><button id="ng-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="ng-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Roleplay Loadout Suggestion</div>
+        <div id="ng-plan" style="font-size:0.85rem;color:var(--muted);"></div>
+      </div>
     </section>
   </div>`;
   const mode=container.querySelector('#ng-mode'); const style=container.querySelector('#ng-style'); const n=container.querySelector('#ng-n'); const out=container.querySelector('#ng-out'); const msg=container.querySelector('#ng-msg');
@@ -36,6 +40,10 @@ export function mount(container){
     for(let i=0;i<count;i++){ if(mode.value==='crew') last.push(pick(CREW)+' '+pick(['MC','Unit','Syndicate','Cartel','Crew'])); else last.push(pick(FIRST[s]||FIRST.vice)+' '+pick(LAST)); }
     last=[...new Set(last)];
     out.innerHTML=last.map(name=>`<button type="button" class="ng-item" data-name="${name.replace(/"/g,'&quot;')}" style="text-align:left;padding:10px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-size:0.9rem;min-width:0;">${name}</button>`).join('');
+    const plan = mode.value==='crew'
+      ? 'Crew picked. Next: assign roles (Leader/Driver/Hacker/Muscle) in Role Assigner tool and pick a matching plate.'
+      : ({vice:'Roleplay tip: flashy Vice City hustler — favor fast cars + SMG loadout.', gangster:'Roleplay tip: silent enforcer — favor armor + rifle + stealth approach.', funny:'Roleplay tip: chaos runner — light build, fast bike, distractions.'}[s] || '');
+    container.querySelector('#ng-plan').innerHTML = plan + (last[0]?`<br><span style="color:var(--muted)">Suggested starter: <strong>${last[0]}</strong> (click to copy)</span>`:'');
   }
   container.querySelector('#ng-go').addEventListener('click',gen);
   out.addEventListener('click',async(e)=>{const b=e.target.closest('.ng-item'); if(!b) return; await copyText(b.dataset.name,msg,'Copied: '+b.dataset.name);});

@@ -57,6 +57,15 @@ export function mount(container){
     </section>
 
     <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+      <h3 style="margin:0 0 10px;font-size:1.0rem;">Launch Prep Planner</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;min-width:0;">
+        <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Things to finish before launch</label><input id="g6c-tasks" type="number" min="1" value="10" style="${inputStyle}" /></div>
+        <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Hours you can play per day</label><input id="g6c-hpd" type="number" min="0.5" step="0.5" value="2" style="${inputStyle}" /></div>
+      </div>
+      <div id="g6c-plan" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;min-width:0;"></div>
+    </section>
+
+    <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="g6c-copy" class="btn-ghost btn-sm" type="button">Copy Countdown</button>
         <button id="g6c-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button>
@@ -91,6 +100,16 @@ export function mount(container){
   function tick(){
     const now = Date.now();
     let diff = release - now;
+    const tasks = Math.max(1, Number(container.querySelector('#g6c-tasks').value)||10);
+    const hpd = Math.max(0.5, Number(container.querySelector('#g6c-hpd').value)||2);
+    const daysLeft = Math.max(0, Math.ceil((release-now)/86400000));
+    const perDay = (tasks/Math.max(1,daysLeft)).toFixed(2);
+    const canFinish = (daysLeft*hpd) >= tasks; // rough 1 task ~ 1 hour
+    container.querySelector('#g6c-plan').innerHTML = [
+      ['Days left', fmt(daysLeft)],
+      ['Tasks/day needed', perDay],
+      ['Plan', canFinish ? '✅ On track' : '⚠️ Tight schedule']
+    ].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.05rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
     if(diff <= 0){
       dEl.textContent=hEl.textContent=mEl.textContent=sEl.textContent='00';
       status.textContent='GTA 6 is out! Welcome to Leonida.';

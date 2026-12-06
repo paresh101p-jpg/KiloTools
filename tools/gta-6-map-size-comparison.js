@@ -37,6 +37,16 @@ export function mount(container){
       </div>
       <p id="gm-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
     </section>
+
+    <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+      <h3 style="margin:0 0 12px;font-size:1.0rem;">Trip Planner (Gameplay Use)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;min-width:0;">
+        <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Trip distance (km)</label><input id="gm-dist" type="number" min="1" value="25" style="${inputStyle}" /></div>
+        <div><label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Avg speed (km/h)</label><input id="gm-speed" type="number" min="10" value="90" style="${inputStyle}" /></div>
+      </div>
+      <div id="gm-trip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;min-width:0;"></div>
+      <p style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;">Use this before long missions/chases to estimate travel time on Leonida.</p>
+    </section>
     <p style="font-size:0.75rem;color:var(--muted);margin:0;">Map sizes are community estimates for comparison/entertainment. GTA 6 size not officially confirmed by Rockstar.</p>
   </div>`;
   const unitSel=container.querySelector('#gm-unit');
@@ -62,8 +72,20 @@ export function mount(container){
       ['Extra area vs GTA 5', fmt(g6-gta5,unit)],
       ['Est. cross-map drive', Math.round(Math.sqrt(g6)*2.2)+' min (game scale)']
     ].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
+
+    const dist = Math.max(1, Number(container.querySelector('#gm-dist').value)||25);
+    const speed = Math.max(10, Number(container.querySelector('#gm-speed').value)||90);
+    const mins = (dist/speed)*60;
+    const cross = Math.sqrt(g6)*2.2; // rough game-scale minutes
+    const trips = Math.max(1, Math.ceil((dist/Math.max(1,Math.sqrt(g6)*6))*1));
+    container.querySelector('#gm-trip').innerHTML = [
+      ['Trip time', mins.toFixed(1)+' min'],
+      ['Cross-map (est.)', cross.toFixed(1)+' min'],
+      ['Fuel/plan note', trips>2?'Long route — plan stops':'Short route']
+    ].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.05rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
   }
   unitSel.addEventListener('change',render); custom.addEventListener('input',render);
+  container.querySelector('#gm-dist').addEventListener('input',render); container.querySelector('#gm-speed').addEventListener('input',render);
   container.querySelector('#gm-copy').addEventListener('click', async ()=>{
     const g6=Number(custom.value)||200; const gta5=75.8;
     const text=`GTA 6 map is estimated ~${g6} km² (${(g6/gta5).toFixed(2)}x GTA 5). Compare: https://kilotools.com/?tool=gta-6-map-size-comparison`;

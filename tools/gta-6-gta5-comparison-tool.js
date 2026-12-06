@@ -38,6 +38,17 @@ export function mount(container){
       <h3 style="margin:0 0 12px;font-size:1.0rem;">Quick Scores (Fan Hype)</h3>
       <div id="cmp-bars" style="display:grid;gap:10px;min-width:0;"></div>
     </section>
+
+    <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+      <h3 style="margin:0 0 10px;font-size:1.0rem;">Upgrade Decision Helper</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 12px;">Answer 3 quick questions to decide if you should pre-order/upgrade for GTA 6.</p>
+      <div style="display:grid;gap:8px;">
+        <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" class="cmp-q"/> I care about new story & map more than replaying GTA 5</label>
+        <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" class="cmp-q"/> I have PS5/Xbox Series (or plan PC later)</label>
+        <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" class="cmp-q"/> I play online/heists with friends often</label>
+      </div>
+      <div id="cmp-decision" style="margin-top:12px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);font-weight:700;">Pick options to get a recommendation.</div>
+    </section>
   </div>`;
   const body=container.querySelector('#cmp-body'); const bars=container.querySelector('#cmp-bars'); const msg=container.querySelector('#cmp-msg');
   body.innerHTML=ROWS.map(r=>`<tr><td style="padding:10px;border-bottom:1px solid var(--border-outer);font-weight:600;">${r[0]}</td><td style="padding:10px;border-bottom:1px solid var(--border-outer);">${r[1]}</td><td style="padding:10px;border-bottom:1px solid var(--border-outer);color:var(--muted);">${r[2]}</td></tr>`).join('');
@@ -45,4 +56,6 @@ export function mount(container){
   bars.innerHTML=scores.map(([l,a,b])=>`<div style="min-width:0;"><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>${l}</span><span><span style="color:#22c55e;">GTA6 ${a}</span> · <span style="color:#3b82f6;">GTA5 ${b}</span></span></div><div style="height:10px;background:var(--bg);border:1px solid var(--border-outer);border-radius:99px;overflow:hidden;position:relative;"><div style="position:absolute;left:0;top:0;bottom:0;width:${a}%;background:#22c55e;opacity:.8;"></div><div style="position:absolute;left:0;top:0;bottom:0;width:${b}%;background:#3b82f6;opacity:.45;"></div></div></div>`).join('');
   container.querySelector('#cmp-copy').addEventListener('click',async()=>{await copyText(`GTA 6 vs GTA 5: GTA 6 is set in Leonida with Lucia & Jason, ~2x map (est.), launches Nov 19 2026. Compare: https://kilotools.com/?tool=gta-6-gta5-comparison-tool`,msg,'Copied.');});
   container.querySelector('#cmp-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-gta5-comparison-tool',msg,'Link copied.');});
+  const decision=container.querySelector('#cmp-decision');
+  container.addEventListener('change',(e)=>{ if(!e.target.classList.contains('cmp-q')) return; const n=container.querySelectorAll('.cmp-q:checked').length; decision.textContent = n>=2 ? '✅ GTA 6 is a strong upgrade for you.' : n===1 ? '⚠️ Maybe wait for reviews/PC port.' : '❌ Stick with GTA 5 for now.'; });
 }

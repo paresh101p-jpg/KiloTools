@@ -28,6 +28,10 @@ export function mount(container){
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="mg-copy" class="btn-ghost btn-sm" type="button">Copy Plan</button><button id="mg-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="mg-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Action Plan</div>
+        <div id="mg-plan" style="font-size:0.85rem;color:var(--muted);"></div>
+      </div>
     </section>
   </div>`;
   const goal=container.querySelector('#mg-goal'); const now=container.querySelector('#mg-now'); const rate=container.querySelector('#mg-rate'); const hpd=container.querySelector('#mg-hpd'); const cur=container.querySelector('#mg-cur');
@@ -37,6 +41,8 @@ export function mount(container){
     const need=Math.max(0,g-n); const hours=need/r; const days=hours/h; const p=g>0?Math.min(100,n/g*100):0;
     pct.textContent=p.toFixed(1)+'%'; bar.style.width=p+'%';
     cards.innerHTML=[['Money needed',money(need,cur.value)],['Hours of grind',hours.toFixed(1)+' h'],['Days to goal',days.toFixed(1)+' days'],['Sessions (per day)',Math.ceil(days)+' sessions']].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
+    const perSession=r*2; const sessions=Math.ceil(need/Math.max(1,perSession));
+    container.querySelector('#mg-plan').innerHTML = need===0 ? '✅ Goal already reached. Go spend it on upgrades.' : `Do <strong>${sessions}</strong> x 2-hour sessions (≈ ${money(perSession,cur.value)}/session). Today target: <strong>${money(r*h,cur.value)}</strong>.`;
     return {need,hours,days};
   }
   [goal,now,rate,hpd,cur].forEach(el=>el.addEventListener('input',render));

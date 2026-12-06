@@ -24,6 +24,10 @@ export function mount(container){
       <div id="sb-total" style="margin-top:12px;font-size:0.9rem;color:var(--muted);"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="sb-copy" class="btn-ghost btn-sm" type="button">Copy Build</button><button id="sb-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="sb-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Recommended Activities</div>
+        <div id="sb-plan" style="font-size:0.85rem;color:var(--muted);display:grid;gap:6px;"></div>
+      </div>
     </section>
   </div>`;
   const sliders=container.querySelector('#sb-sliders'); const bars=container.querySelector('#sb-bars'); const totalEl=container.querySelector('#sb-total'); const msg=container.querySelector('#sb-msg');
@@ -34,6 +38,15 @@ export function mount(container){
     bars.innerHTML=STATS.map((s,i)=>`<div style="min-width:0;"><div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;"><span>${s}</span><span>${v[i]}</span></div><div style="height:10px;background:var(--bg);border:1px solid var(--border-outer);border-radius:99px;overflow:hidden;"><div style="height:100%;width:${v[i]}%;background:#10b981;"></div></div></div>`).join('');
     const sum=v.reduce((a,b)=>a+b,0); totalEl.textContent=`Total points: ${sum} / 700 · Avg: ${(sum/7).toFixed(1)}`;
     v.forEach((x,i)=>{container.querySelector('#sb-v-'+i).textContent=x;});
+    const acts=[];
+    if(v[1]>=70) acts.push('Shooting high: take gunfights/range missions first.');
+    if(v[4]>=70) acts.push('Driving high: good for getaways/races.');
+    if(v[3]>=70) acts.push('Stealth high: pick stealth heist approach.');
+    if(v[2]>=70) acts.push('Strength high: useful in melee/close missions.');
+    if(v[5]>=70) acts.push('Flying high: handle air missions/drops.');
+    if(v[0]<50) acts.push('Low stamina: train stamina before long chase missions.');
+    if(acts.length===0) acts.push('Balanced/low build: do mixed side activities to level weak stats.');
+    container.querySelector('#sb-plan').innerHTML = acts.map(a=>`<div>• ${a}</div>`).join('');
   }
   sliders.addEventListener('input',render);
   container.querySelectorAll('.sb-preset').forEach(btn=>btn.addEventListener('click',()=>{const p=PRESETS[btn.dataset.p]; p.forEach((x,i)=>{container.querySelector('#sb-i-'+i).value=x;}); render();}));

@@ -37,6 +37,10 @@ export function mount(container){
       <p id="qz-feedback" style="font-size:0.85rem;margin:12px 0 0;min-height:1.2em;"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button id="qz-next" class="btn-outline btn-sm" type="button">Next</button><button id="qz-restart" class="btn-ghost btn-sm" type="button">Restart</button><button id="qz-share" class="btn-ghost btn-sm" type="button">Copy Result Link</button></div>
       <p id="qz-msg" style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;min-height:1.2em;"></p>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">Training Plan</div>
+        <div id="qz-plan" style="font-size:0.85rem;color:var(--muted);">Finish the quiz to get a mission-readiness tip.</div>
+      </div>
     </section>
   </div>`;
   const prog=container.querySelector('#qz-prog'); const scoreEl=container.querySelector('#qz-score'); const bar=container.querySelector('#qz-bar'); const qEl=container.querySelector('#qz-q'); const opts=container.querySelector('#qz-opts'); const fb=container.querySelector('#qz-feedback'); const msg=container.querySelector('#qz-msg');
@@ -44,9 +48,15 @@ export function mount(container){
   function start(){ qs=shuffle(Q).slice(0,15); idx=0; score=0; picked=false; render(); }
   function render(){
     if(idx>=qs.length){
-      qEl.textContent=`Quiz complete! Your rank: ${rank(score)}`;
-      opts.innerHTML=`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:16px;text-align:center;"><div style="font-size:2rem;font-weight:800;color:#fbbf24;">${score} / ${qs.length}</div><div style="color:var(--muted);margin-top:6px;">Rank: ${rank(score)}</div></div>`;
-      fb.textContent='Share your score and challenge a friend.'; prog.textContent='Done'; bar.style.width='100%'; return;
+      const r=rank(score);
+      qEl.textContent=`Quiz complete! Your rank: ${r}`;
+      opts.innerHTML=`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:16px;text-align:center;"><div style="font-size:2rem;font-weight:800;color:#fbbf24;">${score} / ${qs.length}</div><div style="color:var(--muted);margin-top:6px;">Rank: ${r}</div></div>`;
+      fb.textContent='Share your score and challenge a friend.'; prog.textContent='Done'; bar.style.width='100%';
+      const plan = score>=12 ? '✅ Mission-ready: you know GTA 6 basics. Focus on heist planning tools next.'
+        : score>=8 ? '⚠️ Solid, but review map/release/business details before launch day.'
+        : '🎯 Rookie: replay quiz and use the comparison + countdown tools to learn the key facts.';
+      container.querySelector('#qz-plan').innerHTML = plan + ` <br><span style="color:var(--muted)">Action: ${score<12?'hit Restart and aim for 12+':'jump into Mission Payout Planner to plan your grind.'}</span>`;
+      return;
     }
     const item=qs[idx]; picked=false; fb.textContent=''; fb.style.color='var(--muted)';
     prog.textContent=`Question ${idx+1}/${qs.length}`; scoreEl.textContent=`Score: ${score}`; bar.style.width=((idx)/qs.length*100)+'%';
