@@ -358,6 +358,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-hindu-calendar.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-mortgage-hoa-simulator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -580,13 +587,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-meta-tags.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-mortgage-hoa-simulator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/mortgage-calculator</loc>

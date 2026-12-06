@@ -331,6 +331,66 @@ export function mount(container) {
         </div>
       </div>
 
+      <!-- Refinance break-even + DTI ratio -->
+      <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));min-width:0;">
+        <div style="${cardStyle}">
+          <strong style="font-size:0.86rem;">Refinance Break-Even</strong>
+          <div style="display:grid;gap:8px;">
+            <label style="font-size:0.8rem;">New rate (%/yr)
+              <input id="refi-rate" type="number" value="5.5" min="0" max="20" step="0.05" style="${inputStyle}" />
+            </label>
+            <label style="font-size:0.8rem;">New term (years)
+              <select id="refi-term" style="${inputStyle}">
+                <option value="360">30 years</option>
+                <option value="240">20 years</option>
+                <option value="180">15 years</option>
+              </select>
+            </label>
+            <label style="font-size:0.8rem;">Closing costs ($)
+              <input id="refi-costs" type="number" value="5000" min="0" step="500" style="${inputStyle}" />
+            </label>
+            <div style="margin-top:6px;font-size:0.8rem;color:var(--muted);">
+              Breaks even in <strong id="refi-break-even">—</strong> months.
+              <span id="refi-note" style="font-size:0.74rem;color:var(--muted);"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="${cardStyle}">
+          <strong style="font-size:0.86rem;">Debt-to-Income (DTI) Ratio</strong>
+          <div style="display:grid;gap:8px;">
+            <label style="font-size:0.8rem;">Gross monthly income ($)
+              <input id="dti-income" type="number" value="0" min="0" step="1000" placeholder="e.g. 10000" style="${inputStyle}" />
+            </label>
+            <label style="font-size:0.8rem;">Other monthly debts ($) — car, student loans, cards
+              <input id="dti-debts" type="number" value="0" min="0" step="100" style="${inputStyle}" />
+            </label>
+            <div style="margin-top:6px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);">
+                <span>Front-end (housing): <strong id="dti-front">—</strong></span>
+                <span id="dti-front-badge" style="color:#b45309;">—</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);">
+                <span>Back-end (total DTI): <strong id="dti-back">—</strong></span>
+                <span id="dti-back-badge" style="color:#b45309;">—</span>
+              </div>
+            </div>
+            <div id="dti-verdict" style="margin-top:6px;font-size:0.78rem;color:var(--muted);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interest vs Principal chart -->
+      <div style="${cardStyle}padding:12px;">
+        <strong style="font-size:0.86rem;display:block;margin-bottom:8px;">Interest vs Principal Over Time</strong>
+        <canvas id="m-chart" style="width:100%;height:260px;background:var(--bg);border-radius:8px;border:1px solid var(--border-outer);"></canvas>
+        <div style="margin-top:8px;display:flex;gap:16px;justify-content:center;font-size:0.75rem;color:var(--muted);flex-wrap:wrap;">
+          <span><span style="color:#ef4444;">&#9632;</span> Cumulative interest</span>
+          <span><span style="color:#2563eb;">&#9632;</span> Cumulative principal</span>
+          <span><span style="color:#10b981;">&#9632;</span> Remaining balance</span>
+        </div>
+      </div>
+
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;">
         <button id="m-view-monthly" class="btn-ghost btn-sm" type="button">Monthly schedule</button>
         <button id="m-view-yearly" class="btn-ghost btn-sm" type="button">Yearly summary</button>
@@ -470,6 +530,125 @@ export function mount(container) {
     `;
   };
 
+  // ----- refinance break-even -----
+  const renderRefi = (m) => {
+    const rate = Math.max(0, Number(q('refi-rate').value || 0));
+    const term = Math.max(12, Math.round(Number(q('refi-term').value || 360)));
+    const costs = Math.max(0, Number(q('refi-costs').value || 0));
+    const newPi = monthlyPayment(m.principal, rate, term);
+    const savings = m.pi - newPi;
+    const beEl = q('refi-break-even');
+    const noteEl = q('refi-note');
+    if (savings <= 0) {
+      beEl.textContent = 'Never';
+      noteEl.textContent = 'New payment is not lower — no break-even.';
+      noteEl.style.color = 'var(--muted)';
+    } else {
+      const months = costs / savings;
+      beEl.textContent = months.toFixed(0);
+      noteEl.textContent = `New P&I ${money2(newPi)}/mo, saving ${money2(savings)}/mo. ${costs > 0 ? `Recovers $${Math.round(costs)} closing costs.` : 'No closing costs — immediate.'}`;
+      noteEl.style.color = months <= 60 ? '#065f46' : '#b45309';
+    }
+  };
+
+  // ----- debt-to-income ratio -----
+  const renderDti = (m) => {
+    const incomeMo = Math.max(0, Number(q('dti-income').value || 0));
+    const debts = Math.max(0, Number(q('dti-debts').value || 0));
+    const housing = m.monthlyOutflow; // P&I + tax + ins + HOA + PMI (+ extra)
+    const front = incomeMo > 0 ? (housing / incomeMo) * 100 : null;
+    const back = incomeMo > 0 ? ((housing + debts) / incomeMo) * 100 : null;
+    const frontEl = q('dti-front');
+    const backEl = q('dti-back');
+    const frontBadge = q('dti-front-badge');
+    const backBadge = q('dti-back-badge');
+    const verdict = q('dti-verdict');
+    if (front === null) {
+      frontEl.textContent = '—'; backEl.textContent = '—';
+      frontBadge.textContent = '—'; backBadge.textContent = '—';
+      verdict.textContent = 'Enter gross monthly income to see DTI.';
+      verdict.style.color = 'var(--muted)';
+      return;
+    }
+    frontEl.textContent = `${front.toFixed(1)}%`;
+    backEl.textContent = `${back.toFixed(1)}%`;
+    const fBadge = front <= 28 ? 'Within 28% guideline' : front <= 36 ? 'Elevated' : 'Above 36%';
+    const bBadge = back <= 36 ? 'Within 36% guideline' : back <= 43 ? 'High but possible' : 'Above 43% — hard to qualify';
+    frontBadge.textContent = fBadge; backBadge.textContent = bBadge;
+    frontBadge.style.color = front <= 28 ? '#065f46' : front <= 36 ? '#b45309' : '#b91c1c';
+    backBadge.style.color = back <= 36 ? '#065f46' : back <= 43 ? '#b45309' : '#b91c1c';
+    const msg = back <= 36
+      ? 'DTI looks healthy for most lenders.'
+      : back <= 43
+        ? 'DTI is elevated — pay down debt or raise income to improve approval odds.'
+        : 'DTI is too high for most conventional loans — consider a cheaper home, bigger down payment, or pay off debts.';
+    verdict.textContent = msg;
+    verdict.style.color = back <= 36 ? '#065f46' : back <= 43 ? '#b45309' : '#b91c1c';
+  };
+
+  // ----- interest vs principal chart -----
+  const drawChart = (m) => {
+    const canvas = q('m-chart');
+    if (!canvas || !m.rows.length) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const rect = canvas.getBoundingClientRect();
+    const W = Math.max(rect.width, 300);
+    const H = Math.max(rect.height, 260);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+
+    const rows = m.rows;
+    const n = rows.length;
+    const step = Math.ceil(n / 400); // cap points for performance
+    const pts = [];
+    for (let i = 0; i < n; i += step) pts.push(rows[i]);
+    if (pts[pts.length - 1] !== rows[n - 1]) pts.push(rows[n - 1]);
+
+    const maxVal = Math.max(m.totalInterest, m.principal, 1);
+    const pad = 34;
+    const plotW = W - pad * 2;
+    const plotH = H - pad * 2 - 24;
+    const x0 = pad;
+    const yBase = pad + plotH;
+
+    const grid = (y, label, color) => {
+      ctx.beginPath();
+      ctx.moveTo(x0, y);
+      ctx.lineTo(x0 + plotW, y);
+      ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = color; ctx.font = '10px system-ui';
+      ctx.fillText(label, x0 - 4, y + 4);
+      ctx.textAlign = 'right';
+    };
+    grid(pad + plotH, '$0', '#e2e8f0');
+    grid(pad + plotH * 0.5, '$' + Math.round(maxVal / 2).toLocaleString(), '#e2e8f0');
+    grid(pad, '$' + Math.round(maxVal).toLocaleString(), '#e2e8f0');
+
+    const drawLine = (getY, color) => {
+      ctx.beginPath();
+      ctx.strokeStyle = color; ctx.lineWidth = 2;
+      let first = true;
+      pts.forEach((row, i) => {
+        const x = x0 + (i / (pts.length - 1)) * plotW;
+        const y = yBase - (getY(row) / maxVal) * plotH;
+        if (first) { ctx.moveTo(x, y); first = false; }
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    };
+
+    drawLine((row) => row.cumInterest, COLORS.pmi); // red = cumulative interest
+    drawLine((row) => row.principal, COLORS.pi);   // blue = cumulative principal
+    drawLine((row) => row.balance, COLORS.ins);    // green = remaining balance
+
+    ctx.fillStyle = '#64748b'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+    ctx.fillText('Months →', x0 + plotW - 40, yBase + 18);
+    ctx.textAlign = 'right';
+    ctx.fillText('Amount →', x0, pad - 6);
+  };
+
   const renderTable = (m) => {
     const head = q('m-sched').querySelector('thead');
     const body = q('m-sched').querySelector('tbody');
@@ -529,6 +708,9 @@ export function mount(container) {
     renderSummary(model);
     renderCompare(model);
     renderAfford(model);
+    renderRefi(model);
+    renderDti(model);
+    drawChart(model);
     renderTable(model);
     const pmiNote = model.pmiApplies
       ? model.pmiDropMonth
@@ -585,10 +767,10 @@ export function mount(container) {
   };
 
   container.addEventListener('input', (event) => {
-    if (event.target && event.target.id && event.target.id.startsWith('m-')) render();
+    if (event.target && event.target.id && (event.target.id.startsWith('m-') || event.target.id.startsWith('refi-') || event.target.id.startsWith('dti-'))) render();
   });
   container.addEventListener('change', (event) => {
-    if (event.target && event.target.id && event.target.id.startsWith('m-')) render();
+    if (event.target && event.target.id && (event.target.id.startsWith('m-') || event.target.id.startsWith('refi-') || event.target.id.startsWith('dti-'))) render();
   });
 
   container.querySelectorAll('button[data-preset]').forEach((btn) => {

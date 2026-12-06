@@ -1,20 +1,6 @@
 {
   "tools": [
     {
-      "slug": "mortgage-hoa-simulator",
-      "name": "Mortgage & HOA Payment Simulator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Amortization Schedule Table: Year-by-year or month-by-month breakdown of principal, interest, and balance",
-        "Extra Payment Frequency Options: Model monthly, yearly, or one-time lump-sum extra payments",
-        "Refinance Break-Even Calculator: Calculate time to recoup closing costs when refinancing",
-        "Debt-to-Income (DTI) Ratio Check: Input gross income and debts to check lender affordability thresholds",
-        "Visual Interest vs Principal Charts: Interactive graphs showing loan balance and cumulative interest over time"
-      ],
-      "discoveredAt": "2026-12-05T18:30:34.650Z"
-    },
-    {
       "slug": "roth-ira-401k-visualizer",
       "name": "401(k) & Roth IRA Retirement Visualizer",
       "category": "US Finance & Tax",
