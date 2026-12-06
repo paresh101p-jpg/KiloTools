@@ -1,7 +1,8 @@
 /*
  * US Federal Income Tax Calculator 2026-27 — 100% client-side.
  * Estimates federal + state tax liability, refund or amount owed using 2026 tax brackets,
- * standard deduction (incl. 65+/blind), Child Tax Credit and other-dependent credit.
+ * standard deduction (incl. 65+/blind), Child Tax Credit, FICA (Social Security & Medicare),
+ * capital gains tax, and a side-by-side filing-status comparison.
  * No uploads, no sign-up, everything runs locally in your browser.
  */
 
@@ -48,9 +49,9 @@ const BRACKETS = {
 };
 
 const STATUS_LABEL = { single: 'Single', married: 'Married Filing Jointly', hoh: 'Head of Household' };
+const ALL_STATUSES = ['single', 'married', 'hoh'];
 
 // Approximate 2026 state income tax rates (flat or top-marginal for progressive states).
-// States with no wage income tax: AK, FL, NV, NH, SD, TN, TX, WA, WY.
 const STATE_TAX = {
   AL: { name: 'Alabama', rate: 0.05 }, AK: { name: 'Alaska', rate: 0 },
   AZ: { name: 'Arizona', rate: 0.025 }, AR: { name: 'Arkansas', rate: 0.049 },
@@ -84,6 +85,22 @@ const STATE_TAX = {
 const STD_DED = { single: 15000, married: 30000, hoh: 22500 };
 const AGE_ADD = { single: 2000, married: 1600, hoh: 2000 }; // per 65+ / blind person
 
+// FICA 2026: Social Security 6.2% up to wage base; Medicare 1.45% all wages + 0.9% additional over $200k/$250k.
+const FICA_SS_RATE = 0.062;
+const FICA_SS_WAGE_BASE = 176100; // 2026 estimate
+const FICA_MED_RATE = 0.0145;
+const FICA_MED_ADD_RATE = 0.009;
+const FICA_MED_ADD_THRESHOLD = { single: 200000, married: 250000, hoh: 200000 };
+
+// Long-term capital gains brackets (taxable income thresholds) for 2026.
+const LTCG_BRACKETS = {
+  single: [ { max: 47025, rate: 0 }, { max: 518900, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
+  married: [ { max: 94050, rate: 0 }, { max: 583750, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
+  hoh: [ { max: 63000, rate: 0 }, { max: 551350, rate: 0.15 }, { max: Infinity, rate: 0.20 } ]
+};
+const NIIT_RATE = 0.038;
+const NIIT_THRESHOLD = { single: 200000, married: 250000, hoh: 200000 };
+
 function fedTax(taxable, status) {
   let tax = 0;
   let prev = 0;
@@ -111,13 +128,49 @@ function marginalBracket(taxable, status) {
   return brackets[brackets.length - 1];
 }
 
+function ficaTax(wages, status) {
+  const ssWage = Math.min(wages, FICA_SS_WAGE_BASE);
+  const ssTax = ssWage * FICA_SS_RATE;
+  const medTax = wages * FICA_MED_RATE;
+  const addMed = Math.max(0, wages - FICA_MED_ADD_THRESHOLD[status]) * FICA_MED_ADD_RATE;
+  return { ssWage, ssTax, medTax, addMed, total: ssTax + medTax + addMed };
+}
+
+function ltgTax(lgcg, taxableOrdinary, status) {
+  // Long-term gains stack on top of ordinary taxable income.
+  let remaining = lgcg;
+  let tax = 0;
+  const brackets = LTCG_BRACKETS[status] || LTCG_BRACKETS.single;
+  let prevOrd = taxableOrdinary;
+  for (const b of brackets) {
+    if (remaining <= 0) break;
+    const room = Math.max(0, b.max - prevOrd);
+    const amt = Math.min(remaining, room);
+    if (amt > 0) {
+      tax += amt * b.rate;
+      remaining -= amt;
+    }
+    prevOrd = b.max;
+  }
+  // Any gains above the top bracket are taxed at the top rate.
+  if (remaining > 0) {
+    tax += remaining * brackets[brackets.length - 1].rate;
+  }
+  return tax;
+}
+
+function niit(netInvestmentIncome, magi, status) {
+  const excess = Math.max(0, magi - NIIT_THRESHOLD[status]);
+  return Math.min(netInvestmentIncome, excess) * NIIT_RATE;
+}
+
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
 
       <!-- About -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <p style="margin:0 0 8px;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal + State · All figures are estimates; consult a tax professional for filing.</p>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal + State + FICA + Capital Gains · All figures are estimates; consult a tax professional for filing.</p>
       </section>
 
       <!-- Inputs -->
@@ -159,6 +212,10 @@ export function mount(container) {
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Pre-tax 401(k) / Trad. IRA ($/yr)</label>
             <input id="it-contrib" type="number" min="0" step="500" value="0" style="${inputStyle}" />
           </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Short-Term Capital Gains ($/yr)</label>
+            <input id="it-stg" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+          </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:10px;min-width:0;">
           <div style="display:flex;align-items:center;gap:8px;">
@@ -181,6 +238,14 @@ export function mount(container) {
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Federal Tax Already Withheld ($/yr)</label>
             <input id="it-withheld" type="number" min="0" step="500" value="0" style="${inputStyle}" />
           </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Long-Term Capital Gains ($/yr)</label>
+            <input id="it-ltcg" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Qualified Dividends ($/yr)</label>
+            <input id="it-qdiv" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+          </div>
         </div>
       </section>
 
@@ -190,7 +255,7 @@ export function mount(container) {
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l3 3 9-9"/></svg>
           Federal Tax Estimate
         </h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px;min-width:0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;min-width:0;">
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
             <div style="font-size:0.8rem;color:var(--muted);">Taxable Income</div>
             <div style="font-size:1.35rem;font-weight:700;" id="res-taxable">$0</div>
@@ -208,19 +273,19 @@ export function mount(container) {
             <div style="font-size:1.35rem;font-weight:700;" id="res-net-tax">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
-            <div style="font-size:0.8rem;color:var(--muted);">Effective Tax Rate</div>
-            <div style="font-size:1.35rem;font-weight:700;" id="res-effective">0%</div>
+            <div style="font-size:0.8rem;color:var(--muted);">FICA (SS + Medicare)</div>
+            <div style="font-size:1.35rem;font-weight:700;color:#6366f1;" id="res-fica">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
-            <div style="font-size:0.8rem;color:var(--muted);">Marginal Bracket</div>
-            <div style="font-size:1.15rem;font-weight:700;" id="res-marginal">—</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Capital Gains Tax</div>
+            <div style="font-size:1.35rem;font-weight:700;color:#a855f7;" id="res-cg">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
             <div style="font-size:0.8rem;color:var(--muted);">State Tax</div>
             <div style="font-size:1.35rem;font-weight:700;color:#ef4444;" id="res-state-tax">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
-            <div style="font-size:0.8rem;color:var(--muted);">Combined Federal + State</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Combined All Taxes</div>
             <div style="font-size:1.35rem;font-weight:700;" id="res-combined-tax">$0</div>
           </div>
         </div>
@@ -295,6 +360,14 @@ export function mount(container) {
               <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Federal Tax Withheld ($/yr)</label>
               <input id="it-withheld-b" type="number" min="0" step="500" value="0" style="${inputStyle}" />
             </div>
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Long-Term Capital Gains ($/yr)</label>
+              <input id="it-ltcg-b" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+            </div>
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Qualified Dividends ($/yr)</label>
+              <input id="it-qdiv-b" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+            </div>
           </div>
           <div style="display:flex;gap:8px;min-width:0;">
             <button id="btn-compare-copy" class="btn-ghost btn-sm">Copy A → B</button>
@@ -314,6 +387,27 @@ export function mount(container) {
               <tbody id="compare-table"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <!-- All filing statuses side by side -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+          All Filing Statuses (same income)
+        </h3>
+        <div style="overflow-x:auto;min-width:0;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-outer);">
+                <th style="text-align:left;padding:8px 4px;color:var(--muted);">Item</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Single</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Married Filing Jointly</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Head of Household</th>
+              </tr>
+            </thead>
+            <tbody id="status-table"></tbody>
+          </table>
         </div>
       </section>
 
@@ -349,9 +443,9 @@ export function mount(container) {
     const stdDeduction = STD_DED[statusV] + AGE_ADD[statusV] * ageBlindCount;
 
     const agi = Math.max(0, p.income - p.contrib);
-    const taxable = Math.max(0, agi - stdDeduction);
+    const taxableOrdinary = Math.max(0, agi - stdDeduction);
 
-    const { tax: taxBeforeCredits, breakdown } = fedTax(taxable, statusV);
+    const { tax: taxBeforeCredits, breakdown } = fedTax(taxableOrdinary, statusV);
 
     // Credits: Child Tax Credit up to $2,000/child (phases out $200k single / $400k MFJ)
     let ctcPhaseoutThreshold = statusV === 'married' ? 400000 : 200000;
@@ -362,22 +456,42 @@ export function mount(container) {
     const odc = p.otherDep * 500;
     const totalCredits = ctc + odc;
     const creditsApplied = Math.min(totalCredits, taxBeforeCredits);
-    const netTax = Math.max(0, taxBeforeCredits - creditsApplied);
+    const netOrdinaryTax = Math.max(0, taxBeforeCredits - creditsApplied);
 
-    const effectiveRate = agi > 0 ? netTax / agi : 0;
-    const marginal = marginalBracket(taxable, statusV);
+    const effectiveRate = agi > 0 ? netOrdinaryTax / agi : 0;
+    const marginal = marginalBracket(taxableOrdinary, statusV);
 
-    const refund = p.withheld - netTax;
+    const refund = p.withheld - netOrdinaryTax;
 
-    // State tax estimate (flat or top-marginal rate applied to taxable income)
+    // FICA
+    const fica = ficaTax(p.income, statusV);
+
+    // Capital gains: short-term taxed as ordinary, long-term at preferential rates
+    const cgTotal = p.stg + p.ltcg + p.qdiv;
+    const cgTax = fedTax(Math.max(0, taxableOrdinary + p.stg), statusV).tax - taxBeforeCredits
+      + ltgTax(p.ltcg + p.qdiv, taxableOrdinary + p.stg, statusV);
+
+    // NIIT on net investment income
+    const netInvestmentIncome = p.ltcg + p.qdiv;
+    const magi = agi;
+    const niitTax = niit(netInvestmentIncome, magi, statusV);
+
+    const totalFederal = netOrdinaryTax + cgTax + niitTax;
     const stateInfo = p.state ? STATE_TAX[p.state] : null;
-    const stateTax = stateInfo ? Math.max(0, taxable * stateInfo.rate) : 0;
-    const combinedTax = netTax + stateTax;
+    const stateTax = stateInfo ? Math.max(0, taxableOrdinary * stateInfo.rate) : 0;
+    const combinedTax = totalFederal + fica.total + stateTax;
 
-    return { statusV, income: p.income, contrib: p.contrib, agi, stdDeduction, ageBlindCount,
-      taxable, taxBeforeCredits, ctc, odc, totalCredits, creditsApplied,
-      netTax, effectiveRate, marginal, withheld: p.withheld, refund, breakdown,
-      state: p.state, stateInfo, stateTax, combinedTax };
+    const totalTaxAll = totalFederal + fica.total + stateTax;
+    const totalRefund = p.withheld - totalTaxAll;
+
+    return {
+      statusV, income: p.income, contrib: p.contrib, agi, stdDeduction, ageBlindCount,
+      taxableOrdinary, taxBeforeCredits, ctc, odc, totalCredits, creditsApplied,
+      netOrdinaryTax, effectiveRate, marginal, withheld: p.withheld, refund,
+      breakdown, state: p.state, stateInfo, stateTax,
+      fica, cgTax, niitTax, totalFederal, combinedTax, totalTaxAll, totalRefund,
+      stg: p.stg, ltcg: p.ltcg, qdiv: p.qdiv
+    };
   }
 
   function compute() {
@@ -390,8 +504,10 @@ export function mount(container) {
     const otherDep = Number(q('#it-otherdep').value) || 0;
     const withheld = Number(q('#it-withheld').value) || 0;
     const stateV = q('#it-state').value;
-
-    return calculate({ status: statusV, income, contrib, age65, spouse65, kids, otherDep, withheld, state: stateV });
+    const stg = Number(q('#it-stg').value) || 0;
+    const ltcg = Number(q('#it-ltcg').value) || 0;
+    const qdiv = Number(q('#it-qdiv').value) || 0;
+    return calculate({ status: statusV, income, contrib, age65, spouse65, kids, otherDep, withheld, state: stateV, stg, ltcg, qdiv });
   }
 
   function computeB() {
@@ -404,25 +520,33 @@ export function mount(container) {
     const otherDep = Number(q('#it-otherdep-b').value) || 0;
     const withheld = Number(q('#it-withheld-b').value) || 0;
     const stateV = q('#it-state-b').value;
-
-    return calculate({ status: statusV, income, contrib, age65, spouse65, kids, otherDep, withheld, state: stateV });
+    const stg = Number(q('#it-stg-b').value) || 0;
+    const ltcg = Number(q('#it-ltcg-b').value) || 0;
+    const qdiv = Number(q('#it-qdiv-b').value) || 0;
+    return calculate({ status: statusV, income, contrib, age65, spouse65, kids, otherDep, withheld, state: stateV, stg, ltcg, qdiv });
   }
 
   function render(r) {
-    q('#res-taxable').textContent = money(r.taxable);
+    q('#res-taxable').textContent = money(r.taxableOrdinary);
     q('#res-tax').textContent = money(r.taxBeforeCredits);
     q('#res-credits').textContent = money(r.creditsApplied);
-    q('#res-net-tax').textContent = money(r.netTax);
+    q('#res-net-tax').textContent = money(r.netOrdinaryTax);
     q('#res-effective').textContent = pc(r.effectiveRate);
     q('#res-marginal').textContent = `${r.marginal.rate * 100}%`;
 
-    // State tax results
+    // FICA
+    q('#res-fica').textContent = money(r.fica.total);
+
+    // Capital gains + NIIT
+    q('#res-cg').textContent = money(r.cgTax + r.niitTax);
+
+    // State
     q('#res-state-tax').textContent = money(r.stateTax);
     q('#res-combined-tax').textContent = money(r.combinedTax);
 
     const refundEl = q('#res-refund');
-    const isRefund = r.refund >= 0;
-    refundEl.textContent = (isRefund ? '+' : '−') + money(Math.abs(r.refund));
+    const isRefund = r.totalRefund >= 0;
+    refundEl.textContent = (isRefund ? '+' : '−') + money(Math.abs(r.totalRefund));
     refundEl.style.color = isRefund ? '#059669' : '#ef4444';
 
     // Bracket table
@@ -431,7 +555,7 @@ export function mount(container) {
     const rows = r.breakdown.map((b) => {
       running += b.tax;
       return `<tr style="border-bottom:1px solid var(--border-outer);">
-        <td style="padding:6px 4px;color:var(--text);">${b.bracket.max === Infinity ? 'Over ' + money(Number(String(b.bracket.max).replace(/,/g,'')) - 1) : money(b.bracket.max)} up to ${b.bracket.max === Infinity ? '∞' : money(b.bracket.max)}</td>
+        <td style="padding:6px 4px;color:var(--text);">${b.bracket.max === Infinity ? 'Over ' + money(Number(String(b.bracket.max).replace(/,/g,'')) - 1) : money(b.bracket.max)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${(b.bracket.rate * 100).toFixed(0)}%</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(b.amount)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(b.tax)}</td>
@@ -443,9 +567,74 @@ export function mount(container) {
     const stateLabel = r.stateInfo ? ` + ${r.stateInfo.name} state ${money(r.stateTax)}` : '';
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent =
-      'Est. federal tax: ' + money(r.netTax) + stateLabel + ' · Effective rate: ' + pc(r.effectiveRate) +
-      ' · ' + (isRefund ? 'Refund' : 'Amount owed') + ': ' + money(Math.abs(r.refund)) +
+      'Est. federal tax: ' + money(r.totalFederal) + ' · FICA: ' + money(r.fica.total) +
+      stateLabel + ' · Effective rate: ' + pc(r.effectiveRate) +
+      ' · ' + (isRefund ? 'Refund' : 'Amount owed') + ': ' + money(Math.abs(r.totalRefund)) +
       ' · (' + money(perPeriod) + ' per ' + q('#it-frequency').options[q('#it-frequency').selectedIndex].text.toLowerCase() + ' gross).';
+
+    renderStatusTable(r);
+  }
+
+  function renderStatusTable(cur) {
+    // Recompute for each status using current income-like inputs
+    const rows = [];
+    const income = cur.income;
+    const contrib = cur.contrib;
+    const kids = cur.kids;
+    const otherDep = cur.otherDep;
+    const withheld = cur.withheld;
+    const stateV = cur.state;
+    const stg = cur.stg;
+    const ltcg = cur.ltcg;
+    const qdiv = cur.qdiv;
+    ALL_STATUSES.forEach(s => {
+      const age65 = s === 'single' || s === 'hoh' ? (q('#it-age65').checked ? 1 : 0) : (q('#it-age65').checked ? 1 : 0);
+      const spouse65 = s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0;
+      const r = calculate({
+        status: s, income, contrib,
+        age65: s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0,
+        spouse65: s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0,
+        kids, otherDep, withheld, state: stateV, stg, ltcg, qdiv
+      });
+      // fix age65 handling for single/hoh: pass age65 properly
+      const r2 = calculate({
+        status: s, income, contrib,
+        age65: (s === 'married' ? 0 : (q('#it-age65').checked ? 1 : 0)),
+        spouse65: (s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0),
+        kids, otherDep, withheld, state: stateV, stg, ltcg, qdiv
+      });
+      rows.push(r2);
+    });
+    const tbody = q('#status-table');
+    const itemRows = [
+      { key: 'taxableOrdinary', label: 'Taxable income', fmt: money },
+      { key: 'netOrdinaryTax', label: 'Ordinary income tax', fmt: money },
+      { key: 'fica.total', label: 'FICA (SS + Medicare)', fmt: money },
+      { key: 'cgTax', label: 'Capital gains tax', fmt: money },
+      { key: 'niitTax', label: 'NIIT (3.8%)', fmt: money },
+      { key: 'totalFederal', label: 'Total federal tax', fmt: money },
+      { key: 'stateTax', label: 'State tax', fmt: money },
+      { key: 'totalTaxAll', label: 'Combined all taxes', fmt: money },
+      { key: 'totalRefund', label: 'Refund / Owed', fmt: (m) => (m.totalRefund >= 0 ? '+' : '−') + money(Math.abs(m.totalRefund)) }
+    ];
+    const num = (o, key) => {
+      const parts = key.split('.');
+      let v = o;
+      for (const p of parts) v = v[p];
+      if (key === 'totalRefund') return o.totalRefund;
+      return v || 0;
+    };
+    tbody.innerHTML = itemRows.map((r) => {
+      const vals = rows.map(o => num(o, r.key));
+      return `<tr style="border-bottom:1px solid var(--border-outer);">
+        <td style="padding:6px 4px;color:var(--text);">${r.label}</td>
+        ${vals.map((v, i) => {
+          const curSel = ALL_STATUSES.indexOf(cur.statusV) === i;
+          const fmtV = r.key === 'totalRefund' ? (rows[i].totalRefund >= 0 ? '+' : '−') + money(Math.abs(rows[i].totalRefund)) : r.fmt(v);
+          return `<td style="padding:6px 4px;color:${curSel ? 'var(--text)' : 'var(--muted)'};text-align:right;font-weight:${curSel ? '700' : '400'};">${fmtV}</td>`;
+        }).join('')}
+      </tr>`;
+    }).join('');
   }
 
   function runAll() {
@@ -457,29 +646,42 @@ export function mount(container) {
 
   function renderComparison(a, b) {
     const rows = [
-      { key: 'taxable', label: 'Taxable income', fmt: money },
+      { key: 'taxableOrdinary', label: 'Taxable income', fmt: money },
       { key: 'taxBeforeCredits', label: 'Federal tax before credits', fmt: money },
       { key: 'totalCredits', label: 'Credits (CTC + Other)', fmt: money },
-      { key: 'netTax', label: 'Net federal tax', fmt: money },
+      { key: 'netOrdinaryTax', label: 'Net ordinary tax', fmt: money },
+      { key: 'fica.total', label: 'FICA (SS + Medicare)', fmt: money },
+      { key: 'cgTax', label: 'Capital gains tax', fmt: money },
+      { key: 'niitTax', label: 'NIIT', fmt: money },
+      { key: 'totalFederal', label: 'Total federal tax', fmt: money },
       { key: 'effectiveRate', label: 'Effective tax rate', fmt: pc },
       { key: 'marginal', label: 'Marginal bracket', fmt: (m) => (m ? (m.rate * 100).toFixed(0) + '%' : '—') },
       { key: 'stateTax', label: 'State tax', fmt: money },
       { key: 'combinedTax', label: 'Combined federal + state', fmt: money },
-      { key: 'refund', label: 'Refund / Amount owed', fmt: (m) => (m.refund >= 0 ? '+' : '−') + money(Math.abs(m.refund)) }
+      { key: 'totalRefund', label: 'Refund / Amount owed', fmt: (m) => (m.totalRefund >= 0 ? '+' : '−') + money(Math.abs(m.totalRefund)) }
     ];
     const num = (o, key) => {
-      if (key === 'refund') return o.refund;
+      const parts = key.split('.');
+      let v = o;
+      for (const p of parts) v = v[p];
+      if (key === 'totalRefund') return o.totalRefund;
       if (key === 'effectiveRate') return o.effectiveRate * 100;
       if (key === 'marginal') return o.marginal ? o.marginal.rate * 100 : 0;
-      return o[key] || 0;
+      return v || 0;
     };
     const tbody = q('#compare-table');
     tbody.innerHTML = rows.map((r) => {
       const diff = num(b, r.key) - num(a, r.key);
+      const fmtV = (o) => {
+        if (r.key === 'totalRefund') return (o.totalRefund >= 0 ? '+' : '−') + money(Math.abs(o.totalRefund));
+        if (r.key === 'effectiveRate') return pc(o.effectiveRate);
+        if (r.key === 'marginal') return o.marginal ? (o.marginal.rate * 100).toFixed(0) + '%' : '—';
+        return r.fmt(o);
+      };
       return `<tr style="border-bottom:1px solid var(--border-outer);">
         <td style="padding:6px 4px;color:var(--text);">${r.label}</td>
-        <td style="padding:6px 4px;color:var(--muted);text-align:right;">${r.fmt(a)}</td>
-        <td style="padding:6px 4px;color:var(--muted);text-align:right;">${r.fmt(b)}</td>
+        <td style="padding:6px 4px;color:var(--muted);text-align:right;">${fmtV(a)}</td>
+        <td style="padding:6px 4px;color:var(--muted);text-align:right;">${fmtV(b)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;font-weight:700;">${(diff >= 0 ? '+' : '−')}${r.key === 'effectiveRate' ? diff.toFixed(2) + ' pts' : r.key === 'marginal' ? diff.toFixed(0) + ' pts' : money(Math.abs(diff))}</td>
       </tr>`;
     }).join('');
@@ -501,7 +703,7 @@ export function mount(container) {
   });
 
   q('#btn-compare-copy').addEventListener('click', () => {
-    const pairs = [['income', 'income'], ['frequency', 'frequency'], ['status', 'status'], ['state', 'state'], ['contrib', 'contrib'], ['kids', 'kids'], ['otherdep', 'otherdep'], ['withheld', 'withheld']];
+    const pairs = [['income', 'income'], ['frequency', 'frequency'], ['status', 'status'], ['state', 'state'], ['contrib', 'contrib'], ['kids', 'kids'], ['otherdep', 'otherdep'], ['withheld', 'withheld'], ['stg', 'stg'], ['ltcg', 'ltcg'], ['qdiv', 'qdiv']];
     pairs.forEach(([a, b]) => { q('#it-' + b + '-b').value = q('#it-' + a).value; });
     q('#it-age65-b').checked = q('#it-age65').checked;
     q('#it-spouse65-b').checked = q('#it-spouse65').checked;
@@ -509,7 +711,7 @@ export function mount(container) {
   });
 
   q('#btn-compare-swap').addEventListener('click', () => {
-    const fields = ['income', 'frequency', 'status', 'state', 'contrib', 'kids', 'otherdep', 'withheld'];
+    const fields = ['income', 'frequency', 'status', 'state', 'contrib', 'kids', 'otherdep', 'withheld', 'stg', 'ltcg', 'qdiv'];
     fields.forEach((f) => {
       const ea = q('#it-' + f), eb = q('#it-' + f + '-b');
       const t = ea.value; ea.value = eb.value; eb.value = t;
@@ -532,6 +734,9 @@ export function mount(container) {
     q('#it-kids-b').value = '0';
     q('#it-otherdep-b').value = '0';
     q('#it-withheld-b').value = '0';
+    q('#it-stg-b').value = '0';
+    q('#it-ltcg-b').value = '0';
+    q('#it-qdiv-b').value = '0';
     runAll();
   });
 
@@ -542,7 +747,8 @@ export function mount(container) {
   });
 
   q('#btn-copy').addEventListener('click', () => {
-    const txt = `US Tax 2026: Gross ${money(compute().income)} | Taxable ${money(compute().taxable)} | Federal ${money(compute().netTax)} | State ${money(compute().stateTax)} | Combined ${money(compute().combinedTax)} | Refund/Owed ${money(Math.abs(compute().refund))}`;
+    const r = compute();
+    const txt = `US Tax 2026: Gross ${money(r.income)} | Taxable ${money(r.taxableOrdinary)} | Ordinary Tax ${money(r.netOrdinaryTax)} | FICA ${money(r.fica.total)} | Cap Gains ${money(r.cgTax)} | NIIT ${money(r.niitTax)} | State ${money(r.stateTax)} | Combined ${money(r.totalTaxAll)} | Refund/Owed ${money(Math.abs(r.totalRefund))}`;
     navigator.clipboard.writeText(txt).then(() => {
       status.style.color = 'var(--badge-text, #065f46)';
       status.textContent = 'Results copied to clipboard.';
@@ -560,6 +766,9 @@ export function mount(container) {
     q('#it-kids').value = '0';
     q('#it-otherdep').value = '0';
     q('#it-withheld').value = '0';
+    q('#it-stg').value = '0';
+    q('#it-ltcg').value = '0';
+    q('#it-qdiv').value = '0';
     runAll();
     status.textContent = '';
   });

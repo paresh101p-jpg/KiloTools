@@ -76,6 +76,29 @@ export function mount(container) {
         </div>
       </section>
 
+      <!-- Local jurisdiction & exemptions -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+          Local Jurisdiction & Exemptions
+        </h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">County Tax Rate (%)</label>
+            <input id="st-county" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">City Tax Rate (%)</label>
+            <input id="st-city" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+          <div style="display:flex;align-items:end;gap:8px;">
+            <input id="st-exempt" type="checkbox" style="width:16px;height:16px;cursor:pointer;" />
+            <span style="font-size:0.82rem;color:var(--muted);">Tax-exempt purchase (groceries/clothing per state law)</span>
+          </div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Combined rate = State + County + City. Reverse mode: enter a tax-inclusive total to find the pre-tax price.</p>
+      </section>
+
       <!-- Results -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
@@ -98,6 +121,7 @@ export function mount(container) {
         </div>
         <div style="display:flex;gap:10px;min-width:0;">
           <button id="btn-copy" class="btn-ghost btn-sm">Copy</button>
+          <button id="btn-csv" class="btn-ghost btn-sm">Export CSV</button>
           <button id="btn-print" class="btn-ghost btn-sm">Print</button>
           <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
         </div>
@@ -134,7 +158,13 @@ export function mount(container) {
     const price = Number(q('#st-price').value) || 0;
     const mode = q('#st-mode').value;
     const state = q('#st-state').value;
-    const rate = STATE_TAX[state] || 0;
+    const county = Number(q('#st-county').value) || 0;
+    const city = Number(q('#st-city').value) || 0;
+    const exempt = q('#st-exempt').checked;
+
+    const stateRate = STATE_TAX[state] || 0;
+    const combinedRate = exempt ? 0 : stateRate + county + city;
+    const rate = combinedRate;
 
     let net, tax, gross;
 
@@ -148,7 +178,7 @@ export function mount(container) {
       tax = price - net;
     }
 
-    return { net, tax, gross, rate, state, mode, price };
+    return { net, tax, gross, rate, state, mode, price, county, city, exempt, combinedRate };
   }
 
   function render(r) {
@@ -159,8 +189,13 @@ export function mount(container) {
     q('#res-gross').textContent = money(r.gross);
 
     const stateName = r.state ? STATE_NAMES[r.state] : 'None';
+    const extras = [];
+    if (r.county) extras.push('County ' + r.county + '%');
+    if (r.city) extras.push('City ' + r.city + '%');
+    const extraText = extras.length ? ' + ' + extras.join(', ') : '';
+    const rateLabel = r.exempt ? 'Tax-exempt (0%)' : r.state ? (r.rate + '%' + extraText) : 'None (0%)';
     status.style.color = 'var(--badge-text, #065f46)';
-    status.textContent = stateName + ' — ' + r.rate + '% sales tax. Mode: ' + (r.mode === 'exclusive' ? 'Tax added on top' : 'Price includes tax') + '.';
+    status.textContent = stateName + ' — ' + rateLabel + '. Mode: ' + (r.mode === 'exclusive' ? 'Tax added on top' : 'Price includes tax') + '.';
   }
 
   function renderRates() {
@@ -205,6 +240,33 @@ export function mount(container) {
     });
   });
 
+  q('#btn-csv').addEventListener('click', () => {
+    const r = compute();
+    const rows = [
+      ['Item', 'Value'],
+      ['State', STATE_NAMES[r.state] || 'None'],
+      ['Mode', r.mode === 'exclusive' ? 'Tax added on top' : 'Price includes tax'],
+      ['Combined Rate (%)', r.combinedRate],
+      ['Price ($)', r.price],
+      ['Net Price ($)', r.net],
+      ['Sales Tax ($)', r.tax],
+      ['Gross Total ($)', r.gross],
+      ['Tax Exempt', r.exempt ? 'Yes' : 'No']
+    ];
+    let csv = rows.map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sales-tax-calculation.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    status.style.color = 'var(--badge-text, #065f46)';
+    status.textContent = 'Calculation exported as CSV.';
+  });
+
   q('#btn-print').addEventListener('click', () => {
     window.print();
   });
@@ -213,6 +275,9 @@ export function mount(container) {
     q('#st-price').value = '100';
     q('#st-mode').value = 'exclusive';
     q('#st-state').value = '';
+    q('#st-county').value = '0';
+    q('#st-city').value = '0';
+    q('#st-exempt').checked = false;
     runAll();
     status.textContent = '';
   });

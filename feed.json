@@ -33,11 +33,65 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/age-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/age-calculator",
+      "title": "Age Calculator & Date Difference Complete Guide & FAQ",
+      "summary": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-age-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/archery-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/archery-calculator",
       "title": "Archery Score Calculator Complete Guide, Benefits & FAQ",
       "summary": "Archery score calculator: total score, average per arrow, hits and misses, wind adjustment, and maximum possible score for FITA, NFAA 900, World Archery.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-archery-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter",
+      "title": "Bulk Image Compressor & WebP/AVIF Complete Guide & FAQ",
+      "summary": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. No signup, no uploads, no limits.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-bulk-webp-avif-converter.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator",
+      "title": "EV Charging Cost Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ev-charging-cost-calculator.png",
       "date_published": "2026-12-06T09:00:00Z",
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
@@ -807,6 +861,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/emi-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/emi-calculator",
+      "title": "Loan EMI Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-emi-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator",
       "url": "https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator",
       "title": "Mortgage & HOA Payment Simulator Complete Guide & FAQ",
@@ -843,15 +915,15 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/world-time-converter",
-      "url": "https://kilotools.krishnavibez.in/blog/world-time-converter",
-      "title": "World Time Converter Complete Guide, Benefits & FAQ",
-      "summary": "Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter..",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png",
+      "id": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator",
+      "title": "US Credit Card Payoff Calculator Complete Guide & FAQ",
+      "summary": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png",
       "date_published": "2026-12-06T09:00:00Z",
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
-        "US Converters"
+        "US Finance & Tax"
       ],
       "authors": [
         {
@@ -861,15 +933,87 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/age-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/age-calculator",
-      "title": "Age Calculator & Date Difference Complete Guide & FAQ",
-      "summary": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-age-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
+      "id": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator",
+      "title": "US Federal Income Tax Calculator 2026-27 Guide | KiloTools",
+      "summary": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
-        "General Utilities"
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime",
+      "url": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime",
+      "title": "US Hourly to Salary & Overtime Calculator Guide | KiloTools",
+      "summary": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-hourly-to-salary-overtime.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator",
+      "title": "US Sales Tax Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local,.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/tip-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/tip-calculator",
+      "title": "US Tip Calculator & Bill Splitter Complete Guide & FAQ",
+      "summary": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads. Free and private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/world-time-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/world-time-converter",
+      "title": "World Time Converter Complete Guide, Benefits & FAQ",
+      "summary": "Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter..",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "US Converters"
       ],
       "authors": [
         {
@@ -942,24 +1086,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter",
-      "url": "https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter",
-      "title": "Bulk Image Compressor & WebP/AVIF Complete Guide & FAQ",
-      "summary": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. No signup, no uploads, no limits.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-bulk-webp-avif-converter.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "Image & Media"
       ],
       "authors": [
         {
@@ -1122,24 +1248,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator",
-      "title": "EV Charging Cost Calculator Complete Guide, Benefits & FAQ",
-      "summary": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ev-charging-cost-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
@@ -1320,24 +1428,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/emi-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/emi-calculator",
-      "title": "Loan EMI Calculator Complete Guide, Benefits & FAQ",
-      "summary": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-emi-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
@@ -1779,60 +1869,6 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator",
-      "title": "US Credit Card Payoff Calculator Complete Guide & FAQ",
-      "summary": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator",
-      "title": "US Federal Income Tax Calculator 2026-27 Guide | KiloTools",
-      "summary": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime",
-      "url": "https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime",
-      "title": "US Hourly to Salary & Overtime Calculator Guide | KiloTools",
-      "summary": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-hourly-to-salary-overtime.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
       "id": "https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator",
       "title": "US HSA & FSA Savings Calculator Complete Guide & FAQ",
@@ -1887,24 +1923,6 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator",
-      "title": "US Sales Tax Calculator Complete Guide, Benefits & FAQ",
-      "summary": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local,.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
       "id": "https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator",
       "title": "US Self-Employment Tax Calculator 2026 Complete Guide & FAQ",
@@ -1928,24 +1946,6 @@
       "title": "US Student Loan Payoff Calculator Complete Guide & FAQ",
       "summary": "Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings. No signup, no uploads, no limits.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/tip-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/tip-calculator",
-      "title": "US Tip Calculator & Bill Splitter Complete Guide & FAQ",
-      "summary": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads. Free and private.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [

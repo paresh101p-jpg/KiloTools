@@ -1,6 +1,7 @@
 /*
  * Age Calculator / Date Difference — 100% client-side.
- * Calculate age from birthdate or difference between two dates.
+ * Calculate age from birthdate or difference between two dates, compare two people's ages,
+ * track life milestones, count workdays/business days, and find historical/future age.
  * No uploads, no sign-up, everything runs locally in your browser.
  */
 
@@ -9,6 +10,10 @@ const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var
 
 function fmt(n) {
   return String(n).padStart(2, '0');
+}
+
+function money(n) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n || 0);
 }
 
 export function mount(container) {
@@ -28,131 +33,185 @@ export function mount(container) {
         <div style="display:flex;gap:8px;min-width:0;">
           <button id="ac-mode-age" class="btn-outline btn-sm" style="flex:1;">Age from Birthdate</button>
           <button id="ac-mode-diff" class="btn-outline btn-sm" style="flex:1;">Date Difference</button>
+          <button id="ac-mode-compare" class="btn-outline btn-sm" style="flex:1;">Compare Two People</button>
         </div>
-        <p style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;">Switch modes to calculate age or days between two dates.</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;">Pick a mode. Every result is computed locally in your browser.</p>
       </section>
 
-      <!-- Inputs -->
-      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
-        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Dates
+      <!-- Inputs: age from birthdate -->
+      <div id="ac-inputs-age" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
+          <h4 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">Birth Date</h4>
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Born on</label>
+          <input id="ac-birthdate" type="date" max="${maxDate}" style="${inputStyle}" />
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">Age as of (optional, defaults to today)</label>
+          <input id="ac-asof" type="date" max="${maxDate}" style="${inputStyle}" />
+        </div>
+      </div>
+
+      <!-- Inputs: date difference -->
+      <div id="ac-inputs-diff" style="display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
+          <h4 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">From &amp; To Dates</h4>
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">From Date</label>
+          <input id="ac-from" type="date" max="${maxDate}" style="${inputStyle}" />
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">To Date</label>
+          <input id="ac-to" type="date" max="${maxDate}" style="${inputStyle}" />
+          <div style="margin-top:10px;display:flex;align-items:center;gap:8px;min-width:0;">
+            <input id="ac-exclude-weekends" type="checkbox" style="width:16px;height:16px;cursor:pointer;" />
+            <label style="font-size:0.82rem;color:var(--muted);margin:0;cursor:pointer;">Exclude weekends (workdays only)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inputs: compare two people -->
+      <div id="ac-inputs-compare" style="display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
+          <h4 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">Person A</h4>
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Name</label>
+          <input id="ac-name-a" type="text" value="Person A" style="${inputStyle}" />
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">Birthdate</label>
+          <input id="ac-birthdate-a" type="date" max="${maxDate}" style="${inputStyle}" />
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
+          <h4 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">Person B</h4>
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Name</label>
+          <input id="ac-name-b" type="text" value="Person B" style="${inputStyle}" />
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">Birthdate</label>
+          <input id="ac-birthdate-b" type="date" max="${maxDate}" style="${inputStyle}" />
+        </div>
+      </div>
+
+      <!-- Results: age -->
+      <div id="ac-results-age" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;min-width:0;">
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Years</div>
+          <div style="font-size:1.7rem;font-weight:700;" id="res-years">0</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Months</div>
+          <div style="font-size:1.7rem;font-weight:700;" id="res-months">0</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Days</div>
+          <div style="font-size:1.7rem;font-weight:700;" id="res-days">0</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Total Days</div>
+          <div style="font-size:1.7rem;font-weight:700;" id="res-total-days">0</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Total Hours</div>
+          <div style="font-size:1.5rem;font-weight:700;" id="res-hours">0</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Total Minutes</div>
+          <div style="font-size:1.5rem;font-weight:700;" id="res-minutes">0</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Total Seconds</div>
+          <div style="font-size:1.5rem;font-weight:700;" id="res-seconds">0</div>
+        </div>
+      </div>
+
+      <!-- Results: date difference -->
+      <div id="ac-results-diff" style="display:none;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;min-width:0;">
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Total Days</div>
+          <div style="font-size:1.7rem;font-weight:700;" id="res-diff-days">0</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Weeks</div>
+          <div style="font-size:1.7rem;font-weight:700;" id="res-weeks">0</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Workdays</div>
+          <div style="font-size:1.7rem;font-weight:700;color:#10b981;" id="res-workdays">0</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Weekend Days</div>
+          <div style="font-size:1.7rem;font-weight:700;color:#ef4444;" id="res-weekends">0</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Months (approx)</div>
+          <div style="font-size:1.5rem;font-weight:700;" id="res-months-diff">0</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Years (approx)</div>
+          <div style="font-size:1.5rem;font-weight:700;" id="res-years-diff">0</div>
+        </div>
+      </div>
+
+      <!-- Results: compare -->
+      <div id="ac-results-compare" style="display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);" id="res-cmp-label-a">Person A</div>
+          <div style="font-size:1.6rem;font-weight:700;" id="res-cmp-age-a">0y 0m 0d</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);" id="res-cmp-label-b">Person B</div>
+          <div style="font-size:1.6rem;font-weight:700;" id="res-cmp-age-b">0y 0m 0d</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Age Difference</div>
+          <div style="font-size:1.6rem;font-weight:700;color:#6366f1;" id="res-cmp-diff">0y 0m 0d</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Older Person</div>
+          <div style="font-size:1.4rem;font-weight:700;" id="res-cmp-older">—</div>
+        </div>
+        <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+          <div style="font-size:0.8rem;color:var(--muted);">Days Apart</div>
+          <div style="font-size:1.6rem;font-weight:700;" id="res-cmp-days-apart">0</div>
+        </div>
+      </div>
+
+      <!-- Milestones -->
+      <section id="ac-milestones" style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;display:none;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l3-3 3 3V10z"/></svg>
+          Life Milestones
         </h3>
-        <div id="ac-inputs-age" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
-          <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Birth Date</label>
-            <input id="ac-birthdate" type="date" max="${maxDate}" style="${inputStyle}" />
-          </div>
-          <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">As Of Date (optional)</label>
-            <input id="ac-asof" type="date" max="${maxDate}" style="${inputStyle}" />
-          </div>
-        </div>
-        <div id="ac-inputs-diff" style="display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
-          <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">From Date</label>
-            <input id="ac-from" type="date" max="${maxDate}" style="${inputStyle}" />
-          </div>
-          <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">To Date</label>
-            <input id="ac-to" type="date" max="${maxDate}" style="${inputStyle}" />
-          </div>
-        </div>
+        <div id="ac-milestone-list" style="display:flex;flex-wrap:wrap;gap:10px;min-width:0;"></div>
       </section>
 
-      <!-- Results -->
-      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
-        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l3 3 9-9"/></svg>
-          Result
-        </h3>
-        <div id="ac-results-age" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;min-width:0;">
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Years</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-years">0</div>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Months</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-months">0</div>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Days</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-days">0</div>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Total Days</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-total-days">0</div>
-          </div>
-          <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Days Until Next Birthday</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-birthday-days">0</div>
-          </div>
-          <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Born On (Day)</div>
-            <div style="font-size:1.3rem;font-weight:700;" id="res-born-day">—</div>
-          </div>
-          <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Zodiac Sign</div>
-            <div style="font-size:1.3rem;font-weight:700;" id="res-zodiac">—</div>
-          </div>
-        </div>
-        <div id="ac-results-diff" style="display:none;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;min-width:0;">
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Total Days</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-diff-days">0</div>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Weeks</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-weeks">0</div>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Months (approx)</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-months-diff">0</div>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
-            <div style="font-size:0.8rem;color:var(--muted);">Years (approx)</div>
-            <div style="font-size:1.6rem;font-weight:700;" id="res-years-diff">0</div>
-          </div>
-        </div>
-        <p id="ac-status" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
-        <div style="display:flex;gap:10px;min-width:0;">
-          <button id="btn-copy" class="btn-ghost btn-sm">Copy</button>
-          <button id="btn-print" class="btn-ghost btn-sm">Print</button>
-          <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
-        </div>
-      </section>
+      <p id="ac-status" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
+      <div style="display:flex;gap:10px;min-width:0;">
+        <button id="btn-copy" class="btn-ghost btn-sm">Copy</button>
+        <button id="btn-print" class="btn-ghost btn-sm">Print</button>
+        <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
+      </div>
 
     </div>
   `;
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#ac-status');
+  const milestoneList = q('#ac-milestone-list');
+  const milestonesSection = q('#ac-milestones');
 
   let mode = 'age';
 
-  q('#ac-mode-age').addEventListener('click', () => {
-    mode = 'age';
-    q('#ac-mode-age').className = 'btn-outline btn-sm active';
-    q('#ac-mode-diff').className = 'btn-outline btn-sm';
-    q('#ac-inputs-age').style.display = 'grid';
-    q('#ac-inputs-diff').style.display = 'none';
-    q('#ac-results-age').style.display = 'grid';
-    q('#ac-results-diff').style.display = 'none';
+  const setMode = (m) => {
+    mode = m;
+    [q('#ac-mode-age'), q('#ac-mode-diff'), q('#ac-mode-compare')].forEach((b, i) => {
+      const modes = ['age', 'diff', 'compare'];
+      b.className = 'btn-outline btn-sm ' + (modes[i] === m ? 'active' : '');
+    });
+    q('#ac-inputs-age').style.display = m === 'age' ? 'grid' : 'none';
+    q('#ac-inputs-diff').style.display = m === 'diff' ? 'grid' : 'none';
+    q('#ac-inputs-compare').style.display = m === 'compare' ? 'grid' : 'none';
+    q('#ac-results-age').style.display = m === 'age' ? 'grid' : 'none';
+    q('#ac-results-diff').style.display = m === 'diff' ? 'grid' : 'none';
+    q('#ac-results-compare').style.display = m === 'compare' ? 'grid' : 'none';
+    milestonesSection.style.display = m === 'age' ? '' : 'none';
     runAll();
-  });
+  };
 
-  q('#ac-mode-diff').addEventListener('click', () => {
-    mode = 'diff';
-    q('#ac-mode-diff').className = 'btn-outline btn-sm active';
-    q('#ac-mode-age').className = 'btn-outline btn-sm';
-    q('#ac-inputs-age').style.display = 'none';
-    q('#ac-inputs-diff').style.display = 'grid';
-    q('#ac-results-age').style.display = 'none';
-    q('#ac-results-diff').style.display = 'grid';
-    runAll();
-  });
+  q('#ac-mode-age').addEventListener('click', () => setMode('age'));
+  q('#ac-mode-diff').addEventListener('click', () => setMode('diff'));
+  q('#ac-mode-compare').addEventListener('click', () => setMode('compare'));
 
-  // Set active state on load
   q('#ac-mode-age').className = 'btn-outline btn-sm active';
 
   function parseDate(s) {
@@ -186,11 +245,14 @@ export function mount(container) {
     }
 
     const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+    const totalHours = totalDays * 24;
+    const totalMinutes = totalHours * 60;
+    const totalSeconds = totalMinutes * 60;
 
     return {
       valid: true,
       years, months, days,
-      totalDays,
+      totalDays, totalHours, totalMinutes, totalSeconds,
       message: ''
     };
   }
@@ -237,7 +299,26 @@ export function mount(container) {
     return Math.floor((next - now) / (1000 * 60 * 60 * 24));
   }
 
-  function dateDiff(from, to) {
+  function countWorkdays(from, to, excludeWeekends) {
+    let totalDays = 0, workdays = 0, weekends = 0;
+    const d = new Date(from);
+    d.setHours(0, 0, 0, 0);
+    const end = new Date(to);
+    end.setHours(0, 0, 0, 0);
+    while (d <= end) {
+      totalDays++;
+      const day = d.getDay();
+      if (day === 0 || day === 6) {
+        weekends++;
+      } else {
+        workdays++;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    return { totalDays, workdays: excludeWeekends ? workdays : totalDays, weekends: excludeWeekends ? weekends : 0 };
+  }
+
+  function dateDiff(from, to, excludeWeekends) {
     const start = new Date(from);
     start.setHours(0, 0, 0, 0);
     const end = new Date(to);
@@ -252,57 +333,118 @@ export function mount(container) {
     const monthsApprox = Math.floor(totalDays / 30.4375);
     const yearsApprox = Math.floor(totalDays / 365.25);
 
+    const wd = countWorkdays(from, to, excludeWeekends);
+
     return {
       valid: true,
       totalDays, weeks, monthsApprox, yearsApprox,
+      workdays: wd.workdays, weekends: wd.weekends,
       message: ''
     };
   }
 
-  function render(r) {
-    q('#ac-status').textContent = r.message || '';
-    if (!r.valid) {
-      q('#res-years').textContent = '--';
-      q('#res-months').textContent = '--';
-      q('#res-days').textContent = '--';
-      q('#res-total-days').textContent = '--';
-      q('#res-diff-days').textContent = '--';
-      q('#res-weeks').textContent = '--';
-      q('#res-months-diff').textContent = '--';
-      q('#res-years-diff').textContent = '--';
-      q('#res-birthday-days').textContent = '--';
-      q('#res-born-day').textContent = '—';
-      q('#res-zodiac').textContent = '—';
-      status.style.color = '#ef4444';
-      return;
+  // Life milestones: notable seconds/days counts
+  const MILESTONES = [
+    { label: '1,000 days', seconds: 1000 * 86400 },
+    { label: '10,000 days', seconds: 10000 * 86400 },
+    { label: '1 billion seconds', seconds: 1000000000 },
+    { label: '10 billion seconds', seconds: 10000000000 },
+    { label: '100,000 days', seconds: 100000 * 86400 },
+    { label: '1 million minutes', seconds: 1000000 * 60 },
+  ];
+
+  function milestonesFor(totalSeconds) {
+    const out = [];
+    for (const m of MILESTONES) {
+      const left = m.seconds - totalSeconds;
+      out.push({ label: m.label, target: m.seconds, left: left > 0 ? left : 0, reached: left <= 0 });
     }
+    return out;
+  }
+
+  function renderMilestoneChip(label, daysLeft, reached) {
+    const chip = document.createElement('div');
+    chip.style.cssText = 'background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:8px 10px;min-width:0;display:flex;flex-direction:column;gap:4px;';
+    const name = document.createElement('div');
+    name.textContent = label;
+    name.style.cssText = 'font-size:0.78rem;color:var(--muted);min-width:0;';
+    const val = document.createElement('div');
+    val.textContent = reached ? 'Reached!' : daysLeft + ' days to go';
+    val.style.cssText = 'font-size:1.1rem;font-weight:700;min-width:0;color:' + (reached ? '#10b981' : 'var(--text)');
+    chip.appendChild(name);
+    chip.appendChild(val);
+    return chip;
+  }
+
+  function renderAgeResult(r, birthDate, asOfDate) {
+    q('#res-years').textContent = r.years;
+    q('#res-months').textContent = r.months;
+    q('#res-days').textContent = r.days;
+    q('#res-total-days').textContent = r.totalDays.toLocaleString();
+    q('#res-hours').textContent = r.totalHours.toLocaleString();
+    q('#res-minutes').textContent = r.totalMinutes.toLocaleString();
+    q('#res-seconds').textContent = r.totalSeconds.toLocaleString();
+
+    const daysUntil = daysUntilNextBirthday(birthDate);
+    const bornDay = dayName(birthDate);
+    const zodiac = zodiacSign(birthDate.getMonth() + 1, birthDate.getDate());
+
+    const asOfLabel = asOfDate ? ' as of ' + asOfDate.toISOString().split('T')[0] : '';
     status.style.color = 'var(--badge-text, #065f46)';
-    if (mode === 'age') {
-      q('#res-years').textContent = r.years;
-      q('#res-months').textContent = r.months;
-      q('#res-days').textContent = r.days;
-      q('#res-total-days').textContent = r.totalDays.toLocaleString();
-      if (r.birthdayInfo) {
-        q('#res-birthday-days').textContent = r.birthdayInfo.daysUntil;
-        q('#res-born-day').textContent = r.birthdayInfo.dayName;
-        q('#res-zodiac').textContent = r.birthdayInfo.zodiac;
-        status.textContent = r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old. Total: ' + r.totalDays.toLocaleString() + ' days. ' + r.birthdayInfo.daysUntil + ' days until next birthday.';
-      } else {
-        q('#res-birthday-days').textContent = '--';
-        q('#res-born-day').textContent = '—';
-        q('#res-zodiac').textContent = '—';
-        status.textContent = r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old. Total: ' + r.totalDays.toLocaleString() + ' days.';
-      }
-    } else {
-      q('#res-diff-days').textContent = r.totalDays.toLocaleString();
-      q('#res-weeks').textContent = r.weeks.toLocaleString();
-      q('#res-months-diff').textContent = r.monthsApprox.toLocaleString();
-      q('#res-years-diff').textContent = r.yearsApprox.toLocaleString();
-      q('#res-birthday-days').textContent = '--';
-      q('#res-born-day').textContent = '—';
-      q('#res-zodiac').textContent = '—';
-      status.textContent = r.totalDays.toLocaleString() + ' days between the two dates.';
+    status.textContent =
+      r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old' + asOfLabel +
+      '. Total: ' + r.totalDays.toLocaleString() + ' days (' + r.totalHours.toLocaleString() + ' hours). ' +
+      daysUntil + ' days until next birthday.';
+
+    // Milestones
+    milestoneList.replaceChildren();
+    for (const m of milestonesFor(r.totalSeconds)) {
+      milestoneList.appendChild(renderMilestoneChip(m.label, Math.ceil(m.left / 86400), m.reached));
     }
+    milestonesSection.style.display = '';
+  }
+
+  function renderDiffResult(r, excludeWeekends) {
+    q('#res-diff-days').textContent = r.totalDays.toLocaleString();
+    q('#res-weeks').textContent = r.weeks.toLocaleString();
+    q(resWorkdaysId()).textContent = r.workdays.toLocaleString();
+    q(resWeekendsId()).textContent = r.weekends.toLocaleString();
+    q('#res-months-diff').textContent = r.monthsApprox.toLocaleString();
+    q('#res-years-diff').textContent = r.yearsApprox.toLocaleString();
+    status.style.color = 'var(--badge-text, #065f46)';
+    status.textContent =
+      r.totalDays.toLocaleString() + ' days between the two dates · ' +
+      r.workdays.toLocaleString() + ' workday' + (r.workdays !== 1 ? 's' : '') + (excludeWeekends ? '' : ' (incl. weekends)') +
+      ' · ' + r.weeks.toLocaleString() + ' weeks.';
+  }
+
+  function resWorkdaysId() { return '#res-workdays'; }
+  function resWeekendsId() { return '#res-weekends'; }
+
+  function formatAge(years, months, days) {
+    return years + 'y ' + months + 'm ' + days + 'd';
+  }
+
+  function renderCompareResult(a, b) {
+    q('#res-cmp-label-a').textContent = q('#ac-name-a').value || 'Person A';
+    q('#res-cmp-label-b').textContent = q('#ac-name-b').value || 'Person B';
+    q('#res-cmp-age-a').textContent = formatAge(a.years, a.months, a.days);
+    q('#res-cmp-age-b').textContent = formatAge(b.years, b.months, b.days);
+    const older = a.totalDays >= b.totalDays ? 'A' : 'B';
+    const younger = older === 'A' ? 'B' : 'A';
+    const diffDays = Math.abs(a.totalDays - b.totalDays);
+    const diffYears = Math.floor(diffDays / 365.25);
+    const rem = diffDays - diffYears * 365.25;
+    const diffMonths = Math.floor(rem / 30.4375);
+    const diffDaysRem = Math.floor(rem - diffMonths * 30.4375);
+    q('#res-cmp-diff').textContent = formatAge(diffYears, diffMonths, diffDaysRem);
+    q('#res-cmp-older').textContent = q('#ac-name-' + older.toLowerCase()).value || ('Person ' + older);
+    q('#res-cmp-days-apart').textContent = diffDays.toLocaleString();
+    status.style.color = 'var(--badge-text, #065f46)';
+    status.textContent =
+      (q('#ac-name-a').value || 'Person A') + ' is ' + formatAge(a.years, a.months, a.days) + ' old · ' +
+      (q('#ac-name-b').value || 'Person B') + ' is ' + formatAge(b.years, b.months, b.days) + ' old · ' +
+      'Person ' + older + ' is older by ' + diffDays.toLocaleString() + ' days.';
   }
 
   function runAll() {
@@ -310,40 +452,100 @@ export function mount(container) {
       const birth = q('#ac-birthdate').value;
       const asOf = q('#ac-asof').value;
       if (!birth) {
-        render({ valid: false, message: 'Please select a birth date.' });
+        clearResults();
+        status.style.color = '#ef4444';
+        status.textContent = 'Please select a birth date.';
+        milestonesSection.style.display = 'none';
         return;
       }
       const birthDate = parseDate(birth);
-      const result = ageFromBirthdate(birthDate, asOf ? parseDate(asOf) : undefined);
-      if (result.valid) {
-        result.birthdayInfo = {
-          daysUntil: daysUntilNextBirthday(birthDate),
-          dayName: dayName(birthDate),
-          zodiac: zodiacSign(birthDate.getMonth() + 1, birthDate.getDate())
-        };
-      }
-      render(result);
-    } else {
-      const from = q('#ac-from').value;
-      const to = q('#ac-to').value;
-      if (!from || !to) {
-        render({ valid: false, message: 'Please select both dates.' });
+      const asOfDate = asOf ? parseDate(asOf) : undefined;
+      const result = ageFromBirthdate(birthDate, asOfDate);
+      if (!result.valid) {
+        clearResults();
+        status.style.color = '#ef4444';
+        status.textContent = result.message;
+        milestonesSection.style.display = 'none';
         return;
       }
-      render(dateDiff(from, to));
+      renderAgeResult(result, birthDate, asOfDate);
+    } else if (mode === 'diff') {
+      const from = q('#ac-from').value;
+      const to = q('#ac-to').value;
+      const excludeWeekends = q('#ac-exclude-weekends').checked;
+      if (!from || !to) {
+        clearResults();
+        status.style.color = '#ef4444';
+        status.textContent = 'Please select both dates.';
+        milestonesSection.style.display = 'none';
+        return;
+      }
+      const result = dateDiff(from, to, excludeWeekends);
+      if (!result.valid) {
+        clearResults();
+        status.style.color = '#ef4444';
+        status.textContent = result.message;
+        milestonesSection.style.display = 'none';
+        return;
+      }
+      renderDiffResult(result, excludeWeekends);
+      milestonesSection.style.display = 'none';
+    } else {
+      const aBirth = q('#ac-birthdate-a').value;
+      const bBirth = q('#ac-birthdate-b').value;
+      if (!aBirth || !bBirth) {
+        clearResults();
+        status.style.color = '#ef4444';
+        status.textContent = 'Please enter both birthdates.';
+        milestonesSection.style.display = 'none';
+        return;
+      }
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const a = ageFromBirthdate(parseDate(aBirth), today);
+      const b = ageFromBirthdate(parseDate(bBirth), today);
+      if (!a.valid || !b.valid) {
+        clearResults();
+        status.style.color = '#ef4444';
+        status.textContent = 'Please enter valid birthdates.';
+        milestonesSection.style.display = 'none';
+        return;
+      }
+      renderCompareResult(a, b);
+      milestonesSection.style.display = 'none';
     }
   }
 
-  const dateInputs = container.querySelectorAll('input[type="date"]');
+  function clearResults() {
+    [q('#res-years'), q('#res-months'), q('#res-days'), q('#res-total-days'),
+     q('#res-hours'), q('#res-minutes'), q('#res-seconds'),
+     q('#res-diff-days'), q('#res-weeks'), q(resWorkdaysId()), q(resWeekendsId()),
+     q('#res-months-diff'), q('#res-years-diff'),
+     q('#res-cmp-age-a'), q('#res-cmp-age-b'), q('#res-cmp-diff'), q('#res-cmp-older'), q('#res-cmp-days-apart')]
+      .forEach(el => { if (el) el.textContent = '--'; });
+  }
+
+  const dateInputs = container.querySelectorAll('input[type="date"], input[type="text"], input[type="checkbox"]');
   dateInputs.forEach(inp => {
     inp.addEventListener('input', runAll);
     inp.addEventListener('change', runAll);
   });
 
   q('#btn-copy').addEventListener('click', () => {
-    const txt = mode === 'age'
-      ? 'Age: ' + q('#res-years').textContent + 'y ' + q('#res-months').textContent + 'm ' + q('#res-days').textContent + 'd (' + q('#res-total-days').textContent + ' days)'
-      : 'Difference: ' + q('#res-diff-days').textContent + ' days (' + q('#res-weeks').textContent + ' weeks)';
+    let txt = '';
+    if (mode === 'age') {
+      txt = 'Age: ' + q('#res-years').textContent + 'y ' + q('#res-months').textContent + 'm ' + q('#res-days').textContent + 'd · ' +
+        'Total: ' + q('#res-total-days').textContent + ' days · ' + q('#res-hours').textContent + ' hours · ' +
+        q('#res-minutes').textContent + ' minutes · ' + q('#res-seconds').textContent + ' seconds.';
+    } else if (mode === 'diff') {
+      txt = 'Date Difference: ' + q('#res-diff-days').textContent + ' days · ' +
+        q('#res-workdays').textContent + ' workdays · ' + q('#res-weekends').textContent + ' weekend days · ' +
+        q('#res-weeks').textContent + ' weeks.';
+    } else {
+      txt = 'Age Comparison: ' + q('#res-cmp-label-a').textContent + ' = ' + q('#res-cmp-age-a').textContent + ' · ' +
+        q('#res-cmp-label-b').textContent + ' = ' + q('#res-cmp-age-b').textContent + ' · ' +
+        'Difference: ' + q('#res-cmp-diff').textContent + ' (' + q('#res-cmp-older').textContent + ' older).';
+    }
     navigator.clipboard.writeText(txt).then(() => {
       status.style.color = 'var(--badge-text, #065f46)';
       status.textContent = 'Result copied to clipboard.';
@@ -359,7 +561,14 @@ export function mount(container) {
     q('#ac-asof').value = '';
     q('#ac-from').value = '';
     q('#ac-to').value = '';
+    q('#ac-exclude-weekends').checked = false;
+    q('#ac-name-a').value = 'Person A';
+    q('#ac-name-b').value = 'Person B';
+    q('#ac-birthdate-a').value = '';
+    q('#ac-birthdate-b').value = '';
+    clearResults();
     status.textContent = '';
+    milestonesSection.style.display = 'none';
     runAll();
   });
 

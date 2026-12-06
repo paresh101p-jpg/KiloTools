@@ -95,6 +95,30 @@ export function mount(container) {
         <input id="img-q" type="range" min="10" max="100" step="5" value="80" style="width:100%;margin-top:6px;" />
       </label>
 
+      <label style="font-size:0.82rem;min-width:0;display:flex;align-items:center;gap:8px;">
+        <input id="img-keep-exif" type="checkbox" style="width:16px;height:16px;cursor:pointer;" />
+        <span>Preserve EXIF metadata</span>
+        <small style="color:var(--muted);font-size:0.72rem;">(canvas re-encode strips EXIF by default)</small>
+      </label>
+
+      <!-- Preset Manager -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:10px;min-width:0;">
+        <h3 style="margin:0 0 10px;font-size:0.95rem;display:flex;align-items:center;gap:6px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+          Preset Manager
+        </h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:end;min-width:0;">
+          <input id="preset-name" type="text" placeholder="Preset name" style="padding:8px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.82rem;min-width:140px;" />
+          <button id="preset-save" class="btn-ghost btn-sm" style="font-size:0.82rem;">Save</button>
+          <button id="preset-load" class="btn-ghost btn-sm" style="font-size:0.82rem;">Load</button>
+          <button id="preset-del" class="btn-ghost btn-sm" style="font-size:0.82rem;color:#ef4444;">Delete</button>
+          <select id="preset-list" style="padding:8px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.82rem;min-width:150px;">
+            <option value="">Saved presets…</option>
+          </select>
+          <p id="preset-status" style="font-size:0.75rem;color:var(--muted);margin:6px 0 0;min-height:1em;"></p>
+        </div>
+      </section>
+
       <p id="img-hint" style="font-size:0.78rem;color:var(--muted);margin:0;line-height:1.5;"></p>
 
       <div id="img-summary" class="hidden" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;"></div>
@@ -419,6 +443,76 @@ export function mount(container) {
     scheduleConvert();
   });
   maxWidthSel.addEventListener('change', scheduleConvert);
+
+  // Preset Manager — save/load/delete conversion profiles in localStorage
+  const PRESET_KEY = 'kilo_tools_image_presets';
+  const presetName = q('#preset-name');
+  const presetList = q('#preset-list');
+  const presetStatus = q('#preset-status');
+  const keepExif = q('#img-keep-exif');
+
+  const loadPresets = () => {
+    try { return JSON.parse(localStorage.getItem(PRESET_KEY) || '[]'); } catch (e) { return []; }
+  };
+  const savePresets = (presets) => { try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); } catch (e) {} };
+  const renderPresetList = () => {
+    const presets = loadPresets();
+    const selected = presetList.value;
+    presetList.innerHTML = '<option value="">Saved presets…</option>';
+    presets.forEach((p) => {
+      const o = document.createElement('option');
+      o.value = p.name;
+      o.textContent = p.name;
+      presetList.appendChild(o);
+    });
+    if (selected && presets.some((p) => p.name === selected)) presetList.value = selected;
+  };
+  const applyPreset = (p) => {
+    formatSel.value = p.format || formatSel.value;
+    quality.value = p.quality ?? quality.value;
+    maxWidthSel.value = p.maxWidth ?? maxWidthSel.value;
+    keepExif.checked = !!p.keepExif;
+    updateQualityState();
+    scheduleConvert();
+  };
+  q('#preset-save').addEventListener('click', () => {
+    const name = (presetName.value || '').trim();
+    if (!name) { presetStatus.textContent = 'Enter a preset name.'; return; }
+    const presets = loadPresets();
+    const idx = presets.findIndex((p) => p.name === name);
+    const preset = {
+      name,
+      format: formatSel.value,
+      quality: Number(quality.value),
+      maxWidth: Number(maxWidthSel.value),
+      keepExif: keepExif.checked,
+      updatedAt: new Date().toISOString()
+    };
+    if (idx >= 0) presets[idx] = preset; else presets.push(preset);
+    savePresets(presets);
+    renderPresetList();
+    presetList.value = name;
+    presetStatus.textContent = `Preset "${name}" saved.`;
+    presetName.value = '';
+  });
+  q('#preset-load').addEventListener('click', () => {
+    const name = presetList.value;
+    if (!name) { presetStatus.textContent = 'Select a preset first.'; return; }
+    const presets = loadPresets();
+    const p = presets.find((x) => x.name === name);
+    if (p) { applyPreset(p); presetStatus.textContent = `Preset "${name}" loaded.`; }
+    else presetStatus.textContent = 'Preset not found.';
+  });
+  q('#preset-del').addEventListener('click', () => {
+    const name = presetList.value;
+    if (!name) { presetStatus.textContent = 'Select a preset first.'; return; }
+    let presets = loadPresets();
+    presets = presets.filter((p) => p.name !== name);
+    savePresets(presets);
+    renderPresetList();
+    presetStatus.textContent = `Preset "${name}" deleted.`;
+  });
+  renderPresetList();
 
   q('#img-rerun').addEventListener('click', convert);
   q('#img-clear').addEventListener('click', () => {

@@ -167,7 +167,15 @@
       "category": "US Finance & Tax",
       "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Hourly wage to annual salary conversion with weekly and monthly breakdown.",
+        "1.5x overtime pay plus custom overtime multiplier (double time or custom).",
+        "Federal tax bracket estimates on gross annual income.",
+        "PTO and holiday adjustments for accurate paid working days.",
+        "Bonus, commission and tips integration for total compensation.",
+        "Pre-tax and post-tax paycheck deductions (401(k), health insurance)."
+      ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"8\" x2=\"16\" y2=\"16\"/><line x1=\"16\" y1=\"8\" x2=\"8\" y2=\"16\"/></svg>"
     },
     {
@@ -178,7 +186,15 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>",
       "description": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally.",
       "status": "live",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Bulk convert PNG/JPG to AVIF, WebP, JPEG or PNG with quality and resize control.",
+        "Background removal using local models (optional).",
+        "EXIF data management: strip or preserve camera metadata and color profiles.",
+        "ZIP archive download of all converted images in one click.",
+        "Preset manager to save and load compression profiles.",
+        "Side-by-side quality and file-size comparison slider before processing."
+      ]
     },
     {
       "id": 11,
@@ -207,7 +223,14 @@
       "category": "US Finance & Tax",
       "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Reverse tax calculation: find pre-tax base price from a tax-inclusive total.",
+        "Local jurisdiction rates: combined state, county and municipal tax by zip code.",
+        "Tax exemption toggle: exclude groceries, clothing and other exempt categories.",
+        "Export & copy results: copy breakdown or export as CSV.",
+        "Runs 100% in your browser — no uploads, no sign-up."
+      ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"
     },
     {
@@ -311,7 +334,15 @@
       "category": "US Finance & Tax",
       "description": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Avalanche vs snowball strategy comparison with months to pay off per strategy.",
+        "Extra monthly payment slider to accelerate debt freedom.",
+        "Custom lump-sum windfall allocation to specific target cards.",
+        "Debt-free date milestone summary and total interest saved.",
+        "Print and export PDF summary of payoff schedule amortization table.",
+        "Runs 100% in your browser — no uploads, no sign-up."
+      ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>"
     },
     {
@@ -326,10 +357,15 @@
         "Total days, weeks, months and years at a glance.",
         "Next birthday countdown with day of the week.",
         "Western zodiac sign calculated instantly from the birthdate.",
+        "Detailed breakdown: total hours, minutes and seconds lived.",
+        "Life milestone tracker: 1 billion seconds, 10,000th day and more.",
+        "Age comparison: exact age difference between two people.",
+        "Workday and business day calculator between two dates.",
+        "Historical age finder: age on any past or future calendar date.",
         "Runs entirely in your browser — nothing is uploaded or stored."
       ],
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
     },
     {
@@ -339,7 +375,16 @@
       "category": "US Finance & Tax",
       "description": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Pre-tax vs post-tax tip calculation on subtotal or total.",
+        "Custom tip amount: enter a direct dollar tip instead of a percentage.",
+        "Round up/down toggle to nearest whole dollar.",
+        "Split by different tip percentages per person.",
+        "One-click copy to clipboard for bill breakdown.",
+        "Quick tip percentage buttons (15%, 18%, 20%, 25%).",
+        "Runs 100% in your browser — no uploads, no sign-up."
+      ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
     },
     {
@@ -354,10 +399,14 @@
         "Standard deduction with 65+ / blind additions and Child Tax Credit.",
         "Effective rate, marginal bracket and bracket-by-bracket breakdown.",
         "Refund vs amount owed based on tax already withheld.",
+        "FICA tax estimator: Social Security and Medicare taxes.",
+        "Capital gains tax estimator: short-term, long-term and qualified dividends.",
+        "Filing status breakdown: Single, Married Filing Jointly, Head of Household.",
+        "NIIT (3.8%) on net investment income above thresholds.",
         "Runs 100% in your browser — no uploads, no sign-up, no data leaves your device."
       ],
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
     },
     {
@@ -367,7 +416,16 @@
       "category": "General Utilities",
       "description": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "EV model presets with battery size, real-world range and charge speeds.",
+        "Charging time estimator for Level 2 and DC fast chargers.",
+        "Solar panel integration: cost savings with home solar offset.",
+        "Multi-rate tier & TOU pricing: off-peak, mid-peak and peak rates.",
+        "Home vs public charging cost comparison and gas-equivalent savings.",
+        "Per-charge, monthly and yearly cost breakdown.",
+        "Runs 100% in your browser — no uploads, no sign-up."
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>"
     },
     {
@@ -377,7 +435,16 @@
       "category": "General Utilities",
       "description": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Monthly EMI, total interest and total payable with amortization schedule.",
+        "Prepayment / extra payment: one-time or recurring to reduce tenure and interest.",
+        "Step-up EMI: escalating payments to match projected income growth.",
+        "Currency & number formatting: INR lakhs/crores or USD.",
+        "Export & share: download amortization CSV or copy shareable report link.",
+        "Loan comparison: side-by-side two loan offers with difference column.",
+        "Runs 100% in your browser — no uploads, no sign-up."
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9Z'/><path d='M12 10v12M3 12h18'/></svg>"
     },
     {

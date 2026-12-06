@@ -45,13 +45,36 @@ export function mount(container) {
         </div>
       </section>
 
-      <!-- Cards -->
+      <!-- Extra payment & windfall -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
-        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="18" height="18" rx="2" ry="2"/><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Credit Cards
+        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l-7 7 3-3 7 7-7 7M12 12h7v7H12z"/></svg>
+          Extra Payment & Windfall
         </h3>
-        <div id="cc-cards" style="display:grid;gap:10px;min-width:0;"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Extra Monthly Payment ($)</label>
+            <input id="cc-extra-pay" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Lump-sum Windfall ($)</label>
+            <input id="cc-windfall" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Windfall Month</label>
+            <input id="cc-windfall-month" type="number" min="1" step="1" value="1" style="${inputStyle}" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Payoff timeline chart -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Balance Over Time
+        </h3>
+        <canvas id="cc-chart" width="700" height="240" style="width:100%;height:240px;background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;display:block;"></canvas>
+        <p id="cc-chart-hint" style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Avalanche vs Snowball balance reduction over months.</p>
       </section>
 
       <!-- Results -->
