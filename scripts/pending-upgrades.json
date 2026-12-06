@@ -96,11 +96,26 @@
         "Print & Export PDF Summary: Client-side generation of a printable payoff schedule and amortization table without sending data to a server"
       ],
       "discoveredAt": "2026-12-06T02:30:36.897Z"
+    },
+    {
+      "slug": "age-calculator",
+      "name": "Age Calculator & Date Difference",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Detailed breakdown: Total hours, minutes, and seconds lived for a more precise real-time metric.",
+        "Life milestone tracker: Shows when you hit specific milestones like 1 billion seconds or your 10,000th day alive.",
+        "Age comparison: Compare the exact age difference between two different people.",
+        "Workday and business day calculator: Calculate the number of weekdays, weekends, and specific working days between two dates.",
+        "Historical age finder: Find out how old someone was or will be on a specific historical or future calendar date."
+      ],
+      "discoveredAt": "2026-12-06T04:30:38.957Z"
     }
   ],
   "checkedToday": {
     "bulk-webp-avif-converter": "2026-12-06",
     "us-sales-tax-calculator": "2026-12-06",
-    "credit-card-payoff-calculator": "2026-12-06"
+    "credit-card-payoff-calculator": "2026-12-06",
+    "age-calculator": "2026-12-06"
   }
 }
