@@ -57,6 +57,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-roth-ira-401k-visualizer.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/archery-calculator</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -377,13 +384,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-roth-ira-401k-visualizer.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/age-calculator</loc>

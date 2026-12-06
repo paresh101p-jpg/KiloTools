@@ -148,8 +148,17 @@
       "category": "US Finance & Tax",
       "description": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
+      "updatedAt": "2026-12-06",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "features": [
+        "Project 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth",
+        "Year-by-year growth table showing contributions, match, growth and balances",
+        "Catch-up Contributions: extra annual contributions for age 50+ (IRS catch-up limits)",
+        "Tax-Bracket & Withdrawal Modeling: compare traditional (pre-tax, taxed at withdrawal) vs Roth (after-tax, tax-free) take-home income",
+        "Roth Conversion Ladder: model Traditional → Roth conversions, tax paid, and tax-free growth",
+        "Required Minimum Distribution (RMD) Calculator: mandatory withdrawals from age 73 per IRS Uniform Lifetime Table",
+        "Employer match, salary cap, contribution frequency — 100% local, no uploads"
+      ]
     },
     {
       "id": 9,

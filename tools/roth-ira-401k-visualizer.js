@@ -109,6 +109,31 @@ export function mount(container) {
         </div>
       </section>
 
+      <!-- Catch-up Contributions -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><path d="M12 16h.01"/></svg>
+          Catch-up Contributions (Age 50+)
+        </h3>
+        <div style="display:flex;align-items:flex-start;gap:14px;min-width:0;">
+          <label style="font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="catchup-toggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent,#0f172a);" />
+            Enable catch-up contributions
+          </label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Catch-up Amount ($/yr)</label>
+              <input id="catchup-amt" type="number" min="0" step="500" value="7500" style="${inputStyle}" />
+            </div>
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Catch-up Start Age</label>
+              <input id="catchup-age" type="number" min="50" max="75" value="50" style="${inputStyle}" />
+            </div>
+          </div>
+          <p style="font-size:0.74rem;color:var(--muted);margin:8px 0 0;">IRS allows extra catch-up contributions once you turn 50 (e.g. +$7,500/yr 401(k), +$1,000/yr IRA in 2025).</p>
+        </div>
+      </section>
+
       <!-- Results -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
@@ -138,6 +163,101 @@ export function mount(container) {
           <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
         </div>
         <p id="inv-status" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
+      </section>
+
+      <!-- Tax-Bracket & Withdrawal Modeling -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          Take-Home Income: Traditional vs Roth
+        </h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;min-width:0;margin-bottom:10px;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Annual Withdrawal Rate (%)</label>
+            <input id="wdr-rate" type="number" min="0" max="20" step="0.5" value="4" style="${inputStyle}" /><small style="color:var(--muted);">of balance</small>
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Tax Rate at Withdrawal (%)</label>
+            <input id="wdr-tax" type="number" min="0" max="50" step="1" value="12" style="${inputStyle}" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Traditional (pre-tax)</div>
+            <div style="font-size:1.3rem;font-weight:700;color:#ef4444;" id="wdr-trad">$0</div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;">after 12% tax</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Roth (after-tax)</div>
+            <div style="font-size:1.3rem;font-weight:700;color:#10b981;" id="wdr-roth">$0</div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;">tax-free withdrawal</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Annual Difference</div>
+            <div style="font-size:1.3rem;font-weight:700;" id="wdr-diff">$0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roth Conversion Ladder -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4l-7 7-3-3"/><path d="M13 18l-7-7 3-3"/></svg>
+          Roth Conversion Ladder
+        </h3>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Convert Traditional → Roth during early retirement, paying tax now so withdrawals are tax-free later.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;min-width:0;margin-bottom:10px;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Convert ($/yr)</label>
+            <input id="conv-amt" type="number" min="0" step="1000" value="20000" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Ladder Years</label>
+            <input id="conv-yrs" type="number" min="0" max="30" step="1" value="5" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Tax on Conversion (%)</label>
+            <input id="conv-tax" type="number" min="0" max="50" step="1" value="22" style="${inputStyle}" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Total Converted</div>
+            <div style="font-size:1.3rem;font-weight:700;color:#ef4444;" id="conv-total">$0</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Tax Paid on Conversions</div>
+            <div style="font-size:1.3rem;font-weight:700;color:#ef4444;" id="conv-tax-paid">$0</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Tax-Free at Retirement</div>
+            <div style="font-size:1.3rem;font-weight:700;color:#10b981;" id="conv-taxfree">$0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RMD Calculator -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Required Minimum Distribution (RMD)
+        </h3>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Traditional 401(k)/IRA owners must start withdrawing at age 73. Shows annual RMD based on IRS Uniform Lifetime Table.</p>
+        <div style="overflow-x:auto;min-width:0;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-outer);">
+                <th style="text-align:left;padding:8px 4px;color:var(--muted);">Age</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Year</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Balance at Start</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">RMD Divisor</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">RMD Amount</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Tax Due (at 12%)</th>
+              </tr>
+            </thead>
+            <tbody id="rmd-table"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- Year-by-Year Table -->
@@ -183,6 +303,20 @@ export function mount(container) {
     const taxNow = Number(q('#tax-now').value) || 22;
     const taxRet = Number(q('#tax-ret').value) || 12;
 
+    // Catch-up contributions (age 50+)
+    const catchupToggle = q('#catchup-toggle').checked;
+    const catchupAmt = Number(q('#catchup-amt').value) || 0;
+    const catchupAge = Number(q('#catchup-age').value) || 50;
+
+    // Withdrawal modeling
+    const wdrRate = Number(q('#wdr-rate').value) || 4;
+    const wdrTax = Number(q('#wdr-tax').value) || 12;
+
+    // Roth conversion ladder
+    const convAmt = Number(q('#conv-amt').value) || 0;
+    const convYrs = Math.max(0, Math.round(Number(q('#conv-yrs').value) || 0));
+    const convTaxRate = Number(q('#conv-tax').value) || 22;
+
     if (retAge <= curAge) {
       status.style.color = '#ef4444';
       status.textContent = 'Retirement age must be greater than current age.';
@@ -208,6 +342,7 @@ export function mount(container) {
       // Monthly contributions
       let yearlyMatch = 0;
       let yearlyGrowth = 0;
+      let yearlyContrib = monContrib * 12;
 
       for (let m = 0; m < 12; m++) {
         const monthlyContribAmt = monContrib;
@@ -220,6 +355,13 @@ export function mount(container) {
         const growth = balance * monthlyReturn;
         yearlyGrowth += growth;
         balance += growth;
+      }
+
+      // Catch-up contribution (age 50+, added once per year)
+      if (catchupToggle && age >= catchupAge) {
+        balance += catchupAmt;
+        totalContrib += catchupAmt;
+        yearlyContrib += catchupAmt;
       }
 
       const endBal = balance;
@@ -241,6 +383,53 @@ export function mount(container) {
     const nominal = rows[rows.length - 1]?.endBal || curBal;
     const real = rows[rows.length - 1]?.realValue || curBal;
 
+    // Withdrawal modeling: traditional (taxed) vs Roth (tax-free)
+    const annualWdr = nominal * (wdrRate / 100);
+    const wdrTrad = annualWdr * (1 - wdrTax / 100);
+    const wdrRoth = annualWdr;
+    const wdrDiff = wdrRoth - wdrTrad;
+
+    // Roth conversion ladder
+    let convTotal = 0;
+    let convTaxPaid = 0;
+    let convTaxFree = 0;
+    for (let i = 0; i < convYrs; i++) {
+      convTotal += convAmt;
+      convTaxPaid += convAmt * (convTaxRate / 100);
+      const growYears = Math.max(0, years - i - 1);
+      convTaxFree += convAmt * Math.pow(1 + annualReturn / 100, growYears);
+    }
+
+    // RMD table (Traditional accounts only, from age 73)
+    const rmdDivisors = {
+      73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9,
+      78: 22.0, 79: 21.1, 80: 20.2, 81: 19.4, 82: 18.5,
+      83: 17.7, 84: 16.8, 85: 16.0, 86: 15.2, 87: 14.4,
+      88: 13.7, 89: 12.9, 90: 12.2, 91: 11.5, 92: 10.8,
+      93: 10.1, 94: 9.5, 95: 8.9, 96: 8.4, 97: 7.8,
+      98: 7.3, 99: 6.8, 100: 6.4
+    };
+    const rmdRows = [];
+    let rmdBal = acctType === 'traditional' ? nominal : 0;
+    const rmdStartAge = Math.max(73, retAge);
+    let rmdYear = CURRENT_YEAR + years;
+    for (let age = rmdStartAge; age <= 100 && rmdBal > 0.5; age++) {
+      const divisor = rmdDivisors[age] || 6.4;
+      const rmd = rmdBal / divisor;
+      const taxDue = rmd * (wdrTax / 100);
+      rmdRows.push({
+        age,
+        year: rmdYear,
+        startBal: rmdBal,
+        divisor,
+        rmd,
+        taxDue
+      });
+      rmdBal = Math.max(0, rmdBal - rmd);
+      rmdBal *= (1 + annualReturn / 100);
+      rmdYear++;
+    }
+
     return {
       nominal,
       real,
@@ -254,7 +443,15 @@ export function mount(container) {
       infRate,
       acctType,
       taxNow,
-      taxRet
+      taxRet,
+      wdrTrad,
+      wdrRoth,
+      wdrDiff,
+      convTotal,
+      convTaxPaid,
+      convTaxFree,
+      rmdRows,
+      rmdStartAge
     };
   }
 
@@ -265,6 +462,37 @@ export function mount(container) {
     q('#res-real').textContent = money(results.real);
     q('#res-contrib').textContent = money(results.totalContrib);
     q('#res-match').textContent = money(results.totalMatch);
+
+    // Withdrawal modeling
+    q('#wdr-trad').textContent = money(results.wdrTrad);
+    q('#wdr-roth').textContent = money(results.wdrRoth);
+    q('#wdr-diff').textContent = money(results.wdrDiff);
+
+    // Roth conversion ladder
+    q('#conv-total').textContent = money(results.convTotal);
+    q('#conv-tax-paid').textContent = money(results.convTaxPaid);
+    q('#conv-taxfree').textContent = money(results.convTaxFree);
+
+    // RMD table
+    const rmdTbody = q('#rmd-table');
+    rmdTbody.innerHTML = '';
+    if (results.acctType === 'traditional' && results.rmdRows.length > 0) {
+      results.rmdRows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.style.cssText = 'border-bottom:1px solid var(--border-outer);';
+        tr.innerHTML = `
+          <td style="padding:6px 4px;color:var(--text);">${r.age}</td>
+          <td style="padding:6px 4px;color:var(--muted);text-align:right;">${r.year}</td>
+          <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(r.startBal)}</td>
+          <td style="padding:6px 4px;color:var(--muted);text-align:right;">${r.divisor}</td>
+          <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(r.rmd)}</td>
+          <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(r.taxDue)}</td>
+        `;
+        rmdTbody.appendChild(tr);
+      });
+    } else {
+      rmdTbody.innerHTML = `<tr><td colspan="6" style="padding:8px;color:var(--muted);text-align:center;">RMD applies to Traditional (pre-tax) accounts only.</td></tr>`;
+    }
 
     const tbody = q('#yr-table');
     tbody.innerHTML = '';
@@ -321,6 +549,14 @@ export function mount(container) {
     q('#acct-type').value = 'traditional';
     q('#tax-now').value = '22';
     q('#tax-ret').value = '12';
+    q('#catchup-toggle').checked = false;
+    q('#catchup-amt').value = '7500';
+    q('#catchup-age').value = '50';
+    q('#wdr-rate').value = '4';
+    q('#wdr-tax').value = '12';
+    q('#conv-amt').value = '20000';
+    q('#conv-yrs').value = '5';
+    q('#conv-tax').value = '22';
     runAll();
     status.textContent = '';
   });
