@@ -110,12 +110,27 @@
         "Historical age finder: Find out how old someone was or will be on a specific historical or future calendar date."
       ],
       "discoveredAt": "2026-12-06T04:30:38.957Z"
+    },
+    {
+      "slug": "tip-calculator",
+      "name": "US Tip Calculator & Bill Splitter",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Pre-tax vs Post-tax calculation: calculate tip percentage based on the subtotal before sales tax is applied",
+        "Custom tip amount: allow entering a direct dollar amount for the tip instead of just a percentage",
+        "Round up/down toggle: automatically adjust the total bill or per-person share to the nearest whole dollar",
+        "Split by different percentages: assign specific items or custom tip percentages to individual diners",
+        "Copy to clipboard: one-click copy function for the final bill breakdown and split amounts"
+      ],
+      "discoveredAt": "2026-12-06T06:30:36.080Z"
     }
   ],
   "checkedToday": {
     "bulk-webp-avif-converter": "2026-12-06",
     "us-sales-tax-calculator": "2026-12-06",
     "credit-card-payoff-calculator": "2026-12-06",
-    "age-calculator": "2026-12-06"
+    "age-calculator": "2026-12-06",
+    "tip-calculator": "2026-12-06"
   }
 }
