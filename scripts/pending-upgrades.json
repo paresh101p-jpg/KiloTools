@@ -82,10 +82,25 @@
         "Export & Copy Results: easily copy the calculation breakdown or export data as CSV/PDF"
       ],
       "discoveredAt": "2026-12-06T00:30:41.352Z"
+    },
+    {
+      "slug": "credit-card-payoff-calculator",
+      "name": "US Credit Card Payoff Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Extra Monthly Payment Slider: Interactive slider to instantly visualize how adding extra cash each month accelerates debt freedom across both strategies",
+        "Payoff Timeline Chart: Visual graph comparing balance reduction over time between Avalanche and Snowball methods",
+        "Custom Extra Payment Allocation: Ability to specify lump-sum windfalls (tax refunds, bonuses) applied to specific target cards",
+        "Debt-Free Date Milestone Summary: Clear side-by-side comparison highlighting exact calendar dates and total interest saved switching from Snowball to Avalanche",
+        "Print & Export PDF Summary: Client-side generation of a printable payoff schedule and amortization table without sending data to a server"
+      ],
+      "discoveredAt": "2026-12-06T02:30:36.897Z"
     }
   ],
   "checkedToday": {
     "bulk-webp-avif-converter": "2026-12-06",
-    "us-sales-tax-calculator": "2026-12-06"
+    "us-sales-tax-calculator": "2026-12-06",
+    "credit-card-payoff-calculator": "2026-12-06"
   }
 }
