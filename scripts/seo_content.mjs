@@ -459,7 +459,7 @@ export const TOOL_CONTENT = {
 
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
-  { file: 'index.html', url: 'https://kilotools.krishnavibez.in/', image: 'home.png', title: 'KiloTools — Free Local-First Browser Tools', desc: 'Fast, privacy-first browser tools for PDF redaction, image conversion, finance and US converters. 100% local, no uploads, no sign-up.' },
+  { file: 'index.html', url: 'https://kilotools.krishnavibez.in/', image: 'home.png', title: 'Free PDF, Image & Finance Tools — No Uploads | KiloTools', desc: 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.' },
   { file: 'blog/index.html', url: 'https://kilotools.krishnavibez.in/blog/', image: 'blog.png', title: 'KiloTools Blog — Guides for Every Free Browser Tool', desc: 'In-depth guides and tutorials for every KiloTools browser utility, from PDF redaction and image conversion to mortgage maths and passport photos.' },
   { file: 'about.html', url: 'https://kilotools.krishnavibez.in/about', image: 'home.png', title: 'About KiloTools — 100% Local, Private Browser Tools', desc: 'KiloTools is a fast, privacy-first collection of free browser utilities. Every calculator, converter and PDF tool runs 100% locally — no uploads, no signup.' },
   { file: 'contact.html', url: 'https://kilotools.krishnavibez.in/contact', image: 'home.png', title: 'Contact KiloTools — Tool Requests, Bugs & Feedback', desc: 'Contact KiloTools for tool requests, bug reports or feedback. Email support@krishnavibez.in — we read every message and keep all tools free and local-first.' },

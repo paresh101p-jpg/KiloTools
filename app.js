@@ -18,6 +18,7 @@ let activeSort = 'popular';
 let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
+let bootComplete = false;
 // Slug -> status entry from tool-status.json (shared Beta source of truth).
 let betaInfo = new Map();
 
@@ -76,8 +77,8 @@ const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
 const el = (id) => document.getElementById(id);
 
 const SITE_URL = 'https://kilotools.krishnavibez.in/';
-const DEFAULT_TITLE = 'KiloTools — 1000+ Free Local-First Tools (Zero Upload)';
-const DEFAULT_DESC = 'Fast, privacy-first online tools for US finance, PDF redaction, image conversion, and converters. 100% local in your browser — files never leave your device.';
+const DEFAULT_TITLE = 'Free PDF, Image & Finance Tools — No Uploads | KiloTools';
+const DEFAULT_DESC = 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.';
 
 function setMetaTag(selector, attr, value) {
   let tag = document.head.querySelector(selector);
@@ -89,8 +90,18 @@ function setMetaTag(selector, attr, value) {
   tag.setAttribute('content', value);
 }
 
+function trackPageView(title, path) {
+  if (!bootComplete) return;
+  if (typeof window.gtag !== 'function') return;
+  window.gtag('event', 'page_view', {
+    page_title: title,
+    page_location: `${SITE_URL.replace(/\/$/, '')}${path}`,
+    page_path: path
+  });
+}
+
 function applyToolMeta(tool) {
-  const toolUrl = `${SITE_URL}?tool=${tool.slug}`;
+  const toolUrl = `${SITE_URL}tools/${tool.slug}`;
   document.title = `${tool.name} — Free Local Tool | KiloTools`;
   setMetaTag('meta[name="description"]', 'name', `${tool.description} Runs 100% in your browser with zero uploads.`);
   const canonical = document.head.querySelector('link[rel="canonical"]');
@@ -176,6 +187,7 @@ async function init() {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) openTool(match);
   }
+  bootComplete = true;
 }
 
 function bindEvents() {
@@ -546,6 +558,7 @@ async function openTool(tool, push = true) {
   bumpToolUsage(tool.slug);
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
+  trackPageView(`${tool.name} — KiloTools tool`, `/?tool=${tool.slug}`);
   el('directory-view').classList.add('hidden');
   const toolView = el('tool-view');
   toolView.classList.remove('hidden');
@@ -658,9 +671,11 @@ function renderRelatedTools(current) {
 }
 
 function showDirectory(push = true) {
+  const cameFromTool = Boolean(activeToolSlug);
   if (push && window.location.search) history.pushState({}, '', window.location.pathname);
   activeToolSlug = null;
   resetMeta();
+  if (cameFromTool) trackPageView(DEFAULT_TITLE, '/');
   el('tool-view').classList.add('hidden');
   el('directory-view').classList.remove('hidden');
 }

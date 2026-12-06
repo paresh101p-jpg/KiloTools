@@ -29,6 +29,10 @@ const OG_DIR = 'assets/og';
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
 
+// Every tool gets its own indexable page (/tools/<slug>) before the sitemap and
+// feeds are written, so a new tool is never missing from search discovery.
+await import('./generate_tool_pages.mjs');
+
 /* ------------------------------- helpers -------------------------------- */
 
 const decode = (value = '') =>
@@ -102,6 +106,7 @@ function readBlogs() {
 const headBlock = ({ title, desc, url, image, type = 'website' }) => {
   const img = `${SITE}/${image}`;
   return `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <script src="/assets/analytics.js" defer></script>
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="KiloTools" />
   <meta property="og:title" content="${esc(title)}" />
@@ -435,6 +440,17 @@ function writeSitemap(blogs) {
     urls.push({ loc: page.url, lastmod: TODAY, changefreq: 'monthly', priority: '0.4', image: `${SITE}/${OG_DIR}/${page.image}` });
   }
 
+  urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.png` });
+  for (const tool of liveTools) {
+    urls.push({
+      loc: `${SITE}/tools/${tool.slug}`,
+      lastmod: tool.updatedAt || TODAY,
+      changefreq: 'monthly',
+      priority: '0.8',
+      image: `${SITE}/${OG_DIR}/tool-${tool.slug}.png`
+    });
+  }
+
   for (const b of blogs) {
     urls.push({
       loc: `${SITE}/blog/${b.slug}`,
@@ -561,7 +577,7 @@ function pageText(file) {
 
 function writeLlms(blogs) {
   const toolLines = liveTools
-    .map((t) => `- [${t.name}](${SITE}/?tool=${t.slug}): ${t.description}`)
+    .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}): ${t.description}`)
     .join('\n');
   const guideLines = blogs
     .map((b) => `- [${b.title}](${SITE}/blog/${b.slug}): ${b.desc}`)
@@ -584,6 +600,7 @@ ${guideLines}
 ## Site
 
 - [Home](${SITE}/): full tool directory
+- [All tools](${SITE}/tools/): one page per tool with features, examples and FAQ
 - [Blog](${SITE}/blog/): all guides
 - [About](${SITE}/about): who builds KiloTools and why it is local-first
 - [Privacy policy](${SITE}/privacy-policy): no file uploads, minimal analytics
@@ -611,6 +628,87 @@ ${guideLines}
   }
   fs.writeFileSync('llms-full.txt', `${blocks.join('\n\n---\n\n')}\n`);
   console.log(`llms: ${blogs.length} guides`);
+}
+
+/* --------------------------- html sitemap ------------------------------- */
+
+function writeHtmlSitemap(blogs) {
+  const SITE_URL = SITE;
+  const title = 'KiloTools Sitemap — Every Free Tool & Guide';
+  const desc =
+    'Every free KiloTools tool and guide on one page: PDF and image utilities, US finance and tax calculators, converters, developer tools and GTA 6 planners.';
+  const byCategory = new Map();
+  for (const t of liveTools) {
+    if (!byCategory.has(t.category)) byCategory.set(t.category, []);
+    byCategory.get(t.category).push(t);
+  }
+  const sections = [...byCategory.entries()]
+    .map(
+      ([cat, tools]) => `    <section>
+      <h2>${esc(cat)}</h2>
+      <ul>
+${tools.map((t) => `        <li><a href="/tools/${t.slug}">${esc(t.name)}</a> — <a href="/blog/${t.slug}">guide</a></li>`).join('\n')}
+      </ul>
+    </section>`
+    )
+    .join('\n');
+
+  const html = `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  <link rel="canonical" href="${SITE_URL}/sitemap" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KiloTools" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:url" content="${SITE_URL}/sitemap" />
+  <meta property="og:image" content="${SITE_URL}/assets/og/home.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=20261206e" />
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <div class="topbar-actions">
+        <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding:28px 16px 40px;max-width:960px;">
+    <h1 style="font-size:1.8rem;margin:0 0 8px;">KiloTools sitemap</h1>
+    <p style="color:var(--muted);">Every tool, guide and page on the site. There are ${liveTools.length} tools and ${blogs.length} in-depth guides, all free and browser-based.</p>
+${sections}
+    <section>
+      <h2>Site pages</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/blog/">All guides</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/faq">FAQ</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>&copy; 2026 KiloTools.</span><nav class="footer-links"><a href="/">Home</a><a href="/tools/">All tools</a></nav></div>
+  </footer>
+</body>
+</html>
+`;
+  fs.writeFileSync('sitemap.html', html);
+  console.log('html sitemap: rebuilt');
 }
 
 /* ------------------------------ indexnow -------------------------------- */
@@ -641,13 +739,22 @@ function patchHomeNoJs(blogs) {
   if (!fs.existsSync(file)) return;
   let html = fs.readFileSync(file, 'utf8');
 
+  const toolItems = liveTools
+    .map((t) => `          <li><a href="tools/${t.slug}">${esc(t.name)}</a></li>`)
+    .join('\n');
   const items = blogs
     .map((b) => `          <li><a href="blog/${b.slug}">${esc(b.h1)}</a></li>`)
     .join('\n');
   const block = `${NOJS_START}
     <noscript>
+      <section aria-label="All KiloTools tools">
+        <h2>All Tools</h2>
+        <ul>
+${toolItems}
+        </ul>
+      </section>
       <section aria-label="All KiloTools tool guides">
-        <h2>All Tools &amp; Guides</h2>
+        <h2>All Guides</h2>
         <ul>
 ${items}
         </ul>
@@ -678,5 +785,6 @@ patchHomeNoJs(blogs);
 writeSitemap(blogs);
 writeFeeds(blogs);
 writeLlms(blogs);
+writeHtmlSitemap(blogs);
 writeIndexNowKey();
 console.log('done');

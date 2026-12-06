@@ -86,11 +86,11 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const locSet = new Set(locs);
 if (locs.length !== locSet.size) errors.push('sitemap.xml: duplicate <loc> entries');
 if (locs.some((l) => l.includes('?tool='))) errors.push('sitemap.xml: still lists ?tool= URLs');
-if (locs.some((l) => l.includes('/tools/'))) errors.push('sitemap.xml: still lists /tools/ landing pages');
 if (locs.some((l) => !l.startsWith(SITE))) errors.push('sitemap.xml: non-absolute loc');
-// 1 home + 1 blog index + 6 core pages (about, contact, privacy, terms,
-// disclaimer, faq) + one URL per guide.
-const expectedSitemap = guideCount + 8;
+// 1 home + 1 blog index + 1 tools index + 6 core pages (about, contact,
+// privacy, terms, disclaimer, faq) + one URL per guide and per tool page.
+const toolCount = fs.readdirSync('tools').filter((f) => f.endsWith('.html') && f !== 'index.html').length;
+const expectedSitemap = guideCount + toolCount + 9;
 if (locs.length !== expectedSitemap) warns.push(`sitemap.xml: ${locs.length} URLs (expected ${expectedSitemap})`);
 
 const sitemapFile = (loc) => {
@@ -99,6 +99,8 @@ const sitemapFile = (loc) => {
   if (p.endsWith('/')) return `${p.slice(1)}index.html`;
   // Firebase cleanUrls serves /blog/<slug> from blog/<slug>.html.
   if (p.startsWith('/blog/')) return `blog/${p.slice('/blog/'.length)}.html`;
+  if (p === '/tools/') return 'tools/index.html';
+  if (p.startsWith('/tools/')) return `tools/${p.slice('/tools/'.length)}.html`;
   // Core pages use clean, extensionless URLs but live in <name>.html.
   const clean = p.slice(1);
   if (!p.endsWith('.html') && fs.existsSync(`${clean}.html`)) return `${clean}.html`;
@@ -145,7 +147,7 @@ for (const section of ['## Tools', '## Guides', '## Site', '## Feeds']) {
 }
 const tools = JSON.parse(read('tools_catalog.json')).tools.filter((t) => t.status === 'live');
 for (const t of tools) {
-  if (!llms.includes(`${SITE}/?tool=${t.slug}`)) errors.push(`llms.txt: missing tool ${t.slug}`);
+  if (!llms.includes(`${SITE}/tools/${t.slug}`)) errors.push(`llms.txt: missing tool ${t.slug}`);
 }
 const full = read('llms-full.txt');
 if (full.length < 30000) warns.push(`llms-full.txt only ${full.length} bytes`);
@@ -189,7 +191,7 @@ for (const core of [
 }
 
 /* ------------------------------- summary -------------------------------- */
-console.log(`Checked ${locs.length} sitemap URLs and ${blogFiles.length} guides (blog-only site).`);
+console.log(`Checked ${locs.length} sitemap URLs: ${blogFiles.length} guides and ${toolCount} tool pages.`);
 if (ok.length) console.log(ok.join('\n'));
 if (warns.length) console.log(`\nWarnings (${warns.length}):\n- ${warns.join('\n- ')}`);
 if (errors.length) {

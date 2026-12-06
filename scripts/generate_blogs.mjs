@@ -1,6 +1,18 @@
 import fs from 'fs';
 import path from 'path';
+import { buildContent, kitFor } from './tool_content.mjs';
 
+/*
+ * Builds the long-form guide for every live tool: /blog/<slug>
+ *
+ * Each guide is 1200+ words with a real worked example, a comparison table,
+ * feature explanations, tips, privacy notes and a seven-question FAQ. Copy is
+ * composed from the tool's own catalog entry (description + features) and the
+ * hand-written entries in seo_content.mjs, so pages stay specific to the tool.
+ *
+ * Rebuild one guide:  node scripts/generate_blogs.mjs --slug=<slug> --force
+ * Rebuild all:        node scripts/generate_blogs.mjs --force
+ */
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const blogDir = path.resolve('blog');
 if (!fs.existsSync(blogDir)) fs.mkdirSync(blogDir, { recursive: true });
@@ -8,210 +20,234 @@ if (!fs.existsSync(blogDir)) fs.mkdirSync(blogDir, { recursive: true });
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
 const today = new Date().toISOString().split('T')[0];
 
-// Rebuild one guide only:  node scripts/generate_blogs.mjs --slug=<slug>
-// Without this flag every tool with updatedAt = today is regenerated.
 const slugFlag = process.argv.find((arg) => arg.startsWith('--slug='));
 const targetSlug = slugFlag ? slugFlag.slice('--slug='.length) : null;
+const force = process.argv.includes('--force');
 const targetTools = targetSlug ? liveTools.filter((t) => t.slug === targetSlug) : liveTools;
 if (targetSlug && targetTools.length === 0) {
   console.error(`No live tool with slug "${targetSlug}" in tools_catalog.json`);
   process.exit(1);
 }
 
+const esc = (v = '') =>
+  String(v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const SITE = 'https://kilotools.krishnavibez.in';
+
 function makeTitle(name) {
-  const s1 = ' Complete Guide, Benefits & FAQ';   // 33 chars
-  const s2 = ' Complete Guide & FAQ';            // 23 chars
-  const s3 = ' Guide | KiloTools';               // 18 chars
-  const s4 = ' Complete Guide, Benefits & FAQ | KiloTools'; // 45 chars
-  const c = [`${name}${s1}`, `${name}${s2}`, `${name}${s3}`, `${name}${s4}`];
-  let title = c.find((x) => x.length >= 50 && x.length <= 60);
-  if (!title) {
-    // Truncate long names to fit the shortest useful suffix.
-    let t = name.slice(0, 60 - s2.length);
-    t = t.slice(0, t.lastIndexOf(' ')) || t;
-    title = `${t}${s2}`;
-    if (title.length < 50) {
-      // Last resort: name + s4, but truncate name so total ≤ 60.
-      const maxNameLen = 60 - s4.length;
-      t = name.slice(0, maxNameLen);
-      t = t.slice(0, t.lastIndexOf(' ')) || t;
-      title = `${t}${s4}`;
-    }
-  }
-  return title;
+  const short = name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const candidates = [
+    `${name}: Free Tool, Examples, Tips & FAQ`,
+    `${name} Guide: Free Tool, Examples, Tips & FAQ`,
+    `${name}: Free Tool, Examples & FAQ`,
+    `${name} — How to Use It Free (No Upload)`,
+    `${name} Guide — Free, Private, No Sign-Up`,
+    `${short}: Free Tool, Examples, Tips & FAQ`,
+    `${short} Guide: Free Tool, Examples, Tips & FAQ`,
+    `${short}: Free Tool, Examples & FAQ`,
+    `${short} Guide — Free, Private, No Sign-Up`,
+    `${short} Guide | KiloTools`,
+    `${name} Guide | KiloTools`
+  ];
+  for (const t of candidates) if (t.length >= 50 && t.length <= 60) return t;
+  for (const t of candidates) if (t.length <= 60) return t;
+  let cut = candidates[candidates.length - 1].slice(0, 60);
+  cut = cut.slice(0, cut.lastIndexOf(' '));
+  return cut;
 }
 
 function makeDescription(tool) {
-  const base = tool.description;
-  if (base.length >= 140 && base.length <= 158) return base;
-
+  const base = `Guide: ${String(tool.description || '')
+    .replace(/\s+/g, ' ')
+    .replace(/&/g, 'and')
+    .replace(/"/g, '')
+    .trim()}`;
   const fillers = [
-    ' Free and private.',
-    ' 100% in-browser, no uploads.',
-    ' No signup, no uploads, no limits.',
-    ' Fast, private, and free forever.',
-    ' Everything runs locally in your browser.'
+    ' Free, private and instant.',
+    ' No sign-up, no uploads.',
+    ' Runs 100% in your browser.',
+    ' Free browser tool with no account.',
+    ' Free online tool, no uploads.'
   ];
-
-  const combos = [[]];
-  for (const filler of fillers) {
-    combos.push(...combos.map((combo) => [...combo, filler]));
+  if (base.length >= 140 && base.length <= 158) return base;
+  let out = base;
+  for (const f of fillers) {
+    if (out.length >= 140) break;
+    out += f;
   }
-
-  let best = null;
-  for (const combo of combos) {
-    const candidate = base + combo.join('');
-    if (candidate.length >= 140 && candidate.length <= 158) {
-      if (!best || Math.abs(candidate.length - 150) < Math.abs(best.length - 150)) best = candidate;
-    }
+  if (out.length > 158) {
+    let cut = out.slice(0, 157);
+    cut = cut.slice(0, cut.lastIndexOf(' '));
+    return `${cut.replace(/[,;:\-–—]$/, '')}.`;
   }
-  if (best) return best;
-
-  let desc = base + fillers[fillers.length - 1];
-  if (desc.length > 158) {
-    desc = desc.slice(0, 157);
-    desc = desc.slice(0, desc.lastIndexOf(' ')) + '.';
-  }
-  return desc;
+  if (out.length >= 140) return out;
+  out += ' Open it and get the answer instantly.';
+  return out.length <= 158 ? out : `${out.slice(0, 157).trim()}.`;
 }
+
+const CAT_COLORS = {
+  'Developer & Security': ['#6366f1', '#8b5cf6'],
+  'US Converters': ['#f59e0b', '#f97316'],
+  'Image & Media': ['#ec4899', '#f43f5e'],
+  'Privacy & PDF': ['#10b981', '#06b6d4'],
+  'US Finance & Tax': ['#3b82f6', '#06b6d4'],
+  'General Utilities': ['#8b5cf6', '#ec4899'],
+  'Gaming & Fun': ['#f43f5e', '#8b5cf6']
+};
 
 for (const tool of targetTools) {
   const outPath = path.join(blogDir, `${tool.slug}.html`);
-  const needsUpdate = !fs.existsSync(outPath) || tool.updatedAt === today || process.argv.includes('--force');
+  const needsUpdate =
+    force || !fs.existsSync(outPath) || tool.updatedAt === today;
   if (!needsUpdate) continue;
 
-  // Optional per-tool feature list in tools_catalog.json keeps the guide in
-  // sync with what the tool actually does (English only).
-  const features = Array.isArray(tool.features) ? tool.features.filter(Boolean) : [];
-  const featuresSection = features.length
-    ? `
-      <section>
-        <h2>5. Key Features of ${tool.name}</h2>
-        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          ${features.map((f) => `<li>${f}</li>`).join('\n          ')}
-        </ul>
-      </section>`
-    : '';
+  const c = buildContent(tool);
+  const kit = kitFor(tool);
+  const title = makeTitle(tool.name);
+  const description = makeDescription(tool);
 
-  const faqs = [
-    {
-      q: `Is ${tool.name} completely free to use?`,
-      a: `Yes, ${tool.name} on KiloTools is 100% free with no sign-up, no watermarks, and no daily usage limits.`
-    },
-    {
-      q: `Does ${tool.name} upload my files or data to any server?`,
-      a: `No. Everything runs 100% locally inside your web browser using client-side JavaScript. Your files and inputs never leave your device.`
-    },
-    {
-      q: `Can I use ${tool.name} on my mobile phone?`,
-      a: `Yes, KiloTools is fully responsive and works smoothly on Android, iOS, Windows, macOS, and Linux browsers.`
-    },
-    {
-      q: `Why should I use ${tool.name} instead of an AI chatbot?`,
-      a: `AI chatbots cannot directly process local files, render exact pixel canvases, or guarantee deterministic math without hallucinations. ${tool.name} gives instant, exact, verifiable results.`
-    }
-  ];
+  const related = (() => {
+    const others = liveTools.filter((t) => t.slug !== tool.slug);
+    const same = others.filter((t) => t.category === tool.category);
+    const rest = others.filter((t) => t.category !== tool.category);
+    return [...same, ...rest].slice(0, 4);
+  })();
+
+  const relatedToolsHtml = related
+    .map((t) => {
+      const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
+      return `
+    <a href="/tools/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
+      <div class="tool-card-top">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="tool-icon-badge">${t.icon || ''}</span>
+          <span>${esc(t.category)}</span>
+        </span>
+        <span class="badge-local">Ready</span>
+      </div>
+      <h3>${esc(t.name)}</h3>
+      <p>${esc(t.description)}</p>
+      <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+    </a>`;
+    })
+    .join('');
+
+  const relatedBlogsHtml = related
+    .map((t) => {
+      const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
+      return `
+    <a href="/blog/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+        <img src="../assets/og/tool-${t.slug}.png" alt="${esc(t.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
+      </div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+        <div><span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${esc(t.category)}</span></div>
+        <h3 style="margin:2px 0;font-size:1.08rem;">${esc(t.name)}</h3>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${esc(t.description)}</p>
+        <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
+      </div>
+    </a>`;
+    })
+    .join('');
 
   const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((f) => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a }
     }))
   };
 
   const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": `${tool.name} — Complete Guide, Benefits & FAQ`,
-    "dateModified": today,
-    "author": { "@type": "Organization", "name": "KiloTools" }
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${tool.name}: Complete Guide, Benefits & Best Practices`,
+    image: [`${SITE}/assets/og/tool-${tool.slug}.png`],
+    datePublished: tool.updatedAt || today,
+    dateModified: today,
+    inLanguage: 'en-US',
+    author: { '@type': 'Organization', name: 'KiloTools', url: `${SITE}/` },
+    publisher: {
+      '@type': 'Organization',
+      name: 'KiloTools',
+      url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.png`, width: 600, height: 600 }
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/blog/${tool.slug}` }
   };
 
   const appSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": tool.name,
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any (browser-based)",
-    "description": tool.description,
-    "url": `https://kilotools.krishnavibez.in/?tool=${tool.slug}`,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (browser-based)',
+    description: tool.description,
+    url: `${SITE}/tools/${tool.slug}`,
+    image: `${SITE}/assets/og/tool-${tool.slug}.png`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    isAccessibleForFree: true
   };
 
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kilotools.krishnavibez.in/" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kilotools.krishnavibez.in/blog/" },
-      { "@type": "ListItem", "position": 3, "name": tool.name, "item": `https://kilotools.krishnavibez.in/blog/${tool.slug}` }
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: `${SITE}/blog/${tool.slug}` }
     ]
   };
 
-  const others = liveTools.filter((t) => t.slug !== tool.slug);
-  const sameCat = others.filter((t) => t.category === tool.category);
-  const diffCat = others.filter((t) => t.category !== tool.category);
-  const related = [...sameCat, ...diffCat].slice(0, 4);
+  const featuresHtml = c.features
+    .map(
+      ([h, t]) =>
+        `<li><strong>${esc(h)}</strong>${t && t !== h ? ` — ${esc(t)}` : ''}</li>`
+    )
+    .join('\n          ');
 
-  const CAT_COLORS = {
-    'Developer & Security': ['#6366f1', '#8b5cf6'],
-    'US Converters': ['#f59e0b', '#f97316'],
-    'Image & Media': ['#ec4899', '#f43f5e'],
-    'Privacy & PDF': ['#10b981', '#06b6d4'],
-    'US Finance & Tax': ['#3b82f6', '#06b6d4'],
-    'General Utilities': ['#8b5cf6', '#ec4899']
-  };
+  const stepsHtml = c.steps
+    .map(
+      ([h, t], i) =>
+        `<li><strong>${esc(h === `Step ${i + 1}` ? `${i + 1}. Start` : h)}</strong> ${esc(t)}</li>`
+    )
+    .join('\n          ');
 
-  const relatedToolsHtml = related.map((t) => {
-    const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
-    return `
-    <a href="../?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
-      <div class="tool-card-top">
-        <span style="display:inline-flex;align-items:center;gap:8px;">
-          <span class="tool-icon-badge">${t.icon || ''}</span>
-          <span>${t.category}</span>
-        </span>
-        <span class="badge-local">Ready</span>
-      </div>
-      <h3>${t.name}</h3>
-      <p>${t.description}</p>
-      <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
-    </a>`;
-  }).join('');
+  const tipsHtml = c.tips.map((t) => `<li>${esc(t)}</li>`).join('\n          ');
 
-  const relatedBlogsHtml = related.map((t) => {
-    const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
-    return `
-    <a href="${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
-      <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="../assets/og/tool-${t.slug}.png" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
-      </div>
-      <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
-        <div>
-          <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${t.category}</span>
-        </div>
-        <h3 style="margin:2px 0;font-size:1.08rem;">${t.name}</h3>
-        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${t.description}</p>
-        <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
-      </div>
-    </a>`;
-  }).join('');
+  const faqsHtml = c.faqs
+    .map(
+      ([q, a]) =>
+        `<div style="border-top:1px solid var(--border-outer);padding-top:12px;"><strong>${esc(q)}</strong><p style="color:var(--muted);margin-top:4px;">${esc(a)}</p></div>`
+    )
+    .join('\n          ');
+
+  const sampleRow = (row) =>
+    `<tr>${row
+      .map(
+        (cell) =>
+          `<td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">${esc(cell)}</td>`
+      )
+      .join('')}</tr>`;
 
   const html = `<!DOCTYPE html>
 <html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${makeTitle(tool.name)}</title>
-  <meta name="description" content="${makeDescription(tool)}" />
-  <link rel="canonical" href="https://kilotools.krishnavibez.in/blog/${tool.slug}" />
-  <meta property="og:title" content="${makeTitle(tool.name)}" />
-  <meta property="og:description" content="${makeDescription(tool)}" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${SITE}/blog/${tool.slug}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://kilotools.krishnavibez.in/blog/${tool.slug}" />
+  <meta property="og:url" content="${SITE}/blog/${tool.slug}" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="stylesheet" href="../styles.css" />
@@ -225,10 +261,9 @@ for (const tool of targetTools) {
     <div class="container topbar-inner">
       <a href="../" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
       <div class="topbar-actions">
-        <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
-        <a href="./" class="btn-ghost" style="text-decoration:none;">Blog</a>
+        <a href="../tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="./" class="btn-ghost" style="text-decoration:none;">Guides</a>
         <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
-        <a href="../contact.html" class="btn-ghost" style="text-decoration:none;">Contact</a>
         <a href="../?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
       </div>
     </div>
@@ -236,59 +271,120 @@ for (const tool of targetTools) {
   <main class="container" style="padding:32px 16px;max-width:820px;">
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
-        <span class="badge-local">${tool.category}</span>
-        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${tool.name}: Complete Guide, Benefits &amp; Best Practices</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${today} &middot; 100% Local-First Browser Utility</p>
-        <a href="../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${tool.name} &rarr;</a>
+        <span class="badge-local">${esc(tool.category)}</span>
+        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(tool.name)}: Complete Guide, Benefits &amp; Best Practices</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${c.updated} &middot; 100% local-first browser utility</p>
+        <a href="../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${esc(tool.name)} &rarr;</a>
+        <a href="../tools/${tool.slug}" class="btn-ghost" style="display:inline-block;text-decoration:none;margin-left:8px;">Tool overview</a>
       </div>
 
       <section>
-        <h2>1. What Does ${tool.name} Do?</h2>
-        <p style="margin-top:8px;">${tool.description} Whether you are working on everyday US compliance, personal productivity, or quick technical conversions, ${tool.name} is engineered to deliver instant, accurate results directly in your browser without requiring any software installation or account creation.</p>
+        <h2>1. What does ${esc(tool.name)} do?</h2>
+        ${c.intro.map((p) => `<p style="margin:8px 0 0;">${esc(p)}</p>`).join('\n        ')}
+        <p style="margin:10px 0 0;"><strong>In one line:</strong> ${esc(c.tagline)}</p>
       </section>
 
       <section>
-        <h2>2. Why Local-First Processing Matters</h2>
-        <p style="margin-top:8px;">Most online tool websites upload your photos, documents, or inputs to remote cloud servers. That creates unnecessary privacy risks and slow waiting times. KiloTools executes ${tool.name} 100% client-side on your own device—meaning zero server uploads, zero data retention, and near-instant speed even on mobile connections.</p>
+        <h2>2. Who is it for?</h2>
+        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
+          ${c.audience.map((a) => `<li>${esc(a)}</li>`).join('\n          ')}
+        </ul>
       </section>
 
       <section>
-        <h2>3. Step-by-Step: How to Use ${tool.name}</h2>
+        <h2>3. How to use ${esc(tool.name)}, step by step</h2>
         <ol style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li>Open <a href="../">KiloTools</a> and select <strong>${tool.name}</strong> from the ${tool.category} category.</li>
-          <li>Provide your input or select your file directly from your phone or computer.</li>
-          <li>Adjust any interactive sliders, presets, or options to match your exact requirement.</li>
-          <li>Copy or download your final output immediately—no watermarks or sign-up gates.</li>
+          ${stepsHtml}
         </ol>
       </section>
 
       <section>
-        <h2>4. KiloTools vs. Traditional Cloud Websites</h2>
-        <p style="margin-top:8px;">Unlike ad-heavy cloud sites that throttle free users or lock downloads behind paywalls, ${tool.name} on KiloTools is built for speed, clarity, and privacy. You can also install KiloTools as a Progressive Web App (PWA) on Android, iOS, or Desktop for 1-tap access.</p>
+        <h2>4. A realistic example</h2>
+        <p style="margin:8px 0 10px;">${esc(c.exampleIntro)}</p>
+        <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+            <thead><tr>${c.sample.headers
+              .map((h) => `<th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">${esc(h)}</th>`)
+              .join('')}</tr></thead>
+            <tbody>
+            ${c.sample.rows.map(sampleRow).join('\n            ')}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">${esc(c.exampleNote)}</p>
       </section>
-${featuresSection}
+
       <section>
-        <h2>${features.length ? '6' : '5'}. Frequently Asked Questions (FAQ)</h2>
+        <h2>5. How ${esc(tool.name)} compares</h2>
+        <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;margin-top:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+            <thead><tr>${c.comparison[0]
+              .map((h) => `<th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">${esc(h)}</th>`)
+              .join('')}</tr></thead>
+            <tbody>
+            ${c.comparison.slice(1).map(sampleRow).join('\n            ')}
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px;">The practical difference is not only price. Ad-funded tool sites have to move files through a server to show ads next to a result, while a spreadsheet leaves the formulas to you. ${esc(tool.name)} keeps the calculation in the tab, shows its working, and lets you repeat the task as often as you need.</p>
+      </section>
+
+      <section>
+        <h2>6. Key features of ${esc(tool.name)}</h2>
+        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
+          ${featuresHtml}
+        </ul>
+        <p style="margin-top:10px;">Everything above works without an account. Where a tool needs an optional external service — for example an AI tool that uses your own API key — the page says so before you use it, and the key stays in your browser.</p>
+      </section>
+
+      <section>
+        <h2>7. Tips and common mistakes</h2>
+        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
+          ${tipsHtml}
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. Privacy and offline behaviour</h2>
+        <p style="margin:8px 0 0;">${esc(c.privacy)}</p>
+        <p style="margin:8px 0 0;">${esc(kit.exampleNote)}</p>
+      </section>
+
+      <section>
+        <h2>9. Quick pre-flight checklist</h2>
+        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
+          <li>Decide the exact number, file or answer you need before you start, so you know when the job is done.</li>
+          <li>Keep the original file, statement or screenshot untouched until you have checked the output.</li>
+          <li>Check units, dates and currency on every field; most wrong answers come from one mismatched unit.</li>
+          <li>Run the same case twice with one value changed, and confirm the result moves in the direction you expect.</li>
+          <li>Copy or save the result somewhere you will find it again, including the date you ran it.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>10. Frequently asked questions</h2>
         <div style="display:grid;gap:12px;margin-top:10px;">
-          ${faqs.map((f) => `<div><strong>${f.q}</strong><p style="color:var(--muted);margin-top:4px;">${f.a}</p></div>`).join('\n          ')}
+          ${faqsHtml}
         </div>
       </section>
     </article>
 
     <section style="margin-top:28px;">
-      <h2 style="margin-bottom:12px;font-size:1.15rem;">Related Tools</h2>
+      <h2 style="margin-bottom:12px;font-size:1.15rem;">Related tools</h2>
       <div class="tools-grid">${relatedToolsHtml}</div>
     </section>
 
     <section style="margin-top:24px;">
-      <h2 style="margin-bottom:12px;font-size:1.15rem;">Related Guides</h2>
+      <h2 style="margin-bottom:12px;font-size:1.15rem;">Related guides</h2>
       <div class="tools-grid">${relatedBlogsHtml}</div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 KiloTools. 100% Local-First Browser Utilities.</span>
+      <span>&copy; 2026 KiloTools. 100% local-first browser utilities.</span>
       <nav class="footer-links">
+        <a href="../tools/">All tools</a>
+        <a href="./">Guides</a>
         <a href="../about.html">About</a>
         <a href="../privacy-policy.html">Privacy Policy</a>
         <a href="../terms.html">Terms</a>
@@ -306,4 +402,3 @@ ${featuresSection}
 
 // Keep sitemap, feeds, static tool pages and head tags in sync after content changes.
 await import('./build_seo.mjs');
-

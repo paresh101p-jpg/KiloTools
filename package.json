@@ -2,11 +2,14 @@
   "name": "kilotools",
   "version": "1.0.0",
   "private": true,
-  "description": "KiloTools — local-first browser tools with automated functional tests",
+  "description": "KiloTools \u2014 local-first browser tools with automated functional tests",
   "scripts": {
     "audit": "node scripts/audit_site.mjs",
     "seo": "node scripts/verify_seo.mjs",
-    "test": "node scripts/run_tool_tests.mjs"
+    "test": "node scripts/run_tool_tests.mjs",
+    "build": "node scripts/generate_blogs.mjs --force",
+    "deploy": "node scripts/generate_blogs.mjs --force && firebase deploy --only hosting:kilotools-web --project krishna-vibez && node scripts/ping_indexnow.mjs",
+    "indexnow": "node scripts/ping_indexnow.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0",
