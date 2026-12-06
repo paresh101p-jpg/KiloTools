@@ -15,6 +15,42 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/archery-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/archery-calculator",
+      "title": "Archery Score Calculator Complete Guide, Benefits & FAQ",
+      "summary": "Archery score calculator: total score, average per arrow, hits and misses, wind adjustment, and maximum possible score for FITA, NFAA 900, World Archery.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-archery-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/fraction-unit-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/fraction-unit-converter",
+      "title": "Fraction & Unit Converter Complete Guide, Benefits & FAQ",
+      "summary": "Convert fractions, mixed numbers, decimals, tape-measure and metric lengths — inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to 1/64),.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-fraction-unit-converter.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/gta-6-business-profit-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/gta-6-business-profit-calculator",
       "title": "GTA 6 Business Profit Calculator Complete Guide & FAQ",
@@ -735,6 +771,42 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/hindu-calendar",
+      "url": "https://kilotools.krishnavibez.in/blog/hindu-calendar",
+      "title": "Hindu Calendar & Panchang Complete Guide, Benefits & FAQ",
+      "summary": "Hindu lunar calendar and panchang: Tithi, Paksha, lunar day and festival list for any month from 2000 to 2100. Calculations run locally in your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-hindu-calendar.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/world-time-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/world-time-converter",
+      "title": "World Time Converter Complete Guide, Benefits & FAQ",
+      "summary": "Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter..",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "title": "401(k) & Roth IRA Retirement Visualizer Complete Guide & FAQ",
@@ -776,24 +848,6 @@
       "title": "AI Text Summarizer & Rewriter (BYOK Complete Guide & FAQ",
       "summary": "Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-text-summarizer.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/archery-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/archery-calculator",
-      "title": "Archery Score Calculator Complete Guide, Benefits & FAQ",
-      "summary": "Archery score calculator: total score, average, wind adjustment, round type. 100% client-side, no uploads. Free and private. 100% in-browser, no uploads.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-archery-calculator.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
@@ -1059,24 +1113,6 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/fraction-unit-converter",
-      "url": "https://kilotools.krishnavibez.in/blog/fraction-unit-converter",
-      "title": "Fraction <-> Any Unit Converter Complete Guide & FAQ",
-      "summary": "Convert fractions (3/8, 1 1/2), mixed numbers, and tape-measure notation to/from metric (mm, cm, m) and imperial (feet, yards, miles) units. 100%.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-fraction-unit-converter.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Converters"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
       "id": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal",
       "url": "https://kilotools.krishnavibez.in/blog/fraction-to-decimal",
       "title": "Fraction to Decimal & Inch to MM Converter Guide | KiloTools",
@@ -1122,24 +1158,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/hindu-calendar",
-      "url": "https://kilotools.krishnavibez.in/blog/hindu-calendar",
-      "title": "Hindu Calendar & Panchang Complete Guide, Benefits & FAQ",
-      "summary": "Hindu calendar calculator: Tithi, Vrat, Festivals, Nakshatra, Yoga, Karan. 100% client-side, no uploads. Free and private. 100% in-browser, no uploads.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-hindu-calendar.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
@@ -1964,24 +1982,6 @@
       "title": "Word Counter & Text Analyzer Complete Guide, Benefits & FAQ",
       "summary": "Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-word-counter.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/world-time-converter",
-      "url": "https://kilotools.krishnavibez.in/blog/world-time-converter",
-      "title": "World Time Converter Complete Guide, Benefits & FAQ",
-      "summary": "World time converter: current time in major global cities; timezone conversion; meeting scheduler. 100% client-side, no uploads. Free and private.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [

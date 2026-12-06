@@ -8,7 +8,8 @@
     "Image & Media",
     "US Converters",
     "General Utilities",
-    "Developer & Security"
+    "Developer & Security",
+    "Gaming & Fun"
   ],
   "tools": [
     {
@@ -1908,6 +1909,94 @@
         "Local browser tracker"
       ],
       "searchVolume": 90000,
+      "status": "live",
+      "updatedAt": "2026-12-06",
+      "createdAt": "2026-12-06",
+      "rankDate": "2026-12-06",
+      "needsFix": false
+    },
+    {
+      "id": 107,
+      "slug": "archery-calculator",
+      "name": "Archery Score Calculator",
+      "category": "General Utilities",
+      "badge": "ARCHERY",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2'/><path d='M12 2L12 24M2 12l20 0'/><line x1='4.93' y1='4.93' x2='7.76' y2='7.76'/><line x1='16.24' y1='16.24' x2='19.07' y2='19.07'/><line x1='16.24' y1='7.76' x2='19.07' y2='4.93'/><line x1='7.76' y1='16.24' x2='4.93' y2='19.07'/></svg>",
+      "description": "Archery score calculator: total score, average per arrow, hits and misses, wind adjustment, and maximum possible score for FITA, NFAA 900, World Archery 1440 and FIARC rounds. 100% client-side, nothing is uploaded or stored.",
+      "features": [
+        "Total score, average per arrow, hits and misses from arrow values",
+        "Round types: FITA Olympic 70m, NFAA 900 Round, World Archery 1440, FIARC Double FITA",
+        "Wind adjustment in points added or subtracted from the total",
+        "Maximum possible score per round and arrow count",
+        "100% local in-browser calculation, no uploads or sign-up"
+      ],
+      "searchVolume": 9000,
+      "status": "live",
+      "updatedAt": "2026-12-06",
+      "createdAt": "2026-12-06",
+      "rankDate": "2026-12-06",
+      "needsFix": false
+    },
+    {
+      "id": 108,
+      "slug": "fraction-unit-converter",
+      "name": "Fraction & Unit Converter",
+      "category": "US Converters",
+      "badge": "FRACTION",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M20 12H4M4 6l4 8M20 18l-4-8'/><path d='M20 12H4M4 6l4 8M20 18l-4-8'/><rect x='2' y='2' width='20' height='20' rx='2' ry='2'/></svg>",
+      "description": "Convert fractions, mixed numbers, decimals, tape-measure and metric lengths — inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to 1/64), works offline, nothing is uploaded.",
+      "features": [
+        "Parse fractions (3/8), mixed numbers (1 1/2), decimals and feet & inches (2' 3 1/2\")",
+        "Convert to decimal inches, nearest fraction, mm, cm, m, feet, yards, miles",
+        "Adjustable denominator precision from 1/2 to 1/64",
+        "Copy individual results or all conversions at once",
+        "100% local, works offline, no uploads or sign-up"
+      ],
+      "searchVolume": 27000,
+      "status": "live",
+      "updatedAt": "2026-12-06",
+      "createdAt": "2026-12-06",
+      "rankDate": "2026-12-06",
+      "needsFix": false
+    },
+    {
+      "id": 109,
+      "slug": "hindu-calendar",
+      "name": "Hindu Calendar & Panchang",
+      "category": "General Utilities",
+      "badge": "PANCHANG",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/><path d='M5 20h14'/><path d='M5 14h14'/></svg>",
+      "description": "Hindu lunar calendar and panchang: Tithi, Paksha, lunar day and festival list for any month from 2000 to 2100. Calculations run locally in your browser.",
+      "features": [
+        "Tithi (lunar day) and Paksha (Shukla/Krishna) for any date",
+        "Lunar day number and festival list for each month",
+        "Hindu months: Chaitra through Phalguna",
+        "Year range 2000 to 2100",
+        "100% local browser calculation, nothing uploaded or stored"
+      ],
+      "searchVolume": 48000,
+      "status": "live",
+      "updatedAt": "2026-12-06",
+      "createdAt": "2026-12-06",
+      "rankDate": "2026-12-06",
+      "needsFix": false
+    },
+    {
+      "id": 110,
+      "slug": "world-time-converter",
+      "name": "World Time Converter",
+      "category": "US Converters",
+      "badge": "WORLD TIME",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1z'/></svg>",
+      "description": "Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter. 100% client-side.",
+      "features": [
+        "Current time in 10 global cities using IANA timezones",
+        "From-to time conversion between any two cities",
+        "Live updating clock for all cities at once",
+        "Date and weekday shown per city",
+        "100% local in-browser calculation, no uploads or sign-up"
+      ],
+      "searchVolume": 65000,
       "status": "live",
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",

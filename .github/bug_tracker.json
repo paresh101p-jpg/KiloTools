@@ -262,9 +262,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "ff961df7eb9d",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -275,9 +276,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "ff961df7eb9d",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -288,9 +290,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "ff961df7eb9d",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -301,9 +304,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "ff961df7eb9d",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:52:12.041Z"
+      "lastSeenAt": "2026-12-06T05:42:55.555Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -314,9 +318,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "10b50bbd0fcf",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -327,9 +332,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "10b50bbd0fcf",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -340,9 +346,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "10b50bbd0fcf",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -353,9 +360,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "10b50bbd0fcf",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:52:12.041Z"
+      "lastSeenAt": "2026-12-06T05:42:55.555Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -366,9 +374,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "3467a51c0f05",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -379,9 +388,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "3467a51c0f05",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -392,9 +402,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "3467a51c0f05",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -405,9 +416,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "3467a51c0f05",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:52:12.041Z"
+      "lastSeenAt": "2026-12-06T05:42:55.555Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -418,9 +430,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "f01e56e4db91",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -431,9 +444,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "f01e56e4db91",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -444,9 +458,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "f01e56e4db91",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "security",
@@ -457,9 +472,10 @@
       "evidence": "onerror=\"",
       "fix": "Attach the listener with addEventListener instead of an inline handler.",
       "id": "f01e56e4db91",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-05T18:36:32.485Z",
-      "lastSeenAt": "2026-12-05T18:52:12.041Z"
+      "lastSeenAt": "2026-12-06T05:42:55.555Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "website",
@@ -2407,13 +2423,14 @@
       "rule": "catalog-category",
       "title": "Unknown category \"Gaming & Fun\"",
       "file": "tools_catalog.json",
-      "evidence": "gta-6-radio-station-picker",
+      "evidence": "gta-6-stash-locator-map",
       "fix": "Use a category listed in catalog.categories.",
       "id": "705fd210d5f3",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-04T08:20:30.977Z",
-      "lastSeenAt": "2026-12-05T18:52:12.041Z",
-      "reopenedAt": "2026-12-05T18:36:32.485Z"
+      "lastSeenAt": "2026-12-06T05:42:55.555Z",
+      "reopenedAt": "2026-12-05T18:36:32.485Z",
+      "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
       "type": "tool",
@@ -2613,23 +2630,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-05T18:52:12.041Z",
+  "updatedAt": "2026-12-06T10:53:46.258Z",
   "summary": {
-    "open": 17,
-    "security": 16,
-    "website": 1,
+    "open": 0,
+    "security": 0,
+    "website": 0,
     "tool": 0,
     "critical": 0,
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 108,
-    "html": 100
+    "js": 128,
+    "html": 120
   },
   "lastFunctionalTests": {
-    "tested": 86,
-    "mounted": 86,
-    "interacted": 86,
+    "tested": 110,
+    "mounted": 110,
+    "interacted": 110,
     "failures": 0
   }
 }
