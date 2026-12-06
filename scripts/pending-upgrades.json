@@ -11,9 +11,24 @@
         "Type Conversion: One-click conversion from JSON to other formats like CSV, XML, YAML, and TypeScript interfaces"
       ],
       "discoveredAt": "2026-12-06T14:30:34.736Z"
+    },
+    {
+      "slug": "unixtimestamp",
+      "name": "Unix Timestamp Converter",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Milliseconds support: Convert and generate millisecond-precision timestamps alongside standard seconds",
+        "Timezone selector: Convert Unix timestamps to arbitrary specific world timezones rather than just UTC and local",
+        "Bulk conversion: Convert multiple timestamps or date strings simultaneously in a list or table",
+        "SQL / Programming format snippets: Instant copy snippets for MySQL, JavaScript, Python, PHP, and Postgres",
+        "Custom date offset calculator: Add or subtract days, hours, minutes, and seconds from a timestamp"
+      ],
+      "discoveredAt": "2026-12-06T16:30:38.720Z"
     }
   ],
   "checkedToday": {
-    "json-formatter": "2026-12-06"
+    "json-formatter": "2026-12-06",
+    "unixtimestamp": "2026-12-06"
   }
 }
