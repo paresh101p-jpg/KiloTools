@@ -40,11 +40,27 @@
         "Inverse case: Switch uppercase letters to lowercase and vice versa"
       ],
       "discoveredAt": "2026-12-06T18:30:37.764Z"
+    },
+    {
+      "slug": "url-encoder",
+      "name": "URL Encoder & Decoder",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Component vs Full URL Mode: Toggle between encoding the entire URL and encoding only specific URI components (encodeURIComponent vs encodeURI).",
+        "Batch / Multi-Line Processing: Encode or decode multiple URLs or strings simultaneously line by line.",
+        "Custom Character Exclusions: Options to specify custom characters to ignore or force-encode during the process.",
+        "Hex/ASCII View: Display the underlying hexadecimal or ASCII byte representation alongside the encoded string.",
+        "History & Saved Items: Local storage persistence for recent or favorite encoded/decoded strings.",
+        "Case Sensitivity Toggle: Option for uppercase vs lowercase hex escape sequences (e.g., %2f vs %2F)."
+      ],
+      "discoveredAt": "2026-12-06T20:30:32.514Z"
     }
   ],
   "checkedToday": {
     "json-formatter": "2026-12-06",
     "unixtimestamp": "2026-12-06",
-    "case-converter": "2026-12-06"
+    "case-converter": "2026-12-06",
+    "url-encoder": "2026-12-06"
   }
 }
