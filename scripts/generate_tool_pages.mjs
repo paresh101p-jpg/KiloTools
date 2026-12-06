@@ -14,7 +14,7 @@ import path from 'path';
 import { buildContent, landingTitle, metaFor } from './tool_content.mjs';
 
 const SITE = 'https://kilotools.krishnavibez.in';
-const GA_ID = 'G-M7W6128K1Z';
+const GA_ID = 'G-JTZNZ3MFRE';
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const liveTools = catalog.tools.filter((t) => t.status === 'live');

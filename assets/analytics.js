@@ -1,10 +1,11 @@
 /* KiloTools — Google Analytics 4 loader (self-hosted, CSP-safe).
- * The measurement ID is shared with the krishnavibez.in property, so
- * kilotools.krishnavibez.in traffic appears under its own hostname dimension.
+ * Dedicated KiloTools GA4 property (G-JTZNZ3MFRE) — not shared with
+ * krishnavibez.in or ainews.krishnavibez.in. Kilotools traffic now
+ * appears under its own property.
  * No inline script is used, so the strict script-src policy stays intact.
  */
 (function () {
-  var ID = 'G-M7W6128K1Z';
+  var ID = 'G-JTZNZ3MFRE';
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
