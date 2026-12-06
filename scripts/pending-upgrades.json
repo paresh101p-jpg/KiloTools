@@ -124,6 +124,18 @@
         "Copy to clipboard: one-click copy function for the final bill breakdown and split amounts"
       ],
       "discoveredAt": "2026-12-06T06:30:36.080Z"
+    },
+    {
+      "slug": "us-federal-income-tax-calculator",
+      "name": "US Federal Income Tax Calculator 2026-27",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "FICA Tax Estimator: Calculates Social Security and Medicare taxes alongside federal income tax.",
+        "Capital Gains Tax Estimator: Separate calculation for short-term and long-term capital gains and qualified dividends.",
+        "Filing Status Breakdown: Side-by-side comparison across Single, Married Filing Jointly, Head of Household, and other statuses in one view."
+      ],
+      "discoveredAt": "2026-12-06T07:25:57.054Z"
     }
   ],
   "checkedToday": {
@@ -131,6 +143,7 @@
     "us-sales-tax-calculator": "2026-12-06",
     "credit-card-payoff-calculator": "2026-12-06",
     "age-calculator": "2026-12-06",
-    "tip-calculator": "2026-12-06"
+    "tip-calculator": "2026-12-06",
+    "us-federal-income-tax-calculator": "2026-12-06"
   }
 }
