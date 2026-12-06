@@ -136,6 +136,19 @@
         "Filing Status Breakdown: Side-by-side comparison across Single, Married Filing Jointly, Head of Household, and other statuses in one view."
       ],
       "discoveredAt": "2026-12-06T07:25:57.054Z"
+    },
+    {
+      "slug": "ev-charging-cost-calculator",
+      "name": "EV Charging Cost Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Battery Capacity & Range Input: Support specific EV models with preset battery sizes and real-world range estimates",
+        "Charging Time Estimator: Calculate how long a charge will take based on home Level 1/Level 2 or DC fast charger kW speeds",
+        "Solar Panel Integration: Calculate cost savings and effective charging costs when utilizing home rooftop solar generation",
+        "Multi-Rate Tier & TOU Pricing: Account for Time-of-Use electricity rate structures and tiered utility pricing"
+      ],
+      "discoveredAt": "2026-12-06T08:30:37.165Z"
     }
   ],
   "checkedToday": {
@@ -144,6 +157,7 @@
     "credit-card-payoff-calculator": "2026-12-06",
     "age-calculator": "2026-12-06",
     "tip-calculator": "2026-12-06",
-    "us-federal-income-tax-calculator": "2026-12-06"
+    "us-federal-income-tax-calculator": "2026-12-06",
+    "ev-charging-cost-calculator": "2026-12-06"
   }
 }
