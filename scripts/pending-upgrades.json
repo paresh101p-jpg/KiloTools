@@ -1,20 +1,6 @@
 {
   "tools": [
     {
-      "slug": "us-freelance-invoice-generator",
-      "name": "US 1099 Freelance Invoice PDF Maker",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "W-9 Tax Form Integration: Attach or reference W-9 taxpayer ID details directly on the invoice for 1099 contractors",
-        "Estimated Quarterly Tax Calculator: Include a breakdown estimator for federal, state, and self-employment taxes based on invoice earnings",
-        "Payment QR Code Generator: Embed a scannable Venmo, PayPal, or CashApp QR code for faster freelance payments",
-        "Client History & Auto-Save: Locally save past client profiles and invoice counters in browser storage for quick repeat billing",
-        "Expense & Receipt Attachment Reference: List deductible business expenses or reference receipt attachments alongside line items"
-      ],
-      "discoveredAt": "2026-12-05T17:56:09.130Z"
-    },
-    {
       "slug": "mortgage-hoa-simulator",
       "name": "Mortgage & HOA Payment Simulator",
       "category": "US Finance & Tax",

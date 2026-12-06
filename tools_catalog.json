@@ -108,10 +108,19 @@
       "slug": "us-freelance-invoice-generator",
       "name": "US 1099 Freelance Invoice PDF Maker",
       "category": "US Finance & Tax",
-      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details and instant PDF download — 100% local, no uploads, no sign-up.",
+      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download — 100% local, no uploads, no sign-up.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><polyline points=\"8 13 12 17 16 13\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"13\"/></svg>"
+      "updatedAt": "2026-12-06",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><polyline points=\"8 13 12 17 16 13\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"13\"/></svg>",
+      "features": [
+        "Print-ready US 1099 freelance invoice with line items, subtotal, state sales tax and total",
+        "W-9 Taxpayer ID integration: legal name, entity name, federal tax classification, SSN/EIN printed on invoice",
+        "Estimated Quarterly Tax Calculator: annual net income, federal + state tax rates, quarterly payment breakdown",
+        "Payment QR Code Generator: Venmo, PayPal, Cash App and generic payment links with downloadable QR PNG",
+        "Client History & Auto-Save: form values saved to browser localStorage for repeat billing",
+        "Expense & Receipt Attachment Reference: track deductible business expenses with receipt references",
+        "Instant Print / Save as PDF, 100% local in-browser, no uploads or sign-up"
+      ]
     },
     {
       "id": 7,

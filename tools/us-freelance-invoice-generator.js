@@ -92,6 +92,32 @@ export function mount(container) {
             <input id="biz-addr" type="text" placeholder="Street, City, State ZIP" style="${inputStyle}" />
           </div>
         </div>
+
+        <!-- W-9 Taxpayer ID fields -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;min-width:0;">
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">W-9 Name (as shown on tax return)</label>
+            <input id="w9-name" type="text" placeholder="Legal name for W-9" style="${inputStyle}" />
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Business/Entity Name</label>
+            <input id="w9-biz-name" type="text" placeholder="Disregarded entity name" style="${inputStyle}" />
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Federal Tax Classification</label>
+            <select id="w9-class" style="${selectStyle}">
+              <option value="individual">Individual / Sole proprietor or single-member LLC</option>
+              <option value="llc">C Corporation</option>
+              <option value="llc-s">S Corporation</option>
+              <option value="partnership">Partnership</option>
+              <option value="trust">Trust / Estate</option>
+            </select>
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">SSN / EIN</label>
+            <input id="w9-tin" type="text" placeholder="SSN or EIN" style="${inputStyle}" />
+          </div>
+        </div>
       </section>
 
       <!-- Client Info -->
@@ -179,11 +205,116 @@ export function mount(container) {
         <p id="inv-status" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
       </section>
 
+      <!-- Estimated Quarterly Tax Calculator -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Quarterly Tax Estimator
+        </h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Annual Net Income ($)</label>
+            <input id="qtr-income" type="number" value="0" step="0.01" style="${inputStyle}" />
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Federal Tax Rate (%)</label>
+            <input id="qtr-fed-rate" type="number" value="15.3" step="0.1" style="${inputStyle}" />
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">State Tax Rate (%)</label>
+            <input id="qtr-state-rate" type="number" value="0" step="0.1" style="${inputStyle}" />
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;min-width:0;">
+          <button id="btn-calc-qtr" class="btn-primary" style="flex:1;padding:10px;font-size:0.9rem;">Calculate Quarterly Tax</button>
+        </div>
+        <div id="qtr-result" style="margin-top:12px;padding:12px;background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;min-width:0;"></div>
+      </section>
+
+      <!-- Payment QR Code Generator -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="22" height="22" rx="2" ry="2"/><path d="M8.5 8.5h7v7h-7z"/><path d="M12 12h-3v-3h3z"/><path d="M16.5 16.5h-3v-3h3z"/></svg>
+          Payment QR Code
+        </h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Amount ($)</label>
+            <input id="qr-amount" type="number" value="0" step="0.01" style="${inputStyle}" />
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Pay To / Note</label>
+            <input id="qr-note" type="text" placeholder="Invoice payment" style="${inputStyle}" />
+          </div>
+          <div style="display:grid;gap:4px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Method</label>
+            <select id="qr-method" style="${selectStyle}">
+              <option value="venmo">Venmo</option>
+              <option value="paypal">PayPal</option>
+              <option value="cashapp">Cash App</option>
+              <option value="generic">Generic</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;min-width:0;">
+          <button id="btn-gen-qr" class="btn-primary" style="flex:1;padding:10px;font-size:0.9rem;">Generate QR Code</button>
+        </div>
+        <div id="qr-result" style="margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;"></div>
+      </section>
+
+      <!-- Expense & Receipt Attachment Reference -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Business Expenses &amp; Receipts
+        </h3>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Track deductible business expenses and reference receipt attachments alongside line items.</p>
+        <div id="expense-list" style="display:grid;gap:8px;min-width:0;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;min-width:0;">
+          <input id="exp-desc" type="text" placeholder="Expense description" style="${inputStyle}" />
+          <input id="exp-amount" type="number" step="0.01" placeholder="Amount" style="width:110px;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;" />
+          <input id="exp-receipt" type="text" placeholder="Receipt file / ref" style="${inputStyle}" />
+          <button id="btn-add-exp" class="btn-primary" style="padding:10px 14px;font-size:0.9rem;">Add Expense</button>
+        </div>
+        <div id="exp-total" style="margin-top:8px;font-weight:700;color:var(--text);"></div>
+      </section>
+
     </div>
   `;
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#inv-status');
+
+  // ----- client history & auto-save (localStorage) -----
+  const STORAGE_KEY = 'kilotools-invoice-client';
+  const autoSaveFields = [
+    'biz-name','biz-email','biz-phone','biz-ein','biz-addr',
+    'client-name','client-email','client-addr',
+    'inv-number','inv-date','inv-due','inv-state',
+    'w9-name','w9-biz-name','w9-class','w9-tin'
+  ];
+  function loadClientProfile() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      return JSON.parse(raw);
+    } catch { return {}; }
+  }
+  function saveClientProfile() {
+    const profile = {};
+    autoSaveFields.forEach(id => { const el = q('#' + id); if (el) profile[id] = el.value; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch {}
+  }
+  const saved = loadClientProfile();
+  autoSaveFields.forEach(id => {
+    const el = q('#' + id);
+    if (el && saved[id] !== undefined && el.value === '') el.value = saved[id];
+  });
+  autoSaveFields.forEach(id => {
+    const el = q('#' + id);
+    if (el) el.addEventListener('input', saveClientProfile);
+  });
+  q('#inv-state')?.addEventListener('change', saveClientProfile);
 
   // ----- items list -----
   const itemsList = q('#items-list');
@@ -248,6 +379,101 @@ export function mount(container) {
 
   [q('#inv-state')].forEach(el => el.addEventListener('change', calcTotals));
 
+  // ----- quarterly tax estimator -----
+  function calcQuarterly() {
+    const income = Math.max(0, Number(q('#qtr-income').value || 0));
+    const fedRate = Math.max(0, Number(q('#qtr-fed-rate').value || 0)) / 100;
+    const stateRate = Math.max(0, Number(q('#qtr-state-rate').value || 0)) / 100;
+    const totalRate = fedRate + stateRate;
+    const annualTax = income * totalRate;
+    const quarterly = annualTax / 4;
+    const afterTax = income - annualTax;
+    const out = q('#qtr-result');
+    out.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
+        <div style="background:var(--card);border:1px solid var(--border-outer);border-radius:8px;padding:10px;min-width:0;">
+          <div style="font-size:0.78rem;color:var(--muted);">Annual Tax</div>
+          <div style="font-weight:700;font-size:1rem;">${money(annualTax)}</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border-outer);border-radius:8px;padding:10px;min-width:0;">
+          <div style="font-size:0.78rem;color:var(--muted);">Estimated Quarterly Payment</div>
+          <div style="font-weight:700;font-size:1rem;color:var(--primary, #3b82f6);">${money(quarterly)}</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border-outer);border-radius:8px;padding:10px;min-width:0;">
+          <div style="font-size:0.78rem;color:var(--muted);">After-Tax Income</div>
+          <div style="font-weight:700;font-size:1rem;">${money(afterTax)}</div>
+        </div>
+      </div>
+      <p style="margin:8px 0 0;font-size:0.78rem;color:var(--muted);">Estimate only. Combined rate ${(totalRate * 100).toFixed(1)}% (self-employment + income + state). Consult a tax professional.</p>
+    `;
+  }
+  q('#btn-calc-qtr').addEventListener('click', calcQuarterly);
+
+  // ----- payment QR code generator -----
+  function genQR() {
+    const amount = Math.max(0, Number(q('#qr-amount').value || 0));
+    const note = esc(q('#qr-note').value || 'Invoice payment');
+    const method = q('#qr-method').value;
+    const result = q('#qr-result');
+    let url = '';
+    if (method === 'venmo') url = `https://venmo.com/u/${encodeURIComponent(note)}?txn=pay&amount=${amount.toFixed(2)}`;
+    else if (method === 'paypal') url = `https://paypal.me/${encodeURIComponent(note)}/${amount.toFixed(2)}`;
+    else if (method === 'cashapp') url = `https://cash.app/$${encodeURIComponent(note)}`;
+    else url = `https://example.com/pay?amount=${amount.toFixed(2)}&note=${encodeURIComponent(note)}`;
+    result.innerHTML = `
+      <div style="font-size:0.78rem;color:var(--muted);text-align:center;">Scan to pay — ${method}</div>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}" alt="QR code" style="border:1px solid var(--border-outer);border-radius:8px;min-width:0;" />
+      <div style="font-size:0.78rem;color:var(--muted);text-align:center;">${url}</div>
+      <button id="btn-download-qr" class="btn-ghost btn-sm" style="padding:6px 12px;font-size:0.85rem;">Download QR PNG</button>
+    `;
+    q('#btn-download-qr')?.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(url)}`;
+      a.download = 'payment-qr.png';
+      a.click();
+    });
+  }
+  q('#btn-gen-qr').addEventListener('click', genQR);
+
+  // ----- expense & receipt reference -----
+  let expenses = JSON.parse(localStorage.getItem('kilotools-invoice-expenses') || '[]');
+  function renderExpenses() {
+    const list = q('#expense-list');
+    const totalEl = q('#exp-total');
+    list.innerHTML = '';
+    let total = 0;
+    expenses.forEach((e, i) => {
+      total += Number(e.amount || 0);
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid;grid-template-columns:3fr 1fr 2fr auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:8px 10px;min-width:0;';
+      row.innerHTML = `
+        <div style="font-size:0.88rem;overflow-wrap:anywhere;">${esc(e.desc)}</div>
+        <div style="font-family:ui-monospace;text-align:right;font-size:0.88rem;">${money(e.amount)}</div>
+        <div style="font-size:0.78rem;color:var(--muted);overflow-wrap:anywhere;">${esc(e.receipt || '—')}</div>
+        <button type="button" class="btn-ghost btn-sm" style="padding:4px 8px;font-size:0.8rem;color:#ef4444;" data-i="${i}" data-action="rem-exp">×</button>
+      `;
+      list.appendChild(row);
+    });
+    totalEl.textContent = 'Total deductible expenses: ' + money(total);
+    try { localStorage.setItem('kilotools-invoice-expenses', JSON.stringify(expenses)); } catch {}
+  }
+  q('#btn-add-exp').addEventListener('click', () => {
+    const desc = q('#exp-desc').value.trim();
+    const amount = q('#exp-amount').value.trim();
+    const receipt = q('#exp-receipt').value.trim();
+    if (!desc || !amount) return;
+    expenses.push({ desc, amount: Number(amount), receipt });
+    q('#exp-desc').value = ''; q('#exp-amount').value = ''; q('#exp-receipt').value = '';
+    renderExpenses();
+  });
+  q('#expense-list').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button[data-action="rem-exp"]');
+    if (!btn) return;
+    expenses.splice(Number(btn.dataset.i), 1);
+    renderExpenses();
+  });
+  renderExpenses();
+
   // ----- print / PDF -----
   q('#btn-print').addEventListener('click', () => {
     const biz = {
@@ -255,7 +481,11 @@ export function mount(container) {
       email: q('#biz-email').value || '',
       phone: q('#biz-phone').value || '',
       ein: q('#biz-ein').value || '',
-      addr: q('#biz-addr').value || ''
+      addr: q('#biz-addr').value || '',
+      w9Name: q('#w9-name').value || '',
+      w9BizName: q('#w9-biz-name').value || '',
+      w9Class: q('#w9-class').value || 'individual',
+      w9Tin: q('#w9-tin').value || ''
     };
     const client = {
       name: q('#client-name').value || 'Client',
@@ -305,7 +535,10 @@ td.amt { text-align: right; }
   <div class="header">
     <div class="biz">
       <h1>${esc(biz.name)}</h1>
-      ${biz.ein ? `<p>EIN: ${esc(biz.ein)}</p>` : ''}
+      ${biz.w9BizName ? `<p style="font-size:10px;color:#64748b;">${esc(biz.w9BizName)}</p>` : ''}
+      ${biz.ein ? `<p style="font-size:10px;color:#64748b;">EIN: ${esc(biz.ein)}</p>` : ''}
+      ${biz.w9Tin ? `<p style="font-size:10px;color:#64748b;">SSN/EIN: ${esc(biz.w9Tin)}</p>` : ''}
+      <p style="font-size:10px;color:#64748b;">W-9 Classification: ${esc(biz.w9Class)}</p>
       <p>${esc(biz.addr)}</p>
       <p>${esc(biz.email)} · ${esc(biz.phone)}</p>
     </div>

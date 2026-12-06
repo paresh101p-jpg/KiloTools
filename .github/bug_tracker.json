@@ -2464,6 +2464,20 @@
       "type": "tool",
       "severity": "critical",
       "rule": "tool-mount-fail",
+      "title": "Tool mount threw: US 1099 Freelance Invoice PDF Maker",
+      "file": "tools/us-freelance-invoice-generator.js",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:593:12), <anonymous>:406:19)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/sc",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "f0cbb8c21960",
+      "status": "fixed",
+      "foundAt": "2026-12-06T11:12:40.678Z",
+      "lastSeenAt": "2026-12-06T11:12:40.678Z",
+      "fixedAt": "2026-12-06T11:24:35.774Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
       "title": "Tool mount threw: US Credit Card Payoff Calculator",
       "file": "tools/credit-card-payoff-calculator.js",
       "evidence": "SyntaxError: '> div' is not a valid selector\n    at emit (/data/user/0/ai.antigem/files/home/projects/KiloTools/node_modules/nwsapi/src/nwsapi.js:960:17)\n    at parse (/data/user/0/ai.antigem/files/home/projects/KiloTools/node_modules/nwsapi/src/nwsapi.js:1987:13)\n    at Object._querySelectorAll [as",
@@ -2630,7 +2644,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-06T10:53:46.258Z",
+  "updatedAt": "2026-12-06T11:24:35.774Z",
   "summary": {
     "open": 0,
     "security": 0,
