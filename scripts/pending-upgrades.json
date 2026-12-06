@@ -69,6 +69,20 @@
         "Line break options: Control or disable automatic line wrapping/length restrictions for long strings"
       ],
       "discoveredAt": "2026-12-06T22:30:41.748Z"
+    },
+    {
+      "slug": "color-contrast",
+      "name": "Color Contrast Checker",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Color blindness simulator: preview how the color combination appears to users with various types of color vision deficiencies",
+        "Automatic contrast fixer: suggest closest accessible foreground or background colors that meet WCAG AA or AAA standards",
+        "APCA (Accessible Perceptual Contrast Algorithm) support: modern contrast scoring alongside traditional WCAG 2.1 ratios",
+        "URL sharing/export: generate a persistent URL or CSS/JSON export snippet for the tested color palette",
+        "Bulk contrast checker: test multiple color combinations or palette arrays simultaneously"
+      ],
+      "discoveredAt": "2026-12-06T23:20:00.117Z"
     }
   ],
   "checkedToday": {
@@ -76,6 +90,7 @@
     "unixtimestamp": "2026-12-06",
     "case-converter": "2026-12-06",
     "url-encoder": "2026-12-06",
-    "base64": "2026-12-06"
+    "base64": "2026-12-06",
+    "color-contrast": "2026-12-06"
   }
 }
