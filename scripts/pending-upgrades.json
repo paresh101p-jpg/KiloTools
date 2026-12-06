@@ -1,20 +1,4 @@
 {
-  "tools": [
-    {
-      "slug": "jwt-decoder",
-      "name": "JWT Decoder & Inspector",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Secret / Public Key Verification: Validate JWT signatures locally in the browser using HMAC secrets or RSA/ECDSA public keys",
-        "JSON Schema Validation: Validate payload claims against custom or standard JSON schemas",
-        "Bulk JWT Decoder: Decode and inspect multiple JWTs simultaneously in a list view",
-        "JWT Generator / Builder: Create and sign custom JWTs with editable headers, payloads, and custom secrets"
-      ],
-      "discoveredAt": "2026-12-06T12:30:33.275Z"
-    }
-  ],
-  "checkedToday": {
-    "jwt-decoder": "2026-12-06"
-  }
+  "tools": [],
+  "checkedToday": {}
 }

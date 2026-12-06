@@ -861,6 +861,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/jwt-decoder",
+      "url": "https://kilotools.krishnavibez.in/blog/jwt-decoder",
+      "title": "JWT Decoder & Inspector Complete Guide, Benefits & FAQ",
+      "summary": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/emi-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/emi-calculator",
       "title": "Loan EMI Calculator Complete Guide, Benefits & FAQ",
@@ -1406,24 +1424,6 @@
       "title": "JSON Formatter & Validator Complete Guide, Benefits & FAQ",
       "summary": "Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/jwt-decoder",
-      "url": "https://kilotools.krishnavibez.in/blog/jwt-decoder",
-      "title": "JWT Decoder & Inspector Complete Guide, Benefits & FAQ",
-      "summary": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with an expiry countdown, per-claim copy and algorithm warnings — token.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [

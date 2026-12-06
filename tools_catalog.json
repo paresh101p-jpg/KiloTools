@@ -452,9 +452,19 @@
       "slug": "jwt-decoder",
       "name": "JWT Decoder & Inspector",
       "category": "Developer & Security",
-      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with an expiry countdown, per-claim copy and algorithm warnings — token never leaves your browser.",
+      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret / RSA-EC public key), JSON Schema validation, bulk decoding and JWT generation — token never leaves your browser.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-06",
+      "features": [
+        "Decode JWT header & payload claims with per-claim copy.",
+        "Expiry countdown with Unix time and local date.",
+        "Algorithm warnings (alg: none, symmetric, asymmetric).",
+        "Signature verification: HMAC secret (HS256/384/512) or RSA/ECDSA public key (SPKI PEM).",
+        "JSON Schema validation of payload claims (draft-07 subset).",
+        "Bulk JWT decoder — inspect multiple tokens at once.",
+        "JWT generator/builder — create and sign custom JWTs.",
+        "100% client-side; token never leaves your browser."
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>"
     },
     {
