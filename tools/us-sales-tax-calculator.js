@@ -262,7 +262,7 @@ export function mount(container) {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent = 'Calculation exported as CSV.';
   });

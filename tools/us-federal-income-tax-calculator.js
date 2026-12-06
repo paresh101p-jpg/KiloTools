@@ -273,6 +273,14 @@ export function mount(container) {
             <div style="font-size:1.35rem;font-weight:700;" id="res-net-tax">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Effective Rate</div>
+            <div style="font-size:1.35rem;font-weight:700;color:#6366f1;" id="res-effective">0%</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Marginal Bracket</div>
+            <div style="font-size:1.35rem;font-weight:700;color:#a855f7;" id="res-marginal">0%</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
             <div style="font-size:0.8rem;color:var(--muted);">FICA (SS + Medicare)</div>
             <div style="font-size:1.35rem;font-weight:700;color:#6366f1;" id="res-fica">$0</div>
           </div>
@@ -355,6 +363,10 @@ export function mount(container) {
             <div>
               <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Other Dependents</label>
               <input id="it-otherdep-b" type="number" min="0" step="1" value="0" style="${inputStyle}" />
+            </div>
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Short-Term Capital Gains ($/yr)</label>
+              <input id="it-stg-b" type="number" min="0" step="500" value="0" style="${inputStyle}" />
             </div>
             <div>
               <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Federal Tax Withheld ($/yr)</label>

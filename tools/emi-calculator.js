@@ -220,6 +220,14 @@ export function mount(container) {
               <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Step-Up % Per Year</label>
               <input id="emi-stepup-pct-b" type="number" min="0" max="100" step="1" value="5" style="${inputStyle}" />
             </div>
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Extra Monthly Payment</label>
+              <input id="emi-extra-monthly-b" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+            </div>
+            <div>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Extra Payments Start Month</label>
+              <input id="emi-extra-start-b" type="number" min="1" step="1" value="1" style="${inputStyle}" />
+            </div>
           </div>
           <div style="display:flex;gap:8px;min-width:0;">
             <button id="emi-compare-copy" class="btn-ghost btn-sm">Copy A → B</button>

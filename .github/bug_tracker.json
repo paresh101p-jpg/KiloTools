@@ -2480,13 +2480,14 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: US Credit Card Payoff Calculator",
       "file": "tools/credit-card-payoff-calculator.js",
-      "evidence": "SyntaxError: '> div' is not a valid selector\n    at emit (/data/user/0/ai.antigem/files/home/projects/KiloTools/node_modules/nwsapi/src/nwsapi.js:960:17)\n    at parse (/data/user/0/ai.antigem/files/home/projects/KiloTools/node_modules/nwsapi/src/nwsapi.js:1987:13)\n    at Object._querySelectorAll [as",
+      "evidence": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:593:12), <anonymous>:326:21)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/ru",
       "fix": "Fix mount() so it renders without errors.",
       "id": "31de76e54dac",
       "status": "fixed",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T16:24:17.875Z",
-      "fixedAt": "2026-12-03T16:40:46.202Z"
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "reopenedAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
     },
     {
       "type": "tool",
@@ -2494,13 +2495,14 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: US Federal Income Tax Calculator 2026-27",
       "file": "tools/us-federal-income-tax-calculator.js",
-      "evidence": "ReferenceError: marginal is not defined\n    at render (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:283:12), <anonymous>:321:41)\n    at runAll (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool",
+      "evidence": "TypeError: Cannot set properties of null (setting 'textContent')\n    at render (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:593:12), <anonymous>:535:37)\n    at runAll (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/K",
       "fix": "Fix mount() so it renders without errors.",
       "id": "9a59ce84011e",
       "status": "fixed",
       "foundAt": "2026-12-03T16:24:17.875Z",
-      "lastSeenAt": "2026-12-03T16:40:46.202Z",
-      "fixedAt": "2026-12-03T17:01:26.764Z"
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "reopenedAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
     },
     {
       "type": "tool",
@@ -2605,6 +2607,62 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Loan EMI Calculator",
+      "file": "tools/emi-calculator.js",
+      "evidence": "Cannot read properties of null (reading 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "5b0de4b5b461",
+      "status": "fixed",
+      "foundAt": "2026-12-06T13:24:26.966Z",
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Loan EMI Calculator",
+      "file": "tools/emi-calculator.js",
+      "evidence": "Cannot set properties of null (setting 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "5b0de4b5b461",
+      "status": "fixed",
+      "foundAt": "2026-12-06T13:24:26.966Z",
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Loan EMI Calculator",
+      "file": "tools/emi-calculator.js",
+      "evidence": "Cannot read properties of null (reading 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "5b0de4b5b461",
+      "status": "fixed",
+      "foundAt": "2026-12-06T13:24:26.966Z",
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Loan EMI Calculator",
+      "file": "tools/emi-calculator.js",
+      "evidence": "Cannot set properties of null (setting 'value')",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "5b0de4b5b461",
+      "status": "fixed",
+      "foundAt": "2026-12-06T13:24:26.966Z",
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
       "file": "tools/strong-password-generator.js",
       "evidence": "win.addEventListener is not a function",
@@ -2631,6 +2689,20 @@
     },
     {
       "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: US Sales Tax Calculator",
+      "file": "tools/us-sales-tax-calculator.js",
+      "evidence": "URL.revokeObjectURL is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "b3515b54b29a",
+      "status": "fixed",
+      "foundAt": "2026-12-06T13:24:26.966Z",
+      "lastSeenAt": "2026-12-06T13:24:26.966Z",
+      "fixedAt": "2026-12-06T13:34:35.459Z"
+    },
+    {
+      "type": "tool",
       "severity": "low",
       "rule": "fixed-width",
       "title": "Fixed 1200px width in tools/fraction-to-decimal.js",
@@ -2644,7 +2716,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-06T12:28:54.116Z",
+  "updatedAt": "2026-12-06T13:36:50.082Z",
   "summary": {
     "open": 0,
     "security": 0,

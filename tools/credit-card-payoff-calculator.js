@@ -67,6 +67,15 @@ export function mount(container) {
         </div>
       </section>
 
+      <!-- Credit cards -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="18" height="18" rx="2" ry="2"/><path d="M9 11l3 3L22 4"/></svg>
+          Credit Cards
+        </h3>
+        <div id="cc-cards" style="display:flex;flex-direction:column;gap:8px;min-width:0;"></div>
+      </section>
+
       <!-- Payoff timeline chart -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
