@@ -450,16 +450,16 @@ function createToolCard(tool, issueSlugs) {
   card.style.setProperty('--cat-color', getCatColor(tool.category));
   card.style.setProperty('--cat-color-2', getCatColor2(tool.category));
   card.innerHTML = `
-      <div class="tool-card-top">
-        <span style="display:inline-flex;align-items:center;gap:8px;">
-          <span class="tool-icon-badge">${tool.icon || ''}</span>
-          <span>${tool.category}</span>
+      <div class="tc-top">
+        <span class="tc-ico">${tool.icon || ''}</span>
+        <span class="tc-tags">
+          ${isBeta ? '<span class="tc-chip beta">Beta</span>' : ''}
+          <span class="tc-chip">${tool.category}</span>
         </span>
-        <span class="badge-local" style="${isBeta ? 'background:rgba(245,158,11,0.18);color:#b45309;' : ''}">${isBeta ? 'Beta' : 'Ready'}</span>
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
-      <div class="use-tool-btn"><span>Use This Tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      <span class="tc-open">${isBeta ? 'Open beta' : 'Open tool'} <span class="tc-arrow">&rarr;</span></span>
     `;
   if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
@@ -497,7 +497,7 @@ function renderHomeLatestBlogs() {
           <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.72rem;padding:3px 9px;display:inline-block;">${t.category}</span>
         </div>
         <h3 style="margin:2px 0;font-size:1rem;">${t.name}</h3>
-        <p style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description}</p>
+        <p style="font-size:0.82rem;margin-bottom:6px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description}</p>
         <span class="btn-primary btn-sm" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
       </div>
     `;

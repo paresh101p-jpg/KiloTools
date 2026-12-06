@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KiloTools — final applied cards</title><style>:root {
+  --bg: #f1f5ff;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-variant: rgba(255, 255, 255, 0.96);
+  --border: rgba(255, 255, 255, 0.85);
+  --border-outer: rgba(99, 102, 241, 0.14);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #6366f1;
+  --accent-2: #ec4899;
+  --accent-text: #ffffff;
+  --cat-color: #6366f1;
+  --cat-color-2: #ec4899;
+  --badge-bg: rgba(16, 185, 129, 0.14);
+  --badge-text: #047857;
+  --shadow-3d: 0 12px 32px -10px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] {
+  --bg: #090d16;
+  --surface: rgba(20, 27, 45, 0.82);
+  --surface-variant: rgba(30, 41, 66, 0.92);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-outer: rgba(129, 140, 248, 0.18);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --accent-2: #f472b6;
+  --accent-text: #ffffff;
+  --cat-color: #818cf8;
+  --cat-color-2: #f472b6;
+  --badge-bg: rgba(16, 185, 129, 0.2);
+  --badge-text: #6ee7b7;
+  --shadow-3d: 0 14px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.18), transparent 42%),
+              radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.15), transparent 40%),
+              radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
+              var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.hidden { display: none !important; }
+
+.topbar {
+  border-bottom: 1px solid var(--border-outer);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.badge-local {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tool-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--badge-text);
+  background: var(--badge-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-outer);
+  animation: pulseBadge 2.4s infinite ease-in-out;
+}
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.btn-ghost {
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 22%, var(--border-outer));
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--surface));
+  color: var(--cat-color, var(--accent));
+}
+.btn-sm { font-size: 0.78rem; padding: 5px 11px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)), var(--cat-color-2, var(--accent-2)));
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cat-color, var(--accent)) 35%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--cat-color, var(--accent)) 45%, transparent);
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.hero { padding: 40px 0 24px; max-width: 680px; }
+.hero h1 {
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #4f46e5 0%, #ec4899 55%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"] .hero h1 {
+  background: linear-gradient(135deg, #a5b4fc 0%, #f472b6 55%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero p { color: var(--muted); margin-bottom: 20px; }
+
+.search-wrap input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.cat-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 25%, var(--border-outer));
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.cat-tab:hover:not(.active) {
+  transform: translateY(-1.5px);
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 12%, var(--surface));
+  color: var(--cat-color, var(--accent));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--cat-color, var(--accent)) 18%, transparent);
+}
+.cat-tab.active {
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)), var(--cat-color-2, var(--accent-2)));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cat-color, var(--accent)) 35%, transparent);
+}
+.cat-tab:active {
+  transform: scale(0.96);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.feature-card h3 {
+  font-size: 0.92rem;
+  margin: 0 0 6px;
+}
+
+.feature-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ===== Home tool cards — Aurora Premium (design 10) ===== */
+/* Dark aurora card that reads clearly in both light and dark themes.
+   The glow is painted with background layers (no pseudo-elements) so it
+   never sits on top of images or text. */
+.tool-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 172px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #f8fafc;
+  background:
+    radial-gradient(150px 150px at 92% -12%, color-mix(in srgb, var(--cat-color, #6366f1) 62%, transparent), transparent 70%),
+    radial-gradient(130px 130px at -12% 112%, color-mix(in srgb, var(--cat-color-2, #ec4899) 46%, transparent), transparent 70%),
+    linear-gradient(165deg, #121b2e 0%, #0a0f1c 72%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 34px -24px rgba(2, 6, 23, 0.9);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease,
+    border-color 0.28s ease, filter 0.28s ease;
+  animation: fadeInUp 0.25s ease both;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cat-color, #6366f1) 60%, transparent);
+  box-shadow: 0 24px 44px -22px color-mix(in srgb, var(--cat-color, #6366f1) 85%, transparent);
+  filter: saturate(1.12);
+}
+.tool-card.pending { opacity: 0.65; cursor: default; }
+
+/* Image guide cards reuse .tool-card with padding:0 and their own layout */
+.tool-card[style*="padding:0"] { gap: 0; }
+
+/* ===== Light theme — white frame + tinted 3D inner panel ===== */
+[data-theme="light"] .tool-card {
+  color: #0f172a;
+  isolation: isolate;
+  background: #ffffff;
+  border: 1px solid #e6e9f2;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 20px 40px -24px rgba(30, 41, 90, 0.5);
+}
+[data-theme="light"] .tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 13px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--cat-color, #6366f1) 88%, #ffffff),
+      color-mix(in srgb, var(--cat-color-2, #ec4899) 82%, #ffffff)) border-box;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 9px -3px color-mix(in srgb, var(--cat-color, #6366f1) 40%, transparent);
+}
+[data-theme="light"] .tool-card:hover {
+  border-color: color-mix(in srgb, var(--cat-color, #6366f1) 45%, #e6e9f2);
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.06),
+    0 28px 48px -26px color-mix(in srgb, var(--cat-color, #6366f1) 55%, rgba(30, 41, 90, 0.5));
+  filter: none;
+}
+[data-theme="light"] .tc-ico {
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 78%, #0b1120);
+  background: color-mix(in srgb, var(--cat-color, #6366f1) 14%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--cat-color, #6366f1) 28%, #ffffff);
+}
+[data-theme="light"] .tc-chip {
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 70%, #0b1120);
+  background: color-mix(in srgb, var(--cat-color, #6366f1) 12%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--cat-color, #6366f1) 26%, #ffffff);
+}
+[data-theme="light"] .tc-chip.beta {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+[data-theme="light"] .tool-card p { color: #52607a; }
+[data-theme="light"] .tool-card-top { color: #52607a; }
+[data-theme="light"] .tool-icon-badge {
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 82%, #0b1120);
+  background: color-mix(in srgb, var(--cat-color, #6366f1) 10%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--cat-color, #6366f1) 20%, #ffffff);
+}
+[data-theme="light"] .use-tool-btn {
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 80%, #0b1120);
+  background: color-mix(in srgb, var(--cat-color, #6366f1) 7%, #ffffff);
+  border-color: color-mix(in srgb, var(--cat-color, #6366f1) 24%, #ffffff);
+}
+[data-theme="light"] .tool-card:hover .use-tool-btn {
+  background: var(--cat-color, #6366f1);
+  color: #fff;
+  border-color: transparent;
+}
+
+[data-theme="light"] .tool-card[style*="padding:0"]::before { display: none; }
+[data-theme="light"] .tool-card[style*="padding:0"] { background: #ffffff; }
+
+/* New home markup */
+.tc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.tc-tags { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
+.tc-chip {
+  min-width: 0;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.tc-chip.beta {
+  flex: 0 0 auto;
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.42);
+}
+.tc-open {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 45%, #ffffff);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease, transform 0.12s ease;
+}
+.tc-open .tc-arrow {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  font-size: 0.74rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cat-color, #6366f1), var(--cat-color-2, #ec4899));
+  box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--cat-color, #6366f1) 70%, transparent);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+.tool-card:hover .tc-open {
+  color: #ffffff;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--cat-color, #6366f1) 85%, #0b1120),
+    color-mix(in srgb, var(--cat-color-2, #ec4899) 85%, #0b1120));
+  border-color: transparent;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--cat-color, #6366f1) 80%, transparent);
+}
+.tool-card:hover .tc-arrow {
+  transform: rotate(-45deg);
+  background: #ffffff;
+  color: #0b1120;
+}
+[data-theme="light"] .tc-open {
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 82%, #0b1120);
+  background: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--cat-color, #6366f1) 8%, #ffffff));
+  border-color: color-mix(in srgb, var(--cat-color, #6366f1) 26%, #ffffff);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--cat-color, #6366f1) 20%, #e5e9f2),
+    0 8px 16px -12px color-mix(in srgb, var(--cat-color, #6366f1) 55%, transparent);
+}
+[data-theme="light"] .tool-card:hover .tc-open {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cat-color, #6366f1), var(--cat-color-2, #ec4899));
+  border-color: transparent;
+}
+
+/* Legacy markup kept for generated blog pages (Related Tools / Guides) */
+.tool-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #b6c0d2;
+}
+.tool-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.use-tool-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  font-size: 0.79rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.tool-card:hover .use-tool-btn {
+  background: #fff;
+  color: #0b1120;
+  border-color: transparent;
+}
+.use-tool-arrow { transition: transform 0.2s ease; }
+.tool-card:hover .use-tool-arrow { transform: translateX(3px); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tool-card h3 {
+  font-size: 1.16rem;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 66%, #ffffff);
+  margin-top: 2px;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.45), 0 0 14px color-mix(in srgb, var(--cat-color, #6366f1) 28%, transparent);
+}
+[data-theme="light"] .tool-card h3 {
+  color: color-mix(in srgb, var(--cat-color, #6366f1) 78%, #0b1120);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 5px color-mix(in srgb, var(--cat-color, #6366f1) 28%, transparent);
+}
+.tool-card p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #a9b4c7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 40px;
+}
+
+.tool-view { padding: 24px 0 48px; }
+.tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+.tool-header h2 { font-size: 1.5rem; margin-bottom: 4px; }
+.tool-header p { color: var(--muted); font-size: 0.92rem; }
+
+.tool-workspace {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 22%, var(--border-outer));
+  border-top: 4px solid var(--cat-color, var(--accent));
+  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--cat-color, var(--accent)) 22%, transparent), var(--shadow-3d);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.tool-workspace input, .tool-workspace select, .tool-workspace button, .tool-workspace textarea {
+  max-width: 100%;
+  accent-color: var(--cat-color, var(--accent));
+}
+.tool-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+.tool-workspace select,
+.tool-workspace textarea {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 24%, var(--border-outer));
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tool-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
+.tool-workspace select:focus,
+.tool-workspace textarea:focus {
+  outline: none;
+  border-color: var(--cat-color, var(--accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--accent)) 20%, transparent);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-outer);
+  padding: 24px 0;
+  margin-top: 32px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text); }
+
+.tool-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.report-status { font-size: 0.82rem; color: var(--muted); }
+
+/* Tool-workspace interactive highlights — applies to every tool */
+.tool-workspace button,
+.tool-workspace .tool-card,
+.tool-workspace .cat-tab,
+.tool-workspace .btn-ghost,
+.tool-workspace .btn-primary {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tool-workspace button:hover,
+.tool-workspace .tool-card:hover,
+.tool-workspace .cat-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -6px rgba(0, 0, 0, 0.1);
+}
+
+.tool-workspace .cat-tab:hover {
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 8%, transparent);
+}
+
+.tool-workspace .btn-ghost:hover {
+  border-color: var(--cat-color, var(--accent));
+  color: var(--cat-color, var(--accent));
+}
+
+/* Global Form Alignment Fix: keep all tool inputs aligned even when labels wrap */
+[style*="grid-template-columns"],
+.form-grid,
+.field-grid,
+.input-grid,
+.row {
+  align-items: end !important;
+}
+[style*="grid-template-columns"] > div:has(> label),
+.field,
+.form-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+body{padding-bottom:20px}
+.pv-bar{position:sticky;top:0;z-index:40;background:var(--surface);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-outer)}
+.pv-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pv-title{font-weight:800;font-size:.95rem}.pv-sub{font-size:.78rem;color:var(--muted)}
+.pv-btn{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid var(--border-outer);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600}
+.hero{padding:20px 0 4px;max-width:720px}.hero h1{font-size:1.6rem}
+</style></head><body>
+<div class="pv-bar"><div class="pv-inner">
+ <div><div class="pv-title">Applied: colour frame + title shadow <span class="badge-local" style="margin-left:6px">final</span></div>
+ <div class="pv-sub">Light = white card + coloured 3D frame · Dark = aurora + title shadow</div></div>
+ <button class="pv-btn" id="t">Dark mode</button></div></div>
+<main class="container"><div class="hero"><h1>Fast, private tools that run in your browser.</h1>
+<p>Zero server uploads. Built for speed, accuracy, and everyday US &amp; global workflows.</p></div>
+<div class="tools-grid"><div class="tool-card" style="--cat-color:#6366f1;--cat-color-2:#8b5cf6;">
+      <div class="tc-top"><span class="tc-ico"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">Developer &amp; Security</span></span></div>
+      <h3>Strong Password, Passphrase &amp; PIN Generator</h3>
+      <p>Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export — 100% locally.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div><div class="tool-card" style="--cat-color:#f59e0b;--cat-color-2:#f97316;">
+      <div class="tc-top"><span class="tc-ico"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h16M4 17h16M9 3v4M15 3v4M9 13v4M15 13v4'/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">US Converters</span></span></div>
+      <h3>Fraction to Decimal &amp; Inch to MM Converter</h3>
+      <p>Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100% local.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div><div class="tool-card" style="--cat-color:#ec4899;--cat-color-2:#f43f5e;">
+      <div class="tc-top"><span class="tc-ico"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='10' r='3'/><path d='M7 21v-1a5 5 0 0 1 10 0v1'/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">Image &amp; Media</span></span></div>
+      <h3>Passport &amp; Visa Photo Maker</h3>
+      <p>Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100% local.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div><div class="tool-card" style="--cat-color:#10b981;--cat-color-2:#06b6d4;">
+      <div class="tc-top"><span class="tc-ico"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M8 13h8M8 17h5'/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">Privacy &amp; PDF</span></span></div>
+      <h3>Local PDF Redactor (Zero Upload)</h3>
+      <p>Redact real PDFs &amp; images in your browser. Auto-detect SSNs, emails, phones and card numbers, search &amp; redact, and download a flattened PDF where the hidden text is permanently removed.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div><div class="tool-card" style="--cat-color:#3b82f6;--cat-color-2:#06b6d4;">
+      <div class="tc-top"><span class="tc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="8 13 12 17 16 13"/><line x1="12" y1="17" x2="12" y2="13"/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">US Finance &amp; Tax</span></span></div>
+      <h3>US 1099 Freelance Invoice PDF Maker</h3>
+      <p>Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download — 100% local, no uploads, no sign-up.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div><div class="tool-card" style="--cat-color:#8b5cf6;--cat-color-2:#ec4899;">
+      <div class="tc-top"><span class="tc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">General Utilities</span></span></div>
+      <h3>Age Calculator &amp; Date Difference</h3>
+      <p>Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div><div class="tool-card" style="--cat-color:#22c55e;--cat-color-2:#06b6d4;">
+      <div class="tc-top"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <span class="tc-tags"><span class="tc-chip">Gaming &amp; Fun</span></span></div>
+      <h3>GTA 6 Release Countdown</h3>
+      <p>Live GTA 6 release countdown plus a launch prep planner to schedule tasks before November 19, 2026.</p>
+      <span class="tc-open">Open tool <span class="tc-arrow">&rarr;</span></span>
+    </div></div></main>
+<script>
+const b=document.getElementById('t');
+b.onclick=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';
+ document.documentElement.setAttribute('data-theme',d?'light':'dark');
+ b.textContent=d?'Dark mode':'Light mode';};
+</script></body></html>
