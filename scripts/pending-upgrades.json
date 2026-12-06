@@ -55,16 +55,23 @@
         "Paycheck Deductions: Account for pre-tax and post-tax deductions like 401(k) contributions and health insurance premiums"
       ],
       "discoveredAt": "2026-12-05T22:30:36.867Z"
+    },
+    {
+      "slug": "bulk-webp-avif-converter",
+      "name": "Bulk Image Compressor & WebP/AVIF Converter",
+      "category": "Image & Media",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Background Removal: Remove image backgrounds automatically using local WebAssembly models",
+        "EXIF Data Management: Option to strip or preserve camera metadata and color profiles during conversion",
+        "ZIP Archive Download: Package all converted images into a single ZIP file for one-click downloading",
+        "Preset Manager: Save and load custom compression, resizing, and format profiles for repetitive workflows",
+        "Side-by-Side Comparison: Visual slider previewing quality differences and file size reduction before processing"
+      ],
+      "discoveredAt": "2026-12-06T00:00:24.943Z"
     }
   ],
   "checkedToday": {
-    "strong-password-generator": "2026-12-05",
-    "fraction-to-decimal": "2026-12-05",
-    "us-passport-photo-maker": "2026-12-05",
-    "exif-metadata-remover": "2026-12-05",
-    "us-freelance-invoice-generator": "2026-12-05",
-    "mortgage-hoa-simulator": "2026-12-05",
-    "roth-ira-401k-visualizer": "2026-12-05",
-    "hourly-to-salary-overtime": "2026-12-05"
+    "bulk-webp-avif-converter": "2026-12-06"
   }
 }
