@@ -149,6 +149,20 @@
         "Multi-Rate Tier & TOU Pricing: Account for Time-of-Use electricity rate structures and tiered utility pricing"
       ],
       "discoveredAt": "2026-12-06T08:30:37.165Z"
+    },
+    {
+      "slug": "emi-calculator",
+      "name": "Loan EMI Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Prepayment / Extra Payment: factor in one-time or recurring prepayments to see potential tenure reduction or interest savings",
+        "Step-Up EMI: model escalating monthly payments over time to match projected income growth",
+        "Currency & Number Formatting: support for different regional currency symbols and Indian numbering systems (lakhs/crores)",
+        "Export & Share: ability to download the amortization schedule as a CSV/PDF or generate a shareable report link",
+        "Loan Comparison: side-by-side comparison of two different loan offers with varying interest rates and tenures"
+      ],
+      "discoveredAt": "2026-12-06T10:30:39.941Z"
     }
   ],
   "checkedToday": {
@@ -158,6 +172,7 @@
     "age-calculator": "2026-12-06",
     "tip-calculator": "2026-12-06",
     "us-federal-income-tax-calculator": "2026-12-06",
-    "ev-charging-cost-calculator": "2026-12-06"
+    "ev-charging-cost-calculator": "2026-12-06",
+    "emi-calculator": "2026-12-06"
   }
 }
