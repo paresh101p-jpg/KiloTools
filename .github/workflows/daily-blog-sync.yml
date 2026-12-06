@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - 'tools_catalog.json'
+      - 'scripts/**'
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -22,13 +23,14 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: node scripts/generate_blogs.mjs
+      - run: node scripts/generate_blogs.mjs --force
+      - run: node scripts/verify_seo.mjs
       - run: node scripts/audit_site.mjs
       - name: Commit updated blogs, SEO files and bug tracker
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog/ .github/bug_tracker.json tool-status.json sitemap.xml feed.xml feed.json llms.txt llms-full.txt index.html
+          git add blog/ tools/ sitemap.html .github/bug_tracker.json tool-status.json sitemap.xml feed.xml feed.json llms.txt llms-full.txt index.html app.js styles.css
           git diff --cached --quiet || git commit -m "Auto-update tool blogs, SEO files and bug tracker"
           git push
       - name: Deploy to Firebase Hosting
