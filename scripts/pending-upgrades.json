@@ -135,6 +135,19 @@
         "Loan Comparison: side-by-side comparison of two different loan offers with varying interest rates and tenures"
       ],
       "discoveredAt": "2026-12-06T10:30:39.941Z"
+    },
+    {
+      "slug": "jwt-decoder",
+      "name": "JWT Decoder & Inspector",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Secret / Public Key Verification: Validate JWT signatures locally in the browser using HMAC secrets or RSA/ECDSA public keys",
+        "JSON Schema Validation: Validate payload claims against custom or standard JSON schemas",
+        "Bulk JWT Decoder: Decode and inspect multiple JWTs simultaneously in a list view",
+        "JWT Generator / Builder: Create and sign custom JWTs with editable headers, payloads, and custom secrets"
+      ],
+      "discoveredAt": "2026-12-06T12:30:33.275Z"
     }
   ],
   "checkedToday": {
@@ -145,6 +158,7 @@
     "tip-calculator": "2026-12-06",
     "us-federal-income-tax-calculator": "2026-12-06",
     "ev-charging-cost-calculator": "2026-12-06",
-    "emi-calculator": "2026-12-06"
+    "emi-calculator": "2026-12-06",
+    "jwt-decoder": "2026-12-06"
   }
 }
