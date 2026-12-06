@@ -69,9 +69,23 @@
         "Side-by-Side Comparison: Visual slider previewing quality differences and file size reduction before processing"
       ],
       "discoveredAt": "2026-12-06T00:00:24.943Z"
+    },
+    {
+      "slug": "us-sales-tax-calculator",
+      "name": "US Sales Tax Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Reverse Tax Calculation: calculate the pre-tax base price from a total tax-inclusive amount",
+        "Local Jurisdiction Rates: compute combined state, county, and municipal tax rates using zip code lookup",
+        "Tax Exemption Toggle: automatically exclude specific categories like groceries or clothing depending on state laws",
+        "Export & Copy Results: easily copy the calculation breakdown or export data as CSV/PDF"
+      ],
+      "discoveredAt": "2026-12-06T00:30:41.352Z"
     }
   ],
   "checkedToday": {
-    "bulk-webp-avif-converter": "2026-12-06"
+    "bulk-webp-avif-converter": "2026-12-06",
+    "us-sales-tax-calculator": "2026-12-06"
   }
 }
