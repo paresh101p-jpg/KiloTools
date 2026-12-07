@@ -239,7 +239,6 @@ export function mount(container) {
               and a built-in validator — 100% local, nothing leaves your browser.
             </p>
           </div>
-          <button id="uuid-theme" style="padding:7px 10px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem;cursor:pointer;">🌙</button>
         </div>
       </section>
 
@@ -500,21 +499,6 @@ export function mount(container) {
   };
   valBtn.onclick = runValidate;
   valInput.addEventListener('input', runValidate);
-
-  // ---------- Theme toggle ----------
-  const themeBtn = container.querySelector('#uuid-theme');
-  const applyTheme = (dark) => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    themeBtn.textContent = dark ? '☀️' : '🌙';
-    localStorage.setItem('kilotools:uuid-theme', dark ? 'dark' : 'light');
-  };
-  const saved = localStorage.getItem('kilotools:uuid-theme');
-  if (saved) applyTheme(saved === 'dark');
-  else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) applyTheme(true);
-  themeBtn.onclick = () => {
-    const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
-    applyTheme(dark);
-  };
 
   generate();
 }

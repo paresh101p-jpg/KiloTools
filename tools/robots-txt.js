@@ -30,7 +30,6 @@ export function mount(container) {
               crawl-delay and sitemaps — 100% local, nothing leaves your browser.
             </p>
           </div>
-          <button id="rt-theme" style="padding:7px 10px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem;cursor:pointer;">🌙</button>
         </div>
       </section>
 
@@ -229,21 +228,6 @@ export function mount(container) {
       generate();
     };
   });
-
-  // Theme toggle (tool-level, persists per browser)
-  const themeBtn = container.querySelector('#rt-theme');
-  const applyTheme = (dark) => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    themeBtn.textContent = dark ? '☀️' : '🌙';
-    localStorage.setItem('kilotools:rt-theme', dark ? 'dark' : 'light');
-  };
-  const saved = localStorage.getItem('kilotools:rt-theme');
-  if (saved) applyTheme(saved === 'dark');
-  else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) applyTheme(true);
-  themeBtn.onclick = () => {
-    const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
-    applyTheme(dark);
-  };
 
   generate();
 }

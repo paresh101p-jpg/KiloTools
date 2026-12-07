@@ -40,7 +40,6 @@ export function mount(container) {
               adjust for inflation and risk, model scenarios and see milestones — 100% local.
             </p>
           </div>
-          <button id="ef-theme" style="padding:7px 10px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem;cursor:pointer;">🌙</button>
         </div>
       </section>
 
@@ -229,20 +228,6 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#ef-status');
-
-  // ---------- Theme ----------
-  const themeBtn = q('#ef-theme');
-  const applyTheme = (dark) => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    themeBtn.textContent = dark ? '☀️' : '🌙';
-    try { localStorage.setItem('kilotools:ef-theme', dark ? 'dark' : 'light'); } catch {}
-  };
-  try {
-    const saved = localStorage.getItem('kilotools:ef-theme');
-    if (saved) applyTheme(saved === 'dark');
-    else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) applyTheme(true);
-  } catch {}
-  themeBtn.onclick = () => { const dark = document.documentElement.getAttribute('data-theme') !== 'dark'; applyTheme(dark); };
 
   // ---------- Calculation ----------
   const compute = () => {
