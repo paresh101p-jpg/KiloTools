@@ -14,7 +14,7 @@ document.querySelectorAll('img[data-hide-on-error]').forEach((img) => {
 });
 let catalog = { categories: [], tools: [] };
 let activeCategory = 'All';
-let activeSort = 'popular';
+let activeSort = 'latest';
 let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
@@ -384,19 +384,6 @@ function renderCategories() {
         renderGrid();
       };
       wrap.appendChild(latestBtn);
-
-      const betaBtn = document.createElement('button');
-      betaBtn.className = `cat-tab ${activeCategory === 'Beta' ? 'active' : ''}`;
-      betaBtn.textContent = 'Beta';
-      betaBtn.title = 'Show Beta tools';
-      betaBtn.onclick = () => {
-        activeCategory = 'Beta';
-        activeSort = 'popular';
-        currentPage = 1;
-        renderCategories();
-        renderGrid();
-      };
-      wrap.appendChild(betaBtn);
 
       const trendBtn = document.createElement('button');
       trendBtn.className = `cat-tab ${activeSort === 'trending' ? 'active' : ''}`;
