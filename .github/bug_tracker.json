@@ -3000,6 +3000,48 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Meta Tag Generator",
+      "file": "tools/meta-tags.js",
+      "evidence": "c2.roundRect is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d7de9b12ea59",
+      "status": "fixed",
+      "foundAt": "2026-12-07T07:43:56.902Z",
+      "lastSeenAt": "2026-12-07T07:43:56.902Z",
+      "fixedAt": "2026-12-07T08:14:43.682Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Meta Tag Generator",
+      "file": "tools/meta-tags.js",
+      "evidence": "c2.roundRect is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d7de9b12ea59",
+      "status": "fixed",
+      "foundAt": "2026-12-07T07:43:56.902Z",
+      "lastSeenAt": "2026-12-07T07:43:56.902Z",
+      "fixedAt": "2026-12-07T08:14:43.682Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Meta Tag Generator",
+      "file": "tools/meta-tags.js",
+      "evidence": "ctx.arcTo is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d7de9b12ea59",
+      "status": "fixed",
+      "foundAt": "2026-12-07T07:43:56.902Z",
+      "lastSeenAt": "2026-12-07T07:52:07.606Z",
+      "fixedAt": "2026-12-07T08:14:43.682Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
       "file": "tools/strong-password-generator.js",
       "evidence": "win.addEventListener is not a function",
@@ -3053,7 +3095,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-07T06:17:32.743Z",
+  "updatedAt": "2026-12-07T08:14:43.682Z",
   "summary": {
     "open": 0,
     "security": 0,

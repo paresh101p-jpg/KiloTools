@@ -260,13 +260,27 @@ export function mount(container) {
     return `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'><rect width='${size}' height='${size}' rx='${size * 0.22}' fill='${esc(bg)}'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='${size * 0.55}' fill='${esc(fg)}'>${esc(t)}</text></svg>`;
   };
 
+  const drawRoundedRect = (ctx, x, y, w, h, r) => {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+    ctx.lineTo(x + r, y + h);
+    ctx.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+    ctx.lineTo(x, y + r);
+    ctx.arc(x, y + r, r, Math.PI, Math.PI + Math.PI / 2);
+    ctx.closePath();
+  };
+
   const drawIconPng = (text, bg, fg, size) => {
     const c = document.createElement('canvas');
     c.width = size; c.height = size;
     const c2 = c.getContext('2d');
     c2.fillStyle = bg;
-    c2.beginPath();
-    c2.roundRect(0, 0, size, size, size * 0.22);
+    drawRoundedRect(c2, 0, 0, size, size, size * 0.22);
     c2.fill();
     c2.fillStyle = fg;
     c2.textAlign = 'center';
