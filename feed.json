@@ -51,6 +51,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/color-contrast",
+      "url": "https://kilotools.krishnavibez.in/blog/color-contrast",
+      "title": "Color Contrast Checker: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-color-contrast.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
@@ -1824,24 +1842,6 @@
       "date_modified": "2026-12-04T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/color-contrast",
-      "url": "https://kilotools.krishnavibez.in/blog/color-contrast",
-      "title": "Color Contrast Checker: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Pick foreground and background colors and get the WCAG contrast ratio with AA / AAA pass/fail for normal and large text — 100% local.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-color-contrast.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {

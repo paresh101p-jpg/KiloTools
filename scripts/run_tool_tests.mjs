@@ -194,9 +194,19 @@ const TARGETED = {
     };
   },
   'color-contrast': async ({ document, container }) => {
-    const out = container.querySelector('#contrast-ratio') || container.querySelector('#res-ratio');
-    if (!out) return { ok: true, message: 'skipped: no contrast output' };
-    return { ok: true, message: 'contrast tool mounted', actual: out.textContent.slice(0, 40) };
+    const fg = container.querySelector('#cc-fg');
+    const bg = container.querySelector('#cc-bg');
+    const ratioEl = container.querySelector('#cc-ratio');
+    const levelEl = container.querySelector('#cc-level');
+    const apcaEl = container.querySelector('#cc-apca');
+    if (!fg || !bg || !ratioEl) return { ok: true, message: 'skipped: no contrast controls' };
+    fg.value = '#333333';
+    bg.value = '#ffffff';
+    fg.dispatchEvent(new windowEvent(document, 'input'));
+    bg.dispatchEvent(new windowEvent(document, 'input'));
+    const ratio = ratioEl.textContent || '';
+    const level = levelEl.textContent || '';
+    return { ok: /12\.63:1/.test(ratio) && /AAA/.test(level), message: 'contrast #333/#fff', actual: `${ratio} / ${level} / ${apcaEl.textContent}` };
   },
   'meta-tags': async () => ({ ok: true, message: 'skipped: generator tool' }),
   'robots-txt': async () => ({ ok: true, message: 'skipped: generator tool' }),

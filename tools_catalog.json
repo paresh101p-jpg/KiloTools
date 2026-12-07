@@ -562,9 +562,18 @@
       "slug": "color-contrast",
       "name": "Color Contrast Checker",
       "category": "Developer & Security",
-      "description": "Pick foreground and background colors and get the WCAG contrast ratio with AA / AAA pass/fail for normal and large text — 100% local.",
+      "description": "Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer, bulk CSV checker and shareable URL — 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-07",
+      "features": [
+        "WCAG contrast ratio with AA/AAA pass/fail for normal and large text",
+        "APCA perceptual contrast score alongside WCAG ratios",
+        "Color-blindness simulation: Protanopia, Deuteranopia and Tritanopia previews",
+        "Automatic contrast fixer — shifts colors just enough to hit AA or AAA target",
+        "Bulk contrast checker — test many pairs at once, copy or download CSV",
+        "Shareable URL — colors encoded in the link hash, nothing sent to a server",
+        "Copy/download results with one click, live stats as you type"
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6M6 12h6'/></svg>"
     },
     {
