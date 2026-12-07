@@ -503,12 +503,16 @@ export function buildContent(tool) {
   const curated = TOOL_CONTENT[tool.slug];
   const kit = kitFor(tool);
   const name = tool.name;
+  const category = tool.category;
 
+  // --- Intro: richer auto-generated copy when no curated entry exists ---
   const intro = curated?.intro?.length
     ? curated.intro.map(escapeText)
     : [
         escapeText(tool.description),
-        escapeText(kit.intro(name))
+        escapeText(`${name} runs entirely in your browser. Nothing you enter is uploaded to a server, and no account is required. It works on mobile and desktop, and KiloTools can be installed as a web app for one-tap access.`),
+        escapeText(`Use ${name} for quick, private ${category.toLowerCase()} tasks without leaving your tab. Change any input and the result updates instantly.`),
+        escapeText(`Built for ${category.toLowerCase()}, ${name} gives you a clear breakdown so you can understand and trust the result.`),
       ];
 
   const tagline = escapeText(curated?.tagline || tool.description.split(/(?<=[.!?])\s/)[0] || tool.description);
@@ -517,9 +521,22 @@ export function buildContent(tool) {
     ? curated.steps.map((s, i) => [`Step ${i + 1}`, escapeText(s)])
     : kit.steps(name, tool).map(([title, text]) => [title, escapeText(text)]);
 
-  const features = curated?.features?.length
+  // --- Features: catalog features plus standard privacy/mobile features ---
+  const catalogFeatures = curated?.features?.length
     ? curated.features.map(([title, text]) => [escapeText(title), escapeText(text)])
     : featurePairs(tool);
+
+  const standardFeatures = [
+    ['100% local', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
+    ['No sign-up', 'Open and use instantly. No account, no email, no watermark.'],
+    ['Mobile-friendly', 'Works on phones and tablets; install as a web app for one-tap access.'],
+    ['Instant results', 'Change any input and the output recalculates immediately.'],
+  ];
+
+  const features = [
+    ...catalogFeatures,
+    ...standardFeatures.slice(0, Math.max(0, 4 - catalogFeatures.length)),
+  ];
 
   const faqs = [
     ...(curated?.faqs || []).map(([q, a]) => [escapeText(q), escapeText(a)]),
