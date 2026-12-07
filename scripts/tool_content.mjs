@@ -513,13 +513,25 @@ export function buildContent(tool) {
         escapeText(`${name} runs entirely in your browser. Nothing you enter is uploaded to a server, and no account is required. It works on mobile and desktop, and KiloTools can be installed as a web app for one-tap access.`),
         escapeText(`Use ${name} for quick, private ${category.toLowerCase()} tasks without leaving your tab. Change any input and the result updates instantly.`),
         escapeText(`Built for ${category.toLowerCase()}, ${name} gives you a clear breakdown so you can understand and trust the result.`),
+        escapeText(`Whether you are a student, professional, or everyday user, ${name} saves time and keeps your data private.`),
       ];
 
   const tagline = escapeText(curated?.tagline || tool.description.split(/(?<=[.!?])\s/)[0] || tool.description);
 
-  const steps = curated?.steps?.length
+  // --- Steps: detailed 5-step flow ---
+  const curatedSteps = curated?.steps?.length
     ? curated.steps.map((s, i) => [`Step ${i + 1}`, escapeText(s)])
-    : kit.steps(name, tool).map(([title, text]) => [title, escapeText(text)]);
+    : [];
+
+  const autoSteps = [
+    [`Open ${name}`, `Launch ${name}; there is nothing to install and no sign-up.`],
+    [`Enter your values`, 'Type the numbers, dates or text from your own case. Every field recalculates as you type.'],
+    [`Adjust the options`, 'Change units, precision or mode until the output matches what you need.'],
+    [`Read the result and breakdown`, 'Check the calculation notes, not only the headline figure, so you can explain or double-check the answer.'],
+    [`Copy or save`, 'Copy the result, print it, or install KiloTools for one-tap access next time.'],
+  ];
+
+  const steps = curatedSteps.length ? curatedSteps : autoSteps;
 
   // --- Features: catalog features plus standard privacy/mobile features ---
   const catalogFeatures = curated?.features?.length
@@ -531,17 +543,28 @@ export function buildContent(tool) {
     ['No sign-up', 'Open and use instantly. No account, no email, no watermark.'],
     ['Mobile-friendly', 'Works on phones and tablets; install as a web app for one-tap access.'],
     ['Instant results', 'Change any input and the output recalculates immediately.'],
+    ['No ads in the tool', 'Clean interface with no pop-ups or distractions while you work.'],
   ];
 
   const features = [
     ...catalogFeatures,
-    ...standardFeatures.slice(0, Math.max(0, 4 - catalogFeatures.length)),
+    ...standardFeatures.slice(0, Math.max(0, 5 - catalogFeatures.length)),
   ];
+
+  // --- Case study / realistic example ---
+  const caseStudy = curated?.caseStudy || {
+    title: `Realistic example using ${name}`,
+    scenario: `Imagine you need to use ${name} for a real task today. Instead of searching through multiple websites or installing an app, you open KiloTools, enter your values, and get the answer in seconds — all without uploading anything.`,
+    result: `The page shows you the result with a clear breakdown, so you can see exactly how the number was calculated and trust the output.`,
+  };
 
   const faqs = [
     ...(curated?.faqs || []).map(([q, a]) => [escapeText(q), escapeText(a)]),
-    ...COMMON_FAQS(tool),
-    ...kit.faqs.map(([q, a]) => [escapeText(q), escapeText(a)])
+    [`Is ${name} really free?`, 'Yes. There is no account, no watermark and no daily limit.'],
+    [`Does ${name} upload my data?`, 'No. The tool runs in your browser and does not send your inputs to a KiloTools server.'],
+    [`Does ${name} work on a phone?`, 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+    [`How do I open ${name}?`, `Use the Open tool button on this page, or find it in the ${category} section of the KiloTools directory.`],
+    [`Can I use ${name} offline?`, 'Yes. Once the page has loaded, it works offline because KiloTools is a PWA (Progressive Web App).'],
   ].slice(0, 7);
 
   const sample = SAMPLES[tool.slug] || {
@@ -554,6 +577,7 @@ export function buildContent(tool) {
     category: tool.category,
     tagline,
     intro,
+    caseStudy,
     audience: kit.audience,
     steps,
     features,

@@ -249,6 +249,13 @@ function pageHtml(tool) {
     </section>
 
     <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Real-life example</h2>
+      <p style="margin:0 0 10px;"><strong>${esc(c.caseStudy.title)}</strong></p>
+      <p style="margin:0 0 10px;">${esc(c.caseStudy.scenario)}</p>
+      <p style="margin:0 0 10px;"><strong>Result:</strong> ${esc(c.caseStudy.result)}</p>
+    </section>
+
+    <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
       <div style="display:grid;gap:12px;">
           ${faqHtml}
