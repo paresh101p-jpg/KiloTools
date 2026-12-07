@@ -60,7 +60,7 @@ const CAT_COLORS = {
   'Privacy & PDF': '#6bbf9b',
   'US Finance & Tax': '#6d9deb',
   'General Utilities': '#9f7aea',
-  'Gaming & Fun': '#6fd07d'
+  'Gaming & Fun': '#7ccf8a'
 };
 const CAT_COLORS_2 = {
   'Developer & Security': '#9f8ff2',
