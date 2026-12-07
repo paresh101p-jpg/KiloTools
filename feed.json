@@ -69,6 +69,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/emergency-fund-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/emergency-fund-calculator",
+      "title": "Emergency Fund Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
@@ -146,6 +164,24 @@
       "title": "URL Encoder & Decoder: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Encode and decode URLs or text with component and full-URL modes, custom character rules, batch conversion, hex bytes and local history.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/uuid",
+      "url": "https://kilotools.krishnavibez.in/blog/uuid",
+      "title": "UUID Generator Guide: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-uuid.png",
       "date_published": "2026-12-07T09:00:00Z",
       "date_modified": "2026-12-07T09:00:00Z",
       "tags": [
@@ -1887,24 +1923,6 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/emergency-fund-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/emergency-fund-calculator",
-      "title": "Emergency Fund Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
       "id": "https://kilotools.krishnavibez.in/blog/http-request-tester",
       "url": "https://kilotools.krishnavibez.in/blog/http-request-tester",
       "title": "HTTP Request Tester: Free Tool, Examples, Tips & FAQ",
@@ -1968,24 +1986,6 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/uuid",
-      "url": "https://kilotools.krishnavibez.in/blog/uuid",
-      "title": "UUID Generator Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-uuid.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {

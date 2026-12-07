@@ -48,6 +48,17 @@
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-color-contrast.png" width="1200" height="630" />
   </item>
   <item>
+    <title>Emergency Fund Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/emergency-fund-calculator</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/emergency-fund-calculator</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>US Finance &amp; Tax</category>
+    <description>Guide: Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>JSON Formatter &amp; Validator: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://kilotools.krishnavibez.in/blog/json-formatter</link>
     <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/json-formatter</guid>
@@ -101,6 +112,17 @@
     <description>Guide: Encode and decode URLs or text with component and full-URL modes, custom character rules, batch conversion, hex bytes and local history.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>UUID Generator Guide: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/uuid</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/uuid</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-uuid.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-uuid.png" width="1200" height="630" />
   </item>
   <item>
     <title>401 &amp; Roth IRA Retirement Visualizer Guide | KiloTools</title>
@@ -1159,17 +1181,6 @@
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-word-counter.png" width="1200" height="630" />
   </item>
   <item>
-    <title>Emergency Fund Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/emergency-fund-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/emergency-fund-calculator</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>KiloTools</dc:creator>
-    <category>US Finance &amp; Tax</category>
-    <description>Guide: Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png" width="1200" height="630" />
-  </item>
-  <item>
     <title>HTTP Request Tester: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://kilotools.krishnavibez.in/blog/http-request-tester</link>
     <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/http-request-tester</guid>
@@ -1212,17 +1223,6 @@
     <description>Guide: Calculate capital gains tax on stock, crypto and real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-capital-gains-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-capital-gains-tax-calculator.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>UUID Generator Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/uuid</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/uuid</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>KiloTools</dc:creator>
-    <category>Developer &amp; Security</category>
-    <description>Guide: Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-uuid.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-uuid.png" width="1200" height="630" />
   </item>
 </channel>
 </rss>

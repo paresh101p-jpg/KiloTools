@@ -1,34 +1,6 @@
 {
   "tools": [
     {
-      "slug": "uuid",
-      "name": "UUID Generator",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "UUID v1 Support: Generate time-based UUIDs including node and clock sequence details",
-        "UUID v3 and v5 Support: Generate namespace-based MD5 and SHA-1 deterministic UUIDs",
-        "UUID v7 Support: Generate modern sortable time-based UUIDs popular in modern databases",
-        "Custom Separator & Formatting: Options to remove hyphens, uppercase output, or wrap in quotes/brackets",
-        "Bulk Export: Download generated UUIDs as a .txt, .csv, or .json file",
-        "UUID Validator & Decoder: Input an existing UUID to check its version, variant, and extracted timestamp"
-      ],
-      "discoveredAt": "2026-12-07T04:30:33.832Z"
-    },
-    {
-      "slug": "emergency-fund-calculator",
-      "name": "Emergency Fund Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Income replacement breakdown: Calculate target based on gross vs. net income percentages instead of just fixed expenses.",
-        "Debt-to-income and stability risk modifier: Adjust emergency fund multiplier based on job stability, industry risk, and fixed debt obligations.",
-        "Scenario modeling / What-if analysis: Simulate the impact of unexpected large expenses or income drops on the timeline to reach the goal.",
-        "Milestone breakdown: Display intermediate milestones (e.g., 1-month starter emergency fund, 3-month baseline) with actionable achievement dates."
-      ],
-      "discoveredAt": "2026-12-07T07:59:57.780Z"
-    },
-    {
       "slug": "net-worth-calculator",
       "name": "Net Worth Calculator",
       "category": "US Finance & Tax",

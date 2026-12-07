@@ -616,7 +616,15 @@
       "category": "Developer & Security",
       "description": "Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy \u2014 100% local, nothing leaves your browser.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-07",
+      "features": [
+        "UUID v1 Support: Generate time-based UUIDs including node and clock sequence details",
+        "UUID v3 and v5 Support: Generate namespace-based MD5 and SHA-1 deterministic UUIDs",
+        "UUID v7 Support: Generate modern sortable time-based UUIDs popular in modern databases",
+        "Custom Separator & Formatting: Options to remove hyphens, uppercase output, or wrap in quotes/brackets",
+        "Bulk Export: Download generated UUIDs as a .txt, .csv, or .json file",
+        "UUID Validator & Decoder: Input an existing UUID to check its version, variant, and extracted timestamp"
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
     },
     {
@@ -641,10 +649,14 @@
         "Current savings and monthly contribution tracking with progress bar.",
         "Inflation-adjusted expenses for a realistic future goal date.",
         "Months-to-goal and estimated completion month.",
-        "Copy, print and clear controls \u2014 100% local, no signup."
+        "Copy, print and clear controls \u2014 100% local, no signup.",
+        "Income replacement breakdown: Calculate target based on gross vs. net income percentages instead of fixed expenses.",
+        "Debt-to-income and stability risk modifier: Adjust emergency fund multiplier based on job stability, industry risk, and fixed debt obligations.",
+        "Scenario modeling / What-if analysis: Simulate the impact of unexpected large expenses or income drops on the timeline to reach the goal.",
+        "Milestone breakdown: Display intermediate milestones (e.g., 1-month starter emergency fund, 3-month baseline) with actionable achievement dates."
       ],
       "status": "live",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": 31,
