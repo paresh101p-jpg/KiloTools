@@ -19,7 +19,25 @@ const root = process.cwd();
 const trackerPath = path.join(root, '.github', 'bug_tracker.json');
 const now = new Date().toISOString();
 const findings = [];
-const skipDirs = new Set(['.git', '.firebase', 'node_modules', '.github']);
+// Only audit what actually ships: folders listed in firebase.json hosting.ignore
+// (e.g. prototypes/**) are dev-only mockups and are skipped, so their inline
+// scripts can never be reported as a live security bug.
+let deployIgnoredDirs = [];
+try {
+  const fbConfig = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
+  deployIgnoredDirs = (fbConfig.hosting?.ignore || [])
+    .filter((entry) => /^[A-Za-z0-9_.-]+\/\*\*$/.test(entry))
+    .map((entry) => entry.split('/')[0]);
+} catch {}
+// scripts/ stays in the scan: it is dev tooling (never deployed) but a secret
+// leaked there is still a repo risk, so it keeps the secret/eval checks.
+const skipDirs = new Set([
+  '.git',
+  '.firebase',
+  'node_modules',
+  '.github',
+  ...deployIgnoredDirs.filter((dir) => dir !== 'scripts')
+]);
 
 function walk(dir, ext, acc = []) {
   if (!fs.existsSync(dir)) return acc;
@@ -375,3 +393,7 @@ if (process.argv.includes('--json')) {
 if (process.argv.includes('--ci') && open.some((b) => b.severity === 'critical' || b.severity === 'high')) {
   process.exit(1);
 }
+
+// jsdom leaves timers/handles open after the mount tests, so node would hang
+// instead of exiting. That made hourly automation stack up audit processes.
+process.exit(0);

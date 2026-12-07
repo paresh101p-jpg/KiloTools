@@ -136,9 +136,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "a6b62f953f1e",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -149,9 +150,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "bb46914f0894",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -162,9 +164,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "977bb3b362a7",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -175,9 +178,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "b87f27ae7072",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -188,9 +192,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "7eef70ad7995",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -201,9 +206,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "7ed21532700d",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -214,9 +220,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "86a465793340",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -227,9 +234,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "63a579cde7a9",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -240,9 +248,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "176afe30bc5e",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -253,9 +262,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "389554374310",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-07T03:18:46.285Z",
+      "fixedAt": "2026-12-07T03:26:14.377Z"
     },
     {
       "type": "security",
@@ -2247,10 +2257,11 @@
       "evidence": "Guide: Decode and inspect JWT header &amp; payload claims (exp, iat, sub, role, …",
       "fix": "Rewrite the description to 140-160 characters.",
       "id": "a2929f0f0c62",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-03T07:09:50.047Z",
       "lastSeenAt": "2026-12-06T16:58:11.743Z",
-      "reopenedAt": "2026-12-06T16:58:11.743Z"
+      "reopenedAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2261,9 +2272,10 @@
       "evidence": "Guide: Calculate capital gains tax on stock, crypto &amp; real estate sales — sh…",
       "fix": "Rewrite the description to 140-160 characters.",
       "id": "e2602f92555e",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2274,9 +2286,10 @@
       "evidence": "Guide: Redact real PDFs &amp; images in your browser. Auto-detect SSNs, emails, …",
       "fix": "Rewrite the description to 140-160 characters.",
       "id": "bf7061ab2d13",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2343,9 +2356,10 @@
       "evidence": "Color Picker Guide |",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "959ade97784a",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2356,9 +2370,10 @@
       "evidence": "Image Resizer Guide |",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "9d44684c08b6",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2397,9 +2412,10 @@
       "evidence": "Case Converter Guide — Free, Private, No Sign-Up",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "57e8ef405f4f",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2410,9 +2426,10 @@
       "evidence": "Percentage Calculator: Free Tool, Examples & FAQ",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "2a1d6f07ca90",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2423,9 +2440,10 @@
       "evidence": "Text to Speech Guide — Free, Private, No Sign-Up",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "60c3e67353f3",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2436,9 +2454,10 @@
       "evidence": "Unit Converter Guide — Free, Private, No Sign-Up",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "70428c3e4dc2",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2449,9 +2468,10 @@
       "evidence": "URL Encoder & Decoder: Free Tool, Examples & FAQ",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "3a30f67c95fa",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2462,9 +2482,10 @@
       "evidence": "UUID Generator Guide — Free, Private, No Sign-Up",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "704f578faa75",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2475,9 +2496,10 @@
       "evidence": "Base64 Encode & Decode: Free Tool, Examples & FAQ",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "b2a57f60ddcb",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2488,9 +2510,10 @@
       "evidence": "Color Contrast Checker: Free Tool, Examples & FAQ",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "4fc49a4f7fdc",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2501,9 +2524,10 @@
       "evidence": "Image Compressor — How to Use It Free (No Upload)",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "fbc9d9cd71bf",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -2514,9 +2538,10 @@
       "evidence": "Image to PDF Converter: Free Tool, Examples & FAQ",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "ed73b8b59462",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-06T16:58:11.743Z",
-      "lastSeenAt": "2026-12-06T16:58:11.743Z"
+      "lastSeenAt": "2026-12-06T16:58:11.743Z",
+      "fixedAt": "2026-12-07T03:15:30.459Z"
     },
     {
       "type": "website",
@@ -3028,18 +3053,18 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-06T16:58:11.743Z",
+  "updatedAt": "2026-12-07T03:26:14.377Z",
   "summary": {
-    "open": 25,
-    "security": 10,
-    "website": 15,
+    "open": 0,
+    "security": 0,
+    "website": 0,
     "tool": 0,
     "critical": 0,
-    "high": 10
+    "high": 0
   },
   "lastAuditFiles": {
     "js": 130,
-    "html": 242
+    "html": 230
   },
   "lastFunctionalTests": {
     "tested": 110,
