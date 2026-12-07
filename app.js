@@ -170,7 +170,7 @@ function injectToolJsonLd(tool, url) {
 }
 
 async function init() {
-  const [res] = await Promise.all([fetch('tools_catalog.json'), loadToolStatus()]);
+  const [res] = await Promise.all([fetch('tools_catalog.json', { cache: 'no-store' }), loadToolStatus()]);
   catalog = await res.json();
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;

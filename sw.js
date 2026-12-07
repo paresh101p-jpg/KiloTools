@@ -8,8 +8,8 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'kilotools-v1';
-const TOOLS_CACHE = 'kilotools-tools-v1';
+const CACHE_NAME = 'kilotools-v2';
+const TOOLS_CACHE = 'kilotools-tools-v2';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
@@ -103,9 +103,24 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Catalog JSON: network-first (fresh list), cache fallback.
+  // Catalog JSON: always fetch fresh from network (never serve stale cache).
   if (url === '/tools_catalog.json') {
-    e.respondWith(networkFirst(e.request, CACHE_NAME));
+    e.respondWith(
+      (async () => {
+        try {
+          const fresh = await fetch(e.request, { cache: 'no-store' });
+          if (fresh.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            cache.put(e.request, fresh.clone());
+          }
+          return fresh;
+        } catch {
+          const cached = await caches.match(e.request);
+          if (cached) return cached;
+          throw new Error('offline');
+        }
+      })()
+    );
     return;
   }
 
