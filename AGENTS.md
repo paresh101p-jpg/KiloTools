@@ -24,13 +24,23 @@
 - कोई `eval()` या `innerHTML` नहीं (XSS से बचाव)
 - Client-side only (कोई server upload नहीं)
 
-### Step 3: Duplicate Check चलाएं
+### Step 3: Hand-Written Curated Content जोड़ें
+`scripts/seo_content.mjs` में `TOOL_CONTENT` के andar नए tool ke liye entry add करें:
+- `tagline` — ek line mein tool kya karta hai
+- `intro` — 2 paragraph detailed explanation
+- `features` — 5-6 specific features
+- `steps` — how to use, step by step
+- `faqs` — 5-7 sawal jawab
+
+Iske bina tool ko sirf auto-generated content milega, jo ranking ke liye kam effective hai.
+
+### Step 4: Duplicate Check चलाएं
 ```bash
 node scripts/check_dup.mjs
 ```
 0 matches आने चाहिए।
 
-### Step 4: SEO + Blog + Sitemap Regenerate करें
+### Step 5: SEO + Blog + Sitemap Regenerate करें
 ```bash
 npm run build
 ```
@@ -42,20 +52,20 @@ npm run build
 - `llms.txt` / `llms-full.txt` — AI crawlers के लिए index
 - `blog/index.html` — ब्लॉग कार्ड add होगा
 
-### Step 5: Verify SEO
+### Step 6: Verify SEO
 ```bash
 node scripts/verify_seo.mjs
 ```
 सभी URLs valid होने चाहिए, कोई Devanagari नहीं होना चाहिए blog में।
 
-### Step 6: Git Commit + Push
+### Step 7: Git Commit + Push
 ```bash
 git add .
 git commit -m "Add <tool-name> tool with SEO content"
 git push origin master
 ```
 
-### Step 7: Firebase Deploy
+### Step 8: Firebase Deploy
 ```bash
 firebase deploy --only hosting:kilotools-web
 ```
