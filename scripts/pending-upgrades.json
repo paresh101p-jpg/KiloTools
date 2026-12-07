@@ -98,10 +98,26 @@
         "Dark/Light Mode UI: Interface theme toggle for improved developer experience during late-night debugging"
       ],
       "discoveredAt": "2026-12-07T02:30:33.497Z"
+    },
+    {
+      "slug": "uuid",
+      "name": "UUID Generator",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "UUID v1 Support: Generate time-based UUIDs including node and clock sequence details",
+        "UUID v3 and v5 Support: Generate namespace-based MD5 and SHA-1 deterministic UUIDs",
+        "UUID v7 Support: Generate modern sortable time-based UUIDs popular in modern databases",
+        "Custom Separator & Formatting: Options to remove hyphens, uppercase output, or wrap in quotes/brackets",
+        "Bulk Export: Download generated UUIDs as a .txt, .csv, or .json file",
+        "UUID Validator & Decoder: Input an existing UUID to check its version, variant, and extracted timestamp"
+      ],
+      "discoveredAt": "2026-12-07T04:30:33.832Z"
     }
   ],
   "checkedToday": {
     "meta-tags": "2026-12-07",
-    "robots-txt": "2026-12-07"
+    "robots-txt": "2026-12-07",
+    "uuid": "2026-12-07"
   }
 }
