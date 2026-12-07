@@ -2421,6 +2421,34 @@ export const TOOL_CONTENT = {
 
     ]
   },
+  'css-box-shadow-generator': {
+    tagline: 'Build box-shadow CSS with a live preview.',
+    intro: [
+      'Adding depth to a flat design is one of the quickest ways to make a UI feel modern, but writing box-shadow values by hand is tedious guesswork. This generator lets you tune horizontal and vertical offsets, blur and spread, pick any color, and toggle inset — while a live preview box shows exactly how the shadow will look on your page.',
+      'Every value stays in your browser. There is no server round-trip, no account, and nothing is stored. When the shadow looks right, copy the generated box-shadow rule with one click and paste it straight into your stylesheet.'
+    ],
+    features: [
+      ['Live preview', 'A preview box updates as you drag each control, so you see the shadow before you copy it.'],
+      ['Full control', 'Adjust horizontal and vertical offsets, blur radius, spread, color, and inset shadow with pixel precision.'],
+      ['One-click copy', 'Copy the finished box-shadow rule to your clipboard and paste it into your CSS.'],
+      ['Color picker', 'Choose any shadow color with the built-in color input.'],
+      ['Private and local', 'Everything runs in your browser tab. No uploads, no sign-up, no tracking.']
+    ],
+    steps: [
+      'Set the horizontal and vertical offsets to position the shadow.',
+      'Increase blur to soften the edges and spread to grow or shrink the shadow.',
+      'Pick a color and toggle inset if you want an inner shadow instead.',
+      'Watch the live preview box until the shadow looks right.',
+      'Copy the generated box-shadow rule and paste it into your stylesheet.'
+    ],
+    faqs: [
+      ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded it keeps working without a connection.'],
+      ['Can I copy the CSS directly?', 'Yes. Click Copy CSS to place the full box-shadow rule on your clipboard.'],
+      ['Is my data uploaded?', 'No. Nothing leaves your browser; there is no server side at all.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.']
+    ]
+  },
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */
