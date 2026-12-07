@@ -25,6 +25,17 @@
         "Side-by-side visual diff: Before-and-after interactive comparison viewer to verify redactions before exporting"
       ],
       "discoveredAt": "2026-12-07T20:30:41.509Z"
+    },
+    {
+      "slug": "us-self-employment-tax-calculator",
+      "name": "US Self-Employment Tax Calculator 2026",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "State Self-Employment Tax integration: Automatic calculation of state-specific self-employment or disability taxes (e.g., California SDI/PIT) alongside federal numbers",
+        "Filing status switcher: Ability to toggle between Single, Married Filing Jointly, Head of Household, and Married Filing Separately to accurately calculate the 0.9% Additional Medicare Tax threshold"
+      ],
+      "discoveredAt": "2026-12-07T21:49:51.608Z"
     }
   ],
   "checkedToday": {
@@ -36,6 +47,7 @@
     "net-worth-calculator": "2026-12-07",
     "savings-goal-calculator": "2026-12-07",
     "us-capital-gains-tax-calculator": "2026-12-07",
-    "local-pdf-redactor": "2026-12-07"
+    "local-pdf-redactor": "2026-12-07",
+    "us-self-employment-tax-calculator": "2026-12-07"
   }
 }
