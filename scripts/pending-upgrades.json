@@ -28,12 +28,26 @@
         "UUID Validator & Decoder: Input an existing UUID to check its version, variant, and extracted timestamp"
       ],
       "discoveredAt": "2026-12-07T04:30:33.832Z"
+    },
+    {
+      "slug": "emergency-fund-calculator",
+      "name": "Emergency Fund Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Income replacement breakdown: Calculate target based on gross vs. net income percentages instead of just fixed expenses.",
+        "Debt-to-income and stability risk modifier: Adjust emergency fund multiplier based on job stability, industry risk, and fixed debt obligations.",
+        "Scenario modeling / What-if analysis: Simulate the impact of unexpected large expenses or income drops on the timeline to reach the goal.",
+        "Milestone breakdown: Display intermediate milestones (e.g., 1-month starter emergency fund, 3-month baseline) with actionable achievement dates."
+      ],
+      "discoveredAt": "2026-12-07T07:59:57.780Z"
     }
   ],
   "checkedToday": {
     "meta-tags": "2026-12-07",
     "robots-txt": "2026-12-07",
     "uuid": "2026-12-07",
-    "http-request-tester": "2026-12-07"
+    "http-request-tester": "2026-12-07",
+    "emergency-fund-calculator": "2026-12-07"
   }
 }
