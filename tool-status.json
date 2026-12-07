@@ -1,5 +1,18 @@
 {
-  "generatedAt": "2026-12-07T06:19:03.245Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-07T06:29:35.345Z",
+  "count": 1,
+  "tools": {
+    "meta-tags": {
+      "name": "Meta Tag Generator",
+      "category": "Developer & Security",
+      "status": "live",
+      "beta": true,
+      "reason": "3 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: Meta Tag Generator",
+        "HIGH: Interaction error: Meta Tag Generator",
+        "HIGH: Interaction error: Meta Tag Generator"
+      ]
+    }
+  }
 }

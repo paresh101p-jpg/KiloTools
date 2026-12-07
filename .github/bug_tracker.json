@@ -3000,6 +3000,45 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Meta Tag Generator",
+      "file": "tools/meta-tags.js",
+      "evidence": "c2.roundRect is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d7de9b12ea59",
+      "status": "open",
+      "foundAt": "2026-12-07T06:29:26.778Z",
+      "lastSeenAt": "2026-12-07T06:29:26.778Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Meta Tag Generator",
+      "file": "tools/meta-tags.js",
+      "evidence": "c2.roundRect is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d7de9b12ea59",
+      "status": "open",
+      "foundAt": "2026-12-07T06:29:26.778Z",
+      "lastSeenAt": "2026-12-07T06:29:26.778Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
+      "title": "Interaction error: Meta Tag Generator",
+      "file": "tools/meta-tags.js",
+      "evidence": "c2.roundRect is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "d7de9b12ea59",
+      "status": "open",
+      "foundAt": "2026-12-07T06:29:26.778Z",
+      "lastSeenAt": "2026-12-07T06:29:26.778Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
       "file": "tools/strong-password-generator.js",
       "evidence": "win.addEventListener is not a function",
@@ -3053,14 +3092,14 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-07T06:17:32.743Z",
+  "updatedAt": "2026-12-07T06:29:26.778Z",
   "summary": {
-    "open": 0,
+    "open": 3,
     "security": 0,
     "website": 0,
-    "tool": 0,
+    "tool": 3,
     "critical": 0,
-    "high": 0
+    "high": 3
   },
   "lastAuditFiles": {
     "js": 130,
@@ -3070,6 +3109,6 @@
     "tested": 110,
     "mounted": 110,
     "interacted": 110,
-    "failures": 0
+    "failures": 3
   }
 }
