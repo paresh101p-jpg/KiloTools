@@ -454,6 +454,35 @@ export const TOOL_CONTENT = {
       ['Does charger efficiency matter?', 'Yes. Some energy is lost as heat during charging, so efficiency affects the real cost per charge.'],
       ['Can I compare with petrol?', 'Yes. Enter your petrol car\'s mileage and fuel price to see the gas-equivalent cost and savings.']
     ]
+  },
+
+  'pregnancy-due-date-calculator': {
+    tagline: 'Pregnancy due date calculator — LMP, conception date, IVF transfer, trimester breakdown, weekly milestones, days remaining.',
+    intro: [
+      'Knowing your estimated due date helps you plan prenatal care, maternity leave, and baby preparations with confidence. Most due date calculators either bury the result in ads or skip the trimester detail you actually need. This tool gives you the estimated due date, weeks and days along, trimester date ranges, week-by-week milestones, and a live days-remaining countdown — all in one place.',
+      'Enter the first day of your last period (LMP), your conception date, or your IVF transfer date. The calculator uses standard Naegele\'s rule (280 days from LMP) and adjusts for conception and IVF dates. Everything calculates locally in your browser — no dates, no personal details are ever uploaded or stored.'
+    ],
+    features: [
+      ['LMP, conception, or IVF input', 'Calculate from your last period date, conception date, or IVF embryo transfer date — whichever you know.'],
+      ['Estimated due date', 'Get your estimated delivery date with weeks and days along, plus the likely delivery week range.'],
+      ['Trimester breakdown', 'See clear first, second, and third trimester date ranges so you know which stage you are in.'],
+      ['Weekly milestones', 'A week-by-week guide to fetal development and what to expect at each stage of pregnancy.'],
+      ['Days remaining countdown', 'A live countdown shows how many days are left until your estimated due date.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Choose your input method: Last Period Date (LMP), Conception Date, or IVF Transfer Date.',
+      'Enter the relevant date using the date picker.',
+      'Read your estimated due date, weeks and days along, and trimester stage.',
+      'Scroll through the weekly milestones and watch the days-remaining countdown.'
+    ],
+    faqs: [
+      ['How is the due date calculated?', 'From LMP, the standard Naegele\'s rule adds 280 days (40 weeks) to the first day of your last period. From conception, it adds 266 days. IVF transfer dates are adjusted by embryo age.'],
+      ['Is the due date guaranteed?', 'No. Only about 4% of babies are born on their exact due date. Most arrive between 37 and 42 weeks. Your doctor will confirm with ultrasound measurements.'],
+      ['Can I use this if I had IVF?', 'Yes. Select IVF Transfer Date and enter your transfer date — the calculator adjusts for the embryo age at transfer (day 3 or day 5/6 blastocyst).'],
+      ['Is my data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server and nothing is stored.'],
+      ['Does this work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app for quick access.']
+    ]
   }
 };
 
