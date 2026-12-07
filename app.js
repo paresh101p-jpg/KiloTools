@@ -187,6 +187,8 @@ async function init() {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) openTool(match);
   }
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme) applyTheme(savedTheme);
   bootComplete = true;
 }
 
@@ -256,9 +258,21 @@ function bindEvents() {
     showDirectory();
   });
 
+  const THEME_KEY = 'kilotools_theme';
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+
   el('theme-toggle').addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    const nextTheme = isDark ? '' : 'dark';
+    applyTheme(nextTheme);
+    localStorage.setItem(THEME_KEY, nextTheme);
   });
 
   el('report-issue-btn').addEventListener('click', () => {
