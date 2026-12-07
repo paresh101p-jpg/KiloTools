@@ -669,10 +669,15 @@
         "5 asset fields and 5 liability fields.",
         "Total assets, total liabilities and net worth breakdown.",
         "Debt-to-assets progress bar and plain-language status.",
-        "Copy, print and clear controls \u2014 100% local, no signup."
+        "Copy, print and clear controls \u2014 100% local, no signup.",
+        "Asset Categorization & Visualization: Pie/doughnut chart showing asset allocation across categories.",
+        "Historical Tracking & Comparison: Local storage-based timeline of net worth over time.",
+        "Milestone Tracker: Progress bars and badges for $10k, $25k, $50k, $100k, $250k, $500k, $1M.",
+        "Retirement Readiness Estimator: Projections of future net worth and 4% rule safe withdrawal.",
+        "Custom Field Addition: Add unlimited custom asset and liability rows beyond defaults."
       ],
       "status": "live",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": 32,
