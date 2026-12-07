@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
+      "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
+      "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "title": "401 & Roth IRA Retirement Visualizer Guide | KiloTools",
@@ -1820,24 +1838,6 @@
       "title": "HTTP Request Tester: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
-      "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
-      "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [

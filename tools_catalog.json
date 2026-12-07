@@ -472,10 +472,18 @@
       "slug": "json-formatter",
       "name": "JSON Formatter & Validator",
       "category": "Developer & Security",
-      "description": "Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.",
+      "description": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>"
+      "updatedAt": "2026-12-07",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>",
+      "features": [
+        "Collapsible tree viewer with expand-all and collapse-all for deeply nested JSON",
+        "JSONPath query engine with wildcards, recursive descent, array indexes and filters",
+        "One-click conversion from JSON to CSV, XML, YAML and TypeScript interfaces",
+        "Syntax-colored formatting with 2-space, 4-space or tab indentation, minify and sort keys",
+        "Search inside the formatted output plus live character, byte, line, key and depth stats",
+        "Upload JSON files and download formatted or converted results, all offline"
+      ]
     },
     {
       "id": 21,

@@ -1,18 +1,6 @@
 {
   "tools": [
     {
-      "slug": "json-formatter",
-      "name": "JSON Formatter & Validator",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Tree View / Graph Explorer: Interactive collapsible node tree alongside the text editor for easier visualization of nested data",
-        "JSONPath / JMESPath Query: Built-in query engine to filter and extract specific parts of complex JSON documents",
-        "Type Conversion: One-click conversion from JSON to other formats like CSV, XML, YAML, and TypeScript interfaces"
-      ],
-      "discoveredAt": "2026-12-06T14:30:34.736Z"
-    },
-    {
       "slug": "unixtimestamp",
       "name": "Unix Timestamp Converter",
       "category": "Developer & Security",

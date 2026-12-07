@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 KiloTools</copyright>
-  <lastBuildDate>Sun, 06 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>KiloTools build_seo.mjs</generator>
   <atom:link href="https://kilotools.krishnavibez.in/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>KiloTools Blog</title>
     <link>https://kilotools.krishnavibez.in/blog/</link>
   </image>
+  <item>
+    <title>JSON Formatter &amp; Validator: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/json-formatter</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/json-formatter</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" width="1200" height="630" />
+  </item>
   <item>
     <title>401 &amp; Roth IRA Retirement Visualizer Guide | KiloTools</title>
     <link>https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer</link>
@@ -1124,17 +1135,6 @@
     <description>Guide: Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>JSON Formatter &amp; Validator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/json-formatter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/json-formatter</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>KiloTools</dc:creator>
-    <category>Developer &amp; Security</category>
-    <description>Guide: Format, minify, validate, sort keys, search, upload and download JSON with syntax coloring and size stats — 100% local, never leaves your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" width="1200" height="630" />
   </item>
   <item>
     <title>Meta Tag Generator: Free Tool, Examples, Tips &amp; FAQ</title>
