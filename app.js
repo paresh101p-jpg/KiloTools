@@ -54,22 +54,22 @@ async function loadToolStatus() {
 }
 
 const CAT_COLORS = {
-  'Developer & Security': '#6366f1',
-  'US Converters': '#f59e0b',
-  'Image & Media': '#ec4899',
-  'Privacy & PDF': '#10b981',
-  'US Finance & Tax': '#3b82f6',
-  'General Utilities': '#8b5cf6',
-  'Gaming & Fun': '#22c55e'
+  'Developer & Security': '#7379d6',
+  'US Converters': '#cf945f',
+  'Image & Media': '#c983b3',
+  'Privacy & PDF': '#6bbf9b',
+  'US Finance & Tax': '#6d9deb',
+  'General Utilities': '#9f7aea',
+  'Gaming & Fun': '#6fd07d'
 };
 const CAT_COLORS_2 = {
-  'Developer & Security': '#8b5cf6',
-  'US Converters': '#f97316',
-  'Image & Media': '#f43f5e',
-  'Privacy & PDF': '#06b6d4',
-  'US Finance & Tax': '#06b6d4',
-  'General Utilities': '#ec4899',
-  'Gaming & Fun': '#06b6d4'
+  'Developer & Security': '#9f8ff2',
+  'US Converters': '#e0a86d',
+  'Image & Media': '#d88fc0',
+  'Privacy & PDF': '#8ed6b8',
+  'US Finance & Tax': '#8bb0f0',
+  'General Utilities': '#b49df0',
+  'Gaming & Fun': '#8ede9b'
 };
 const getCatColor = (cat) => CAT_COLORS[cat] || '#6366f1';
 const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
