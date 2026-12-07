@@ -490,10 +490,18 @@
       "slug": "unixtimestamp",
       "name": "Unix Timestamp Converter",
       "category": "Developer & Security",
-      "description": "Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser.",
+      "description": "Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>"
+      "updatedAt": "2026-12-07",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>",
+      "features": [
+        "Seconds and milliseconds with automatic detection plus a manual unit switch",
+        "World timezone selector (IANA zones) next to UTC and your local time",
+        "Bulk conversion of pasted timestamps or dates, with copyable CSV output",
+        "Ready-to-paste snippets for MySQL, JavaScript, Python, PHP, PostgreSQL and Java",
+        "Add or subtract seconds, minutes, hours, days, weeks, months or years",
+        "Live ISO 8601, relative time, millisecond value and one-click copy on every result"
+      ]
     },
     {
       "id": 22,

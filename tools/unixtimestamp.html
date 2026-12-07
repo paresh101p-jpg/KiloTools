@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unix Timestamp Converter — Free &amp; Private | KiloTools</title>
-  <meta name="description" content="Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser." />
+  <meta name="description" content="Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local." />
   <link rel="canonical" href="https://kilotools.krishnavibez.in/tools/unixtimestamp" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KiloTools" />
   <meta property="og:title" content="Unix Timestamp Converter — Free &amp; Private | KiloTools" />
-  <meta property="og:description" content="Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser." />
+  <meta property="og:description" content="Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local." />
   <meta property="og:url" content="https://kilotools.krishnavibez.in/tools/unixtimestamp" />
   <meta property="og:image" content="https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Unix Timestamp Converter — Free &amp; Private | KiloTools" />
-  <meta name="twitter:description" content="Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser." />
+  <meta name="twitter:description" content="Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local." />
   <meta name="twitter:image" content="https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -25,7 +25,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <link rel="alternate" type="application/rss+xml" title="KiloTools Blog RSS" href="https://kilotools.krishnavibez.in/feed.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Unix Timestamp Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser.","url":"https://kilotools.krishnavibez.in/tools/unixtimestamp","image":"https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":[],"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Unix Timestamp Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.","url":"https://kilotools.krishnavibez.in/tools/unixtimestamp","image":"https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Seconds and milliseconds with automatic detection plus a manual unit switch","World timezone selector (IANA zones) next to UTC and your local time","Bulk conversion of pasted timestamps or dates, with copyable CSV output","Ready-to-paste snippets for MySQL, JavaScript, Python, PHP, PostgreSQL and Java","Add or subtract seconds, minutes, hours, days, weeks, months or years","Live ISO 8601, relative time, millisecond value and one-click copy on every result"],"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kilotools.krishnavibez.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://kilotools.krishnavibez.in/tools/"},{"@type":"ListItem","position":3,"name":"Unix Timestamp Converter","item":"https://kilotools.krishnavibez.in/tools/unixtimestamp"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Unix Timestamp Converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}},{"@type":"Question","name":"Does Unix Timestamp Converter upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. The tool runs in your browser and does not send your inputs to a KiloTools server."}},{"@type":"Question","name":"Does Unix Timestamp Converter work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and KiloTools can be installed as a web app."}},{"@type":"Question","name":"How do I open Unix Timestamp Converter?","acceptedAnswer":{"@type":"Answer","text":"Use the Open tool button on this page, or find it in the Developer & Security section of the KiloTools directory."}}]}</script>
   <script src="/assets/analytics.js" defer></script>
@@ -54,7 +54,7 @@
     </div>
 
     <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">Unix Timestamp Converter</h1>
-    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser.</p>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.</p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
       <a href="/?tool=unixtimestamp" class="btn-primary" style="text-decoration:none;">Open Unix Timestamp Converter &rarr;</a>
@@ -67,14 +67,37 @@
 
     <section>
       <h2 style="font-size:1.2rem;margin-bottom:8px;">What Unix Timestamp Converter does</h2>
-      <p style="margin:0 0 10px;">Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your browser.</p>
+      <p style="margin:0 0 10px;">Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.</p>
       <p style="margin:0 0 10px;">Unix Timestamp Converter handles a task that should take seconds. Paste the input, read the result, copy it back into your editor. There is no sign-up wall, no upload step and no queue, and the work happens in the same tab you are already using.</p>
     </section>
 
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
       <div style="display:grid;gap:10px;">
-        
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Seconds and milliseconds with automatic dete…</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Seconds and milliseconds with automatic detection plus a manual unit switch</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">World timezone selector (IANA zones) next to…</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">World timezone selector (IANA zones) next to UTC and your local time</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Bulk conversion of pasted timestamps or date…</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Bulk conversion of pasted timestamps or dates, with copyable CSV output</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Ready-to-paste snippets for MySQL, JavaScrip…</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Ready-to-paste snippets for MySQL, JavaScript, Python, PHP, PostgreSQL and Java</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Add or subtract seconds, minutes, hours, day…</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Add or subtract seconds, minutes, hours, days, weeks, months or years</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Live ISO 8601, relative time, millisecond va…</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Live ISO 8601, relative time, millisecond value and one-click copy on every result</span>
+        </div>
       </div>
     </section>
 

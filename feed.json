@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
+      "url": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
+      "title": "Unix Timestamp Converter: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "title": "401 & Roth IRA Retirement Visualizer Guide | KiloTools",
@@ -1914,24 +1932,6 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
-      "url": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
-      "title": "Unix Timestamp Converter: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Convert between Unix timestamps (seconds) and dates — UTC, local, ISO 8601 and relative time, live as you type — 100% local, nothing leaves your.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {
