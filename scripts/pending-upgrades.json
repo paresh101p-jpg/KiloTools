@@ -41,6 +41,20 @@
         "Milestone breakdown: Display intermediate milestones (e.g., 1-month starter emergency fund, 3-month baseline) with actionable achievement dates."
       ],
       "discoveredAt": "2026-12-07T07:59:57.780Z"
+    },
+    {
+      "slug": "net-worth-calculator",
+      "name": "Net Worth Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Asset Categorization & Visualization: Breakdown charts (pie/doughnut) showing asset allocation across categories like cash, real estate, and investments.",
+        "Historical Tracking & Comparison: Local storage-based timeline to track net worth changes over months or years without creating an account.",
+        "Milestone Tracker: Progress bars and celebration badges for reaching net worth milestones (e.g., $100k, $1M).",
+        "Retirement Readiness Estimator: Projections estimating future net worth and safe withdrawal amounts based on current savings and age.",
+        "Custom Field Addition: Ability for users to add custom asset and liability rows beyond the default 5-field limit."
+      ],
+      "discoveredAt": "2026-12-07T08:30:38.892Z"
     }
   ],
   "checkedToday": {
@@ -48,6 +62,7 @@
     "robots-txt": "2026-12-07",
     "uuid": "2026-12-07",
     "http-request-tester": "2026-12-07",
-    "emergency-fund-calculator": "2026-12-07"
+    "emergency-fund-calculator": "2026-12-07",
+    "net-worth-calculator": "2026-12-07"
   }
 }
