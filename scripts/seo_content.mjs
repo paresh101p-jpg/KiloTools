@@ -483,7 +483,224 @@ export const TOOL_CONTENT = {
       ['Is my data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server and nothing is stored.'],
       ['Does this work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app for quick access.']
     ]
-  }
+  },
+
+  'unit-converter': {
+    tagline: 'Unit converter — length, weight, temperature, volume, area, speed, and time with instant results.',
+    intro: [
+      'Converting units should not require a dozen browser tabs or an app install. This converter handles length, weight, temperature, volume, area, speed, and time in one place, with results that update as you type. Everything is calculated in your browser — no values are uploaded or stored.',
+      'Pick the category, enter your value, choose the input and output units, and read the converted result instantly. Common conversions such as kilometres to miles, Celsius to Fahrenheit, kilograms to pounds, and litres to gallons are all covered.'
+    ],
+    features: [
+      ['Seven unit categories', 'Length, weight, temperature, volume, area, speed, and time — all in one converter.'],
+      ['Instant conversion', 'Results update immediately as you type or change units.'],
+      ['Common conversions', 'Kilometres to miles, Celsius to Fahrenheit, kilograms to pounds, litres to gallons, and more.'],
+      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
+      ['No sign-up', 'Open and use instantly. No account, no email, no watermark.'],
+    ],
+    steps: [
+      'Choose a unit category (length, weight, temperature, volume, area, speed, or time).',
+      'Enter the value you want to convert.',
+      'Select the input unit and the output unit.',
+      'Read the converted result instantly.',
+    ],
+    faqs: [
+      ['Is the unit converter free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Does it upload my values?', 'No. The conversion runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['Can I use it offline?', 'Yes. Once loaded, the page works offline as a PWA.'],
+      ['How many unit categories are supported?', 'Seven: length, weight, temperature, volume, area, speed, and time.']
+    ]
+  },
+
+  'bmi-calculator': {
+    tagline: 'BMI calculator — body mass index, weight category, and healthy range in metric or imperial.',
+    intro: [
+      'Body Mass Index (BMI) is a quick way to see whether your weight is in a healthy range for your height. This calculator works in metric (kg, cm) or imperial (lb, ft/in), shows your BMI number, your weight category, and the healthy weight range for your height — all in your browser.',
+      'Enter your weight and height, choose your unit system, and read your BMI with the category (underweight, healthy, overweight, or obese). No data is uploaded or stored.'
+    ],
+    features: [
+      ['Metric and imperial', 'Enter weight in kg or lb, and height in cm or ft/in.'],
+      ['BMI number and category', 'See your BMI value and whether it falls in underweight, healthy, overweight, or obese range.'],
+      ['Healthy weight range', 'View the recommended weight range for your height.'],
+      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
+      ['Mobile-friendly', 'Works on phones and tablets; install as a web app for one-tap access.'],
+    ],
+    steps: [
+      'Choose your unit system: metric (kg, cm) or imperial (lb, ft/in).',
+      'Enter your weight and height.',
+      'Read your BMI number and weight category.',
+      'Check the healthy weight range for your height.',
+    ],
+    faqs: [
+      ['Is BMI accurate for everyone?', 'BMI is a screening tool, not a diagnosis. Athletes, older adults, and pregnant people may need different assessments — consult a health professional.'],
+      ['Is my data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['What is a healthy BMI?', 'For most adults, a BMI between 18.5 and 24.9 is considered healthy.']
+    ]
+  },
+
+  'percentage-calculator': {
+    tagline: 'Percentage calculator — find percentage, increase, decrease, and difference between two numbers.',
+    intro: [
+      'Percentage calculations come up every day — discounts, tips, tax, marks, and growth. This calculator finds what percent one number is of another, increases or decreases a value by a percentage, and shows the difference between two numbers — instantly and privately.',
+      'Enter your numbers, pick the calculation type, and read the answer. Everything runs in your browser — no values are uploaded or stored.'
+    ],
+    features: [
+      ['Find a percentage of a number', 'Calculate what X percent of Y is.'],
+      ['Increase or decrease by percent', 'Add or subtract a percentage from a value.'],
+      ['Percentage difference', 'Find the percent change or difference between two numbers.'],
+      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
+      ['Instant results', 'Change any input and the output recalculates immediately.'],
+    ],
+    steps: [
+      'Choose the calculation type: percentage of, increase/decrease, or difference.',
+      'Enter your numbers.',
+      'Read the result instantly.',
+      'Copy the result if needed.',
+    ],
+    faqs: [
+      ['Is the percentage calculator free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Does it upload my numbers?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['Can I use it offline?', 'Yes. Once loaded, the page works offline as a PWA.']
+    ]
+  },
+
+  'pdf-merger': {
+    tagline: 'PDF merger — combine multiple PDFs into one file, entirely in your browser.',
+    intro: [
+      'Merging PDFs should not require uploading your files to a stranger\'s server. This merger combines multiple PDFs into a single document right in your browser tab — no upload, no sign-up, and your files never leave your device.',
+      'Select the PDFs you want to combine, arrange them in the order you need, and download the merged file. Everything is processed locally, so sensitive documents stay private.'
+    ],
+    features: [
+      ['Merge multiple PDFs', 'Combine two or more PDF files into one document.'],
+      ['Reorder pages', 'Drag and drop to arrange files before merging.'],
+      ['Local processing', 'All merging happens in your browser — no uploads, no server storage.'],
+      ['No sign-up', 'Open and use instantly. No account required.'],
+      ['Download merged PDF', 'Save the combined file to your device.'],
+    ],
+    steps: [
+      'Select the PDF files you want to merge.',
+      'Arrange them in the order you need.',
+      'Click merge to combine them.',
+      'Download the merged PDF to your device.',
+    ],
+    faqs: [
+      ['Is the PDF merger free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Are my PDFs uploaded?', 'No. Everything is processed in your browser — your files never leave your device.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['Can I reorder files before merging?', 'Yes. You can arrange the files in your preferred order before merging.']
+    ]
+  },
+
+  'password-strength-checker': {
+    tagline: 'Password strength checker — entropy, crack time, and safety tips for your passwords.',
+    intro: [
+      'Not all passwords are equal. This checker measures your password\'s entropy in bits, estimates offline crack time at billions of guesses per second, and gives practical tips to make it stronger — all in your browser, so your password never leaves your device.',
+      'Type your password and see an instant strength score with breakdown by length, character variety, and common patterns. No password is stored or transmitted.'
+    ],
+    features: [
+      ['Entropy in bits', 'See how strong your password is measured in bits of entropy.'],
+      ['Crack time estimate', 'Estimated time to crack offline at billions of guesses per second.'],
+      ['Strength breakdown', 'Score by length, character variety, and common patterns.'],
+      ['Safety tips', 'Practical advice to make weak passwords stronger.'],
+      ['Nothing uploaded', 'Your password stays in your browser — never sent to a server.'],
+    ],
+    steps: [
+      'Type your password into the field.',
+      'Read the strength score and entropy in bits.',
+      'Check the crack time estimate.',
+      'Follow the tips to improve your password.',
+    ],
+    faqs: [
+      ['Is my password uploaded?', 'No. The check runs entirely in your browser tab. Nothing is sent to a server and nothing is stored.'],
+      ['Is the password strength checker free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['What makes a strong password?', 'Length, randomness, and a mix of character types — avoid common words and patterns.']
+    ]
+  },
+
+  'word-counter': {
+    tagline: 'Word counter — count words, characters, sentences, and reading time instantly.',
+    intro: [
+      'Whether you are writing an essay, a social media post, or a meta description, knowing your word and character count matters. This counter shows words, characters (with and without spaces), sentences, paragraphs, and estimated reading time — as you type.',
+      'Paste or type your text and see all counts update instantly. Everything runs in your browser — your text is never uploaded or stored.'
+    ],
+    features: [
+      ['Word count', 'Count the total number of words in your text.'],
+      ['Character count', 'Count characters with and without spaces.'],
+      ['Sentence and paragraph count', 'See how many sentences and paragraphs your text has.'],
+      ['Reading time', 'Estimated reading time based on average reading speed.'],
+      ['Nothing uploaded', 'Your text stays in your browser — never sent to a server.'],
+    ],
+    steps: [
+      'Type or paste your text into the field.',
+      'Read the word, character, sentence, and paragraph counts.',
+      'Check the estimated reading time.',
+      'Copy or edit your text as needed.',
+    ],
+    faqs: [
+      ['Is the word counter free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Is my text uploaded?', 'No. The count runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['Does it count spaces?', 'Yes — it shows characters both with and without spaces.']
+    ]
+  },
+
+  'image-compressor': {
+    tagline: 'Image compressor — reduce image file size with quality control, in your browser.',
+    intro: [
+      'Large images slow down websites and take forever to share. This compressor reduces image file size while you control the quality — all in your browser, so your photos never leave your device.',
+      'Select an image, adjust the quality slider, preview the result, and download the compressed file. No upload, no sign-up, and your images stay private.'
+    ],
+    features: [
+      ['Quality control', 'Adjust compression quality with a slider.'],
+      ['Preview before download', 'See the compressed image and file size before saving.'],
+      ['Local processing', 'All compression happens in your browser — no uploads.'],
+      ['No sign-up', 'Open and use instantly. No account required.'],
+      ['Download compressed image', 'Save the result to your device.'],
+    ],
+    steps: [
+      'Select an image file to compress.',
+      'Adjust the quality slider to your preference.',
+      'Preview the compressed image and file size.',
+      'Download the compressed image to your device.',
+    ],
+    faqs: [
+      ['Is the image compressor free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Are my images uploaded?', 'No. Everything is processed in your browser — your images never leave your device.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['What formats are supported?', 'Common image formats such as JPEG, PNG, and WebP.']
+    ]
+  },
+
+  'mortgage-calculator': {
+    tagline: 'Mortgage calculator — monthly payment, amortization schedule, and total interest.',
+    intro: [
+      'Buying a home is a big decision, and knowing your monthly payment matters. This mortgage calculator shows your principal and interest payment, total interest over the loan term, and an amortization schedule — all in your browser, with no personal data uploaded.',
+      'Enter the home price, down payment, interest rate, and loan term. See your monthly payment, total interest, and how each payment splits between principal and interest over time.'
+    ],
+    features: [
+      ['Monthly payment', 'See your principal and interest payment per month.'],
+      ['Total interest', 'View the total interest paid over the full loan term.'],
+      ['Amortization schedule', 'See how each payment splits between principal and interest.'],
+      ['Extra payments', 'Model the effect of extra principal payments on your loan.'],
+      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
+    ],
+    steps: [
+      'Enter the home price and down payment.',
+      'Enter the interest rate and loan term.',
+      'Read your monthly payment and total interest.',
+      'Review the amortization schedule or add extra payments.',
+    ],
+    faqs: [
+      ['Is the mortgage calculator free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Is my financial data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Does it include taxes and insurance?', 'It calculates principal and interest. Property tax, insurance, and PMI are not included.'],
+      ['Can I model extra payments?', 'Yes. You can see how extra principal payments shorten the loan and reduce interest.']
+    ]
+  },
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */

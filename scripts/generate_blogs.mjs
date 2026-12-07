@@ -214,8 +214,8 @@ for (const tool of targetTools) {
 
   const stepsHtml = c.steps
     .map(
-      ([h, t], i) =>
-        `<li><strong>${esc(h === `Step ${i + 1}` ? `${i + 1}. Start` : h)}</strong> ${esc(t)}</li>`
+      ([h, t]) =>
+        `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`
     )
     .join('\n          ');
 
