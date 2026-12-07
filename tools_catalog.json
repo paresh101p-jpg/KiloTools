@@ -583,7 +583,13 @@
       "category": "Developer & Security",
       "description": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-07",
+      "features": [
+        "Live SERP preview — see how your title, description and site name render in Google, Facebook and Twitter/X",
+        "Content analysis — live character and pixel-length counters for SEO-optimal title and description",
+        "Bulk meta tag validator — paste HTML source to extract and audit every title, meta and canonical tag",
+        "Favicon & Apple Touch Icon generator — create platform-specific icons with theme colors and ready-to-paste HTML"
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19l-7-7 7-7m7 7v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2m-7-7v7'/></svg>"
     },
     {

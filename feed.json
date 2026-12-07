@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/meta-tags",
+      "url": "https://kilotools.krishnavibez.in/blog/meta-tags",
+      "title": "Meta Tag Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-meta-tags.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
       "url": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
       "title": "Unix Timestamp Converter: Free Tool, Examples, Tips & FAQ",
@@ -1874,24 +1892,6 @@
       "title": "HTTP Request Tester: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/meta-tags",
-      "url": "https://kilotools.krishnavibez.in/blog/meta-tags",
-      "title": "Meta Tag Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-meta-tags.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [

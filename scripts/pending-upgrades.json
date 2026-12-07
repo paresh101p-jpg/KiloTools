@@ -1,19 +1,6 @@
 {
   "tools": [
     {
-      "slug": "meta-tags",
-      "name": "Meta Tag Generator",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Live SERP Preview: Real-time Google, Facebook, and Twitter/X card preview to see how tags render",
-        "Content Analysis: Built-in character and pixel-length counters for optimal SEO title and description limits",
-        "Bulk Meta Tag Validator: Paste an existing URL or HTML snippet to audit and extract current meta tags",
-        "Favicon & Apple Touch Icon Generator: Generate and link platform-specific app icons and theme colors"
-      ],
-      "discoveredAt": "2026-12-07T00:30:32.513Z"
-    },
-    {
       "slug": "robots-txt",
       "name": "Robots.txt Generator",
       "category": "Developer & Security",
