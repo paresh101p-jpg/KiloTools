@@ -13,6 +13,18 @@
         "Interactive Tax Bracket Visualizer: Graphical breakdown showing how gains stack on top of ordinary income to cross marginal tax thresholds."
       ],
       "discoveredAt": "2026-12-07T18:30:51.596Z"
+    },
+    {
+      "slug": "local-pdf-redactor",
+      "name": "Local PDF Redactor (Zero Upload)",
+      "category": "Privacy & PDF",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Interactive manual region selection: Drag-to-redact mouse selection tool for arbitrary visual areas, images, and non-text elements",
+        "Smart PII entity recognition: Client-side ML/NLP model for automated detection of names, addresses, and organizations beyond standard regex",
+        "Side-by-side visual diff: Before-and-after interactive comparison viewer to verify redactions before exporting"
+      ],
+      "discoveredAt": "2026-12-07T20:30:41.509Z"
     }
   ],
   "checkedToday": {
@@ -23,6 +35,7 @@
     "emergency-fund-calculator": "2026-12-07",
     "net-worth-calculator": "2026-12-07",
     "savings-goal-calculator": "2026-12-07",
-    "us-capital-gains-tax-calculator": "2026-12-07"
+    "us-capital-gains-tax-calculator": "2026-12-07",
+    "local-pdf-redactor": "2026-12-07"
   }
 }
