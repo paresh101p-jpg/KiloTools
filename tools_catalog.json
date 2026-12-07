@@ -2273,6 +2273,29 @@
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
       "needsFix": false
+    },
+    {
+      "id": 115,
+      "slug": "css-gradient-generator",
+      "name": "CSS Gradient Generator",
+      "category": "Developer & Security",
+      "badge": "CSS",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "description": "Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up, nothing leaves your browser.",
+      "features": [
+        "Linear and radial gradient types with live preview",
+        "Add, remove, and reorder color stops with custom offsets",
+        "Angle control for linear gradients (0–360 degrees)",
+        "One-click export of CSS and background-image rules",
+        "Shareable result link encoding all stops and settings",
+        "100% client-side, no sign-up, nothing leaves your browser"
+      ],
+      "searchVolume": 120000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
     }
   ]
 }

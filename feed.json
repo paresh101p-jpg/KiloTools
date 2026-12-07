@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/css-gradient-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/css-gradient-generator",
+      "title": "CSS Gradient Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-css-gradient-generator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/base64",
       "url": "https://kilotools.krishnavibez.in/blog/base64",
       "title": "Base64 Encode & Decode: Free Tool, Examples, Tips & FAQ",

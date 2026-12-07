@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 KiloTools</copyright>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>KiloTools build_seo.mjs</generator>
   <atom:link href="https://kilotools.krishnavibez.in/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>KiloTools Blog</title>
     <link>https://kilotools.krishnavibez.in/blog/</link>
   </image>
+  <item>
+    <title>CSS Gradient Generator: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/css-gradient-generator</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/css-gradient-generator</guid>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-css-gradient-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-css-gradient-generator.png" width="1200" height="630" />
+  </item>
   <item>
     <title>Base64 Encode &amp; Decode: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://kilotools.krishnavibez.in/blog/base64</link>

@@ -2480,6 +2480,37 @@ export const TOOL_CONTENT = {
       ['What is color blindness simulation?', 'It shows how your palette appears to users with red-green or blue-yellow color vision deficiencies.']
     ]
   },
+  'css-gradient-generator': {
+    tagline: 'Generate linear and radial CSS gradients with live preview.',
+    intro: [
+      'CSS gradients add depth, mood, and polish to any web design. This gradient generator lets you create linear and radial gradients with live preview, adjustable color stops, custom offsets, and angle control — all in one place. Each stop has its own color picker and percentage offset so you can fine-tune the exact look you want.',
+      'Everything runs in your browser. No account, no server round-trip, nothing is stored. Export the finished gradient as a ready-to-use CSS background rule or background-image declaration with one click, and copy a shareable result link that encodes every stop and setting so anyone can open the exact same gradient.'
+    ],
+    features: [
+      ['Linear and radial gradients', 'Switch between linear gradients (with a custom angle) and radial gradients with a single click.'] ,
+      ['Adjustable color stops', 'Add, remove, and reorder color stops, each with its own color and percentage offset for precise control.'] ,
+      ['Angle control', 'Set the direction of linear gradients from 0 to 360 degrees and watch the preview update instantly.'] ,
+      ['Live preview', 'See your gradient fill a live preview box as you adjust stops, angles, and offsets in real time.'] ,
+      ['One-click CSS export', 'Copy the full CSS rule — background or background-image — ready to paste into your stylesheet.'] ,
+      ['Shareable link', 'Copy a result URL that encodes all stops, angles, and settings so others can open the exact same gradient.'] ,
+      ['Private and local', 'Everything runs in your browser tab. No uploads, no sign-up, no tracking.'] ,
+    ],
+    steps: [
+      'Choose a gradient type: linear or radial.',
+      'Adjust the angle (for linear gradients) and review the live preview.',
+      'Add, remove, or reorder color stops and set each stop’s color and percentage offset.',
+      'Copy the CSS rule with one click — export as background or background-image.',
+      'Copy the shareable result link to save or send the exact gradient to someone else.'
+    ],
+    faqs: [
+      ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'] ,
+      ['Does it work offline?', 'Yes. Once the page has loaded it keeps working without a connection.'] ,
+      ['Can I export CSS?', 'Yes. Click Export CSS to get a ready-to-use CSS background rule for your gradient.'] ,
+      ['Is my data uploaded?', 'No. Nothing leaves your browser; there is no server side at all.'] ,
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'] ,
+      ['What gradient types are supported?', 'Linear and radial gradients, with full angle and color-stop control for both.'] ,
+    ]
+  },
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */
