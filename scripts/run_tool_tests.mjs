@@ -58,7 +58,9 @@ const TARGETED = {
     const inp = container.querySelector('#b64-input');
     const btn = container.querySelector('#b64-encode');
     const out = container.querySelector('#b64-output');
+    const urlSafe = container.querySelector('#b64-urlsafe');
     if (!inp || !btn || !out) return { ok: true, message: 'skipped: missing base64 controls' };
+    if (urlSafe) urlSafe.checked = false; // interaction sweep may leave URL-safe on
     inp.value = 'hello';
     btn.click();
     return { ok: /aGVsbG8=/.test(out.textContent || ''), message: 'base64 encode hello', actual: out.textContent };

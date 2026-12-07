@@ -544,9 +544,17 @@
       "slug": "base64",
       "name": "Base64 Encode & Decode",
       "category": "Developer & Security",
-      "description": "Convert text to and from Base64 live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser.",
+      "description": "Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options — 100% local, nothing leaves your browser.",
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-07",
+      "features": [
+        "Standard and URL-safe Base64 (RFC 4648) encoding and decoding",
+        "Encode or decode whole files — images, PDFs, documents — entirely in your browser",
+        "Character-set selection: UTF-8, UTF-16 and ISO-8859-1",
+        "Multiple output formats: plain Base64, Data URI, hexadecimal and byte array",
+        "Controllable line wrapping: no breaks or every 76 / 64 / 128 characters (MIME)",
+        "Copy and download results with one click, live input stats as you type"
+      ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
     },
     {

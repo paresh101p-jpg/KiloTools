@@ -1,20 +1,6 @@
 {
   "tools": [
     {
-      "slug": "base64",
-      "name": "Base64 Encode & Decode",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "File support: Encode and decode files (images, PDFs) directly in the browser via drag-and-drop",
-        "URL-safe Base64: Toggle option for URL and filename-safe encoding (RFC 4648)",
-        "Character encoding selection: Choose different character sets like UTF-8, UTF-16, and ISO-8859-1",
-        "Multiple output formats: Format encoded output as data URIs, hexadecimal, or byte arrays",
-        "Line break options: Control or disable automatic line wrapping/length restrictions for long strings"
-      ],
-      "discoveredAt": "2026-12-06T22:30:41.748Z"
-    },
-    {
       "slug": "color-contrast",
       "name": "Color Contrast Checker",
       "category": "Developer & Security",

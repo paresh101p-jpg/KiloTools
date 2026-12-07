@@ -15,6 +15,17 @@
     <link>https://kilotools.krishnavibez.in/blog/</link>
   </image>
   <item>
+    <title>Base64 Encode &amp; Decode: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://kilotools.krishnavibez.in/blog/base64</link>
+    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/base64</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options — 100% local.</description>
+    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-base64.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-base64.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Case Converter Guide: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://kilotools.krishnavibez.in/blog/case-converter</link>
     <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/case-converter</guid>
@@ -1113,17 +1124,6 @@
     <description>Guide: Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.</description>
     <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-word-counter.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-word-counter.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Base64 Encode &amp; Decode: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/base64</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/base64</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>KiloTools</dc:creator>
-    <category>Developer &amp; Security</category>
-    <description>Guide: Convert text to and from Base64 live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser. Free, private.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-base64.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-base64.png" width="1200" height="630" />
   </item>
   <item>
     <title>Color Contrast Checker: Free Tool, Examples, Tips &amp; FAQ</title>
