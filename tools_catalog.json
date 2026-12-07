@@ -1664,7 +1664,7 @@
       "name": "GTA 6 Mission Replay Planner",
       "category": "Gaming & Fun",
       "badge": "REPLAY",
-      "icon": "🎯",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",
       "description": "Plan which GTA 6 missions to replay for max cash and RP. Calculate runs, time, and progress to your goal.",
       "features": [
         "Set money goal and per-run payout",
@@ -1686,7 +1686,7 @@
       "name": "GTA 6 Property Investment Calculator",
       "category": "Gaming & Fun",
       "badge": "INVEST",
-      "icon": "🏠",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 21l1.7-5.4L5 13l2.5 1.4L8 11l1.5 4.2L10 21\"/><path d=\"M3 21h18\"/><path d=\"M8 13h8\"/></svg>",
       "description": "Compare GTA 6 property investments by ROI. See net income, payback days, and best buy for your playstyle.",
       "features": [
         "Daily income minus upkeep calculation",
@@ -1708,7 +1708,7 @@
       "name": "GTA 6 Weapon Loadout Builder",
       "category": "Gaming & Fun",
       "badge": "LOADOUT",
-      "icon": "🔫",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M15 12H9L5 16l10 4-10-8z\"/></svg>",
       "description": "Build a GTA 6 mission loadout. Balance weapons, armor, and carry weight before you roll out.",
       "features": [
         "Pick primary, secondary, and armor",
@@ -1730,7 +1730,7 @@
       "name": "GTA 6 Vehicle Handling Tuner",
       "category": "Gaming & Fun",
       "badge": "TUNE",
-      "icon": "🏎️",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 13h2l1 4h14l1-4h2V7H3z\"/><circle cx=\"5\" cy=\"19\" r=\"2\"/><circle cx=\"17\" cy=\"19\" r=\"2\"/></svg>",
       "description": "Tune GTA 6 vehicle handling sliders for races. Get a balance and race score for your setup.",
       "features": [
         "Speed/acceleration/brake/traction sliders",
@@ -1752,7 +1752,7 @@
       "name": "GTA 6 Safe Cracking Timer",
       "category": "Gaming & Fun",
       "badge": "SAFE",
-      "icon": "🔐",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10\"/><path d=\"M12 10v12\"/><path d=\"M9 12l3-3 3 3\"/></svg>",
       "description": "Practice GTA 6 safe cracking timing. Hit stop in the green window and improve your mini-game reflexes.",
       "features": [
         "Adjustable target time and green window",
@@ -1774,7 +1774,7 @@
       "name": "GTA 6 Police Evade Planner",
       "category": "Gaming & Fun",
       "badge": "EVADE",
-      "icon": "🚓",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20 13H4V7h16z\"/><circle cx=\"5\" cy=\"17\" r=\"2\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/></svg>",
       "description": "Plan how to escape cops in GTA 6. Get evade time estimate and step-by-step escape tips by stars and terrain.",
       "features": [
         "Wanted stars, vehicle, and area inputs",
@@ -1796,7 +1796,7 @@
       "name": "GTA 6 Lab Production Timer",
       "category": "Gaming & Fun",
       "badge": "LAB",
-      "icon": "🧪",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 4h.01\"/><path d=\"M10 8h4v12h-4z\"/><path d=\"M12 20h.01\"/></svg>",
       "description": "Track GTA 6 business/lab production cycles. Start a timer and know exactly when to sell stock.",
       "features": [
         "Production cycle presets",
@@ -1818,7 +1818,7 @@
       "name": "GTA 6 Nightclub Tracker",
       "category": "Gaming & Fun",
       "badge": "CLUB",
-      "icon": "🎵",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M9 18V5l12-2v13\"/></svg>",
       "description": "Track GTA 6 nightclub popularity and safe income. See when to collect and when to promote.",
       "features": [
         "Popularity slider with live income/hour",
@@ -1840,7 +1840,7 @@
       "name": "GTA 6 Contact Favor Tracker",
       "category": "Gaming & Fun",
       "badge": "CONTACTS",
-      "icon": "📇",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M16 21h-6\"/><path d=\"M10 21V5h4v16z\"/></svg>",
       "description": "Track GTA 6 NPC contacts, favors, and cooldowns so you never miss a reward or call.",
       "features": [
         "Add contacts with favor type and cooldown",
@@ -1862,7 +1862,7 @@
       "name": "GTA 6 Inventory Organizer",
       "category": "Gaming & Fun",
       "badge": "STASH",
-      "icon": "🎒",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 14h18v6H3z\"/><path d=\"M3 10h18V4H3z\"/><path d=\"M12 18h.01\"/></svg>",
       "description": "Organize your GTA 6 stash and pick what to carry for the next mission. Simple checklist planner.",
       "features": [
         "Add items by category and quantity",
@@ -1884,7 +1884,7 @@
       "name": "GTA 6 Heist Approach Planner",
       "category": "Gaming & Fun",
       "badge": "HEIST",
-      "icon": "💣",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"10\" r=\"4\"/><path d=\"M12 14c1.667 0 3 1.333 3 3s-1.333 3-3 3-3-1.333-3-3 1.333-3 3-3\"/></svg>",
       "description": "Plan GTA 6 heist approach: stealth, loud, or smart. Assign crew, entry, getaway, and risk.",
       "features": [
         "Stealth/Loud/Smart approach modes",
@@ -1906,7 +1906,7 @@
       "name": "GTA 6 Territory Control Planner",
       "category": "Gaming & Fun",
       "badge": "TURF",
-      "icon": "🗺️",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 3h18v18H3z\"/><path d=\"M3 3l18 18\"/></svg>",
       "description": "Plan GTA 6 territory control income. See net profit per hour/day by zones and defense cost.",
       "features": [
         "Zones, income, and defense inputs",
@@ -1928,7 +1928,7 @@
       "name": "GTA 6 Drug Deal Tracker",
       "category": "Gaming & Fun",
       "badge": "DEAL",
-      "icon": "💊",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M10 5h4v14h-4z\"/><path d=\"M10 13h4\"/></svg>",
       "description": "Track GTA 6 buy/sell deals and sort by best profit. Pick the most profitable run before you move.",
       "features": [
         "Add multiple deals",
@@ -1950,7 +1950,7 @@
       "name": "GTA 6 Car Export Calculator",
       "category": "Gaming & Fun",
       "badge": "EXPORT",
-      "icon": "🚗",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 13h2l1 4h14l1-4h2V7H3z\"/><circle cx=\"5\" cy=\"19\" r=\"2\"/><circle cx=\"17\" cy=\"19\" r=\"2\"/></svg>",
       "description": "Calculate GTA 6 car export profit after repairs and time. Know which vehicle is worth selling now.",
       "features": [
         "Sell price, cost, time, bonus inputs",
@@ -1972,7 +1972,7 @@
       "name": "GTA 6 Weapon DPS vs Armor",
       "category": "Gaming & Fun",
       "badge": "DPS",
-      "icon": "⚔️",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 2l3 6 6-3-6 3-3-6z\"/><path d=\"M12 2l-3 6-6-3 6-3 3-6z\"/></svg>",
       "description": "Compare GTA 6 weapon DPS against enemy armor. See shots-to-kill and time-to-kill before a fight.",
       "features": [
         "Damage, fire rate, HP, armor inputs",
@@ -1994,7 +1994,7 @@
       "name": "GTA 6 Fuel Range Planner",
       "category": "Gaming & Fun",
       "badge": "FUEL",
-      "icon": "⛽",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 2v18\"/><path d=\"M8 6h8\"/><path d=\"M10 6h4v12h-4z\"/></svg>",
       "description": "Plan GTA 6 long drives and escapes. Check if your fuel can reach the destination before a mission.",
       "features": [
         "Distance, fuel %, and range inputs",
@@ -2016,7 +2016,7 @@
       "name": "GTA 6 Heist Role Assigner",
       "category": "Gaming & Fun",
       "badge": "ROLES",
-      "icon": "👥",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M17 21c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z\"/><path d=\"M9 21c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z\"/></svg>",
       "description": "Assign GTA 6 heist roles and cut percentages. Balance crew cuts to 100% before launch.",
       "features": [
         "Add/edit crew members and roles",
@@ -2038,7 +2038,7 @@
       "name": "GTA 6 Safe Code Cracker Helper",
       "category": "Gaming & Fun",
       "badge": "CODE",
-      "icon": "🧩",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.3 15.2c-.2-.5-.5-.9-.9-1.1l-5-3c-.5-.3-1.1-.1-1.4.4l-3 5c-.3.5-.1 1.1.4 1.4l.3.1c.5.3 1.1.1 1.4-.4l3-5c.3-.5.1-1.1-.4-1.4z\"/><path d=\"M15.3 8.3c-.2-.5-.5-.9-.9-1.1l-5-3c-.5-.3-1.1-.1-1.4.4l-3 5c-.3.5-.1 1.1.4 1.4l.3.1c.5.3 1.1.1 1.4-.4l3-5c.3-.5.1-1.1-.4-1.4z\"/></svg>",
       "description": "Narrow down GTA 6 safe codes with clues. Generate possible combinations and crack faster in-game.",
       "features": [
         "Enter known digits and pattern",
@@ -2060,7 +2060,7 @@
       "name": "GTA 6 Wanted Decay Timer",
       "category": "Gaming & Fun",
       "badge": "HIDE",
-      "icon": "⏱️",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6v6l4 2\"/></svg>",
       "description": "Run a GTA 6 wanted-level hide timer. Know how long to stay hidden until stars clear.",
       "features": [
         "Stars + hiding spot quality inputs",
@@ -2082,7 +2082,7 @@
       "name": "GTA 6 Stash Locator Tracker",
       "category": "Gaming & Fun",
       "badge": "STASH MAP",
-      "icon": "📍",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 2C8.134 2 5 5.134 5 9c0 3.87 3 8.108 6 10.744 3-2.636 6-6.874 6-10.744C19 5.134 15.866 2 12 2z\"/><path d=\"M12 10v.01\"/></svg>",
       "description": "Track GTA 6 stash locations you found. Checklist by region with collected value and remaining count.",
       "features": [
         "Add stash by region and reward",
