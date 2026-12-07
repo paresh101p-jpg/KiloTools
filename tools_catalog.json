@@ -2249,6 +2249,30 @@
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
       "needsFix": false
+    },
+    {
+      "id": 114,
+      "slug": "color-palette-generator",
+      "name": "Color Palette Generator",
+      "category": "Developer & Security",
+      "badge": "Color",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='3'/><path d='M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M18.17 4.93l-2.83 2.83M4.93 18.17l2.83-2.83M18.17 18.17l-2.83-2.83'/></svg>",
+      "description": "Generate harmonious color palettes (monochromatic, analogous, complementary, triadic, tetradic) from a base color, with export (CSS/SCSS/JSON/PNG), color blindness simulation, WCAG contrast checks, and shareable URL — 100% local, no sign-up.",
+      "features": [
+        "Generate harmonious palettes: monochromatic, analogous, complementary, triadic, tetradic",
+        "Live swatch grid with one-click hex copy to clipboard",
+        "Color blindness simulation: protanopia, deuteranopia, tritanopia",
+        "WCAG contrast ratio check for adjacent colors",
+        "Export as CSS variables, SCSS map, JSON, or PNG image",
+        "Shareable result link with base color and palette type encoded",
+        "100% client-side, no sign-up, nothing leaves your browser"
+      ],
+      "searchVolume": 72000,
+      "status": "live",
+      "updatedAt": "2026-12-07",
+      "createdAt": "2026-12-07",
+      "rankDate": "2026-12-07",
+      "needsFix": false
     }
   ]
 }

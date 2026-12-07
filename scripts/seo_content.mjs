@@ -2449,6 +2449,37 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.']
     ]
   },
+  'color-palette-generator': {
+    tagline: 'Generate harmonious color palettes from a base color.',
+    intro: [
+      'Choosing colors that work together is one of the hardest parts of design. This palette generator takes a single base color and builds harmonious schemes — monochromatic, analogous, complementary, triadic, and tetradic — using proven color theory. Each swatch shows its hex code and can be copied to the clipboard with one click.',
+      'Everything runs in your browser. There is no server round-trip, no account, and nothing is stored. You can also simulate color blindness, check WCAG contrast between adjacent colors, and export the palette as CSS variables, SCSS map, JSON, or a PNG image. Share your result with a link that encodes the base color and palette type.'
+    ],
+    features: [
+      ['Five harmony types', 'Generate monochromatic, analogous, complementary, triadic, or tetradic palettes from any base color.'],
+      ['Live swatch grid', 'See all five colors at once, copy any hex code with one click, and adjust the base color in real time.'],
+      ['Color blindness simulation', 'Preview how your palette looks to users with protanopia, deuteranopia, or tritanopia.'],
+      ['WCAG contrast check', 'See the contrast ratio and accessibility level (AAA / AA / Large AA / Fail) between adjacent swatches.'],
+      ['Multiple exports', 'Download the palette as CSS variables, SCSS color map, JSON, or a PNG image.'],
+      ['Shareable link', 'Copy a result link that encodes your base color and palette type so others can open the exact same palette.'],
+      ['Private and local', 'Everything runs in your browser tab. No uploads, no sign-up, no tracking.']
+    ],
+    steps: [
+      'Pick a base color with the color picker (or use the one from a shared link).',
+      'Choose a palette type: monochromatic, analogous, complementary, triadic, or tetradic.',
+      'Review the five generated swatches and copy any hex code you like.',
+      'Optionally enable color blindness simulation and check WCAG contrast.',
+      'Export as CSS, SCSS, JSON, or PNG, or copy the shareable link.'
+    ],
+    faqs: [
+      ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded it keeps working without a connection.'],
+      ['Can I export to CSS?', 'Yes. Click Export CSS to get CSS custom properties (variables) for your palette.'],
+      ['Is my data uploaded?', 'No. Nothing leaves your browser; there is no server side at all.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+      ['What is color blindness simulation?', 'It shows how your palette appears to users with red-green or blue-yellow color vision deficiencies.']
+    ]
+  },
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */
