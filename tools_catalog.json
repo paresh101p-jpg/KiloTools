@@ -685,15 +685,17 @@
       "name": "Savings Goal Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, and whether you will hit the goal. 100% local, no uploads.",
+      "description": "Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, real purchasing power (inflation-adjusted), a year-by-year breakdown, a growth chart and reverse-calc mode. 100% local, no uploads.",
       "features": [
-        "Target amount, current savings, monthly contribution and expected annual return.",
-        "Projected balance with compound growth over months.",
-        "Months-to-goal and estimated completion date.",
-        "Copy, print and clear controls — 100% local, no signup."
+        "Target amount, current savings, monthly contribution, expected annual return and target date — all adjustable with instant recalculation.",
+        "Inflation adjustment — enter an inflation rate to see the real purchasing power of your future balance in today’s money.",
+        "Year-by-year breakdown table — contributions, interest earned, balance and inflation-adjusted value for every year.",
+        "Growth chart — interactive canvas chart showing contributions, interest earned and total balance over time.",
+        "Reverse calculation mode — enter a target date and get the required monthly contribution automatically.",
+        "Currency selector — USD, INR, EUR, GBP, CAD and AUD with local number formatting, remembered in your browser."
       ],
       "status": "live",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": 33,

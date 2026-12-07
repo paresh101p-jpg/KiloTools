@@ -249,6 +249,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/savings-goal-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/savings-goal-calculator",
+      "title": "Savings Goal Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, real purchasing power.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-savings-goal-calculator.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
       "url": "https://kilotools.krishnavibez.in/blog/unixtimestamp",
       "title": "Unix Timestamp Converter: Free Tool, Examples, Tips & FAQ",
@@ -2040,24 +2058,6 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/savings-goal-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/savings-goal-calculator",
-      "title": "Savings Goal Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, and whether you will hit the.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-savings-goal-calculator.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {

@@ -1064,21 +1064,32 @@ export const TOOL_CONTENT = {
   'savings-goal-calculator': {
     tagline: "Savings Goal Calculator — free, private, and instant browser tool by KiloTools.",
     intro: [
-      "Savings Goal Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "Savings Goal Calculator helps you plan a savings target without handing your numbers to a third party. Enter your target amount, current savings, monthly contribution and expected return, and get an instant projection — how many months to reach the goal, the estimated completion date, and the balance in today's purchasing power after inflation. Everything is calculated locally in your browser.",
+      "No sign-up, no quote forms, and no data is uploaded. Whether you are saving for an emergency fund, a down payment, or a major purchase, all inputs and results stay on your device. Pick your currency (USD, INR, EUR, GBP, CAD or AUD), switch to reverse mode to find the required monthly contribution for a target date, and export the year-by-year breakdown as CSV."
     ],
     features: [
-
+      ["Target, savings, contribution and return", "Target amount, current savings, monthly contribution, expected annual return and target date — all adjustable with instant recalculation."],
+      ["Inflation adjustment", "Enter an inflation rate to see the real purchasing power of your future balance in today's money."],
+      ["Year-by-year breakdown", "Contributions, interest earned, balance and inflation-adjusted value for every year."],
+      ["Growth chart", "Interactive canvas chart showing contributions, interest earned and total balance over time."],
+      ["Reverse calculation mode", "Enter a target date and get the required monthly contribution automatically."],
+      ["Currency selector", "USD, INR, EUR, GBP, CAD and AUD with local number formatting, remembered in your browser."]
     ],
     steps: [
-      "Open Savings Goal Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Open Savings Goal Calculator and choose your currency (USD, INR, EUR, GBP, CAD or AUD).",
+      "Enter your target amount, current savings, monthly contribution, expected annual return and target date.",
+      "Switch to reverse mode if you know your target date — the tool calculates the required monthly contribution for you.",
+      "Read the year-by-year breakdown and growth chart, not just the headline figure.",
+      "Copy the result link, export the CSV breakdown, or print the page for your records."
     ],
     faqs: [
-
+      ["Is Savings Goal Calculator really free?", "Yes. There is no account, no watermark and no daily limit."],
+      ["Does Savings Goal Calculator upload my data?", "No. The tool runs in your browser and does not send your inputs to a KiloTools server."],
+      ["Does Savings Goal Calculator work on a phone?", "Yes. The layout is responsive and KiloTools can be installed as a web app."],
+      ["What does reverse calculation mode do?", "Enter a target date and the tool calculates the required monthly contribution needed to reach your goal by that date."],
+      ["How is the inflation-adjusted value calculated?", "The projected balance is divided by (1 + inflation rate) raised to the number of years, showing purchasing power in today's money."],
+      ["Can I export the results?", "Yes. Copy a result link to share your inputs, export the year-by-year breakdown as CSV, or print the page."],
+      ["Which currencies are supported?", "US Dollar (USD), Indian Rupee (INR), Euro (EUR), British Pound (GBP), Canadian Dollar (CAD) and Australian Dollar (AUD); your choice is saved in your browser."]
     ]
   },
   'us-capital-gains-tax-calculator': {

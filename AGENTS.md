@@ -4,6 +4,46 @@
 
 ---
 
+## 🔍 Step 0: Tool Research & Suggestion (नया)
+
+हर नए टूल से पहले रिसर्च करनी होगी:
+
+1. **Top 5+ कॉम्पिटीटर वेबसाइट्स देखें** — जो उसी कैटेगरी के टूल देती हैं (जैसे cssgradient.io, WebGradients, CoolHue, ColorZilla आदि)
+2. **आज का टॉप ट्रेंडिंग टूल** पहचानें — जो सबसे ज़्यादा सर्च हो रहा है और पब्लिक को ज़रूरत है
+3. **Web Search Fail Fallback:** अगर web search/data fetch काम नहीं कर रहा (HTTP 429/429/timeout), तो **पहले 4-5 बार try करें**。अगर फिर भी fail हो, तो अपने knowledge से ऐसा नया टूल आइडिया सोचें जो अभी तक किसी ने न बनाया हो लेकिन पब्लिक को ज़रूरत हो।
+
+---
+
+## 🔁 Step 0.5: REA — Reverse Engineering & Architecture Inspection (नया)
+
+हर कॉम्पिटीटर वेबसाइट पर REA करें:
+
+- टूल का UI कैसे बना है (layout, color picker, preview, export, shareable link)
+- कोनसे फंक्शन्स इस्तेमाल हो रहे हैं (clipboard copy, angle control, color stops, etc.)
+- डेटा कैसे फ्लो हो रहा है (client-side vs server-side)
+- किन लाइब्रेरीज़ या API का इस्तेमाल है
+
+`rea` और `rea-2` MCP servers का उपयोग करें (JADX, Flutter, Native/Rizin, JS/React Native, ADB, Frida, Network आदि)।
+
+---
+
+## 🧠 Step 0.6: अपना ओरिजिनल कोड लिखें (नया)
+
+REA से समझने के बाद, **अपना खुद का कोड लिखें** — कॉपी-पेस्ट नहीं। फीचर्स वही या बेहतर होंगे, लेकिन कोड 100%オリジナル होगा। KiloTools के लिए नया कोड लिखना अनिवार्य है।
+
+---
+
+## 🤖 Step 0.7: AI / API टूल के लिए नियम (नया)
+
+अगर कोई टूल AI या किसी external API की ज़रूरत रखता है (जैसे Google Gemini, OpenAI, या दूसरा AI मॉडल):
+
+1. टूल को **KiloTools के backend/server पर नहीं बनाया जाएगा** — KiloTools 100% client-side और privacy-first है।
+2. **User को अपनी खुद की API key add करने को बोलें** (जैसे Google Gemini API key) ताकि वो टूल use कर सके।
+3. फ्रंटएंड में API key input field होगा, और सारा AI processing user के अपने ब्राउज़र/क्लाइंट साइड से उनकी API key के ज़रिए होगा।
+4. कुछ भी KiloTools के server पर नहीं जाएगा — privacy rule बना रहेगा।
+
+---
+
 ## 📋 नया Tool Add करने के Steps
 
 ### Step 1: Catalog में एंट्री जोड़ें
@@ -15,8 +55,12 @@
 - `icon` — SVG icon (stroke="currentColor" का उपयोग करें)
 - `description` — संक्षिप्त विवरण (English में)
 - `features` — फीचर्स की लिस्ट (array)
+- `searchVolume` — अनुमानित मासिक सर्च वॉल्यूम
 - `status`: `"live"`
 - `updatedAt`: आज की तारीख (YYYY-MM-DD)
+- `createdAt`: आज की तारीख (YYYY-MM-DD)
+- `rankDate`: आज की तारीख (YYYY-MM-DD)
+- `needsFix`: false
 
 ### Step 2: Tool Mount Function बनाएं
 `tools/<slug>.js` में mount export function बनाएं। इसमें:
@@ -81,6 +125,8 @@ firebase deploy --only hosting:kilotools-web
 2. `npm run build` चलाएं — सभी tool pages, blogs, sitemap, feeds auto-regenerate होंगे
 3. Commit, push, deploy
 
+**यह सारा workflow हर नए टूल और हर टूल अपडेट पर follow करना अनिवार्य है।**
+
 ---
 
 ## ✅ हर नए Tool को क्या-क्या मिलेगा (Automatic)
@@ -138,3 +184,6 @@ firebase deploy --only hosting:kilotools-web
 4. **कोई signup / ads नहीं** — 100% free, client-side only
 5. **हर tool को OG image चाहिए** — `assets/og/tool-<slug>.png` (1200x630)
 6. **PWA installable** — ऑफलाइन भी काम करना चाहिए
+7. **हर नए टूल और हर अपडेट पर पूरा workflow (Step 0 से Step 8) follow करना अनिवार्य है**
+8. **अगर AI/API चाहिए → user को अपनी API key add करने को बोलें** — server-side AI नहीं
+9. **कोड कॉपी नहीं करना** — REA से समझकर अपना ओरिजिनल कोड लिखें

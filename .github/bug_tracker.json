@@ -2872,6 +2872,20 @@
       "type": "tool",
       "severity": "critical",
       "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Savings Goal Calculator",
+      "file": "tools/savings-goal-calculator.js",
+      "evidence": "TypeError: ctx.setLineDash is not a function\n    at drawLine (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:633:12), <anonymous>:337:11)\n    at drawChart (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/script",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "bf6342c20575",
+      "status": "fixed",
+      "foundAt": "2026-12-07T19:13:06.161Z",
+      "lastSeenAt": "2026-12-07T19:19:31.561Z",
+      "fixedAt": "2026-12-07T19:22:32.902Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
       "title": "Tool mount threw: US 1099 Freelance Invoice PDF Maker",
       "file": "tools/us-freelance-invoice-generator.js",
       "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:593:12), <anonymous>:406:19)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/sc",
@@ -3180,7 +3194,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-07T18:46:52.743Z",
+  "updatedAt": "2026-12-07T19:22:32.902Z",
   "summary": {
     "open": 0,
     "security": 0,
