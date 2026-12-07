@@ -1,11 +1,27 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "savings-goal-calculator",
+      "name": "Savings Goal Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Inflation adjustment: factor in historical inflation rates to show real purchasing power of the future savings goal.",
+        "Milestone breakdown table: display a month-by-month or year-by-year amortization schedule showing principal versus interest earned.",
+        "Dynamic visual chart: interactive area or line chart illustrating the growth trajectory, principal contributions, and compound interest over time.",
+        "Reverse calculation mode: calculate the required monthly contribution automatically when target amount, timeframe, and starting balance are provided.",
+        "Visual progress bar: dynamic progress indicator showing percentage of goal completed based on current savings versus target amount."
+      ],
+      "discoveredAt": "2026-12-07T14:30:40.893Z"
+    }
+  ],
   "checkedToday": {
     "meta-tags": "2026-12-07",
     "robots-txt": "2026-12-07",
     "uuid": "2026-12-07",
     "http-request-tester": "2026-12-07",
     "emergency-fund-calculator": "2026-12-07",
-    "net-worth-calculator": "2026-12-07"
+    "net-worth-calculator": "2026-12-07",
+    "savings-goal-calculator": "2026-12-07"
   }
 }
