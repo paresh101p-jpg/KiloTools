@@ -2206,6 +2206,27 @@
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
       "needsFix": false
+    },
+    {
+      "id": 112,
+      "slug": "pregnancy-due-date-calculator",
+      "name": "Pregnancy Due Date Calculator",
+      "category": "General Utilities",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 11c0-3.9 3.1-7 7-7s7 3.1 7 7' stroke-linecap='butt'/><path d='M14 11c0 2.8-2.2 5-5 5s-5-2.2-5-5'/><circle cx='12' cy='13' r='1.4' fill='currentColor'/></svg>",
+      "description": "Enter the first day of your last period, conception date or IVF transfer date to get the estimated due date, weeks and days along, days remaining, trimester date ranges and a week-by-week milestone guide — 100% local, no sign-up.",
+      "features": [
+        "Estimated due date: LMP + 280 days (~40 weeks), conception + 266 days, or IVF transfer date minus embryo age.",
+        "Weeks and days along: how far the pregnancy is today, plus days remaining until delivery.",
+        "Trimester date ranges: first, second and third trimester with start and end dates.",
+        "Weekly milestones: week 4 to week 40 guide with passed or upcoming status.",
+        "Private and instant: calculated in your browser, nothing is uploaded or stored."
+      ],
+      "searchVolume": 120000,
+      "status": "live",
+      "updatedAt": "2026-12-07",
+      "createdAt": "2026-12-07",
+      "rankDate": "2026-12-07",
+      "needsFix": false
     }
   ]
 }
