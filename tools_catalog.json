@@ -508,10 +508,18 @@
       "slug": "case-converter",
       "name": "Case Converter",
       "category": "Developer & Security",
-      "description": "Convert text between camelCase, PascalCase, snake_case, kebab-case, UPPER CASE, lower case, Title Case and CONSTANT_CASE with live stats and copy — 100% local, text never leaves your browser.",
+      "description": "Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed — with copy on every case.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 4h16v16H4z'/><polyline points='8 12 12 16 16 12'/></svg>"
+      "updatedAt": "2026-12-07",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 4h16v16H4z'/><polyline points='8 12 12 16 16 12'/></svg>",
+      "features": [
+        "14 case styles including Sentence case, path/case, dot.case, toggle and alternating case",
+        "Reverse text for backwards text and mirror-style content",
+        "Show all conversions at once with a copy button on every row",
+        "Copy all conversions in one click, plus live character, word and sentence counts",
+        "Smart word splitting understands camelCase, snake_case, kebab-case and PascalCase input",
+        "Runs 100% in your browser with no uploads, accounts or tracking"
+      ]
     },
     {
       "id": 23,

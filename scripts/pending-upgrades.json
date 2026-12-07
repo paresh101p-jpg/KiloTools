@@ -1,21 +1,6 @@
 {
   "tools": [
     {
-      "slug": "case-converter",
-      "name": "Case Converter",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Sentence case: Convert text to standard sentence capitalization where the first letter of each sentence is capitalized",
-        "Path case: Convert text into file path format using forward slashes (path/to/file)",
-        "Dot case: Convert text to dot-separated format (dot.case.string)",
-        "Reverse case: Invert the casing of every letter in the text (aBc to AbC)",
-        "Alternative case: Convert text to alternating capitalization (aLtErNaTiNg cAsE)",
-        "Inverse case: Switch uppercase letters to lowercase and vice versa"
-      ],
-      "discoveredAt": "2026-12-06T18:30:37.764Z"
-    },
-    {
       "slug": "url-encoder",
       "name": "URL Encoder & Decoder",
       "category": "Developer & Security",

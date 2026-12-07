@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/case-converter",
+      "url": "https://kilotools.krishnavibez.in/blog/case-converter",
+      "title": "Case Converter Guide: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed — with copy on every case.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-case-converter.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "url": "https://kilotools.krishnavibez.in/blog/json-formatter",
       "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
@@ -1784,24 +1802,6 @@
       "title": "Base64 Encode & Decode: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Convert text to and from Base64 live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser. Free, private.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-base64.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/case-converter",
-      "url": "https://kilotools.krishnavibez.in/blog/case-converter",
-      "title": "Case Converter Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Convert text between camelCase, PascalCase, snake_case, kebab-case, UPPER CASE, lower case, Title Case and CONSTANT_CASE with live stats and copy .",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-case-converter.png",
       "date_published": "2026-12-03T09:00:00Z",
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
