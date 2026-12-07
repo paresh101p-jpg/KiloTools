@@ -69,6 +69,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/url-encoder",
+      "url": "https://kilotools.krishnavibez.in/blog/url-encoder",
+      "title": "URL Encoder & Decoder: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Encode and decode URLs or text with component and full-URL modes, custom character rules, batch conversion, hex bytes and local history.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "url": "https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer",
       "title": "401 & Roth IRA Retirement Visualizer Guide | KiloTools",
@@ -1932,24 +1950,6 @@
       "date_modified": "2026-12-03T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/url-encoder",
-      "url": "https://kilotools.krishnavibez.in/blog/url-encoder",
-      "title": "URL Encoder & Decoder: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Encode and decode URL strings (percent-encoding) live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {

@@ -526,10 +526,18 @@
       "slug": "url-encoder",
       "name": "URL Encoder & Decoder",
       "category": "Developer & Security",
-      "description": "Encode and decode URL strings (percent-encoding) live as you type, in both directions, with one-click copy — 100% local, nothing leaves your browser.",
+      "description": "Encode and decode URLs or text with component and full-URL modes, custom character rules, batch conversion, hex bytes and local history.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z'/></svg>"
+      "updatedAt": "2026-12-07",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z'/></svg>",
+      "features": [
+        "Component mode (encodeURIComponent) and full URL mode (encodeURI) side by side",
+        "Custom rules to keep characters literal or force-encode reserved ones like / : ? & =",
+        "Uppercase or lowercase hex escapes (%2F vs %2f) with a treat-plus-as-space decode option",
+        "Batch encode or decode up to 500 lines at once, then copy or download the results as CSV",
+        "UTF-8 byte viewer with hex offsets and printable ASCII for debugging escaped strings",
+        "Recent conversions saved in your browser only, ready to reload or clear"
+      ]
     },
     {
       "id": 24,

@@ -144,9 +144,14 @@ const TARGETED = {
   'qr-code-generator': async () => ({ ok: true, message: 'skipped: visual tool' }),
   'jwt-decoder': async () => ({ ok: true, message: 'skipped: decoder tool' }),
   'json-formatter': async ({ document, container }) => {
-    const out = container.querySelector('#json-out') || container.querySelector('#output');
-    if (!out) return { ok: true, message: 'skipped: no formatter output' };
-    return { ok: true, message: 'json formatter mounted', actual: out.textContent.slice(0, 40) };
+    const inp = container.querySelector('#json-input');
+    const btn = container.querySelector('#json-format');
+    const out = container.querySelector('#json-output');
+    if (!inp || !btn || !out) return { ok: true, message: 'skipped: no formatter controls' };
+    inp.value = '{"b":2,"a":1}';
+    btn.click();
+    const text = out.textContent || '';
+    return { ok: /"a":\s*1/.test(text) && /"b":\s*2/.test(text), message: 'format {"b":2,"a":1}', actual: text.slice(0, 80) };
   },
   'unixtimestamp': async ({ document, container }) => {
     const out = container.querySelector('#utc-out') || container.querySelector('#res-unix') || container.querySelector('#output');
@@ -154,14 +159,37 @@ const TARGETED = {
     return { ok: true, message: 'unix tool mounted', actual: out.textContent.slice(0, 40) };
   },
   'case-converter': async ({ document, container }) => {
-    const out = container.querySelector('#case-out') || container.querySelector('#output');
-    if (!out) return { ok: true, message: 'skipped: no case output' };
-    return { ok: true, message: 'case converter mounted', actual: out.textContent.slice(0, 40) };
+    const inp = container.querySelector('#case-input');
+    const out = container.querySelector('#case-output');
+    if (!inp || !out) return { ok: true, message: 'skipped: no case controls' };
+    inp.value = 'hello world';
+    inp.dispatchEvent(new windowEvent(document, 'input'));
+    const snake = [...container.querySelectorAll('.case-btn')].find((b) => b.dataset.case === 'snake_case');
+    if (snake) snake.click();
+    return { ok: /hello_world/.test(out.textContent || ''), message: 'snake_case hello world', actual: out.textContent };
   },
   'url-encoder': async ({ document, container }) => {
-    const out = container.querySelector('#url-out') || container.querySelector('#output');
-    if (!out) return { ok: true, message: 'skipped: no url output' };
-    return { ok: true, message: 'url tool mounted', actual: out.textContent.slice(0, 40) };
+    const inp = container.querySelector('#ue-input');
+    const btn = container.querySelector('#ue-run');
+    const out = container.querySelector('#ue-output');
+    if (!inp || !btn || !out) return { ok: true, message: 'skipped: no url controls' };
+    const encodeBtn = container.querySelector('#ue-mode-encode');
+    if (encodeBtn) encodeBtn.click();
+    inp.value = 'hello world';
+    btn.click();
+    const encoded = out.textContent || '';
+    const decoded = container.querySelector('#ue-mode-decode');
+    if (decoded) {
+      decoded.click();
+      inp.value = 'hello%20world';
+      btn.click();
+    }
+    const back = out.textContent || '';
+    return {
+      ok: /hello%20world/.test(encoded) && /hello world/.test(back),
+      message: 'encode and decode hello world',
+      actual: `${encoded} -> ${back}`
+    };
   },
   'color-contrast': async ({ document, container }) => {
     const out = container.querySelector('#contrast-ratio') || container.querySelector('#res-ratio');
