@@ -441,9 +441,9 @@ function writeSitemap(blogs) {
   }
 
   urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.png` });
+
   for (const tool of liveTools) {
-    urls.push({
-      loc: `${SITE}/tools/${tool.slug}`,
+    urls.push({ loc: `${SITE}/tools/${tool.slug}`,
       lastmod: tool.updatedAt || TODAY,
       changefreq: 'monthly',
       priority: '0.8',
@@ -577,7 +577,7 @@ function pageText(file) {
 
 function writeLlms(blogs) {
   const toolLines = liveTools
-    .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}): ${t.description}`)
+    .map((t) => `- [${t.name}](${SITE}/?tool=${t.slug}): ${t.description}`)
     .join('\n');
   const guideLines = blogs
     .map((b) => `- [${b.title}](${SITE}/blog/${b.slug}): ${b.desc}`)
@@ -647,7 +647,7 @@ function writeHtmlSitemap(blogs) {
       ([cat, tools]) => `    <section>
       <h2>${esc(cat)}</h2>
       <ul>
-${tools.map((t) => `        <li><a href="/tools/${t.slug}">${esc(t.name)}</a> — <a href="/blog/${t.slug}">guide</a></li>`).join('\n')}
+${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> — <a href="/blog/${t.slug}">guide</a></li>`).join('\n')}
       </ul>
     </section>`
     )
@@ -740,7 +740,7 @@ function patchHomeNoJs(blogs) {
   let html = fs.readFileSync(file, 'utf8');
 
   const toolItems = liveTools
-    .map((t) => `          <li><a href="tools/${t.slug}">${esc(t.name)}</a></li>`)
+    .map((t) => `          <li><a href="/?tool=${t.slug}">${esc(t.name)}</a></li>`)
     .join('\n');
   const items = blogs
     .map((b) => `          <li><a href="blog/${b.slug}">${esc(b.h1)}</a></li>`)

@@ -147,7 +147,7 @@ for (const section of ['## Tools', '## Guides', '## Site', '## Feeds']) {
 }
 const tools = JSON.parse(read('tools_catalog.json')).tools.filter((t) => t.status === 'live');
 for (const t of tools) {
-  if (!llms.includes(`${SITE}/tools/${t.slug}`)) errors.push(`llms.txt: missing tool ${t.slug}`);
+  if (!llms.includes(`${SITE}/?tool=${t.slug}`)) errors.push(`llms.txt: missing tool ${t.slug}`);
 }
 const full = read('llms-full.txt');
 if (full.length < 30000) warns.push(`llms-full.txt only ${full.length} bytes`);

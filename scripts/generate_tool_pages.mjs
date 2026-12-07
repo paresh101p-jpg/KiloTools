@@ -50,7 +50,7 @@ function relatedCards(tool, items) {
   return items
     .map((t) => {
       const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
-      return `      <a href="/tools/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
+      return `      <a href="/?tool=${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};">
         <div class="tool-card-top">
           <span style="display:inline-flex;align-items:center;gap:8px;">
             <span class="tool-icon-badge">${t.icon || ''}</span>
@@ -294,7 +294,7 @@ function indexHtml() {
       <ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px;margin:0;padding:0;list-style:none;">
 ${tools
   .map(
-    (t) => `        <li><a href="/tools/${t.slug}" style="display:block;padding:8px 0;border-bottom:1px solid var(--border-outer);">${esc(t.name)}</a></li>`
+    (t) => `        <li><a href="/?tool=${t.slug}" style="display:block;padding:8px 0;border-bottom:1px solid var(--border-outer);">${esc(t.name)}</a></li>`
   )
   .join('\n')}
       </ul>

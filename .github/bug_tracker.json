@@ -790,6 +790,49 @@
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
+      "title": "Broken link \"../tools/credit-card-utilization-calculator\"",
+      "file": "blog/credit-card-utilization-calculator.html",
+      "evidence": "Target not found: tools/credit-card-utilization-calculator",
+      "fix": "Fix or remove the link.",
+      "id": "51ad14fa8f3d",
+      "status": "fixed",
+      "foundAt": "2026-12-07T13:10:56.073Z",
+      "lastSeenAt": "2026-12-07T13:14:37.087Z",
+      "fixedAt": "2026-12-07T13:25:27.398Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
+      "title": "Broken link \"/tools/credit-card-utilization-calculator\"",
+      "file": "sitemap.html",
+      "evidence": "Target not found: tools/credit-card-utilization-calculator",
+      "fix": "Fix or remove the link.",
+      "id": "d10da7346fca",
+      "status": "fixed",
+      "foundAt": "2026-12-03T05:16:28.095Z",
+      "lastSeenAt": "2026-12-07T13:14:37.087Z",
+      "reopenedAt": "2026-12-07T13:10:56.073Z",
+      "fixedAt": "2026-12-07T13:25:27.398Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
+      "title": "Broken link \"/tools/credit-card-utilization-calculator\"",
+      "file": "tools/index.html",
+      "evidence": "Target not found: tools/credit-card-utilization-calculator",
+      "fix": "Fix or remove the link.",
+      "id": "2fcac07484bf",
+      "status": "fixed",
+      "foundAt": "2026-12-07T13:10:56.073Z",
+      "lastSeenAt": "2026-12-07T13:14:37.087Z",
+      "fixedAt": "2026-12-07T13:25:27.398Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
       "title": "Broken link \"age-calculator\"",
       "file": "blog/emi-calculator.html",
       "evidence": "Target not found: blog/age-calculator",
@@ -813,20 +856,6 @@
       "foundAt": "2026-12-03T08:24:26.283Z",
       "lastSeenAt": "2026-12-03T08:24:26.283Z",
       "fixedAt": "2026-12-03T08:25:03.232Z"
-    },
-    {
-      "type": "website",
-      "severity": "medium",
-      "rule": "broken-link",
-      "title": "Broken link \"blog/exif-metadata-remover.html\"",
-      "file": "sitemap.html",
-      "evidence": "Target not found: blog/exif-metadata-remover.html",
-      "fix": "Fix or remove the link.",
-      "id": "d10da7346fca",
-      "status": "fixed",
-      "foundAt": "2026-12-03T05:16:28.095Z",
-      "lastSeenAt": "2026-12-03T05:16:28.095Z",
-      "fixedAt": "2026-12-03T05:16:41.024Z"
     },
     {
       "type": "website",
@@ -1755,6 +1784,20 @@
       "foundAt": "2026-12-03T08:24:26.283Z",
       "lastSeenAt": "2026-12-03T08:24:26.283Z",
       "fixedAt": "2026-12-03T08:25:03.232Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
+      "title": "Broken link \"tools/credit-card-utilization-calculator\"",
+      "file": "index.html",
+      "evidence": "Target not found: tools/credit-card-utilization-calculator",
+      "fix": "Fix or remove the link.",
+      "id": "e90bb10a43ab",
+      "status": "fixed",
+      "foundAt": "2026-12-07T13:10:56.073Z",
+      "lastSeenAt": "2026-12-07T13:14:37.087Z",
+      "fixedAt": "2026-12-07T13:25:27.398Z"
     },
     {
       "type": "website",
@@ -3137,7 +3180,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-07T13:00:42.524Z",
+  "updatedAt": "2026-12-07T13:25:27.398Z",
   "summary": {
     "open": 0,
     "security": 0,
