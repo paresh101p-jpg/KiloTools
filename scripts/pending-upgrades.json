@@ -96,9 +96,24 @@
         "Favicon & Apple Touch Icon Generator: Generate and link platform-specific app icons and theme colors"
       ],
       "discoveredAt": "2026-12-07T00:30:32.513Z"
+    },
+    {
+      "slug": "robots-txt",
+      "name": "Robots.txt Generator",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-03",
+      "missingFeatures": [
+        "Googlebot Specific Rules: Quick-add preset directives specifically tailored for Googlebot and other major search engine bots",
+        "AI Scraper Blocking: One-click rules to block popular AI crawlers and LLM scrapers like GPTBot, ClaudeBot, and PerplexityBot",
+        "Syntax Validator & Linter: Real-time validation of paths and wildcards to catch syntax errors before exporting",
+        "Multi-Sitemap Support: Ability to input and manage multiple XML sitemap URLs within the generated file",
+        "Dark/Light Mode UI: Interface theme toggle for improved developer experience during late-night debugging"
+      ],
+      "discoveredAt": "2026-12-07T02:30:33.497Z"
     }
   ],
   "checkedToday": {
-    "meta-tags": "2026-12-07"
+    "meta-tags": "2026-12-07",
+    "robots-txt": "2026-12-07"
   }
 }
