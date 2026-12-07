@@ -18,11 +18,11 @@
       "name": "Strong Password, Passphrase & PIN Generator",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",
-      "description": "Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export — 100% locally.",
+      "description": "Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export \u2014 100% locally.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
-        "Memorable leetspeak mode (E→3, A→@) for passwords that are easy to recall",
+        "Memorable leetspeak mode (E\u21923, A\u2192@) for passwords that are easy to recall",
         "Pronounceable password engine with syllable-based words you can say out loud",
         "Bulk generation up to 500 passwords with CSV and TXT export",
         "QR code export to move a password to your phone without typing",
@@ -36,7 +36,7 @@
       "name": "Fraction to Decimal & Inch to MM Converter",
       "category": "US Converters",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h16M4 17h16M9 3v4M15 3v4M9 13v4M15 13v4'/></svg>",
-      "description": "Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100% local.",
+      "description": "Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary \u2014 100% local.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -53,7 +53,7 @@
       "name": "Passport & Visa Photo Maker",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='10' r='3'/><path d='M7 21v-1a5 5 0 0 1 10 0v1'/></svg>",
-      "description": "Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100% local.",
+      "description": "Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets \u2014 100% local.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -108,7 +108,7 @@
       "slug": "us-freelance-invoice-generator",
       "name": "US 1099 Freelance Invoice PDF Maker",
       "category": "US Finance & Tax",
-      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download — 100% local, no uploads, no sign-up.",
+      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download \u2014 100% local, no uploads, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><polyline points=\"8 13 12 17 16 13\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"13\"/></svg>",
@@ -128,17 +128,17 @@
       "name": "Mortgage & HOA Payment Simulator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
-      "description": "Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency, refinance break-even, DTI ratio check, interest vs principal chart, term comparison and CSV export — 100% local, no uploads.",
+      "description": "Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency, refinance break-even, DTI ratio check, interest vs principal chart, term comparison and CSV export \u2014 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
         "P&I, escrow, HOA and PMI monthly payment breakdown with lifetime cost",
-        "Amortization schedule table — month-by-month and year-by-year view with cumulative interest",
+        "Amortization schedule table \u2014 month-by-month and year-by-year view with cumulative interest",
         "Extra payment frequency: monthly recurring and yearly lump-sum extra payments",
         "Refinance Break-Even Calculator: new rate/term vs closing costs, months to recoup",
         "Debt-to-Income (DTI) Ratio Check: front-end housing and back-end total DTI vs lender guidelines",
         "Interest vs Principal chart: cumulative interest, principal and remaining balance over time",
-        "15 vs 20 vs 30 year term comparison, affordability check, CSV export — 100% local"
+        "15 vs 20 vs 30 year term comparison, affordability check, CSV export \u2014 100% local"
       ]
     },
     {
@@ -146,7 +146,7 @@
       "slug": "roth-ira-401k-visualizer",
       "name": "401(k) & Roth IRA Retirement Visualizer",
       "category": "US Finance & Tax",
-      "description": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.",
+      "description": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth \u2014 year-by-year table, 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
@@ -155,9 +155,9 @@
         "Year-by-year growth table showing contributions, match, growth and balances",
         "Catch-up Contributions: extra annual contributions for age 50+ (IRS catch-up limits)",
         "Tax-Bracket & Withdrawal Modeling: compare traditional (pre-tax, taxed at withdrawal) vs Roth (after-tax, tax-free) take-home income",
-        "Roth Conversion Ladder: model Traditional → Roth conversions, tax paid, and tax-free growth",
+        "Roth Conversion Ladder: model Traditional \u2192 Roth conversions, tax paid, and tax-free growth",
         "Required Minimum Distribution (RMD) Calculator: mandatory withdrawals from age 73 per IRS Uniform Lifetime Table",
-        "Employer match, salary cap, contribution frequency — 100% local, no uploads"
+        "Employer match, salary cap, contribution frequency \u2014 100% local, no uploads"
       ]
     },
     {
@@ -165,7 +165,7 @@
       "slug": "hourly-to-salary-overtime",
       "name": "US Hourly to Salary & Overtime Calculator",
       "category": "US Finance & Tax",
-      "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
+      "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates \u2014 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -184,7 +184,7 @@
       "name": "Bulk Image Compressor & WebP/AVIF Converter",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>",
-      "description": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally.",
+      "description": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control \u2014 100% locally.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -221,7 +221,7 @@
       "slug": "us-sales-tax-calculator",
       "name": "US Sales Tax Calculator",
       "category": "US Finance & Tax",
-      "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.",
+      "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing \u2014 instant tax amount and final total, 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -229,7 +229,7 @@
         "Local jurisdiction rates: combined state, county and municipal tax by zip code.",
         "Tax exemption toggle: exclude groceries, clothing and other exempt categories.",
         "Export & copy results: copy breakdown or export as CSV.",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"
     },
@@ -280,7 +280,7 @@
       "name": "Refinance Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
-      "description": "Compare current mortgage with refinance — new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100% local.",
+      "description": "Compare current mortgage with refinance \u2014 new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100% local.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -315,7 +315,7 @@
       "name": "Debt Consolidation Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.",
+      "description": "Consolidate multiple debts into one payment \u2014 total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -332,7 +332,7 @@
       "slug": "credit-card-payoff-calculator",
       "name": "US Credit Card Payoff Calculator",
       "category": "US Finance & Tax",
-      "description": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.",
+      "description": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison \u2014 months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -341,7 +341,7 @@
         "Custom lump-sum windfall allocation to specific target cards.",
         "Debt-free date milestone summary and total interest saved.",
         "Print and export PDF summary of payoff schedule amortization table.",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>"
     },
@@ -350,7 +350,7 @@
       "slug": "age-calculator",
       "name": "Age Calculator & Date Difference",
       "category": "General Utilities",
-      "description": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
+      "description": "Calculate age from birthdate in years, months, days \u2014 or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
       "features": [
         "Exact age in years, months and days from any birthdate.",
         "Date difference between any two dates, including future dates.",
@@ -362,7 +362,7 @@
         "Age comparison: exact age difference between two people.",
         "Workday and business day calculator between two dates.",
         "Historical age finder: age on any past or future calendar date.",
-        "Runs entirely in your browser — nothing is uploaded or stored."
+        "Runs entirely in your browser \u2014 nothing is uploaded or stored."
       ],
       "status": "live",
       "updatedAt": "2026-12-06",
@@ -373,7 +373,7 @@
       "slug": "tip-calculator",
       "name": "US Tip Calculator & Bill Splitter",
       "category": "US Finance & Tax",
-      "description": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
+      "description": "Calculate tip amount, total bill, and per-person split \u2014 enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -383,7 +383,7 @@
         "Split by different tip percentages per person.",
         "One-click copy to clipboard for bill breakdown.",
         "Quick tip percentage buttons (15%, 18%, 20%, 25%).",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
     },
@@ -392,7 +392,7 @@
       "slug": "us-federal-income-tax-calculator",
       "name": "US Federal Income Tax Calculator 2026-27",
       "category": "US Finance & Tax",
-      "description": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and state tax rates — 100% local, no signup.",
+      "description": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and state tax rates \u2014 100% local, no signup.",
       "features": [
         "Federal + state income tax estimate for tax year 2026 using IRS brackets.",
         "Side-by-side comparison of two tax scenarios with a difference column.",
@@ -403,7 +403,7 @@
         "Capital gains tax estimator: short-term, long-term and qualified dividends.",
         "Filing status breakdown: Single, Married Filing Jointly, Head of Household.",
         "NIIT (3.8%) on net investment income above thresholds.",
-        "Runs 100% in your browser — no uploads, no sign-up, no data leaves your device."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up, no data leaves your device."
       ],
       "status": "live",
       "updatedAt": "2026-12-06",
@@ -414,7 +414,7 @@
       "slug": "ev-charging-cost-calculator",
       "name": "EV Charging Cost Calculator",
       "category": "General Utilities",
-      "description": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.",
+      "description": "Estimate EV charging cost per charge, per month, per year \u2014 home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -424,7 +424,7 @@
         "Multi-rate tier & TOU pricing: off-peak, mid-peak and peak rates.",
         "Home vs public charging cost comparison and gas-equivalent savings.",
         "Per-charge, monthly and yearly cost breakdown.",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>"
     },
@@ -433,7 +433,7 @@
       "slug": "emi-calculator",
       "name": "Loan EMI Calculator",
       "category": "General Utilities",
-      "description": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no uploads.",
+      "description": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule \u2014 home, car, personal loan \u2014 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -443,7 +443,7 @@
         "Currency & number formatting: INR lakhs/crores or USD.",
         "Export & share: download amortization CSV or copy shareable report link.",
         "Loan comparison: side-by-side two loan offers with difference column.",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9Z'/><path d='M12 10v12M3 12h18'/></svg>"
     },
@@ -452,7 +452,7 @@
       "slug": "jwt-decoder",
       "name": "JWT Decoder & Inspector",
       "category": "Developer & Security",
-      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret / RSA-EC public key), JSON Schema validation, bulk decoding and JWT generation — token never leaves your browser.",
+      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret / RSA-EC public key), JSON Schema validation, bulk decoding and JWT generation \u2014 token never leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -461,8 +461,8 @@
         "Algorithm warnings (alg: none, symmetric, asymmetric).",
         "Signature verification: HMAC secret (HS256/384/512) or RSA/ECDSA public key (SPKI PEM).",
         "JSON Schema validation of payload claims (draft-07 subset).",
-        "Bulk JWT decoder — inspect multiple tokens at once.",
-        "JWT generator/builder — create and sign custom JWTs.",
+        "Bulk JWT decoder \u2014 inspect multiple tokens at once.",
+        "JWT generator/builder \u2014 create and sign custom JWTs.",
         "100% client-side; token never leaves your browser."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>"
@@ -472,7 +472,7 @@
       "slug": "json-formatter",
       "name": "JSON Formatter & Validator",
       "category": "Developer & Security",
-      "description": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
+      "description": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export \u2014 100% local in your browser.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>",
@@ -490,7 +490,7 @@
       "slug": "unixtimestamp",
       "name": "Unix Timestamp Converter",
       "category": "Developer & Security",
-      "description": "Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.",
+      "description": "Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time \u2014 100% local.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>",
@@ -508,7 +508,7 @@
       "slug": "case-converter",
       "name": "Case Converter",
       "category": "Developer & Security",
-      "description": "Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed — with copy on every case.",
+      "description": "Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed \u2014 with copy on every case.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 4h16v16H4z'/><polyline points='8 12 12 16 16 12'/></svg>",
@@ -544,12 +544,12 @@
       "slug": "base64",
       "name": "Base64 Encode & Decode",
       "category": "Developer & Security",
-      "description": "Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options — 100% local, nothing leaves your browser.",
+      "description": "Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options \u2014 100% local, nothing leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
         "Standard and URL-safe Base64 (RFC 4648) encoding and decoding",
-        "Encode or decode whole files — images, PDFs, documents — entirely in your browser",
+        "Encode or decode whole files \u2014 images, PDFs, documents \u2014 entirely in your browser",
         "Character-set selection: UTF-8, UTF-16 and ISO-8859-1",
         "Multiple output formats: plain Base64, Data URI, hexadecimal and byte array",
         "Controllable line wrapping: no breaks or every 76 / 64 / 128 characters (MIME)",
@@ -562,16 +562,16 @@
       "slug": "color-contrast",
       "name": "Color Contrast Checker",
       "category": "Developer & Security",
-      "description": "Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer, bulk CSV checker and shareable URL — 100% local.",
+      "description": "Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer, bulk CSV checker and shareable URL \u2014 100% local.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
         "WCAG contrast ratio with AA/AAA pass/fail for normal and large text",
         "APCA perceptual contrast score alongside WCAG ratios",
         "Color-blindness simulation: Protanopia, Deuteranopia and Tritanopia previews",
-        "Automatic contrast fixer — shifts colors just enough to hit AA or AAA target",
-        "Bulk contrast checker — test many pairs at once, copy or download CSV",
-        "Shareable URL — colors encoded in the link hash, nothing sent to a server",
+        "Automatic contrast fixer \u2014 shifts colors just enough to hit AA or AAA target",
+        "Bulk contrast checker \u2014 test many pairs at once, copy or download CSV",
+        "Shareable URL \u2014 colors encoded in the link hash, nothing sent to a server",
         "Copy/download results with one click, live stats as you type"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6M6 12h6'/></svg>"
@@ -581,14 +581,14 @@
       "slug": "meta-tags",
       "name": "Meta Tag Generator",
       "category": "Developer & Security",
-      "description": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.",
+      "description": "Generate a complete HTML head block \u2014 title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD \u2014 100% local.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
-        "Live SERP preview — see how your title, description and site name render in Google, Facebook and Twitter/X",
-        "Content analysis — live character and pixel-length counters for SEO-optimal title and description",
-        "Bulk meta tag validator — paste HTML source to extract and audit every title, meta and canonical tag",
-        "Favicon & Apple Touch Icon generator — create platform-specific icons with theme colors and ready-to-paste HTML"
+        "Live SERP preview \u2014 see how your title, description and site name render in Google, Facebook and Twitter/X",
+        "Content analysis \u2014 live character and pixel-length counters for SEO-optimal title and description",
+        "Bulk meta tag validator \u2014 paste HTML source to extract and audit every title, meta and canonical tag",
+        "Favicon & Apple Touch Icon generator \u2014 create platform-specific icons with theme colors and ready-to-paste HTML"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19l-7-7 7-7m7 7v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2m-7-7v7'/></svg>"
     },
@@ -597,17 +597,24 @@
       "slug": "robots-txt",
       "name": "Robots.txt Generator",
       "category": "Developer & Security",
-      "description": "Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay — 100% local, nothing leaves your browser.",
+      "description": "Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay \u2014 100% local, nothing leaves your browser.",
       "status": "live",
-      "updatedAt": "2026-12-03",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M18 18.6a4 4 0 0 0 0-5.286v-4.243a2 2 0 0 0-1.414-1.414L13.343 4.343a2 2 0 0 0-2.828 0L7.172 8.586a4 4 0 0 0 0 5.657v4.243a4 4 0 0 0 0 5.286M6 18h.01M16 18h.01M6 6h.01M12 18h.01M12 12h.01M12 6h.01M9 15h.01M9 9h.01M15 15h.01M15 9h.01'/></svg>"
+      "updatedAt": "2026-12-07",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M18 18.6a4 4 0 0 0 0-5.286v-4.243a2 2 0 0 0-1.414-1.414L13.343 4.343a2 2 0 0 0-2.828 0L7.172 8.586a4 4 0 0 0 0 5.657v4.243a4 4 0 0 0 0 5.286M6 18h.01M16 18h.01M6 6h.01M12 18h.01M12 12h.01M12 6h.01M9 15h.01M9 9h.01M15 15h.01M15 9h.01'/></svg>",
+      "features": [
+        "Googlebot Specific Rules: Quick-add preset directives tailored for Googlebot and other major search engine bots",
+        "AI Scraper Blocking: One-click rules to block popular AI crawlers and LLM scrapers like GPTBot, ClaudeBot, and PerplexityBot",
+        "Syntax Validator & Linter: Real-time validation of paths and wildcards to catch syntax errors before exporting",
+        "Multi-Sitemap Support: Input and manage multiple XML sitemap URLs within the generated file",
+        "Dark/Light Mode UI: Interface theme toggle for improved developer experience during late-night debugging"
+      ]
     },
     {
       "id": 28,
       "slug": "uuid",
       "name": "UUID Generator",
       "category": "Developer & Security",
-      "description": "Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.",
+      "description": "Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy \u2014 100% local, nothing leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-03",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
@@ -634,7 +641,7 @@
         "Current savings and monthly contribution tracking with progress bar.",
         "Inflation-adjusted expenses for a realistic future goal date.",
         "Months-to-goal and estimated completion month.",
-        "Copy, print and clear controls — 100% local, no signup."
+        "Copy, print and clear controls \u2014 100% local, no signup."
       ],
       "status": "live",
       "updatedAt": "2026-12-03"
@@ -650,7 +657,7 @@
         "5 asset fields and 5 liability fields.",
         "Total assets, total liabilities and net worth breakdown.",
         "Debt-to-assets progress bar and plain-language status.",
-        "Copy, print and clear controls — 100% local, no signup."
+        "Copy, print and clear controls \u2014 100% local, no signup."
       ],
       "status": "live",
       "updatedAt": "2026-12-03"
@@ -666,7 +673,7 @@
         "Target amount, current savings, monthly contribution and expected annual return.",
         "Projected balance with compound growth over months.",
         "Months-to-goal and estimated completion date.",
-        "Copy, print and clear controls — 100% local, no signup."
+        "Copy, print and clear controls \u2014 100% local, no signup."
       ],
       "status": "live",
       "updatedAt": "2026-12-03"
@@ -676,14 +683,14 @@
       "slug": "us-capital-gains-tax-calculator",
       "name": "US Capital Gains Tax Calculator 2026-27",
       "category": "US Finance & Tax",
-      "description": "Calculate capital gains tax on stock, crypto & real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no uploads.",
+      "description": "Calculate capital gains tax on stock, crypto & real estate sales \u2014 short vs long-term rates, 2026 brackets, NIIT + state tax \u2014 100% local, no uploads.",
       "features": [
         "Short-term vs long-term capital gains tax with separate 2026 federal rates.",
         "Holding period auto-detected from purchase and sale dates (under 1 year = short-term).",
         "Net Investment Income Tax (NIIT) 3.8% applied for high-MAGI earners.",
         "Optional state capital gains tax for all 50 states plus a custom rate.",
         "Cost-basis, sale proceeds and per-share tax breakdown.",
-        "Runs 100% in your browser — no uploads, no sign-up, no data leaves your device."
+        "Runs 100% in your browser \u2014 no uploads, no sign-up, no data leaves your device."
       ],
       "status": "live",
       "updatedAt": "2026-12-03",
@@ -701,7 +708,7 @@
         "Automatic W-2 wage base offset for side-hustlers with day jobs",
         "50% Self-Employment tax deduction and 20% QBI (Section 199A) deduction estimate",
         "Q1-Q4 2026 IRS quarterly estimated tax payment schedule with exact due dates",
-        "100% client-side in your browser — no sign-up or data uploads"
+        "100% client-side in your browser \u2014 no sign-up or data uploads"
       ],
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>",
       "id": "us-self-employment-tax-calculator"
@@ -719,7 +726,7 @@
         "Calculates exact Break-Even Year for buying vs renting",
         "Factors in mortgage P&I, property tax, HOA/maintenance, and 6% selling costs",
         "Models investment opportunity cost of down payment and monthly cash-flow differences",
-        "100% client-side in your browser — no sign-up or paywall"
+        "100% client-side in your browser \u2014 no sign-up or paywall"
       ],
       "id": "us-rent-vs-buy-calculator"
     },
@@ -736,7 +743,7 @@
         "Compares standard payoff vs extra monthly payment timeline",
         "Shows exact months saved and total interest saved",
         "Built-in refinance rate comparison for extra savings",
-        "100% client-side in your browser — no sign-up or ads"
+        "100% client-side in your browser \u2014 no sign-up or ads"
       ]
     },
     {
@@ -768,7 +775,7 @@
         "Supports daily, monthly, quarterly, semi-annual, and annual compounding",
         "Calculates inflation-adjusted real purchasing power over 1 to 60 years",
         "Interactive year-by-year growth schedule with visual breakdown bar",
-        "One-click CSV export and summary copy — 100% private in your browser"
+        "One-click CSV export and summary copy \u2014 100% private in your browser"
       ]
     },
     {
@@ -786,7 +793,7 @@
         "Joint & Last Survivor table when a spouse is the sole beneficiary 10+ years younger",
         "Inherited IRA 10-year rule guidance and missed-RMD penalty (25%, or 10% if corrected)",
         "Qualified Charitable Distribution (QCD) offset up to $108,000 (2026)",
-        "Projected 10-year RMD schedule with deadlines — 100% local, no uploads"
+        "Projected 10-year RMD schedule with deadlines \u2014 100% local, no uploads"
       ]
     },
     {
@@ -794,7 +801,7 @@
       "slug": "us-hsa-fsa-calculator",
       "name": "US HSA & FSA Savings Calculator",
       "category": "US Finance & Tax",
-      "description": "Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal rate, and multi-year projected balance growth — plus FSA use-it-or-lose-it limits.",
+      "description": "Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal rate, and multi-year projected balance growth \u2014 plus FSA use-it-or-lose-it limits.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><path d='M9 12l2 2 4-4M16 12l2 2 4-4'/></svg>",
@@ -813,11 +820,11 @@
       "name": "Auto Loan Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='18' height='18' rx='2' ry='2'/><circle cx='5.5' cy='5.5' r='1.5'/><path d='M19 10l-2 1 2 1'/><path d='M14 3h4l2 5'/></svg>",
-      "description": "Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100% local.",
+      "description": "Monthly car payment with down payment, trade-in, sales tax, fees, APR and term \u2014 plus extra-payment savings and a full amortization schedule. 100% local.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
-        "Monthly payment: price, down payment, trade-in, sales tax, fees, APR and term — all in one calculator.",
+        "Monthly payment: price, down payment, trade-in, sales tax, fees, APR and term \u2014 all in one calculator.",
         "Down payment & trade-in: see how much you borrow after credits and tax.",
         "Extra monthly payment: pay off sooner and see total interest saved.",
         "Full amortization: month-by-month payment, interest, principal and balance schedule.",
@@ -830,14 +837,14 @@
       "slug": "ai-text-summarizer",
       "name": "AI Text Summarizer & Rewriter (BYOK Gemini)",
       "category": "General Utilities",
-      "description": "Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.",
+      "description": "Summarize and rewrite text using your own Gemini API key \u2014 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>",
       "features": [
         "Summarize long text into short, medium, or detailed bullet points",
         "Rewrite text for clarity, tone, and flow while preserving meaning",
-        "Bring-your-own Gemini API key stored in localStorage — zero server cost",
+        "Bring-your-own Gemini API key stored in localStorage \u2014 zero server cost",
         "100% client-side: nothing is uploaded, no sign-up, no usage limits",
         "Copy, clear, and sample-text helpers built in",
         "Privacy-first: your text and key never leave your browser"
@@ -848,15 +855,15 @@
       "slug": "pdf-merger",
       "name": "PDF Merger (Local, Zero Upload)",
       "category": "Privacy & PDF",
-      "description": "Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.",
+      "description": "Merge multiple PDFs into one PDF in your browser \u2014 reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "features": [
-        "Merge multiple PDF files into a single PDF — all inside your browser.",
+        "Merge multiple PDF files into a single PDF \u2014 all inside your browser.",
         "Drag files to reorder them before merging; remove any file with one click.",
         "Page count shown for every file plus a total before download.",
         "100% client-side: no uploads, no sign-up, no file-size limits, no watermark.",
-        "Output is a flattened PDF (each page rendered as an image) — ideal for scans, forms, and documents."
+        "Output is a flattened PDF (each page rendered as an image) \u2014 ideal for scans, forms, and documents."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='14' rx='1'/><rect x='14' y='3' width='7' height='14' rx='1'/><path d='M12 10l2 2 2-2'/><line x1='12' y1='16' x2='12' y2='22'/></svg>"
     },
@@ -865,7 +872,7 @@
       "slug": "bmi-calculator",
       "name": "BMI Calculator (Metric & Imperial)",
       "category": "General Utilities",
-      "description": "Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100% locally.",
+      "description": "Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge \u2014 supports metric (kg/cm) and imperial (lbs/ft) units, 100% locally.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "features": [
@@ -873,7 +880,7 @@
         "Metric (kg/cm) and Imperial (lbs/ft) unit toggle with live conversion.",
         "Color-coded gauge needle showing where your BMI falls on the scale.",
         "Healthy weight range for your height plus a plain-language note.",
-        "Copy result, print, and clear controls — 100% local, no sign-up."
+        "Copy result, print, and clear controls \u2014 100% local, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M9 12l2 2 4-4M12 22V2'/></svg>"
     },
@@ -882,7 +889,7 @@
       "slug": "word-counter",
       "name": "Word Counter & Text Analyzer",
       "category": "General Utilities",
-      "description": "Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.",
+      "description": "Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type \u2014 100% client-side, no uploads, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "features": [
@@ -890,7 +897,7 @@
         "Reading time and speaking time estimates based on average speeds.",
         "Top keyword frequency and density as you type.",
         "Uppercase/lowercase letter breakdown.",
-        "Copy, clear and sample-text controls — 100% local, no sign-up."
+        "Copy, clear and sample-text controls \u2014 100% local, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M4 12h16M4 18h16M12 18h-8M12 6h-6'/></svg>"
     },
@@ -899,7 +906,7 @@
       "slug": "unit-converter",
       "name": "Unit Converter",
       "category": "General Utilities",
-      "description": "Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no sign-up, no ads.",
+      "description": "Instant categorized unit conversion \u2014 length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure \u2014 100% client-side, no sign-up, no ads.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -915,13 +922,13 @@
       "slug": "random-number-generator",
       "name": "Random Number Generator",
       "category": "General Utilities",
-      "description": "Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads.",
+      "description": "Generate random numbers with custom range, step, count, unique-only mode and optional seed \u2014 100% client-side, no sign-up, no ads.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
         "Custom min/max range and step size.",
         "Generate single or multiple numbers at once.",
-        "Unique-only toggle — no repeated values within a generation.",
+        "Unique-only toggle \u2014 no repeated values within a generation.",
         "Optional seed for reproducible results.",
         "History of recent results with copy support.",
         "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
@@ -933,7 +940,7 @@
       "slug": "color-picker",
       "name": "Color Picker",
       "category": "Developer & Security",
-      "description": "Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.",
+      "description": "Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard \u2014 100% client-side, no sign-up, no ads.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -950,7 +957,7 @@
       "slug": "image-resizer",
       "name": "Image Resizer",
       "category": "Image & Media",
-      "description": "Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
+      "description": "Resize images locally on canvas \u2014 custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) \u2014 100% client-side, no uploads, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -967,7 +974,7 @@
       "slug": "image-compressor",
       "name": "Image Compressor",
       "category": "Image & Media",
-      "description": "Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
+      "description": "Compress images locally on canvas \u2014 adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) \u2014 100% client-side, no uploads, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -1003,7 +1010,7 @@
       "slug": "discount-calculator",
       "name": "Discount Calculator",
       "category": "General Utilities",
-      "description": "Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.",
+      "description": "Calculate sale price and savings from original price, discount percent or flat amount \u2014 for single or multiple items \u2014 100% client-side, no ads, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -1019,11 +1026,11 @@
       "slug": "text-to-speech",
       "name": "Text to Speech",
       "category": "General Utilities",
-      "description": "Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.",
+      "description": "Type text and listen in the browser's built-in voice \u2014 voice select, rate, pitch and volume with play / pause / stop \u2014 100% client-side, no server, no ads.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
-        "Web Speech API — all processing happens locally in your browser.",
+        "Web Speech API \u2014 all processing happens locally in your browser.",
         "Choose from all installed system voices (Hindi/Indian preferred first).",
         "Adjustable speech rate, pitch and volume.",
         "Play, pause, resume and stop controls with live status.",
@@ -1036,14 +1043,14 @@
       "slug": "password-strength-checker",
       "name": "Password Strength Checker",
       "category": "Developer & Security",
-      "description": "Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.",
+      "description": "Check password strength locally \u2014 entropy, length, charset mix and common-pattern detection \u2014 100% client-side, nothing is sent anywhere.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
         "Strength score 0/5 with color-coded meter (very weak to very strong).",
         "Entropy estimate plus length, uppercase/lowercase/digit/symbol checks.",
         "Flags sequential patterns (abc, 123, qwerty) and repeated characters.",
-        "Flags common/guessable passwords (password, 123456, admin…).",
+        "Flags common/guessable passwords (password, 123456, admin\u2026).",
         "Actionable tips to improve a weak password; show/hide toggle."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4M7 11v4a5 5 0 0 0 10 0v-4'/></svg>"
@@ -1053,13 +1060,13 @@
       "slug": "random-wheel-spinner",
       "name": "Random Wheel Spinner",
       "category": "General Utilities",
-      "description": "Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.",
+      "description": "Spin a colorful wheel to pick a random winner from any list of names or options \u2014 elimination mode, weights, sound and confetti, 100% in your browser.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "features": [
         "Unlimited entries with optional weights (name | 2) that change each slice size.",
         "Smooth weighted-random spin with ticking sound and a confetti celebration.",
-        "Elimination mode removes the winner automatically — perfect for giveaways.",
+        "Elimination mode removes the winner automatically \u2014 perfect for giveaways.",
         "Winner history, copy winner or list, shuffle, sort, reset and clear controls.",
         "Your list is saved locally in the browser; nothing is uploaded or tracked.",
         "Mobile-first responsive canvas wheel with zero ads and zero sign-up."
@@ -1071,7 +1078,7 @@
       "slug": "percentage-calculator",
       "name": "Percentage Calculator",
       "category": "General Utilities",
-      "description": "Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.",
+      "description": "Solve every percentage problem instantly \u2014 X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "features": [
@@ -1089,7 +1096,7 @@
       "slug": "typing-speed-test",
       "name": "Typing Speed Test",
       "category": "General Utilities",
-      "description": "Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.",
+      "description": "Test your typing speed in 15, 30 or 60 seconds \u2014 live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-04",
       "features": [
@@ -1107,7 +1114,7 @@
       "slug": "gpa-grade-calculator",
       "name": "GPA & Final Grade Calculator",
       "category": "General Utilities",
-      "description": "Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target — 100% in your browser.",
+      "description": "Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target \u2014 100% in your browser.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -1125,14 +1132,14 @@
       "id": "hash-checksum-generator",
       "name": "Hash & Checksum Generator",
       "category": "Developer & Security",
-      "description": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads.",
+      "description": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files \u2014 100% local in your browser, zero uploads.",
       "features": [
         "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests for any text input",
-        "File hashing — select a file and get checksums without uploading it",
+        "File hashing \u2014 select a file and get checksums without uploading it",
         "Live hashing as you type with selectable algorithms",
         "Copy individual results or download all hashes as a text file",
-        "Verify checksum mode — paste an expected hash to compare",
-        "100% client-side via Web Crypto API — nothing leaves your browser"
+        "Verify checksum mode \u2014 paste an expected hash to compare",
+        "100% client-side via Web Crypto API \u2014 nothing leaves your browser"
       ],
       "status": "live",
       "updatedAt": "2026-12-04",
@@ -1143,11 +1150,11 @@
       "slug": "paycheck-calculator",
       "name": "Paycheck & Take-Home Pay Calculator",
       "category": "US Finance & Tax",
-      "description": "Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
+      "description": "Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck \u2014 free.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
-        "US 2026 federal brackets, FICA and state tax — California and New York use published brackets.",
+        "US 2026 federal brackets, FICA and state tax \u2014 California and New York use published brackets.",
         "UK PAYE and National Insurance, Australia ATO brackets and Medicare, India new regime with 87A rebate.",
         "401(k) or pension, pre-tax and post-tax deductions, annual bonus and overtime premium.",
         "Annual, monthly, semi-monthly, bi-weekly and weekly take-home pay breakdown.",
@@ -1640,7 +1647,7 @@
       "name": "GTA 6 Mission Replay Planner",
       "category": "Gaming & Fun",
       "badge": "REPLAY",
-      "icon": "🎯",
+      "icon": "\ud83c\udfaf",
       "description": "Plan which GTA 6 missions to replay for max cash and RP. Calculate runs, time, and progress to your goal.",
       "features": [
         "Set money goal and per-run payout",
@@ -1662,7 +1669,7 @@
       "name": "GTA 6 Property Investment Calculator",
       "category": "Gaming & Fun",
       "badge": "INVEST",
-      "icon": "🏠",
+      "icon": "\ud83c\udfe0",
       "description": "Compare GTA 6 property investments by ROI. See net income, payback days, and best buy for your playstyle.",
       "features": [
         "Daily income minus upkeep calculation",
@@ -1684,7 +1691,7 @@
       "name": "GTA 6 Weapon Loadout Builder",
       "category": "Gaming & Fun",
       "badge": "LOADOUT",
-      "icon": "🔫",
+      "icon": "\ud83d\udd2b",
       "description": "Build a GTA 6 mission loadout. Balance weapons, armor, and carry weight before you roll out.",
       "features": [
         "Pick primary, secondary, and armor",
@@ -1706,7 +1713,7 @@
       "name": "GTA 6 Vehicle Handling Tuner",
       "category": "Gaming & Fun",
       "badge": "TUNE",
-      "icon": "🏎️",
+      "icon": "\ud83c\udfce\ufe0f",
       "description": "Tune GTA 6 vehicle handling sliders for races. Get a balance and race score for your setup.",
       "features": [
         "Speed/acceleration/brake/traction sliders",
@@ -1728,7 +1735,7 @@
       "name": "GTA 6 Safe Cracking Timer",
       "category": "Gaming & Fun",
       "badge": "SAFE",
-      "icon": "🔐",
+      "icon": "\ud83d\udd10",
       "description": "Practice GTA 6 safe cracking timing. Hit stop in the green window and improve your mini-game reflexes.",
       "features": [
         "Adjustable target time and green window",
@@ -1750,7 +1757,7 @@
       "name": "GTA 6 Police Evade Planner",
       "category": "Gaming & Fun",
       "badge": "EVADE",
-      "icon": "🚓",
+      "icon": "\ud83d\ude93",
       "description": "Plan how to escape cops in GTA 6. Get evade time estimate and step-by-step escape tips by stars and terrain.",
       "features": [
         "Wanted stars, vehicle, and area inputs",
@@ -1772,7 +1779,7 @@
       "name": "GTA 6 Lab Production Timer",
       "category": "Gaming & Fun",
       "badge": "LAB",
-      "icon": "🧪",
+      "icon": "\ud83e\uddea",
       "description": "Track GTA 6 business/lab production cycles. Start a timer and know exactly when to sell stock.",
       "features": [
         "Production cycle presets",
@@ -1794,7 +1801,7 @@
       "name": "GTA 6 Nightclub Tracker",
       "category": "Gaming & Fun",
       "badge": "CLUB",
-      "icon": "🎵",
+      "icon": "\ud83c\udfb5",
       "description": "Track GTA 6 nightclub popularity and safe income. See when to collect and when to promote.",
       "features": [
         "Popularity slider with live income/hour",
@@ -1816,7 +1823,7 @@
       "name": "GTA 6 Contact Favor Tracker",
       "category": "Gaming & Fun",
       "badge": "CONTACTS",
-      "icon": "📇",
+      "icon": "\ud83d\udcc7",
       "description": "Track GTA 6 NPC contacts, favors, and cooldowns so you never miss a reward or call.",
       "features": [
         "Add contacts with favor type and cooldown",
@@ -1838,7 +1845,7 @@
       "name": "GTA 6 Inventory Organizer",
       "category": "Gaming & Fun",
       "badge": "STASH",
-      "icon": "🎒",
+      "icon": "\ud83c\udf92",
       "description": "Organize your GTA 6 stash and pick what to carry for the next mission. Simple checklist planner.",
       "features": [
         "Add items by category and quantity",
@@ -1860,7 +1867,7 @@
       "name": "GTA 6 Heist Approach Planner",
       "category": "Gaming & Fun",
       "badge": "HEIST",
-      "icon": "💣",
+      "icon": "\ud83d\udca3",
       "description": "Plan GTA 6 heist approach: stealth, loud, or smart. Assign crew, entry, getaway, and risk.",
       "features": [
         "Stealth/Loud/Smart approach modes",
@@ -1882,7 +1889,7 @@
       "name": "GTA 6 Territory Control Planner",
       "category": "Gaming & Fun",
       "badge": "TURF",
-      "icon": "🗺️",
+      "icon": "\ud83d\uddfa\ufe0f",
       "description": "Plan GTA 6 territory control income. See net profit per hour/day by zones and defense cost.",
       "features": [
         "Zones, income, and defense inputs",
@@ -1904,7 +1911,7 @@
       "name": "GTA 6 Drug Deal Tracker",
       "category": "Gaming & Fun",
       "badge": "DEAL",
-      "icon": "💊",
+      "icon": "\ud83d\udc8a",
       "description": "Track GTA 6 buy/sell deals and sort by best profit. Pick the most profitable run before you move.",
       "features": [
         "Add multiple deals",
@@ -1926,7 +1933,7 @@
       "name": "GTA 6 Car Export Calculator",
       "category": "Gaming & Fun",
       "badge": "EXPORT",
-      "icon": "🚗",
+      "icon": "\ud83d\ude97",
       "description": "Calculate GTA 6 car export profit after repairs and time. Know which vehicle is worth selling now.",
       "features": [
         "Sell price, cost, time, bonus inputs",
@@ -1948,7 +1955,7 @@
       "name": "GTA 6 Weapon DPS vs Armor",
       "category": "Gaming & Fun",
       "badge": "DPS",
-      "icon": "⚔️",
+      "icon": "\u2694\ufe0f",
       "description": "Compare GTA 6 weapon DPS against enemy armor. See shots-to-kill and time-to-kill before a fight.",
       "features": [
         "Damage, fire rate, HP, armor inputs",
@@ -1970,7 +1977,7 @@
       "name": "GTA 6 Fuel Range Planner",
       "category": "Gaming & Fun",
       "badge": "FUEL",
-      "icon": "⛽",
+      "icon": "\u26fd",
       "description": "Plan GTA 6 long drives and escapes. Check if your fuel can reach the destination before a mission.",
       "features": [
         "Distance, fuel %, and range inputs",
@@ -1992,7 +1999,7 @@
       "name": "GTA 6 Heist Role Assigner",
       "category": "Gaming & Fun",
       "badge": "ROLES",
-      "icon": "👥",
+      "icon": "\ud83d\udc65",
       "description": "Assign GTA 6 heist roles and cut percentages. Balance crew cuts to 100% before launch.",
       "features": [
         "Add/edit crew members and roles",
@@ -2014,7 +2021,7 @@
       "name": "GTA 6 Safe Code Cracker Helper",
       "category": "Gaming & Fun",
       "badge": "CODE",
-      "icon": "🧩",
+      "icon": "\ud83e\udde9",
       "description": "Narrow down GTA 6 safe codes with clues. Generate possible combinations and crack faster in-game.",
       "features": [
         "Enter known digits and pattern",
@@ -2036,7 +2043,7 @@
       "name": "GTA 6 Wanted Decay Timer",
       "category": "Gaming & Fun",
       "badge": "HIDE",
-      "icon": "⏱️",
+      "icon": "\u23f1\ufe0f",
       "description": "Run a GTA 6 wanted-level hide timer. Know how long to stay hidden until stars clear.",
       "features": [
         "Stars + hiding spot quality inputs",
@@ -2058,7 +2065,7 @@
       "name": "GTA 6 Stash Locator Tracker",
       "category": "Gaming & Fun",
       "badge": "STASH MAP",
-      "icon": "📍",
+      "icon": "\ud83d\udccd",
       "description": "Track GTA 6 stash locations you found. Checklist by region with collected value and remaining count.",
       "features": [
         "Add stash by region and reward",
@@ -2103,7 +2110,7 @@
       "category": "US Converters",
       "badge": "FRACTION",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M20 12H4M4 6l4 8M20 18l-4-8'/><path d='M20 12H4M4 6l4 8M20 18l-4-8'/><rect x='2' y='2' width='20' height='20' rx='2' ry='2'/></svg>",
-      "description": "Convert fractions, mixed numbers, decimals, tape-measure and metric lengths — inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to 1/64), works offline, nothing is uploaded.",
+      "description": "Convert fractions, mixed numbers, decimals, tape-measure and metric lengths \u2014 inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to 1/64), works offline, nothing is uploaded.",
       "features": [
         "Parse fractions (3/8), mixed numbers (1 1/2), decimals and feet & inches (2' 3 1/2\")",
         "Convert to decimal inches, nearest fraction, mm, cm, m, feet, yards, miles",
