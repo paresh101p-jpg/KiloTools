@@ -3193,6 +3193,35 @@ export const TOOL_CONTENT = {
       ['Does it generate Apple Touch Icon and Android Chrome icons?', 'Yes, you can download 180x180 for Apple Touch Icon and 192x192 / 512x512 for Android Chrome and PWA manifests.'],
       ['Can I make a transparent favicon?', 'Yes, simply check the Transparent background option and export your ICO or PNGs.']
     ]
+  },
+  'svg-wave-generator': {
+    tagline: 'Design smooth, sharp, and layered SVG waves with gradients and instant SVG/PNG export.',
+    intro: [
+      'SVG waves are one of the cleanest ways to break up website sections, hero banners, and footers without adding heavy image files. Our free SVG Wave Generator lets you craft custom single or multi-layered waves right in your browser.',
+      'Adjust wave complexity, height, opacity, and vertical orientation in real time, apply dual-color linear gradients, and export clean, lightweight SVG markup or a high-resolution PNG with zero watermarks.'
+    ],
+    features: [
+      'Smooth Bezier and sharp polygon wave modes',
+      'Support for 1 to 4 overlapping translucent wave layers',
+      'Custom dual-color linear gradient or solid color fill',
+      'Vertical flip toggle for top or bottom section dividers',
+      'One-click Copy SVG, Download .svg, and Download .png (1440x320)',
+      '100% client-side — fast, private, and ad-free'
+    ],
+    steps: [
+      'Select Smooth Wave or Sharp Wave style.',
+      'Adjust Layers, Peaks, Wave Height, and Opacity sliders.',
+      'Pick your Primary and Gradient End colors (or toggle Gradient Fill off).',
+      'Click Randomize Wave until you find a shape you like.',
+      'Copy the SVG code or download the .svg / .png file.'
+    ],
+    faqs: [
+      ['Is the SVG Wave Generator free for commercial projects?', 'Yes, all generated SVG and PNG files are 100% free for personal and commercial websites.'],
+      ['Why use SVG waves instead of PNG backgrounds?', 'SVG waves are resolution-independent, crisp on Retina displays, and typically under 1 KB in size.'],
+      ['Can I flip the wave upside down?', 'Yes, toggle Flip Vertical to invert the wave for top-of-section dividers.'],
+      ['Does it support layered waves?', 'Yes, you can stack up to 4 wave layers with automatic opacity stepping.'],
+      ['Can I export as PNG too?', 'Yes, click Download PNG to export a 1440x320 transparent PNG image.']
+    ]
   }
 };
 

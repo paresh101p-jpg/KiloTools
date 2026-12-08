@@ -151,6 +151,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [AI Poem & Lyrics Generator](https://kilotools.krishnavibez.in/?tool=ai-poem-lyrics-generator): Generate rhyming poems, song lyrics, rap verses, and haikus in 6 moods locally using your own Gemini API key.
 - [AI Social & Career Bio Writer](https://kilotools.krishnavibez.in/?tool=ai-social-career-writer): Create LinkedIn summaries, job descriptions, Instagram/TikTok captions, X threads, and short video scripts with your Gemini API key.
 - [Favicon Generator](https://kilotools.krishnavibez.in/?tool=favicon-generator): Generate favicon.ico, Apple Touch Icon (180x180), Android Chrome PNGs, site.webmanifest, and HTML head tags from text, emoji, or any image.
+- [SVG Wave Generator](https://kilotools.krishnavibez.in/?tool=svg-wave-generator): Create smooth, sharp, or layered SVG waves with gradient fills, flip, and instant SVG or PNG export in your browser.
 
 ## Guides
 
@@ -187,6 +188,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Rule of 72 & Doubling Time Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/rule-of-72-calculator): Guide: Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.
 - [Simple Interest Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/simple-interest-calculator): Guide: Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.
 - [SIP Calculator Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/sip-calculator): Guide: Plan mutual fund SIP investments with monthly contributions, lump sum, annual step-up, expected return, inflation adjustment, reverse goal mode and.
+- [SVG Wave Generator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/svg-wave-generator): Guide: Create smooth, sharp, or layered SVG waves with gradient fills, flip, and instant SVG or PNG export in your browser. Free, private and instant.
 - [TDEE & Calorie Macro Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Guide: Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.
 - [US Capital Gains Tax Calculator 2026-27 Guide | KiloTools](https://kilotools.krishnavibez.in/blog/us-capital-gains-tax-calculator): Guide: Calculate capital gains tax on stock, crypto and real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no.
 - [US HSA & FSA Savings Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator): Guide: Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your.

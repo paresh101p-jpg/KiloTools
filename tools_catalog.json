@@ -2956,6 +2956,27 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false
+    },
+    {
+      "id": 146,
+      "slug": "svg-wave-generator",
+      "name": "SVG Wave Generator",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12c2.5-4 5.5-4 8 0s5.5 4 8 0 2.5-4 4 0\"/><path d=\"M2 17c2.5-4 5.5-4 8 0s5.5 4 8 0 2.5-4 4 0\"/></svg>",
+      "description": "Create smooth, sharp, or layered SVG waves with gradient fills, flip, and instant SVG or PNG export in your browser.",
+      "features": [
+        "Smooth Bezier and sharp geometric wave styles with 1 to 4 layers",
+        "Adjustable wave peaks, height, opacity, and vertical flip",
+        "Linear gradient fill with customizable dual color pickers",
+        "Instant copy SVG code, download .svg, or export 1440x320 .png",
+        "100% client-side with zero watermarks or sign-up"
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
     }
   ]
 }
