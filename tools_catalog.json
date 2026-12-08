@@ -2367,6 +2367,30 @@
    "createdAt": "2026-12-08",
    "rankDate": "2026-12-08",
    "needsFix": false
+  },
+  {
+   "id": 118,
+   "slug": "income-tax-calculator-india",
+   "name": "Income Tax Calculator (India)",
+   "category": "General Utilities",
+   "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><polyline points='22 12 18 12 15 21 9 21 6 12 2 12'/></svg>",
+   "description": "Calculate Indian income tax under old vs new tax regime with slab-wise breakdown, deductions (80C, 80D, standard deduction), surcharge and cess — 100% local, no sign-up.",
+   "features": [
+    "Old vs New tax regime side-by-side comparison with recommendation",
+    "India income tax slabs for FY 2025-26 (AY 2026-27) and earlier years",
+    "Age-based basic exemption: below 60, senior 60–80, super senior 80+",
+    "Deductions: Section 80C, 80D, standard deduction (₹50,000), HRA exemption",
+    "Surcharge (above ₹50 lakh) and 4% health & education cess computed automatically",
+    "Taxable income, tax liability, cess, surcharge and total tax breakdown",
+    "Copy result summary and CSV export of regime comparison",
+    "INR currency with Indian number formatting, remembered in browser"
+   ],
+   "searchVolume": 150000,
+   "status": "live",
+   "updatedAt": "2026-12-08",
+   "createdAt": "2026-12-08",
+   "rankDate": "2026-12-08",
+   "needsFix": false
   }
  ]
 }

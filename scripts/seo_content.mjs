@@ -2686,6 +2686,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'income-tax-calculator-india': {
+    tagline: 'India income tax calculator — old vs new tax regime comparison with slab-wise breakdown, deductions, surcharge and 4% cess.',
+    intro: [
+      'Indian income tax has two regimes — old and new — with different slabs, deductions and exemptions. Choosing the right one can save thousands of rupees, but most calculators show only one regime or bury the comparison behind ads and sign-ups. The Income Tax Calculator (India) models both regimes side by side inside your browser, with no account and no data leaving your device.',
+      'Enter your annual income, age category, financial year and eligible deductions (Section 80C, 80D, standard deduction, HRA exemption). The calculator computes taxable income, income tax, surcharge and 4% health & education cess under both regimes, then shows which regime is better and how much you save. A slab guide shows the old vs new regime rates for common income brackets.'
+    ],
+    features: [
+      ['Old vs New regime comparison', 'Side-by-side tax liability under both regimes with a clear recommendation on which saves more.'],
+      ['India tax slabs (FY 2025-26)', 'Current and previous financial year slabs with progressive slab-wise breakdown.'],
+      ['Age-based exemption', 'Below 60, senior citizen (60–80) and super senior citizen (80+) basic exemption limits handled automatically.'],
+      ['Deductions supported', 'Section 80C, Section 80D, standard deduction (₹50,000) and HRA exemption reduce taxable income under the old regime.'],
+      ['Surcharge and cess', 'Surcharge on high incomes and 4% health & education cess computed automatically on top of base tax.'],
+      ['Slab guide table', 'Compare old and new regime rates across common income slabs at a glance.'],
+      ['Copy and CSV export', 'Copy a one-line summary or export regime comparison history as CSV, all handled in the browser.'],
+    ],
+    steps: [
+      'Select the financial year and your age category.',
+      'Enter your annual income and eligible deductions (80C, 80D, HRA exemption).',
+      'Read the tax payable under both old and new regimes side by side.',
+      'Review which regime is better and how much you save.',
+      'Copy the summary or export the comparison as CSV.'],
+    faqs: [
+      ['Is this free and private?', 'Yes. No account, no watermark, no daily limit, and all calculations run in your browser — nothing is uploaded.'],
+      ['Which regime should I choose?', 'The calculator shows both regimes and recommends the one with lower tax based on your income and deductions. Generally, the new regime suits those with few deductions; the old regime benefits those claiming 80C/80D/HRA.'],
+      ['What deductions are allowed in the new regime?', 'The new regime allows limited deductions (mainly standard deduction of ₹50,000); most 80C/80D/HRA exemptions are not available. The calculator applies this automatically.'],
+      ['Does surcharge apply to me?', 'Surcharge applies on higher income brackets (above ₹50 lakh). The calculator adds it automatically based on your total income.'],
+      ['Does it work offline?', 'Yes. Once the page loads it works without a connection, and CSV export is handled entirely in the browser.']
+    ]
+  },
+
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */
