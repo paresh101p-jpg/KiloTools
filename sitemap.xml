@@ -890,6 +890,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-income-tax-calculator-india.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/tools/ppf-calculator-india</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-ppf-calculator-india.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/compound-interest-calculator</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -930,6 +937,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/ppf-calculator-india</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-ppf-calculator-india.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/sip-calculator</loc>

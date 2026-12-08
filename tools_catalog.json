@@ -2391,6 +2391,31 @@
    "createdAt": "2026-12-08",
    "rankDate": "2026-12-08",
    "needsFix": false
+  },
+  {
+   "id": 119,
+   "slug": "ppf-calculator-india",
+   "name": "PPF Calculator (India)",
+   "category": "General Utilities",
+   "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'/><path d='M12 7v10M7 12h10'/></svg>",
+   "description": "Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal eligibility, and year-by-year schedule — 100% local, no sign-up.",
+   "features": [
+    "PPF maturity value with yearly contributions and 7.1% annual compound interest",
+    "15-year lock-in period with year-by-year growth schedule",
+    "Loan against PPF eligibility (3rd–6th year, up to 25% of balance)",
+    "Partial withdrawal eligibility (from 7th year, up to 50% of balance)",
+    "Tax benefit summary: Section 80C deduction (up to ₹1.5L) and EEE tax-free status",
+    "Minimum ₹500 / maximum ₹1.5 lakh per year contribution validation",
+    "Year-by-year table: opening balance, contribution, interest, closing balance",
+    "Copy result summary and CSV export of the full schedule",
+    "INR currency with Indian number formatting, remembered in browser"
+   ],
+   "searchVolume": 120000,
+   "status": "live",
+   "updatedAt": "2026-12-08",
+   "createdAt": "2026-12-08",
+   "rankDate": "2026-12-08",
+   "needsFix": false
   }
  ]
 }

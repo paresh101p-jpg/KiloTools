@@ -2196,6 +2196,20 @@
       "type": "website",
       "severity": "medium",
       "rule": "blog-missing",
+      "title": "No guide page for \"PPF Calculator (India)\"",
+      "file": "blog/ppf-calculator-india.html",
+      "evidence": "Generated blog page missing.",
+      "fix": "Run node scripts/generate_blogs.mjs.",
+      "id": "e9f9a3bd68da",
+      "status": "fixed",
+      "foundAt": "2026-12-08T10:19:05.222Z",
+      "lastSeenAt": "2026-12-08T10:19:05.222Z",
+      "fixedAt": "2026-12-08T10:22:52.525Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "blog-missing",
       "title": "No guide page for \"Refinance Calculator\"",
       "file": "blog/refinance-calculator.html",
       "evidence": "Generated blog page missing.",
@@ -2281,15 +2295,16 @@
       "type": "website",
       "severity": "low",
       "rule": "sitemap-blog",
-      "title": "Guide \"US Credit Card Payoff Calculator\" missing from sitemap",
+      "title": "Guide \"PPF Calculator (India)\" missing from sitemap",
       "file": "sitemap.xml",
-      "evidence": "credit-card-payoff-calculator",
+      "evidence": "ppf-calculator-india",
       "fix": "Regenerate sitemap.xml.",
       "id": "c45f99724e77",
       "status": "fixed",
       "foundAt": "2026-12-03T05:16:28.095Z",
-      "lastSeenAt": "2026-12-03T05:16:28.095Z",
-      "fixedAt": "2026-12-03T05:16:41.024Z"
+      "lastSeenAt": "2026-12-08T10:19:05.222Z",
+      "reopenedAt": "2026-12-08T10:19:05.222Z",
+      "fixedAt": "2026-12-08T10:22:52.525Z"
     },
     {
       "type": "website",
@@ -3222,7 +3237,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-08T10:03:55.379Z",
+  "updatedAt": "2026-12-08T10:22:52.525Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -3232,13 +3247,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 140,
-    "html": 246
+    "js": 141,
+    "html": 248
   },
   "lastFunctionalTests": {
-    "tested": 118,
-    "mounted": 118,
-    "interacted": 118,
+    "tested": 119,
+    "mounted": 119,
+    "interacted": 119,
     "failures": 0
   }
 }

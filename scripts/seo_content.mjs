@@ -2714,7 +2714,36 @@ export const TOOL_CONTENT = {
       ['Does surcharge apply to me?', 'Surcharge applies on higher income brackets (above ₹50 lakh). The calculator adds it automatically based on your total income.'],
       ['Does it work offline?', 'Yes. Once the page loads it works without a connection, and CSV export is handled entirely in the browser.']
     ]
+  },  'ppf-calculator-india': {
+    tagline: 'PPF maturity calculator with yearly contributions, 7.1% interest, 15-year lock-in, loan / partial withdrawal eligibility and tax benefits.',
+    intro: [
+      'Public Provident Fund (PPF) is one of India\u2019s most popular small-savings schemes, but working out the maturity value, interest accrual and lock-in rules by hand is tedious. The PPF Calculator models the full 15-year journey inside your browser, with no account and no data leaving your device.',
+      'Enter your yearly contribution, interest rate, contribution years and current age. The calculator shows total contributed, interest earned, maturity value, Section 80C tax deduction and EEE tax-free status, plus loan-against-PPF and partial-withdrawal eligibility. A year-by-year schedule breaks down opening balance, contribution, interest and closing balance for every year, exportable as CSV.'
+    ],
+    features: [
+      ['PPF maturity calculation', 'Yearly contributions growing at 7.1% annual compound interest over the 15-year lock-in period.'],
+      ['Loan against PPF', 'Eligibility from the 3rd to 6th year, up to 25% of the balance at the end of the 2nd preceding year.'],
+      ['Partial withdrawal', 'Eligible from the 7th year, up to 50% of the balance at the end of the 4th preceding year or the preceding year, whichever is lower.'],
+      ['Tax benefit (Section 80C)', 'Contributions up to ₹1.5 lakh per year qualify for deduction; PPF enjoys EEE status — investment, interest and maturity are all tax-free.'],
+      ['Contribution limits', 'Validates minimum ₹500 and maximum ₹1.5 lakh per year, as per PPF rules.'],
+      ['Year-by-year schedule', 'Full table of opening balance, contribution, interest and closing balance for every year.'],
+      ['Copy and CSV export', 'Copy a one-line summary or export the complete schedule as CSV, all handled in the browser.'],
+    ],
+    steps: [
+      'Enter your yearly PPF contribution (₹500–₹1.5 lakh).',
+      'Set the interest rate (default 7.1%), contribution years and your current age.',
+      'Read the total contributed, interest earned, maturity value and tax benefit.',
+      'Review loan and partial-withdrawal eligibility and the year-by-year schedule.',
+      'Copy the summary or export the schedule as CSV.'],
+    faqs: [
+      ['Is this free and private?', 'Yes. No account, no watermark, no daily limit, and all calculations run in your browser — nothing is uploaded.'],
+      ['What is the PPF interest rate?', 'The default is 7.1% per annum (compounded annually). The government reviews the rate quarterly; you can enter any rate in the calculator.'],
+      ['When can I take a loan against PPF?', 'From the 3rd financial year up to the 6th, you can borrow up to 25% of the balance at the end of the 2nd preceding year.'],
+      ['When can I make a partial withdrawal?', 'From the 7th financial year, up to 50% of the balance at the end of the 4th preceding year or the preceding year, whichever is lower.'],
+      ['Does it work offline?', 'Yes. Once the page loads it works without a connection, and CSV export is handled entirely in the browser.']
+    ]
   },
+
 
 };
 
