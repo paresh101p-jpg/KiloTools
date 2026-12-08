@@ -39,4 +39,5 @@ jobs:
           git add scripts/feature-state.json scripts/new-ideas.json
           [ -f scripts/pending-upgrades.json ] && git add scripts/pending-upgrades.json || true
           git commit -m "chore: update feature monitor state [skip ci]" || echo "No changes to commit"
+          git pull --rebase origin master
           git push
