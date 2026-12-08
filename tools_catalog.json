@@ -2344,6 +2344,29 @@
    "createdAt": "2026-12-08",
    "rankDate": "2026-12-08",
    "needsFix": false
+  },
+  {
+   "id": 117,
+   "slug": "gst-calculator",
+   "name": "GST Calculator (India)",
+   "category": "General Utilities",
+   "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'/><line x1='8' y1='3' x2='8' y2='7'/><line x1='12' y1='3' x2='12' y2='7'/><line x1='16' y1='3' x2='16' y2='7'/><line x1='8' y1='17' x2='8' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/><line x1='16' y1='17' x2='16' y2='21'/></svg>",
+   "description": "Calculate GST (CGST/SGST/IGST) on goods and services with inclusive/exclusive modes, intra-state/inter-state breakdown, and reverse GST — 100% local, no sign-up.",
+   "features": [
+    "Inclusive GST: find base amount and GST from a total that already includes tax",
+    "Exclusive GST: add CGST+SGST (intra-state) or IGST (inter-state) to a base amount",
+    "Reverse GST: enter total paid and recover the pre-GST base and tax split",
+    "Standard GST slabs: 0%, 5%, 12%, 18%, 28% plus custom rate input",
+    "State selection toggles CGST/SGST vs IGST automatically",
+    "Copy result summary and CSV export of calculation history",
+    "INR currency with Indian number formatting, remembered in browser"
+   ],
+   "searchVolume": 200000,
+   "status": "live",
+   "updatedAt": "2026-12-08",
+   "createdAt": "2026-12-08",
+   "rankDate": "2026-12-08",
+   "needsFix": false
   }
  ]
 }

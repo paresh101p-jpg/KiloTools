@@ -51,6 +51,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/gst-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/gst-calculator",
+      "title": "GST Calculator (India): Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Calculate GST (CGST/SGST/IGST) on goods and services with inclusive/exclusive modes, intra-state/inter-state breakdown, and reverse GST — 100% local.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-gst-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/http-request-tester",
       "url": "https://kilotools.krishnavibez.in/blog/http-request-tester",
       "title": "HTTP Request Tester: Free Tool, Examples, Tips & FAQ",

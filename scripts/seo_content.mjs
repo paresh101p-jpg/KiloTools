@@ -2656,6 +2656,35 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page loads it works without a connection, and CSV export is handled entirely in the browser.']
     ]
   },
+  'gst-calculator': {
+    tagline: 'India GST calculator with inclusive/exclusive/reverse modes and CGST+SGST or IGST breakdown.',
+    intro: [
+      'India\u2019s GST slabs (0%, 5%, 12%, 18%, 28%) and the split between CGST, SGST and IGST can be confusing, especially when a price already includes tax or you need to work out the pre-GST base from a total paid. The GST Calculator handles every common scenario inside your browser, with no account and no data leaving your device.',
+      'Pick a calculation mode, enter the amount and GST rate, choose intra-state (CGST+SGST) or inter-state (IGST) supply, and get the base amount, total GST and payable total instantly. A slab guide shows common goods and services for each rate, results can be copied or exported as CSV, and everything is computed locally in INR with Indian number formatting.'
+    ],
+    features: [
+      ['Exclusive GST', 'Add CGST+SGST (intra-state) or IGST (inter-state) to a base amount to get the final payable total.'],
+      ['Inclusive GST', 'Enter a total that already includes tax and recover the base amount plus the GST split.'],
+      ['Reverse GST', 'Recover the pre-GST base amount and tax from a total already paid.'],
+      ['Standard slabs + custom rate', 'Choose 0%, 5%, 12%, 18% or 28%, or enter any custom GST percentage.'],
+      ['Supply-type toggle', 'Switch between intra-state (CGST+SGST) and inter-state (IGST) with one selection.'],
+      ['Slab guide table', 'See which goods and services fall under each GST rate slab.'],
+      ['Copy and CSV export', 'Copy a one-line summary or export calculation history as CSV, all handled in the browser.'],
+    ],
+    steps: [
+      'Select a calculation mode: Exclusive GST, Inclusive GST, or Reverse GST.',
+      'Enter the amount and choose a GST slab (or a custom rate).',
+      'Pick intra-state (CGST+SGST) or inter-state (IGST) supply.',
+      'Read the base amount, CGST/SGST or IGST, and total payable.',
+      'Copy the summary or export the calculation history as CSV.'],
+    faqs: [
+      ['Is this free and private?', 'Yes. No account, no watermark, no daily limit, and all calculations run in your browser — nothing is uploaded.'],
+      ['What is the difference between CGST, SGST and IGST?', 'CGST and SGST apply to intra-state (same-state) supply and split the tax equally between centre and state; IGST applies to inter-state supply and goes to the centre.'],
+      ['Can I use a custom GST rate?', 'Yes — select Custom… and enter any rate from 0% to 100%.'],
+      ['Which slab applies to what?', 'The built-in slab guide lists common goods and services for 0%, 5%, 12%, 18% and 28% GST.'],
+      ['Does it work offline?', 'Yes. Once the page loads it keeps working without a connection, and CSV export is handled entirely in the browser.']
+    ]
+  },
 
 };
 
