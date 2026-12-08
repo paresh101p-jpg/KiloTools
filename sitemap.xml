@@ -1086,6 +1086,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-svg-wave-generator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/tools/qr-code-scanner</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-qr-code-scanner.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/budget-calculator</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1287,6 +1294,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-profit-margin-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/qr-code-scanner</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-qr-code-scanner.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/roi-calculator</loc>

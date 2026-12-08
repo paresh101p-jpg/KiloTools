@@ -152,6 +152,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [AI Social & Career Bio Writer](https://kilotools.krishnavibez.in/?tool=ai-social-career-writer): Create LinkedIn summaries, job descriptions, Instagram/TikTok captions, X threads, and short video scripts with your Gemini API key.
 - [Favicon Generator](https://kilotools.krishnavibez.in/?tool=favicon-generator): Generate favicon.ico, Apple Touch Icon (180x180), Android Chrome PNGs, site.webmanifest, and HTML head tags from text, emoji, or any image.
 - [SVG Wave Generator](https://kilotools.krishnavibez.in/?tool=svg-wave-generator): Create smooth, sharp, or layered SVG waves with gradient fills, flip, and instant SVG or PNG export in your browser.
+- [QR Code Scanner](https://kilotools.krishnavibez.in/?tool=qr-code-scanner): Scan QR codes and barcodes from any uploaded image or live camera 100% locally in your browser with instant URL and text copy.
 
 ## Guides
 
@@ -184,6 +185,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Mortgage Payoff & Extra Payment Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/mortgage-payoff-calculator): Guide: Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.
 - [PPF Calculator (India): Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/ppf-calculator-india): Guide: Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal.
 - [Profit Margin & Markup Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/profit-margin-calculator): Guide: Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally. Free, private and instant.
+- [QR Code Scanner Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/qr-code-scanner): Guide: Scan QR codes and barcodes from any uploaded image or live camera 100% locally in your browser with instant URL and text copy. Free, private and.
 - [ROI & Annualized Return Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/roi-calculator): Guide: Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.
 - [Rule of 72 & Doubling Time Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/rule-of-72-calculator): Guide: Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.
 - [Simple Interest Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/simple-interest-calculator): Guide: Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.

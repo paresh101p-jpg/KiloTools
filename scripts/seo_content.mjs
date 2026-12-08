@@ -3222,6 +3222,34 @@ export const TOOL_CONTENT = {
       ['Does it support layered waves?', 'Yes, you can stack up to 4 wave layers with automatic opacity stepping.'],
       ['Can I export as PNG too?', 'Yes, click Download PNG to export a 1440x320 transparent PNG image.']
     ]
+  },
+  'qr-code-scanner': {
+    tagline: 'Scan QR codes and barcodes from images or your live camera 100% privately in your browser.',
+    intro: [
+      'Need to read a QR code from a screenshot, receipt, or printed flyer without installing a bloated mobile app? Our free QR Code Scanner decodes QR codes and common barcodes right inside your browser using the native BarcodeDetector API.',
+      'Whether you upload an image file or point your device camera at a code, everything is processed locally on your device. Detected URLs are highlighted with an instant Open Link button, and recent scans stay in your session history for quick copying.'
+    ],
+    features: [
+      'Two scan modes: Upload an image file or use your live device camera',
+      'Decodes QR codes plus EAN-13, EAN-8, Code 128, UPC-A, and UPC-E barcodes',
+      'Automatic URL detection with one-click Open Link button',
+      'One-click Copy Result and session-only Recent Scans history',
+      '100% client-side — zero server uploads, zero tracking, zero ads'
+    ],
+    steps: [
+      'Choose an image file to scan, or click Start Camera and allow camera access.',
+      'Point your camera at the QR code or wait a moment for the image to decode.',
+      'View the decoded text or URL in the Decoded Result box.',
+      'Click Copy Result to copy to your clipboard, or Open Link if it is a website URL.',
+      'Click any item in Recent Scans to revisit it during your session.'
+    ],
+    faqs: [
+      ['Is this QR Code Scanner free and safe?', 'Yes, it is 100% free and runs locally in your browser with no server uploads.'],
+      ['Can I scan a QR code from a screenshot?', 'Yes, simply select the screenshot using the Scan from Image file picker.'],
+      ['Does it work on mobile phones?', 'Yes, it works on Android Chrome and modern mobile browsers with rear camera support.'],
+      ['What barcode formats are supported?', 'It supports QR codes as well as EAN-13, EAN-8, Code 128, UPC-A, and UPC-E barcodes.'],
+      ['Is my camera video recorded or sent anywhere?', 'No. All video frames are analyzed locally in memory and never leave your device.']
+    ]
   }
 };
 

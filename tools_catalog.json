@@ -2977,6 +2977,27 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false
+    },
+    {
+      "id": 147,
+      "slug": "qr-code-scanner",
+      "name": "QR Code Scanner",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><path d=\"M14 14h3v3h-3zM17 17h4v4h-4z\"/></svg>",
+      "description": "Scan QR codes and barcodes from any uploaded image or live camera 100% locally in your browser with instant URL and text copy.",
+      "features": [
+        "Scan QR codes from uploaded PNG, JPG, WebP, or SVG images",
+        "Live camera scanning using rear or front camera",
+        "Supports QR codes, EAN-13, EAN-8, Code 128, and UPC barcodes",
+        "Automatic URL detection with one-click Open Link and Copy Result",
+        "100% client-side — your camera feed and images never leave your device"
+      ],
+      "searchVolume": 165000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
     }
   ]
 }
