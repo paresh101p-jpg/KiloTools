@@ -54,6 +54,21 @@
         "Goal-based progress tracker: Visual progress bar for word count targets (e.g., blog post or essay length requirements)."
       ],
       "discoveredAt": "2026-12-08T20:30:49.087Z"
+    },
+    {
+      "slug": "random-wheel-spinner",
+      "name": "Random Wheel Spinner",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Preset wheels: pre-made templates for common decisions like yes/no, food picker, and number ranges",
+        "Visual customization: ability to customize wheel slice colors, themes, fonts, and background styles",
+        "Sound options: multiple audio effects or sound toggle choices beyond the default ticking sound",
+        "Embed and share: generate a shareable URL link or embed code for specific wheel configurations",
+        "Image/logo integration: option to add custom icons or images to the center or slices of the wheel",
+        "Advanced export: export winner history and wheel data as CSV or JSON files"
+      ],
+      "discoveredAt": "2026-12-08T22:30:34.245Z"
     }
   ],
   "checkedToday": {
@@ -66,6 +81,7 @@
     "ai-text-summarizer": "2026-12-08",
     "pdf-merger": "2026-12-08",
     "bmi-calculator": "2026-12-08",
-    "word-counter": "2026-12-08"
+    "word-counter": "2026-12-08",
+    "random-wheel-spinner": "2026-12-08"
   }
 }
