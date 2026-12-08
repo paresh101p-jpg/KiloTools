@@ -9,9 +9,8 @@ const catalogPath = path.join(rootDir, 'tools_catalog.json');
 const indexPath = path.join(rootDir, 'index.html');
 
 const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-const liveCount = Array.isArray(catalog)
-  ? catalog.filter((t) => !t.status || t.status === 'live').length
-  : 0;
+const toolsList = Array.isArray(catalog) ? catalog : (catalog.tools || []);
+const liveCount = toolsList.filter((t) => !t.status || t.status === 'live').length;
 
 const titleText = `${liveCount}+ Free Online Tools — PDF, Image, Tax &amp; Dev | KiloTools`;
 const descText = `Free online tool website with ${liveCount}+ browser utilities: PDF redactor, image converter, US tax &amp; loan calculators, JSON &amp; code tools. 100% local, no uploads.`;
