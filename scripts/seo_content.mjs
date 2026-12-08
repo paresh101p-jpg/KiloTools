@@ -2822,6 +2822,35 @@ export const TOOL_CONTENT = {
       ['Should I use gross or net income for DTI?', 'Lenders always calculate DTI using your gross (pre-tax) income, not your take-home pay.'],
       ['Are my financial numbers uploaded to a server?', 'No. Everything runs 100% locally in your browser. Nothing is stored or transmitted to any server.']
     ]
+  },
+
+  'house-affordability-calculator': {
+    tagline: 'Estimate the maximum home price you can afford using your income, debts, down payment, and lender DTI rules.',
+    intro: [
+      'Before shopping for a home, knowing your realistic price ceiling saves months of wasted tours and prevents mortgage rejection. Lenders determine your borrowing power by balancing your gross income against existing monthly debt obligations, down payment size, interest rates, property taxes, and homeowners insurance.',
+      'This free, 100% client-side House Affordability Calculator applies standard 28/36 Conventional, 31/43 FHA, and 36/45 Aggressive lender guidelines to compute your maximum home price and monthly PITI (Principal, Interest, Taxes, and Insurance) budget. Switch currencies anytime and share your scenario without creating an account.'
+    ],
+    features: [
+      'Maximum Home Price & Loan Amount: Instantly computes your target purchase price and required mortgage.',
+      'Lender DTI Rule Selector: Toggle between 28/36 Conservative, 31/43 FHA, and 36/45 Aggressive guidelines.',
+      'Complete PITI Breakdown: Separates Principal & Interest, Property Tax, Home Insurance, and HOA fees.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD with localized formatting.',
+      '100% Private & Shareable: All math runs in your browser with optional shareable result links.'
+    ],
+    steps: [
+      'Choose your currency and preferred lender DTI rule (28/36 is the standard benchmark).',
+      'Enter your annual pre-tax household income and total monthly debt payments.',
+      'Input your available down payment, expected mortgage interest rate, and loan term.',
+      'Adjust the annual property tax rate, monthly home insurance, and HOA fees.',
+      'Review your maximum affordable home price, loan amount, and monthly PITI breakdown.'
+    ],
+    faqs: [
+      ['How much house can I afford on my salary?', 'A common rule of thumb is the 28/36 rule: spend no more than 28% of your gross monthly income on housing (PITI) and no more than 36% on total monthly debt.'],
+      ['Does this calculator include property taxes and insurance?', 'Yes. It factors in your annual property tax rate, monthly homeowners insurance, and HOA fees so your PITI budget is realistic.'],
+      ['What is the 28/36 rule?', 'The 28/36 rule is a conventional lending guideline stating your housing costs should not exceed 28% of gross income, and total debt payments should not exceed 36%.'],
+      ['How does a larger down payment affect affordability?', 'A larger down payment lowers your required loan amount and monthly principal-and-interest payment, allowing you to afford a higher-priced home.'],
+      ['Is my financial data kept private?', 'Yes. All calculations happen locally in your browser with zero server uploads.']
+    ]
   }
 
 };
