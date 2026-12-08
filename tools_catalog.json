@@ -2489,6 +2489,27 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 123,
+      "slug": "inflation-calculator",
+      "name": "Inflation & Purchasing Power Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/></svg>",
+      "description": "Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 110000,
+      "needsFix": false,
+      "features": [
+        "Calculates future equivalent cost and purchasing power erosion",
+        "Preset inflation rates (US Historical 3.2%, Fed Target 2.0%, High 5.5%)",
+        "Cumulative inflation percentage and purchasing power lost metrics",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

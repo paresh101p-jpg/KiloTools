@@ -2880,6 +2880,33 @@ export const TOOL_CONTENT = {
       ['What if my Needs exceed 50%?', 'In high-cost-of-living cities, Needs may reach 55%–60%. You can temporarily trim Wants to 20%–25% while keeping Savings as close to 20% as possible.'],
       ['Is my budget data saved on a server?', 'No. Everything runs 100% locally in your browser with zero server uploads.']
     ]
+  },
+
+  'inflation-calculator': {
+    tagline: 'Calculate how inflation erodes purchasing power and increases future costs over any timeframe.',
+    intro: [
+      'Inflation quietly reduces what a dollar can buy every year. Even a modest 3% annual inflation rate cuts your money\'s purchasing power by roughly 26% over 10 years, meaning you need significantly more income or investment growth just to maintain the same standard of living.',
+      'This free, 100% client-side Inflation & Purchasing Power Calculator shows both sides of inflation: how much a purchase will cost in the future, and what today\'s cash will be worth after inflation. Choose from historical US or Fed target presets, enter any custom rate, and switch currencies anytime.'
+    ],
+    features: [
+      'Future Cost & Purchasing Power: See both future equivalent prices and eroded cash value.',
+      'Inflation Rate Presets: Quick-select US Historical (3.2%), Fed Target (2.0%), or High Inflation (5.5%).',
+      'Cumulative Impact Metrics: Displays total cumulative inflation % and purchasing power lost.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with zero server uploads.'
+    ],
+    steps: [
+      'Select your currency and optionally pick a preset inflation rate.',
+      'Enter your starting amount or the current cost of an item.',
+      'Set the annual inflation rate (%) and the number of years.',
+      'Review the future equivalent cost, future purchasing power, and cumulative inflation %.'
+    ],
+    faqs: [
+      ['How is future purchasing power calculated?', 'Future purchasing power equals your starting amount divided by (1 + r)^n, where r is the annual inflation rate and n is the number of years.'],
+      ['What is the average US inflation rate?', 'Historically, US Consumer Price Index (CPI) inflation has averaged around 3.2% per year, while the Federal Reserve targets 2.0%.'],
+      ['Why does inflation matter for retirement?', 'If your retirement savings earn less than the inflation rate, your real purchasing power shrinks every year.'],
+      ['Is my data sent to any server?', 'No. All calculations run 100% locally in your browser.']
+    ]
   }
 
 };
