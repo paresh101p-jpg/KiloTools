@@ -2468,6 +2468,27 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 122,
+      "slug": "budget-calculator",
+      "name": "50/30/20 Budget Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/><path d=\"M22 12A10 10 0 0 0 12 2v10z\"/></svg>",
+      "description": "Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings & Debt with live actual-vs-target tracking and multi-currency support — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 135000,
+      "needsFix": false,
+      "features": [
+        "Automatic 50/30/20 split for Needs, Wants, and Savings & Debt",
+        "Actual vs. Target spending comparison with visual progress bars",
+        "Monthly or Annual after-tax income toggle",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

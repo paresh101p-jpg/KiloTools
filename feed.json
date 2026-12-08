@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/budget-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/budget-calculator",
+      "title": "50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-budget-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
       "title": "Compound Interest Calculator: Free Tool, Examples & FAQ",

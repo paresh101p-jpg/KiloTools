@@ -2851,6 +2851,35 @@ export const TOOL_CONTENT = {
       ['How does a larger down payment affect affordability?', 'A larger down payment lowers your required loan amount and monthly principal-and-interest payment, allowing you to afford a higher-priced home.'],
       ['Is my financial data kept private?', 'Yes. All calculations happen locally in your browser with zero server uploads.']
     ]
+  },
+
+  'budget-calculator': {
+    tagline: 'Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings & Debt with live overspending alerts.',
+    intro: [
+      'The 50/30/20 budget rule is one of the simplest, most effective frameworks for managing personal finances without tracking every single receipt. Popularized by Senator Elizabeth Warren, it divides your monthly take-home pay into three clear buckets: 50% for essential Needs, 30% for lifestyle Wants, and 20% for Savings and extra Debt payoff.',
+      'This free, 100% client-side 50/30/20 Budget Calculator computes your exact monthly dollar targets and compares them against your actual spending in real time. You can toggle between monthly and annual after-tax income, switch currencies, and spot overspending immediately without creating an account.'
+    ],
+    features: [
+      'Instant 50/30/20 Breakdown: Automatically calculates your Needs, Wants, and Savings targets.',
+      'Actual vs. Target Tracking: Visual progress bars highlight where you are under or over budget.',
+      'Monthly or Annual Income Mode: Enter your paycheck or annual take-home pay.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: All calculations run locally in your browser.'
+    ],
+    steps: [
+      'Select your currency and choose Monthly or Annual After-Tax Income.',
+      'Enter your total take-home pay (after taxes and payroll deductions).',
+      'Input your actual monthly spending for Needs (rent, groceries, utilities, minimum debt).',
+      'Enter your actual monthly spending for Wants (dining out, entertainment, subscriptions).',
+      'Enter your monthly Savings & extra Debt contributions and review your budget balance.'
+    ],
+    faqs: [
+      ['What is the 50/30/20 budget rule?', 'It is a budgeting method that allocates 50% of your after-tax income to Needs, 30% to Wants, and 20% to Savings and debt repayment.'],
+      ['Should I use gross or net income?', 'Always use net (after-tax) take-home income for the 50/30/20 rule.'],
+      ['What counts as a Need vs. a Want?', 'Needs are essentials you cannot skip (housing, groceries, utilities, healthcare, minimum debt payments). Wants are discretionary upgrades (dining out, travel, streaming, hobbies).'],
+      ['What if my Needs exceed 50%?', 'In high-cost-of-living cities, Needs may reach 55%–60%. You can temporarily trim Wants to 20%–25% while keeping Savings as close to 20% as possible.'],
+      ['Is my budget data saved on a server?', 'No. Everything runs 100% locally in your browser with zero server uploads.']
+    ]
   }
 
 };
