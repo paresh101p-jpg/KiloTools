@@ -80,10 +80,12 @@
         "FOIA-style reason codes and custom labels printed over each redaction",
         "Custom redaction colours plus a pixelate / blur mode",
         "Password-protected PDF unlocking with the password kept only in memory",
-        "Downloadable compliance audit log of every redaction action"
+        "Downloadable compliance audit log of every redaction action",
+        "Side-by-side visual diff (Before vs After)",
+        "Smart PII detection for Street Addresses, Names & Organizations"
       ],
       "status": "live",
-      "updatedAt": "2026-12-04"
+      "updatedAt": "2026-12-08"
     },
     {
       "id": 5,

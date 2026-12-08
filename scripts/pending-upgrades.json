@@ -1,18 +1,6 @@
 {
   "tools": [
     {
-      "slug": "local-pdf-redactor",
-      "name": "Local PDF Redactor (Zero Upload)",
-      "category": "Privacy & PDF",
-      "updatedAt": "2026-12-04",
-      "missingFeatures": [
-        "Interactive manual region selection: Drag-to-redact mouse selection tool for arbitrary visual areas, images, and non-text elements",
-        "Smart PII entity recognition: Client-side ML/NLP model for automated detection of names, addresses, and organizations beyond standard regex",
-        "Side-by-side visual diff: Before-and-after interactive comparison viewer to verify redactions before exporting"
-      ],
-      "discoveredAt": "2026-12-07T20:30:41.509Z"
-    },
-    {
       "slug": "us-self-employment-tax-calculator",
       "name": "US Self-Employment Tax Calculator 2026",
       "category": "US Finance & Tax",

@@ -292,8 +292,19 @@ export function mount(container) {
         <span id="red-pageno" style="font-size:0.86rem;font-weight:600;">Page 1 / 1</span>
         <button id="red-next" class="btn-ghost btn-sm">Next &rarr;</button>
         <span id="red-page-boxes" style="font-size:0.78rem;color:var(--muted);"></span>
+        <button id="red-diff-btn" class="btn-ghost btn-sm" type="button" style="margin-left:auto;">Side-by-Side Diff</button>
       </div>
 
+      <div id="red-diff-view" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:100%;min-width:0;">
+        <div style="border:1px solid var(--border-outer);border-radius:10px;background:#fff;padding:8px;min-width:0;">
+          <div style="font-size:0.78rem;font-weight:600;color:#64748b;margin-bottom:6px;">Original (Before)</div>
+          <canvas id="red-diff-orig" style="display:block;width:100%;height:auto;"></canvas>
+        </div>
+        <div style="border:1px solid var(--border-outer);border-radius:10px;background:#fff;padding:8px;min-width:0;">
+          <div style="font-size:0.78rem;font-weight:600;color:#059669;margin-bottom:6px;">Redacted (After)</div>
+          <canvas id="red-diff-red" style="display:block;width:100%;height:auto;"></canvas>
+        </div>
+      </div>
       <div id="red-stage" style="position:relative;width:100%;border:1px solid var(--border-outer);border-radius:10px;background:#ffffff;overflow:hidden;">
         <canvas id="red-base" style="display:block;width:100%;height:auto;"></canvas>
         <canvas id="red-overlay" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;"></canvas>
@@ -314,6 +325,8 @@ export function mount(container) {
           <label style="display:flex;gap:6px;align-items:center;"><input id="red-email" type="checkbox" checked /> Email</label>
           <label style="display:flex;gap:6px;align-items:center;"><input id="red-phone" type="checkbox" checked /> Phone</label>
           <label style="display:flex;gap:6px;align-items:center;"><input id="red-card" type="checkbox" checked /> Credit card (Luhn checked)</label>
+          <label style="display:flex;gap:6px;align-items:center;"><input id="red-address" type="checkbox" /> Street Addresses (PII)</label>
+          <label style="display:flex;gap:6px;align-items:center;"><input id="red-org-name" type="checkbox" /> Names &amp; Orgs (NLP)</label>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <input id="red-custom-regex" placeholder="Custom regex (optional)" style="${smallInputStyle}flex:1;min-width:160px;" />
@@ -379,6 +392,12 @@ export function mount(container) {
   const overlay = container.querySelector('#red-overlay');
   const emptyNote = container.querySelector('#red-empty');
   const ssnBox = container.querySelector('#red-ssn');
+  const addressBox = container.querySelector('#red-address');
+  const orgNameBox = container.querySelector('#red-org-name');
+  const diffBtn = container.querySelector('#red-diff-btn');
+  const diffView = container.querySelector('#red-diff-view');
+  const diffOrig = container.querySelector('#red-diff-orig');
+  const diffRed = container.querySelector('#red-diff-red');
   const emailBox = container.querySelector('#red-email');
   const phoneBox = container.querySelector('#red-phone');
   const cardBox = container.querySelector('#red-card');
@@ -873,6 +892,12 @@ export function mount(container) {
   const collectPatterns = (customRe) => {
     const patterns = [];
     if (ssnBox.checked) patterns.push(['SSN', /\b\d{3}-\d{2}-\d{4}\b/g]);
+    if (addressBox && addressBox.checked) {
+      patterns.push(['Address', /\b\d{1,5}\s+(?:[A-Z][a-z]+\s+){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Court|Ct|Way|Place|Pl)\b\.?/gi]);
+    }
+    if (orgNameBox && orgNameBox.checked) {
+      patterns.push(['Name/Org', /\b(?:Mr\.|Mrs\.|Ms\.|Dr\.|Prof\.)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\b|\b[A-Z][a-zA-Z&]+\s+(?:Inc\.|LLC|Corp\.|Corporation|Ltd\.|LLP|Group|Holdings)\b/g]);
+    }
     if (emailBox.checked) patterns.push(['Email', /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi]);
     if (phoneBox.checked) {
       patterns.push(['Phone', /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g]);
@@ -1372,6 +1397,30 @@ export function mount(container) {
   });
 
   closeBtn.addEventListener('click', resetSession);
+
+  if (diffBtn && diffView && diffOrig && diffRed) {
+    diffBtn.addEventListener('click', () => {
+      const showing = !diffView.classList.contains('hidden');
+      if (showing) {
+        diffView.classList.add('hidden');
+        diffBtn.textContent = 'Side-by-Side Diff';
+        return;
+      }
+      const baseCanvas = container.querySelector('#red-base');
+      const overlayCanvas = container.querySelector('#red-overlay');
+      if (!baseCanvas || !baseCanvas.width) return;
+      diffOrig.width = baseCanvas.width;
+      diffOrig.height = baseCanvas.height;
+      diffOrig.getContext('2d').drawImage(baseCanvas, 0, 0);
+      diffRed.width = baseCanvas.width;
+      diffRed.height = baseCanvas.height;
+      const rCtx = diffRed.getContext('2d');
+      rCtx.drawImage(baseCanvas, 0, 0);
+      if (overlayCanvas && overlayCanvas.width) rCtx.drawImage(overlayCanvas, 0, 0);
+      diffView.classList.remove('hidden');
+      diffBtn.textContent = 'Hide Diff';
+    });
+  }
 
   updateButtons();
 }
