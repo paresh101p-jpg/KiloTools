@@ -3062,6 +3062,32 @@ export const TOOL_CONTENT = {
       ['How is simple interest different from compound interest?', 'Simple interest is calculated only on the principal, whereas compound interest is calculated on principal plus accumulated interest.'],
       ['Is my financial data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'mortgage-payoff-calculator': {
+    tagline: 'See how many years and thousands in interest you save by adding extra mortgage principal payments.',
+    intro: [
+      'Even a small extra monthly payment toward your mortgage principal can shave years off your loan term and save tens of thousands of dollars in interest. Because mortgage interest is front-loaded, every extra dollar paid toward principal reduces all future interest charges.',
+      'This free, 100% client-side Mortgage Payoff & Extra Payment Calculator compares your original payoff schedule against an accelerated schedule with extra monthly or annual payments, across multiple currencies.'
+    ],
+    features: [
+      'Interest & Time Saved: Instantly see total interest saved and years/months shaved off.',
+      'Extra Monthly & Annual Payments: Combine recurring monthly and yearly lump-sum payments.',
+      'Original vs. Accelerated Comparison: View base P&I, original interest, and new payoff timeline.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter your Remaining Loan Balance, Interest Rate (APR %), and Remaining Term (Years).',
+      'Add your planned Extra Monthly Principal Payment and/or Extra Annual Payment.',
+      'Review Total Interest Saved, Time Saved, and your New Payoff Time.'
+    ],
+    faqs: [
+      ['How much interest does an extra $200/month save on a mortgage?', 'On a typical $300,000 30-year mortgage at 6.5%, an extra $200/month can save over $75,000 in interest and cut nearly 6 years off the loan.'],
+      ['Should extra payments go toward principal?', 'Yes. Always specify to your lender that extra payments should be applied directly to principal.'],
+      ['Is my loan data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };
