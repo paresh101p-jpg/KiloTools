@@ -2612,6 +2612,26 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 129,
+      "slug": "simple-interest-calculator",
+      "name": "Simple Interest Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
+      "description": "Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 110000,
+      "needsFix": false,
+      "features": [
+        "Calculates Simple Interest, Total Maturity Amount, and Monthly Interest",
+        "Supports Time Period in either Years or Months",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

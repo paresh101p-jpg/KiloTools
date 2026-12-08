@@ -3036,6 +3036,32 @@ export const TOOL_CONTENT = {
       ['Is dividend income paid monthly or quarterly?', 'Most US stocks pay quarterly, while some REITs and ETFs pay monthly. This calculator shows both.'],
       ['Is my portfolio data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'simple-interest-calculator': {
+    tagline: 'Calculate Simple Interest, Total Maturity Amount, and Monthly Interest in seconds.',
+    intro: [
+      'Simple interest is calculated only on the original principal amount, making it easy to understand for short-term loans, car financing, promissory notes, and basic savings. Unlike compound interest, simple interest does not charge or earn interest on previously accrued interest.',
+      'This free, 100% client-side Simple Interest Calculator computes your total interest, ending maturity amount, and average monthly interest across years or months in multiple currencies.'
+    ],
+    features: [
+      'Instant Simple Interest & Total: Computes I = P x R x T and total maturity balance.',
+      'Years or Months Toggle: Enter your time period in either years or months.',
+      'Monthly Interest Breakdown: Shows the average monthly interest earned or owed.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your currency and time unit (Years or Months).',
+      'Enter your Principal Amount.',
+      'Enter the Annual Interest Rate (%) and Time Period.',
+      'Review Total Simple Interest, Total Maturity Amount, and Monthly Interest.'
+    ],
+    faqs: [
+      ['What is the formula for simple interest?', 'Simple Interest = Principal x Rate x Time (in years).'],
+      ['How is simple interest different from compound interest?', 'Simple interest is calculated only on the principal, whereas compound interest is calculated on principal plus accumulated interest.'],
+      ['Is my financial data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };
