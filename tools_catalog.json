@@ -2715,6 +2715,158 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "slug": "ai-story-generator",
+      "name": "AI Story Generator",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Free client-side AI story and plot generator with genre, POV, length, and story continuer controls using your own Gemini API key.",
+      "features": [
+        "8+ genres & 3 POVs",
+        "Continue Story mode",
+        "Word counter & instant copy",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 450000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "ai-blog-writer",
+      "name": "AI Blog & Paragraph Writer",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Generate SEO-optimized blog posts, outlines, introductions, and paragraphs with target keywords using your own Gemini API key.",
+      "features": [
+        "Full blog, outline & intro modes",
+        "Target SEO keyword injection",
+        "5 writing tones",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 320000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "ai-paraphraser",
+      "name": "AI Paraphraser & Rewriter",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Rewrite sentences, paragraphs, and articles for clarity, fluency, or uniqueness in 6 modes using your own Gemini API key.",
+      "features": [
+        "6 rewriting modes",
+        "Preserves original meaning",
+        "Instant word count",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 550000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "ai-email-writer",
+      "name": "AI Email & Cover Letter Writer",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Draft professional emails, cold outreach, follow-ups, resignation letters, and job cover letters locally with your Gemini API key.",
+      "features": [
+        "6 email & letter templates",
+        "4 tone presets",
+        "Subject line included",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 210000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "ai-seo-meta-generator",
+      "name": "AI SEO Meta & FAQ Generator",
+      "category": "Developer & Security",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
+      "description": "Generate high-CTR SEO title tags, meta descriptions, LSI keywords, and search-intent FAQs using your own Gemini API key.",
+      "features": [
+        "50-60 char SEO titles",
+        "140-158 char meta descriptions",
+        "LSI keyword suggestions",
+        "Search-intent FAQ builder"
+      ],
+      "searchVolume": 140000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "youtube-seo-generator",
+      "name": "YouTube Title, Tags & Script Generator",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
+      "description": "Create viral YouTube titles, SEO descriptions, 15+ tags, and 30-second opening hooks locally with your own Gemini API key.",
+      "features": [
+        "5 high-CTR title ideas",
+        "SEO video description",
+        "15 comma-separated tags",
+        "30-second hook script"
+      ],
+      "searchVolume": 180000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "serp-snippet-preview",
+      "name": "Google SERP Snippet Previewer",
+      "category": "Developer & Security",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
+      "description": "Preview how your SEO title, URL, and meta description look in Google Search results with live character limits — 100% offline.",
+      "features": [
+        "Live Google SERP preview",
+        "60-char title limit warning",
+        "160-char meta limit warning",
+        "Works 100% offline"
+      ],
+      "searchVolume": 95000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "keyword-density-checker",
+      "name": "Keyword Density & Readability Analyzer",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
+      "description": "Analyze keyword density, word count, sentence count, and estimated reading time for any article or web page — 100% offline.",
+      "features": [
+        "Top 12 keyword density %",
+        "Stop-word filtering",
+        "Reading time & sentence count",
+        "Works 100% offline"
+      ],
+      "searchVolume": 110000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
     }
   ]
 }

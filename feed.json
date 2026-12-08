@@ -33,6 +33,96 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-blog-writer",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-blog-writer",
+      "title": "AI Blog & Paragraph Writer: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate SEO-optimized blog posts, outlines, introductions, and paragraphs with target keywords using your own Gemini API key. Free, private and.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-blog-writer.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-email-writer",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-email-writer",
+      "title": "AI Email & Cover Letter Writer: Free Tool, Examples & FAQ",
+      "summary": "Guide: Draft professional emails, cold outreach, follow-ups, resignation letters, and job cover letters locally with your Gemini API key. Free, private and.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-email-writer.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-paraphraser",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-paraphraser",
+      "title": "AI Paraphraser & Rewriter: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Rewrite sentences, paragraphs, and articles for clarity, fluency, or uniqueness in 6 modes using your own Gemini API key. Free, private and instant.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-paraphraser.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-seo-meta-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-seo-meta-generator",
+      "title": "AI SEO Meta & FAQ Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate high-CTR SEO title tags, meta descriptions, LSI keywords, and search-intent FAQs using your own Gemini API key. Free, private and instant.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-seo-meta-generator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-story-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-story-generator",
+      "title": "AI Story Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Free client-side AI story and plot generator with genre, POV, length, and story continuer controls using your own Gemini API key. Free, private and.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-story-generator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/break-even-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/break-even-calculator",
       "title": "Break-Even Point Calculator: Free Tool, Examples, Tips & FAQ",
@@ -177,6 +267,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/serp-snippet-preview",
+      "url": "https://kilotools.krishnavibez.in/blog/serp-snippet-preview",
+      "title": "Google SERP Snippet Previewer: Free Tool, Examples & FAQ",
+      "summary": "Guide: Preview how your SEO title, URL, and meta description look in Google Search results with live character limits — 100% offline. Free, private and.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-serp-snippet-preview.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/gst-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/gst-calculator",
       "title": "GST Calculator (India): Free Tool, Examples, Tips & FAQ",
@@ -258,6 +366,24 @@
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
         "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/keyword-density-checker",
+      "url": "https://kilotools.krishnavibez.in/blog/keyword-density-checker",
+      "title": "Keyword Density & Readability Analyzer Guide | KiloTools",
+      "summary": "Guide: Analyze keyword density, word count, sentence count, and estimated reading time for any article or web page — 100% offline. Free, private and instant.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-keyword-density-checker.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
       ],
       "authors": [
         {
@@ -528,6 +654,24 @@
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
         "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/youtube-seo-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/youtube-seo-generator",
+      "title": "YouTube Title, Tags & Script Generator Guide | KiloTools",
+      "summary": "Guide: Create viral YouTube titles, SEO descriptions, 15+ tags, and 30-second opening hooks locally with your own Gemini API key. Free, private and instant.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-youtube-seo-generator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
       ],
       "authors": [
         {
