@@ -2887,6 +2887,19 @@
       "type": "tool",
       "severity": "critical",
       "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Favicon Generator",
+      "file": "tools/favicon-generator.js",
+      "evidence": "TypeError: ctx.quadraticCurveTo is not a function\n    at drawToCanvas (eval at testTool (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:633:12), <anonymous>:376:9)\n    at renderAll (eval at testTool (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:633",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "c9572ef0f745",
+      "status": "open",
+      "foundAt": "2026-12-08T16:07:45.519Z",
+      "lastSeenAt": "2026-12-08T16:07:45.519Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
       "title": "Tool mount threw: Robots.txt Generator",
       "file": "tools/robots-txt.js",
       "evidence": "ReferenceError: Cannot access 'generate' before initialization\n    at addSitemap (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/KiloTools/scripts/run_tool_tests.mjs:633:12), <anonymous>:136:37)\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/",
@@ -3335,23 +3348,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-08T16:02:36.078Z",
+  "updatedAt": "2026-12-08T16:07:45.519Z",
   "summary": {
-    "open": 0,
+    "open": 1,
     "security": 0,
     "website": 0,
-    "tool": 0,
-    "critical": 0,
+    "tool": 1,
+    "critical": 1,
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 168,
-    "html": 298
+    "js": 169,
+    "html": 300
   },
   "lastFunctionalTests": {
-    "tested": 144,
-    "mounted": 144,
+    "tested": 145,
+    "mounted": 145,
     "interacted": 144,
-    "failures": 0
+    "failures": 1
   }
 }
