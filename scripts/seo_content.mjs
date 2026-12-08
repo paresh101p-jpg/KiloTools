@@ -3164,7 +3164,36 @@ export const TOOL_CONTENT = {
       ['Is my debt information private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
   }
-
+,
+  'favicon-generator': {
+    tagline: 'Create favicon.ico, Apple Touch Icons, Android Chrome PNGs, and site.webmanifest 100% locally in your browser.',
+    intro: [
+      'A crisp favicon makes your website instantly recognizable in crowded browser tabs, bookmarks, and mobile home screens. Our free Favicon Generator lets you design or convert favicons from text initials, emojis, or any uploaded PNG, JPG, SVG, or WebP image without uploading anything to a remote server.',
+      'Unlike ad-heavy converters that force server uploads or limit sizes, everything renders on an HTML5 Canvas right inside your browser. Export a real multi-resolution favicon.ico (16x16 and 32x32), individual PNGs up to 512x512, a ready-to-use site.webmanifest, and copy-paste HTML head tags in seconds.'
+    ],
+    features: [
+      'Three creation modes: Text/Initials, Emoji picker, or Image upload (PNG, JPG, SVG, WebP)',
+      'Real binary favicon.ico export containing both 16x16 and 32x32 icons',
+      'All standard sizes: 16x16, 32x32, 48x48, 180x180 Apple Touch Icon, 192x192, and 512x512',
+      'Customizable corner radius, padding, background color, transparent background, and text color',
+      'Live browser tab preview plus one-click site.webmanifest and HTML <head> tag generator',
+      '100% client-side processing — your brand logo never leaves your device'
+    ],
+    steps: [
+      'Choose Text / Initials, Emoji, or Upload Image as your favicon source.',
+      'Customize background color (or enable transparent background), text color, corner radius, and padding.',
+      'Check the live browser tab preview and individual size previews (16x16 through 512x512).',
+      'Click Download favicon.ico, download any individual PNG size, and grab site.webmanifest.',
+      'Click Copy HTML and paste the <link> tags into your website <head> section.'
+    ],
+    faqs: [
+      ['Is this Favicon Generator completely free?', 'Yes, it is 100% free with no watermarks, no daily limits, and no sign-up required.'],
+      ['Are my logos or images uploaded to a server?', 'No. All image resizing, canvas rendering, and ICO packaging happen locally in your browser.'],
+      ['What sizes are included in favicon.ico?', 'The generated favicon.ico bundles both 16x16 and 32x32 PNG-compressed icon frames for crisp display across all browsers.'],
+      ['Does it generate Apple Touch Icon and Android Chrome icons?', 'Yes, you can download 180x180 for Apple Touch Icon and 192x192 / 512x512 for Android Chrome and PWA manifests.'],
+      ['Can I make a transparent favicon?', 'Yes, simply check the Transparent background option and export your ICO or PNGs.']
+    ]
+  }
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */
