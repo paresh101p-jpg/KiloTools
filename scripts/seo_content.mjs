@@ -1220,17 +1220,29 @@ export const TOOL_CONTENT = {
       "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
     ],
     features: [
-
+      "BMR via Mifflin-St Jeor, Harris-Benedict (revised) or Katch-McArdle formula — pick the equation that fits your data.",
+      "Body fat percentage input for Katch-McArdle lean mass calculation (more accurate for athletic builds).",
+      "Metric (kg/cm) and Imperial (lbs/ft) unit toggle with automatic conversion.",
+      "Customizable macro ratios (protein / carbs / fat % and grams) — type your own or use a preset.",
+      "Goal presets for fat loss (-500 kcal), maintenance, and lean muscle gain (+300 kcal), plus a custom offset.",
+      "Per-meal calorie and macro split for 1–8 meals/day.",
+      "Macro preset quick buttons: Balanced, High Protein, Low Carb, Keto.",
+      "Shareable result link and embeddable iframe widget — send your numbers to anyone.",
     ],
     steps: [
-      "Open TDEE & Calorie Macro Calculator; there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
+      "Open TDEE & Calorie Macro Calculator — nothing to install, no sign-up, everything runs in your browser.",
+      "Enter your sex, age, weight, height, and choose metric or imperial units.",
+      "Pick your activity level and a BMR formula (Mifflin-St Jeor is the default).",
+      "Choose a goal preset or set a custom calorie offset, then set your macro split and meals per day.",
+      "Read BMR, maintenance TDEE, daily target, macro grams, and the per-meal split — then copy or share the result link.",
     ],
     faqs: [
-
+      ["What is TDEE?", "TDEE (Total Daily Energy Expenditure) is the total number of calories you burn in a day, including your resting metabolism (BMR) and daily activity."],
+      ["Which BMR formula should I use?", "Mifflin-St Jeor is the most widely used and accurate for most people. Katch-McArdle is better if you know your body fat percentage; Harris-Benedict is the older revised standard."],
+      ["Is my data uploaded anywhere?", "No. All calculations run locally in your browser. Nothing is sent to a server and no account is required."],
+      ["Can I share my result?", "Yes. Use 'Copy Result Link' to generate a shareable URL that recreates your exact inputs, or embed it with the iframe code."],
+      ["Do macro percentages have to add to 100%?", "Not strictly — if they don't, grams are still calculated from your daily target, and a warning appears."],
+      ["Is this tool free?", "Yes. It is 100% free with no sign-up, no ads, and no paywall."]
     ]
   },
   'compound-interest-calculator': {
@@ -1240,17 +1252,28 @@ export const TOOL_CONTENT = {
       "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
     ],
     features: [
-
+      "Recurring contributions: monthly, annual, or one-time deposits alongside your initial principal.",
+      "Tax rate on gains with after-tax and inflation-adjusted (real) values.",
+      "Milestone timeline ($100k / $250k / $500k / $1M) plus custom targets you define.",
+      "Side-by-side scenario comparison of two different rates or contribution amounts.",
+      "Withdrawal / decumulation phase projection to see how long your money lasts in retirement.",
+      "Currency selector (USD, EUR, GBP, INR, CAD, AUD) saved in your browser.",
+      "Year-by-year schedule with CSV export.",
+      "Shareable result link and embeddable iframe widget.",
     ],
     steps: [
-      "Open Compound Interest Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Open Compound Interest Calculator — no sign-up, everything calculated in your browser.",
+      "Enter your initial principal, regular contribution, interest rate, time horizon, and compounding frequency.",
+      "Add an estimated inflation rate and tax on gains to see net, real-world results.",
+      "Review the future value, taxes, inflation-adjusted value, milestone years, and year-by-year table.",
+      "Export CSV, copy the summary, compare two scenarios side by side, or share the result link.",
     ],
     faqs: [
-
+      ["What is compound interest?", "It's interest earned on both your original principal and the interest already accumulated — so your money grows faster over time."],
+      ["Does the calculator account for taxes and inflation?", "Yes. You can enter a tax rate on gains and an inflation rate to see after-tax and inflation-adjusted (real) values."],
+      ["Can I compare two scenarios?", "Yes. The side-by-side comparison lets you test two different interest rates or contribution amounts at once."],
+      ["Is my financial data uploaded?", "No. All calculations run locally in your browser. Nothing is stored or sent to a server."],
+      ["Is this tool free?", "Yes. It is 100% free with no sign-up, no ads, and no paywall."]
     ]
   },
   'us-rmd-calculator': {
@@ -1260,37 +1283,64 @@ export const TOOL_CONTENT = {
       "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
     ],
     features: [
-
+      "Annual RMD from age and prior-year December 31 balance using the IRS Uniform Lifetime Table.",
+      "SECURE 2.0 rule: RMDs begin at age 73 (rising to 75 in 2033), no RMD before age 73.",
+      "SECURE birth-year boundary checker — exact RMD starting age based on your birth year.",
+      "Joint & Last Survivor table when a spouse is the sole beneficiary 10+ years younger.",
+      "Multi-account aggregator — combines balances across traditional IRAs and 401(k)s into one RMD.",
+      "Inherited IRA 10-year rule guidance and missed-RMD penalty (25%, or 10% if corrected).",
+      "Qualified Charitable Distribution (QCD) offset up to $108,000 (2026).",
+      "Roth IRA conversion planner — estimated tax due now and year-1 RMD reduction.",
+      "Projected 10-year RMD schedule with deadlines.",
+      "Shareable result link and embeddable iframe widget.",
     ],
     steps: [
-      "Open US Required Minimum Distribution (RMD) Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Open US Required Minimum Distribution (RMD) Calculator — nothing to install, no sign-up.",
+      "Enter your age, prior-year IRA balance, spouse details (if applicable), QCD amount, and birth year.",
+      "Add any additional traditional IRA or 401(k) accounts with the multi-account aggregator.",
+      "Optionally enter a Roth conversion amount and your marginal tax rate to see tax impact and RMD reduction.",
+      "Read your annual RMD, distribution period, deadline, after-QCD amount, missed-RMD penalty, and the 10-year projected schedule.",
     ],
     faqs: [
-
+      ["When do RMDs start?", "Under the SECURE 2.0 Act, RMDs begin at age 73 (rising to 75 for people born in 1960 or later). No RMD is required before that age."],
+      ["What if I have multiple IRAs or 401(k)s?", "You calculate the RMD on the aggregated total of your traditional IRAs and 401(k)s. The tool's multi-account aggregator combines them for you."],
+      ["What is the penalty for missing an RMD?", "Generally 25% of the RMD not taken (10% if corrected within two years)."],
+      ["Can a QCD cover my RMD?", "Yes — a Qualified Charitable Distribution up to $108,000 (2026) can count toward your RMD and reduce taxable income."],
+      ["Is my financial data uploaded?", "No. All calculations run locally in your browser. Nothing is stored or sent to a server."],
+      ["Is this tool free?", "Yes. It is 100% free with no sign-up, no ads, and no paywall."]
     ]
   },
   'us-hsa-fsa-calculator': {
     tagline: "US HSA & FSA Savings Calculator — free, private, and instant browser tool by KiloTools.",
     intro: [
       "US HSA & FSA Savings Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "No sign-up, no quote forms, and no data uploaded. Everything stays on your device and nothing is stored on a server."
     ],
     features: [
-
+      "2026 IRS HSA limits: $4,300 self-only, $8,550 family, plus $1,000 catch-up at age 55+.",
+      "Couples catch-up split: a spouse who is also 55+ adds another $1,000 catch-up.",
+      "Employer match included in total contribution and tax-savings math.",
+      "Triple-tax advantage: federal income tax, FICA payroll tax (7.65%), and state tax savings.",
+      "Multi-year projected balance with expected annual return.",
+      "FSA mode: $3,300 limit with carryover, grace-period, or use-it-or-lose-it policy options.",
+      "HDHP deductible and out-of-pocket maximum comparison to verify HSA eligibility.",
+      "Qualified Medical Expenses (QME) category estimate checklist for eligible spend.",
+      "Shareable result link and embeddable iframe widget.",
     ],
     steps: [
-      "Open US HSA & FSA Savings Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Open US HSA & FSA Savings Calculator — nothing to install, no sign-up.",
+      "Choose HSA self-only, HSA family, or FSA; enter your age and whether your spouse is 55+.",
+      "Enter your annual contribution, employer match, marginal federal and state tax rates.",
+      "Set projection years, expected return, HDHP premium/deductible/OOP max, and expected medical spend.",
+      "Pick QME categories to estimate eligible annual spend, then read limits, tax savings, projected balance, and HDHP net cost.",
     ],
     faqs: [
-
+      ["What are the 2026 HSA contribution limits?", "$4,300 for self-only coverage and $8,550 for family coverage, plus a $1,000 catch-up contribution if you are 55 or older."],
+      ["What is the triple tax advantage of an HSA?", "Contributions are tax-deductible (federal income tax), avoid FICA payroll tax (7.65%) via payroll deduction, and grow tax-free — plus withdrawals for qualified medical expenses are tax-free."],
+      ["Can both spouses make catch-up contributions?", "Yes — if both spouses are 55+ and each has their own HSA, each can add the $1,000 catch-up."],
+      ["What happens to unused FSA funds?", "It depends on your employer's policy: up to $660 can carry over, there may be a 2.5-month grace period, or funds may be use-it-or-lose-it."],
+      ["Is my financial data uploaded?", "No. All calculations run locally in your browser. Nothing is stored or sent to a server."],
+      ["Is this tool free?", "Yes. It is 100% free with no sign-up, no ads, and no paywall."]
     ]
   },
   'auto-loan-calculator': {

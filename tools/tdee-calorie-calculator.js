@@ -1,12 +1,15 @@
 /*
  * TDEE & Calorie Macro Calculator — 100% client-side.
  * BMR via Mifflin-St Jeor, Harris-Benedict (revised) or Katch-McArdle;
- * TDEE, daily calorie target, customizable macro split, and per-meal breakdown.
+ * TDEE, daily calorie target, customizable macro split, macro presets,
+ * per-meal breakdown, unit toggle, and shareable result link.
  * No uploads, no sign-up, everything runs locally in your browser.
  */
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
+const btnStyle = 'padding:7px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;';
+const presetBtnStyle = 'padding:6px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.78rem;cursor:pointer;white-space:nowrap;';
 
 export function mount(container) {
   container.innerHTML = `
@@ -89,6 +92,13 @@ export function mount(container) {
               <input id="tdee-custom-offset" type="number" min="-1000" max="1000" step="50" value="-500" style="${inputStyle}">
             </label>
           </div>
+          <label style="font-size:0.85rem;">Macro Preset</label>
+          <div id="tdee-presets" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;">
+            <button type="button" id="tdee-preset-balanced" style="${presetBtnStyle}">Balanced (30/40/30)</button>
+            <button type="button" id="tdee-preset-protein" style="${presetBtnStyle}">High Protein (40/30/30)</button>
+            <button type="button" id="tdee-preset-lowcarb" style="${presetBtnStyle}">Low Carb (25/25/50)</button>
+            <button type="button" id="tdee-preset-keto" style="${presetBtnStyle}">Keto (20/10/70)</button>
+          </div>
           <label style="font-size:0.85rem;">Protein (%)
             <input id="tdee-macro-p" type="number" min="0" max="100" step="1" value="30" style="${inputStyle}">
           </label>
@@ -156,6 +166,18 @@ export function mount(container) {
         <h4 style="margin:18px 0 8px;font-size:0.95rem;">Per-Meal Split</h4>
         <div id="tdee-meals-wrap" style="display:grid;gap:8px;"></div>
       </section>
+
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Share Result</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;">
+          <input id="tdee-link" type="text" style="flex:1;min-width:0;padding:8px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;box-sizing:border-box;" readonly />
+          <button id="tdee-copy-link" type="button" style="${btnStyle}">Copy Result Link</button>
+          <button id="tdee-embed" type="button" style="${btnStyle}">&lt;/&gt; Embed</button>
+        </div>
+        <textarea id="tdee-embed-code" style="display:none;width:100%;min-width:0;padding:10px;margin-top:8px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;box-sizing:border-box;"></textarea>
+      </section>
     </div>
   `;
 
@@ -167,6 +189,40 @@ export function mount(container) {
     harris: 'Harris-Benedict (revised): men 66.47 + 13.75 × W + 5.00 × H − 6.76 × A; women 655.1 + 9.56 × W + 1.85 × H − 4.68 × A',
     katch: 'Katch-McArdle: 370 + 21.6 × lean body mass (lean mass = weight × (1 − body fat %))',
   };
+
+  const PRESETS = {
+    balanced: [30, 40, 30],
+    protein: [40, 30, 30],
+    lowcarb: [25, 25, 50],
+    keto: [20, 10, 70],
+  };
+
+  function setPreset(key) {
+    const [p, c, f] = PRESETS[key];
+    $('tdee-macro-p').value = p;
+    $('tdee-macro-c').value = c;
+    $('tdee-macro-f').value = f;
+    calculate();
+  }
+  $('tdee-preset-balanced').addEventListener('click', () => { setPreset('balanced'); markPreset('tdee-preset-balanced'); });
+  $('tdee-preset-protein').addEventListener('click', () => { setPreset('protein'); markPreset('tdee-preset-protein'); });
+  $('tdee-preset-lowcarb').addEventListener('click', () => { setPreset('lowcarb'); markPreset('tdee-preset-lowcarb'); });
+  $('tdee-preset-keto').addEventListener('click', () => { setPreset('keto'); markPreset('tdee-preset-keto'); });
+
+  function markPreset(activeId) {
+    ['tdee-preset-balanced', 'tdee-preset-protein', 'tdee-preset-lowcarb', 'tdee-preset-keto'].forEach((id) => {
+      const b = $(id);
+      if (id === activeId) {
+        b.style.borderColor = 'var(--accent,#6366f1)';
+        b.style.color = 'var(--accent,#6366f1)';
+        b.style.fontWeight = '600';
+      } else {
+        b.style.borderColor = 'var(--border-outer)';
+        b.style.color = 'var(--text)';
+        b.style.fontWeight = '400';
+      }
+    });
+  }
 
   function setUnit(u) {
     unit = u;
@@ -196,6 +252,10 @@ export function mount(container) {
   goalSelect.addEventListener('change', () => {
     customWrap.style.display = goalSelect.value === 'custom' ? 'block' : 'none';
     calculate();
+  });
+
+  ['tdee-macro-p', 'tdee-macro-c', 'tdee-macro-f'].forEach((id) => {
+    $(id).addEventListener('input', () => markPreset(null));
   });
 
   function calculate() {
@@ -244,7 +304,6 @@ export function mount(container) {
     const pPct = Math.max(0, Math.min(100, Number($('tdee-macro-p').value) || 30));
     const cPct = Math.max(0, Math.min(100, Number($('tdee-macro-c').value) || 40));
     const fPct = Math.max(0, Math.min(100, Number($('tdee-macro-f').value) || 30));
-    const totalPct = pPct + cPct + fPct;
 
     const pGrams = Math.round((target * pPct / 100) / 4);
     const cGrams = Math.round((target * cPct / 100) / 4);
@@ -255,11 +314,11 @@ export function mount(container) {
     $('tdee-target-val').textContent = `${target.toLocaleString()} kcal`;
     $('tdee-formula-note').textContent = FORMULA_NOTE[formula];
 
-    const barWarn = pPct + cPct + fPct;
     $('tdee-macro-bar').children[0].style.width = `${(pPct / 100) * 100}%`;
     $('tdee-macro-bar').children[1].style.width = `${(cPct / 100) * 100}%`;
     $('tdee-macro-bar').children[2].style.width = `${(fPct / 100) * 100}%`;
 
+    const totalPct = pPct + cPct + fPct;
     const warn = totalPct !== 100 ? `Macro percentages add up to ${totalPct}% — grams are still calculated from your target.` : '';
     $('tdee-macro-warn').textContent = warn;
 
@@ -285,11 +344,87 @@ export function mount(container) {
       `;
       wrap.appendChild(card);
     }
+
+    updateShareLink();
+  }
+
+  function updateShareLink() {
+    const p = new URLSearchParams();
+    p.set('sex', $('tdee-sex').value);
+    p.set('age', $('tdee-age').value);
+    p.set('weight', $('tdee-weight').value);
+    p.set('unit', unit);
+    p.set('height-cm', $('tdee-height-cm').value);
+    p.set('height-ft', $('tdee-height-ft').value);
+    p.set('height-in', $('tdee-height-in').value);
+    p.set('activity', $('tdee-activity').value);
+    p.set('formula', $('tdee-formula').value);
+    p.set('bodyfat', $('tdee-bodyfat').value);
+    p.set('goal', $('tdee-goal').value);
+    p.set('custom', $('tdee-custom-offset').value);
+    p.set('mp', $('tdee-macro-p').value);
+    p.set('mc', $('tdee-macro-c').value);
+    p.set('mf', $('tdee-macro-f').value);
+    p.set('meals', $('tdee-meals').value);
+    const link = window.location.origin + window.location.pathname + '?tool=tdee-calorie-calculator&' + p.toString();
+    $('tdee-link').value = link;
   }
 
   const inputs = ['tdee-sex', 'tdee-age', 'tdee-weight', 'tdee-height-cm', 'tdee-height-ft', 'tdee-height-in', 'tdee-activity', 'tdee-formula', 'tdee-bodyfat', 'tdee-goal', 'tdee-custom-offset', 'tdee-macro-p', 'tdee-macro-c', 'tdee-macro-f', 'tdee-meals'];
   inputs.forEach((id) => $(id).addEventListener('input', calculate));
   inputs.forEach((id) => $(id).addEventListener('change', calculate));
+
+  $('tdee-copy-link').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('tdee-link').value);
+      const btn = $('tdee-copy-link');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Result Link'; }, 1500);
+    } catch {
+      $('tdee-copy-link').textContent = 'Copy Failed';
+      setTimeout(() => { $('tdee-copy-link').textContent = 'Copy Result Link'; }, 1500);
+    }
+  });
+
+  $('tdee-embed').addEventListener('click', () => {
+    const ta = $('tdee-embed-code');
+    const link = $('tdee-link').value;
+    ta.value = `<iframe src="${link}" style="width:100%;height:720px;border:none;border-radius:14px;"></iframe>`;
+    if (ta.style.display === 'none') {
+      ta.style.display = 'block';
+      ta.focus();
+      ta.select();
+    } else {
+      ta.style.display = 'none';
+    }
+  });
+
+  // Restore from shareable link
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const get = (key, def) => params.get(key) || def;
+    if (params.has('tool') && params.get('tool') === 'tdee-calorie-calculator') {
+      $('tdee-sex').value = get('sex', 'male');
+      $('tdee-age').value = get('age', '28');
+      $('tdee-weight').value = get('weight', '72');
+      setUnit(get('unit', 'metric'));
+      $('tdee-height-cm').value = get('height-cm', '175');
+      $('tdee-height-ft').value = get('height-ft', '5');
+      $('tdee-height-in').value = get('height-in', '9');
+      $('tdee-activity').value = get('activity', '1.55');
+      $('tdee-formula').value = get('formula', 'mifflin');
+      $('tdee-bodyfat').value = get('bodyfat', '20');
+      $('tdee-goal').value = get('goal', '0');
+      $('tdee-custom-offset').value = get('custom', '-500');
+      $('tdee-macro-p').value = get('mp', '30');
+      $('tdee-macro-c').value = get('mc', '40');
+      $('tdee-macro-f').value = get('mf', '30');
+      $('tdee-meals').value = get('meals', '3');
+      formulaWrap.style.display = $('tdee-formula').value === 'katch' ? 'block' : 'none';
+      customWrap.style.display = $('tdee-goal').value === 'custom' ? 'block' : 'none';
+      setPreset(null);
+    }
+  } catch {}
 
   calculate();
 }

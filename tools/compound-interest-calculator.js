@@ -2,8 +2,8 @@
  * Compound Interest Calculator — 100% client-side.
  * Compound growth with recurring contributions (monthly / annual / one-time),
  * tax on gains, inflation adjustment, withdrawal (decumulation) phase,
- * milestone timeline, side-by-side scenario comparison, year-by-year schedule
- * and CSV export. Currency preference saved in your browser.
+ * milestone timeline (fixed + custom targets), side-by-side scenario comparison,
+ * year-by-year schedule, CSV export, currency preference, and shareable result link.
  * No uploads, no sign-up, everything runs locally.
  */
 
@@ -139,7 +139,14 @@ export function mount(container) {
           </div>
         </div>
 
-        <div id="ci-milestones" style="margin-bottom:14px;min-width:0;"></div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Custom Milestone Target (${currency.symbol})</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;">
+            <input id="ci-milestone-custom" type="number" min="0" step="10000" value="1000000" style="${inputStyle}" />
+            <button id="ci-milestone-add" type="button" style="${btnStyle}">Add Milestone</button>
+          </div>
+          <div id="ci-milestones" style="margin-top:8px;min-width:0;"></div>
+        </div>
 
         <div style="margin-bottom:14px;">
           <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--bg);border:1px solid var(--border-outer);">
@@ -208,6 +215,18 @@ export function mount(container) {
           </div>
         </div>
       </section>
+
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Share Result</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;">
+          <input id="ci-link" type="text" style="flex:1;min-width:0;padding:8px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;box-sizing:border-box;" readonly />
+          <button id="ci-copy-link" type="button" style="${btnStyle}">Copy Result Link</button>
+          <button id="ci-embed" type="button" style="${btnStyle}">&lt;/&gt; Embed</button>
+        </div>
+        <textarea id="ci-embed-code" style="display:none;width:100%;min-width:0;padding:10px;margin-top:8px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;box-sizing:border-box;"></textarea>
+      </section>
     </div>
   `;
 
@@ -240,10 +259,13 @@ export function mount(container) {
   const elWithdraw = container.querySelector('#ci-withdraw');
   const elWithdrawYears = container.querySelector('#ci-withdraw-years');
   const elWithdrawResult = container.querySelector('#ci-withdraw-result');
+  const elMilestoneCustom = container.querySelector('#ci-milestone-custom');
+  const btnMilestoneAdd = container.querySelector('#ci-milestone-add');
 
   let lastRows = [];
   let lastSummary = '';
   let currencySel = currency;
+  let customMilestones = [];
 
   elCurrency.addEventListener('change', () => {
     currencySel = CURRENCIES.find((c) => c.code === elCurrency.value) || CURRENCIES[0];
@@ -260,11 +282,10 @@ export function mount(container) {
   }
 
   function contributionPerPeriod(P, M, freq, n) {
-    // contributions per compounding period
     if (freq === 'none') return 0;
     const perYear = freq === 'monthly' ? 12 : 1;
     const perPeriod = perYear / n;
-    if (freq === 'monthly') return M / perPeriod; // spread monthly deposits across periods
+    if (freq === 'monthly') return M / perPeriod;
     if (freq === 'annually') return M / perPeriod;
     return 0;
   }
@@ -338,7 +359,7 @@ export function mount(container) {
       <span>● Interest (after tax): ${pct((Math.max(0, totalInt - totalTaxPaid) / denom) * 100)}</span>
     `;
 
-    const milestones = [100000, 250000, 500000, 1000000];
+    const milestones = [100000, 250000, 500000, 1000000, ...customMilestones.filter((m) => Number.isFinite(m) && m > 0)];
     const hitLabels = [];
     for (const m of milestones) {
       const row = rows.find((row) => row.balance >= m);
@@ -347,7 +368,6 @@ export function mount(container) {
     elMile.innerHTML = hitLabels.length
       ? `<strong style="font-size:0.82rem;color:var(--muted);">Milestones:</strong> ` + hitLabels.join('  ·  ')
       : `<strong style="font-size:0.82rem;color:var(--muted);">Milestones:</strong> No milestone reached in this horizon.`;
-
 
     elTbody.innerHTML = rows.map((row) => `
       <tr style="border-bottom:1px solid var(--border-outer);">
@@ -393,6 +413,8 @@ export function mount(container) {
     elWithdrawResult.innerHTML = depleted
       ? `Withdrawals last <strong>${wdMonths} months</strong>, then funds run out. Total withdrawn: ${fmtMoney(wdTotalOut)}.`
       : `After <strong>${wdYears} years</strong>, remaining balance: ${fmtMoney(remaining)} (total withdrawn ${fmtMoney(wdTotalOut)}).`;
+
+    updateShareLink();
   }
 
   function project(P, M, r, years, n, inf, tax, contribFreq) {
@@ -411,6 +433,15 @@ export function mount(container) {
     }
     return { final: balance, deposited };
   }
+
+  btnMilestoneAdd.addEventListener('click', () => {
+    const m = Math.max(0, Number(elMilestoneCustom.value) || 0);
+    if (!m) return;
+    if (!customMilestones.includes(m)) customMilestones.push(m);
+    customMilestones.sort((a, b) => a - b);
+    elMilestoneCustom.value = '';
+    calculate();
+  });
 
   [elPrincipal, elMonthly, elContribFreq, elRate, elYears, elFreq, elInflation, elTax, elCurrency].forEach((el) => {
     el.addEventListener('input', calculate);
@@ -463,8 +494,77 @@ export function mount(container) {
     elMonthlyB.value = '500';
     elWithdraw.value = '500';
     elWithdrawYears.value = '20';
+    elMilestoneCustom.value = '1000000';
+    customMilestones = [];
     calculate();
   });
+
+  function updateShareLink() {
+    const p = new URLSearchParams();
+    p.set('principal', elPrincipal.value);
+    p.set('monthly', elMonthly.value);
+    p.set('contribFreq', elContribFreq.value);
+    p.set('rate', elRate.value);
+    p.set('years', elYears.value);
+    p.set('freq', elFreq.value);
+    p.set('inflation', elInflation.value);
+    p.set('tax', elTax.value);
+    p.set('currency', currencySel.code);
+    p.set('withdraw', elWithdraw.value);
+    p.set('withdrawYears', elWithdrawYears.value);
+    p.set('milestones', customMilestones.join(','));
+    const link = window.location.origin + window.location.pathname + '?tool=compound-interest-calculator&' + p.toString();
+    container.querySelector('#ci-link').value = link;
+  }
+
+  container.querySelector('#ci-copy-link').addEventListener('click', async () => {
+    const link = container.querySelector('#ci-link').value;
+    try {
+      await navigator.clipboard.writeText(link);
+      const btn = container.querySelector('#ci-copy-link');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Result Link'; }, 1500);
+    } catch {
+      container.querySelector('#ci-copy-link').textContent = 'Copy Failed';
+      setTimeout(() => { container.querySelector('#ci-copy-link').textContent = 'Copy Result Link'; }, 1500);
+    }
+  });
+
+  container.querySelector('#ci-embed').addEventListener('click', () => {
+    const ta = container.querySelector('#ci-embed-code');
+    const link = container.querySelector('#ci-link').value;
+    ta.value = `<iframe src="${link}" style="width:100%;height:720px;border:none;border-radius:14px;"></iframe>`;
+    if (ta.style.display === 'none') {
+      ta.style.display = 'block';
+      ta.focus();
+      ta.select();
+    } else {
+      ta.style.display = 'none';
+    }
+  });
+
+  // Restore from shareable link
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('tool') && params.get('tool') === 'compound-interest-calculator') {
+      const get = (key, def) => params.get(key) || def;
+      elPrincipal.value = get('principal', '10000');
+      elMonthly.value = get('monthly', '500');
+      elContribFreq.value = get('contribFreq', 'monthly');
+      elRate.value = get('rate', '7.5');
+      elYears.value = get('years', '20');
+      elFreq.value = get('freq', '12');
+      elInflation.value = get('inflation', '2.5');
+      elTax.value = get('tax', '0');
+      elCurrency.value = get('currency', 'USD');
+      currencySel = CURRENCIES.find((c) => c.code === elCurrency.value) || CURRENCIES[0];
+      elWithdraw.value = get('withdraw', '500');
+      elWithdrawYears.value = get('withdrawYears', '20');
+      const ms = get('milestones', '');
+      if (ms) customMilestones = ms.split(',').map(Number).filter(Number.isFinite);
+      calculate();
+    }
+  } catch {}
 
   calculate();
 }

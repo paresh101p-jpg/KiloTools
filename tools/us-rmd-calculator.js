@@ -3,12 +3,14 @@
  * Compute annual RMD from age and prior-year balance using the IRS Uniform Lifetime Table
  * (and Joint & Last Survivor table when a spouse is the sole beneficiary 10+ years younger).
  * Covers SECURE 2.0 age-73 rule, inherited IRA 10-year rule, missed-RMD penalties (25%/10%),
- * Qualified Charitable Distribution (QCD) offset up to $108,000 (2026), and a multi-year
- * RMD schedule. No uploads, no sign-up, everything runs locally in your browser.
+ * Qualified Charitable Distribution (QCD) offset up to $108,000 (2026), Roth conversion
+ * planner, multi-account balance aggregator, SECURE birth-year boundary checker, and a
+ * multi-year RMD schedule. No uploads, no sign-up, everything runs locally in your browser.
  */
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
+const btnStyle = 'padding:7px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;cursor:pointer;';
 
 // IRS Uniform Lifetime Table: age -> distribution period (for owners age 73+).
 const UNIFORM_TABLE = {
@@ -33,6 +35,13 @@ function periodForAge(age) {
     if (a >= age) return p;
   }
   return UNIFORM_TABLE[120];
+}
+
+// SECURE 2.0 RMD starting age by birth year.
+function rmdAgeByBirthYear(birthYear) {
+  if (birthYear >= 1960) return 75;
+  if (birthYear >= 1951) return 73;
+  return 72; // 1950 or earlier (pre-SECURE rules)
 }
 
 export function mount(container) {
@@ -72,6 +81,55 @@ export function mount(container) {
           <div>
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">RMD Year</label>
             <input id="rmd-year" type="number" min="2020" max="2050" value="2026" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Birth Year</label>
+            <input id="rmd-birth-year" type="number" min="1920" max="2010" value="1951" style="${inputStyle}" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-account aggregator -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Multiple IRA / 401(k) Accounts</h3>
+          <button id="rmd-add-account" type="button" style="${btnStyle}">+ Add Account</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Account</label>
+            <input id="rmd-acc-0" type="text" value="Traditional IRA" style="${inputStyle}" />
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Balance ($)</label>
+            <input id="rmd-bal-0" type="number" min="0" step="1000" value="500000" style="${inputStyle}" />
+          </div>
+        </div>
+        <div id="rmd-accounts-wrap" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;min-width:0;"></div>
+        <p id="rmd-agg-note" style="font-size:0.78rem;color:var(--muted);margin-top:8px;min-height:1.2em;"></p>
+      </section>
+
+      <!-- Roth conversion planner -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Roth IRA Conversion Planner</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Amount to Convert ($)</label>
+            <input id="rmd-roth-amt" type="number" min="0" step="1000" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Marginal Tax Rate on Conversion (%)</label>
+            <input id="rmd-roth-tax" type="number" min="0" max="50" step="0.5" value="24" style="${inputStyle}" />
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:0;">
+            <div style="font-size:0.8rem;color:var(--muted);">Estimated Tax Due Now</div>
+            <div style="font-size:1.55rem;font-weight:700;color:#ef4444;" id="res-roth-tax">$0</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:0;">
+            <div style="font-size:0.8rem;color:var(--muted);">Year-1 RMD Reduction</div>
+            <div style="font-size:1.55rem;font-weight:700;color:#10b981;" id="res-roth-rmd">$0</div>
           </div>
         </div>
       </section>
@@ -135,6 +193,19 @@ export function mount(container) {
         </div>
       </section>
 
+      <!-- Share Result -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Share Result</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;">
+          <input id="rmd-link" type="text" style="flex:1;min-width:0;padding:8px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;box-sizing:border-box;" readonly />
+          <button id="rmd-copy-link" type="button" style="${btnStyle}">Copy Result Link</button>
+          <button id="rmd-embed" type="button" style="${btnStyle}">&lt;/&gt; Embed</button>
+        </div>
+        <textarea id="rmd-embed-code" style="display:none;width:100%;min-width:0;padding:10px;margin-top:8px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;box-sizing:border-box;"></textarea>
+      </section>
+
     </div>
   `;
 
@@ -158,9 +229,65 @@ export function mount(container) {
     return periodForAge(ownerAge);
   }
 
+  // ---- Account aggregator state ----
+  let accountCount = 1;
+
+  function accountCardHTML(index, name, balance) {
+    return `
+      <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Account</label>
+        <input class="rmd-acc-name" type="text" value="${name}" style="${inputStyle}" />
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Balance ($)</label>
+        <input class="rmd-acc-bal" type="number" min="0" step="1000" value="${balance}" style="${inputStyle}" />
+      </div>
+      <div style="display:flex;align-items:flex-end;min-width:0;">
+        <button type="button" class="rmd-acc-remove" style="${btnStyle}">Remove</button>
+      </div>
+    `;
+  }
+
+  function renderAccounts() {
+    const wrap = q('#rmd-accounts-wrap');
+    wrap.innerHTML = '';
+    for (let i = 1; i < accountCount; i++) {
+      const div = document.createElement('div');
+      div.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;min-width:0;';
+      div.innerHTML = accountCardHTML(i, `Account ${i + 1}`, '0');
+      wrap.appendChild(div);
+    }
+    wrap.querySelectorAll('.rmd-acc-remove').forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        accountCount = idx + 1;
+        renderAccounts();
+        runAll();
+      });
+    });
+    wrap.querySelectorAll('.rmd-acc-name, .rmd-acc-bal').forEach((inp) => {
+      inp.addEventListener('input', runAll);
+      inp.addEventListener('change', runAll);
+    });
+  }
+
+  q('#rmd-add-account').addEventListener('click', () => {
+    accountCount++;
+    renderAccounts();
+    runAll();
+  });
+
+  q('#rmd-acc-0').addEventListener('input', runAll);
+  q('#rmd-bal-0').addEventListener('input', runAll);
+
+  function totalBalance() {
+    let total = Number(q('#rmd-bal-0').value) || 0;
+    q('#rmd-accounts-wrap').querySelectorAll('.rmd-acc-bal').forEach((inp) => { total += Number(inp.value) || 0; });
+    return total;
+  }
+
   function compute() {
     const age = Number(q('#rmd-age').value) || 0;
-    const balance = Number(q('#rmd-balance').value) || 0;
+    const balance = totalBalance();
     const spouse = spouseSel.value === 'yes';
     const spouseAge = Number(q('#rmd-spouse-age').value) || 0;
     const qcd = Number(q('#rmd-qcd').value) || 0;
@@ -175,7 +302,19 @@ export function mount(container) {
     const deadline = new Date(year, 11, 31); // Dec 31 of the RMD year
     const missedPenalty = rmd > 0 ? rmd * 0.25 : 0; // 25% (10% if corrected in 2 years)
 
-    return { age, balance, spouse, spouseAge, qcd, qcdApplied, year, period, rmd, afterQcd, deadline, missedPenalty };
+    // Roth conversion impact
+    const rothAmt = Math.max(0, Number(q('#rmd-roth-amt').value) || 0);
+    const rothTaxRate = Math.max(0, Math.min(50, Number(q('#rmd-roth-tax').value) || 0)) / 100;
+    const rothTax = rothAmt * rothTaxRate;
+    const reducedBalance = Math.max(0, balance - rothAmt);
+    const rothRmd = period > 0 ? reducedBalance / period : 0;
+    const rmdReduction = Math.max(0, rmd - rothRmd);
+
+    // SECURE birth-year boundary
+    const birthYear = Number(q('#rmd-birth-year').value) || 1951;
+    const rmdAge = rmdAgeByBirthYear(birthYear);
+
+    return { age, balance, spouse, spouseAge, qcd, qcdApplied, year, period, rmd, afterQcd, deadline, missedPenalty, rothAmt, rothTaxRate, rothTax, reducedBalance, rothRmd, rmdReduction, birthYear, rmdAge };
   }
 
   function addYears(date, years) {
@@ -215,6 +354,10 @@ export function mount(container) {
     q('#res-deadline').textContent = 'Dec 31, ' + r.year;
     q('#res-after-qcd').textContent = money(r.afterQcd);
     q('#res-penalty').textContent = money(r.missedPenalty);
+    q('#res-roth-tax').textContent = money(r.rothTax);
+    q('#res-roth-rmd').textContent = money(r.rmdReduction);
+
+    q('#rmd-agg-note').textContent = `Combined balance across ${r.balance > 0 ? accountCount : 0} account(s): ${money(r.balance)} — RMD is calculated on the aggregated traditional IRA / 401(k) total.`;
 
     let msg = '';
     if (r.age < 73) {
@@ -252,10 +395,79 @@ export function mount(container) {
     q('#rmd-spouse-age').value = '70';
     q('#rmd-qcd').value = '0';
     q('#rmd-year').value = '2026';
+    q('#rmd-birth-year').value = '1951';
+    q('#rmd-roth-amt').value = '0';
+    q('#rmd-roth-tax').value = '24';
     spouseAgeIn.disabled = true;
+    accountCount = 1;
+    renderAccounts();
     runAll();
     status.textContent = '';
   });
+
+  q('#rmd-copy-link').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(q('#rmd-link').value);
+      const btn = q('#rmd-copy-link');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Result Link'; }, 1500);
+    } catch {
+      q('#rmd-copy-link').textContent = 'Copy Failed';
+      setTimeout(() => { q('#rmd-copy-link').textContent = 'Copy Result Link'; }, 1500);
+    }
+  });
+
+  q('#rmd-embed').addEventListener('click', () => {
+    const ta = q('#rmd-embed-code');
+    const link = q('#rmd-link').value;
+    ta.value = `<iframe src="${link}" style="width:100%;height:720px;border:none;border-radius:14px;"></iframe>`;
+    if (ta.style.display === 'none') {
+      ta.style.display = 'block';
+      ta.focus();
+      ta.select();
+    } else {
+      ta.style.display = 'none';
+    }
+  });
+
+  function updateShareLink() {
+    const p = new URLSearchParams();
+    p.set('age', q('#rmd-age').value);
+    p.set('balance', q('#rmd-balance').value);
+    p.set('spouse', spouseSel.value);
+    p.set('spouseAge', q('#rmd-spouse-age').value);
+    p.set('qcd', q('#rmd-qcd').value);
+    p.set('year', q('#rmd-year').value);
+    p.set('birthYear', q('#rmd-birth-year').value);
+    p.set('rothAmt', q('#rmd-roth-amt').value);
+    p.set('rothTax', q('#rmd-roth-tax').value);
+    const link = window.location.origin + window.location.pathname + '?tool=us-rmd-calculator&' + p.toString();
+    q('#rmd-link').value = link;
+  }
+
+  ['rmd-age', 'rmd-balance', 'rmd-spouse-age', 'rmd-qcd', 'rmd-year', 'rmd-birth-year', 'rmd-roth-amt', 'rmd-roth-tax'].forEach((id) => {
+    q('#' + id).addEventListener('input', () => updateShareLink());
+  });
+  spouseSel.addEventListener('change', () => updateShareLink());
+
+  // Restore from shareable link
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const get = (key, def) => params.get(key) || def;
+    if (params.has('tool') && params.get('tool') === 'us-rmd-calculator') {
+      q('#rmd-age').value = get('age', '75');
+      q('#rmd-balance').value = get('balance', '500000');
+      q('#rmd-spouse').value = get('spouse', 'no');
+      q('#rmd-spouse-age').value = get('spouseAge', '70');
+      q('#rmd-qcd').value = get('qcd', '0');
+      q('#rmd-year').value = get('year', '2026');
+      q('#rmd-birth-year').value = get('birthYear', '1951');
+      q('#rmd-roth-amt').value = get('rothAmt', '0');
+      q('#rmd-roth-tax').value = get('rothTax', '24');
+      spouseAgeIn.disabled = q('#rmd-spouse').value !== 'yes';
+      renderAccounts();
+    }
+  } catch {}
 
   runAll();
 }
