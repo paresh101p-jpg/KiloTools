@@ -19,6 +19,17 @@ let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
 let bootComplete = false;
+let toolHistoryDepth = 0;
+let deferredPrompt = null;
+const THEME_KEY = 'kilotools_theme';
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+}
 // Slug -> status entry from tool-status.json (shared Beta source of truth).
 let betaInfo = new Map();
 
@@ -40,6 +51,10 @@ function isToolBeta(tool) {
 
 function isToolVisible(tool) {
   return tool.status === 'live' || betaInfo.has(tool.slug) || localIssueSlugs().has(tool.slug);
+}
+
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
 }
 
 async function loadToolStatus() {
@@ -185,7 +200,10 @@ async function init() {
   const targetSlug = params.get('tool');
   if (targetSlug) {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
-    if (match) openTool(match);
+    if (match) {
+      history.replaceState({ slug: match.slug, depth: 0 }, '', `?tool=${match.slug}`);
+      openTool(match, false);
+    }
   }
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme) applyTheme(savedTheme);
@@ -258,15 +276,7 @@ function bindEvents() {
     showDirectory();
   });
 
-  const THEME_KEY = 'kilotools_theme';
 
-  function applyTheme(theme) {
-    if (theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-    }
-  }
 
   el('theme-toggle').addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -287,12 +297,16 @@ function bindEvents() {
     markActiveToolBeta('Runtime error detected — fix in progress');
   });
 
-  window.addEventListener('popstate', () => {
+  window.addEventListener('popstate', (e) => {
     const slug = new URLSearchParams(window.location.search).get('tool');
     if (slug) {
       const match = catalog.tools.find((t) => t.slug === slug && isToolVisible(t));
-      if (match) return openTool(match, false);
+      if (match) {
+        toolHistoryDepth = (e.state && typeof e.state.depth === 'number') ? e.state.depth : 0;
+        return openTool(match, false);
+      }
     }
+    toolHistoryDepth = 0;
     showDirectory(false);
   });
 
@@ -300,7 +314,9 @@ function bindEvents() {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  let deferredPrompt = null;
+  const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (isStandaloneApp) el('install-btn')?.classList.add('hidden');
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
@@ -308,11 +324,24 @@ function bindEvents() {
   });
 
   el('install-btn')?.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    el('install-btn')?.classList.add('hidden');
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      alert('KiloTools is already installed.');
+      return;
+    }
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+      } catch {}
+      deferredPrompt = null;
+      el('install-btn')?.classList.add('hidden');
+      return;
+    }
+    if (isMobileDevice()) {
+      alert('To install on mobile:\n1. Open the browser menu (⋮)\n2. Tap "Add to Home screen" or "Install app"\n3. Confirm');
+    } else {
+      alert('To install on desktop:\n1. Open the browser menu (⋮)\n2. Choose "Install app" or "Install this site as an app"\n3. Confirm');
+    }
   });
 }
 
@@ -554,7 +583,10 @@ function renderPagination(totalPages) {
 }
 
 async function openTool(tool, push = true) {
-  if (push) history.pushState({ slug: tool.slug }, '', `?tool=${tool.slug}`);
+  if (push) {
+    toolHistoryDepth++;
+    history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `?tool=${tool.slug}`);
+  }
   bumpCatUsage(tool.category);
   bumpToolUsage(tool.slug);
   activeToolSlug = tool.slug;
@@ -673,7 +705,14 @@ function renderRelatedTools(current) {
 
 function showDirectory(push = true) {
   const cameFromTool = Boolean(activeToolSlug);
-  if (push && window.location.search) history.pushState({}, '', window.location.pathname);
+  if (push && window.location.search) {
+    if (toolHistoryDepth > 0) {
+      history.go(-toolHistoryDepth);
+      return;
+    }
+    history.replaceState({}, '', window.location.pathname);
+  }
+  toolHistoryDepth = 0;
   activeToolSlug = null;
   resetMeta();
   if (cameFromTool) trackPageView(DEFAULT_TITLE, '/');

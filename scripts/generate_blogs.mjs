@@ -264,7 +264,6 @@ for (const tool of targetTools) {
         <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="./" class="btn-ghost" style="text-decoration:none;">Guides</a>
         <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
-        <a href="../?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open Tool</a>
       </div>
     </div>
   </header>
@@ -274,8 +273,7 @@ for (const tool of targetTools) {
         <span class="badge-local">${esc(tool.category)}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(tool.name)}: Complete Guide, Benefits &amp; Best Practices</h1>
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${c.updated} &middot; 100% local-first browser utility</p>
-        <a href="../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;">Launch ${esc(tool.name)} &rarr;</a>
-        <a href="../?tool=${tool.slug}" class="btn-ghost" style="display:inline-block;text-decoration:none;margin-left:8px;">Tool overview</a>
+        <a href="../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="${tool.slug}">Open ${esc(tool.name)} &rarr;</a>
       </div>
 
       <section>

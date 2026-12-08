@@ -25,9 +25,9 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <link rel="alternate" type="application/rss+xml" title="KiloTools Blog RSS" href="https://kilotools.krishnavibez.in/feed.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TDEE & Calorie Macro Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.","url":"https://kilotools.krishnavibez.in/tools/tdee-calorie-calculator","image":"https://kilotools.krishnavibez.in/assets/og/tool-tdee-calorie-calculator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Instant BMR and TDEE calculation using Mifflin-St Jeor","Metric (kg/cm) and Imperial (lbs/ft) unit toggle","Goal presets for fat loss, maintenance, and lean muscle gain","Visual daily macro split bar (30% protein, 40% carbs, 30% fat)"],"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TDEE & Calorie Macro Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.","url":"https://kilotools.krishnavibez.in/tools/tdee-calorie-calculator","image":"https://kilotools.krishnavibez.in/assets/og/tool-tdee-calorie-calculator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["BMR via Mifflin-St Jeor, Harris-Benedict (revised) or Katch-McArdle formula","Body fat percentage input for Katch-McArdle lean mass calculation","Metric (kg/cm) and Imperial (lbs/ft) unit toggle","Customizable macro ratios (protein / carbs / fat % and grams)","Goal presets for fat loss, maintenance, and lean muscle gain","Per-meal calorie and macro split (1–8 meals/day)"],"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kilotools.krishnavibez.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://kilotools.krishnavibez.in/tools/"},{"@type":"ListItem","position":3,"name":"TDEE & Calorie Macro Calculator","item":"https://kilotools.krishnavibez.in/tools/tdee-calorie-calculator"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is TDEE & Calorie Macro Calculator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}},{"@type":"Question","name":"Does TDEE & Calorie Macro Calculator upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. The tool runs in your browser and does not send your inputs to a KiloTools server."}},{"@type":"Question","name":"Does TDEE & Calorie Macro Calculator work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and KiloTools can be installed as a web app."}},{"@type":"Question","name":"How do I open TDEE & Calorie Macro Calculator?","acceptedAnswer":{"@type":"Answer","text":"Use the Open tool button on this page, or find it in the General Utilities section of the KiloTools directory."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is TDEE?","acceptedAnswer":{"@type":"Answer","text":"Total Daily Energy Expenditure: the calories your body burns in a day, including resting metabolism and activity."}},{"@type":"Question","name":"Which BMR formula should I use?","acceptedAnswer":{"@type":"Answer","text":"Mifflin-St Jeor is the standard default. Use Katch-McArdle if you know your body fat percentage, since it estimates from lean body mass instead of total weight."}},{"@type":"Question","name":"Are the results stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is calculated in your browser and disappears when you close the tab — nothing is uploaded to KiloTools."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, the calculator keeps working without an internet connection."}}]}</script>
   <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
     </div>
 
     <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">TDEE &amp; Calorie Macro Calculator</h1>
-    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">TDEE &amp; Calorie Macro Calculator — free, private, and instant browser tool by KiloTools.</p>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">BMR, TDEE, daily macros and a per-meal split for any goal.</p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
       <a href="/?tool=tdee-calorie-calculator" class="btn-primary" style="text-decoration:none;">Open TDEE &amp; Calorie Macro Calculator &rarr;</a>
@@ -67,32 +67,36 @@
 
     <section>
       <h2 style="font-size:1.2rem;margin-bottom:8px;">What TDEE &amp; Calorie Macro Calculator does</h2>
-      <p style="margin:0 0 10px;">TDEE &amp; Calorie Macro Calculator is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.</p>
-      <p style="margin:0 0 10px;">Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere.</p>
+      <p style="margin:0 0 10px;">How many calories you burn in a day decides everything from weight loss to muscle gain, yet most calculators hide the formula behind an app install or an account wall. The TDEE &amp; Calorie Macro Calculator runs entirely in your browser: enter your sex, age, weight, height and activity level, pick a BMR formula, and get your resting metabolic rate, maintenance calories and a daily target in seconds.</p>
+      <p style="margin:0 0 10px;">It goes a step further than a single number. Choose Mifflin-St Jeor, Harris-Benedict (revised) or Katch-McArdle (with a body fat % input), set a fat-loss, maintenance or muscle-gain goal, adjust the protein-carb-fat split to your own diet, and see a per-meal breakdown across as many meals as you eat. Nothing is uploaded, nothing is stored, and every number recomputes locally the moment you change an input.</p>
     </section>
 
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
       <div style="display:grid;gap:10px;">
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Instant BMR and TDEE calculation using Miffl…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Instant BMR and TDEE calculation using Mifflin-St Jeor</span>
+          <strong style="display:block;margin-bottom:4px;">Three BMR formulas</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Mifflin-St Jeor (default), Harris-Benedict revised, and Katch-McArdle with an optional body fat % input for lean-body-mass based estimates.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Metric (kg/cm) and Imperial (lbs/ft) unit to…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Metric (kg/cm) and Imperial (lbs/ft) unit toggle</span>
+          <strong style="display:block;margin-bottom:4px;">Metric and imperial units</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Switch between kg/cm and lbs/ft; the tool converts heights and weights automatically while keeping the same result.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Goal presets for fat loss, maintenance, and…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Goal presets for fat loss, maintenance, and lean muscle gain</span>
+          <strong style="display:block;margin-bottom:4px;">Custom macros and goals</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Fat loss (-500 kcal), maintenance, lean muscle gain (+300 kcal), or a custom daily offset, plus fully editable protein, carbohydrate and fat percentages with gram amounts.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Visual daily macro split bar (30% protein, 4…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Visual daily macro split bar (30% protein, 40% carbs, 30% fat)</span>
+          <strong style="display:block;margin-bottom:4px;">Per-meal split</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Divide your daily target across 1–8 meals so you can plan breakfast, lunch, dinner and snacks with exact calories and macros per meal.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">100% local</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">All calculations run in your browser tab — nothing is uploaded or stored.</span>
+          <strong style="display:block;margin-bottom:4px;">Formula transparency</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Each result shows which formula produced it, so you can double-check the maths behind your number.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">100% local and private</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">All calculations run in your browser tab. No account, no uploads, no tracking, no server side.</span>
         </div>
       </div>
     </section>
@@ -100,10 +104,10 @@
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
       <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
-          <li><strong>Step 1</strong> — Open TDEE &amp; Calorie Macro Calculator; there is nothing to install and no sign-up.</li>
-          <li><strong>Step 2</strong> — Type the numbers, dates, or text from your own case.</li>
-          <li><strong>Step 3</strong> — Adjust units, precision, or mode until the output matches what you need.</li>
-          <li><strong>Step 4</strong> — Read the result and the explanation so you can double-check it.</li>
+          <li><strong>Step 1</strong> — Choose your units (metric or imperial) and enter sex, age, weight and height.</li>
+          <li><strong>Step 2</strong> — Pick your activity level and a BMR formula; add body fat % if you chose Katch-McArdle.</li>
+          <li><strong>Step 3</strong> — Select a goal preset or enter a custom daily calorie offset, then set your macro percentages.</li>
+          <li><strong>Step 4</strong> — Read your BMR, maintenance TDEE, daily target and macro grams, then review the per-meal breakdown.</li>
       </ol>
     </section>
 
@@ -136,20 +140,20 @@
       <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
       <div style="display:grid;gap:12px;">
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Is TDEE &amp; Calorie Macro Calculator really free?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Yes. There is no account, no watermark and no daily limit.</p>
+            <strong>What is TDEE?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Total Daily Energy Expenditure: the calories your body burns in a day, including resting metabolism and activity.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Does TDEE &amp; Calorie Macro Calculator upload my data?</strong>
-            <p style="color:var(--muted);margin-top:4px;">No. The tool runs in your browser and does not send your inputs to a KiloTools server.</p>
+            <strong>Which BMR formula should I use?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Mifflin-St Jeor is the standard default. Use Katch-McArdle if you know your body fat percentage, since it estimates from lean body mass instead of total weight.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Does TDEE &amp; Calorie Macro Calculator work on a phone?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Yes. The layout is responsive and KiloTools can be installed as a web app.</p>
+            <strong>Are the results stored anywhere?</strong>
+            <p style="color:var(--muted);margin-top:4px;">No. Everything is calculated in your browser and disappears when you close the tab — nothing is uploaded to KiloTools.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>How do I open TDEE &amp; Calorie Macro Calculator?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Use the Open tool button on this page, or find it in the General Utilities section of the KiloTools directory.</p>
+            <strong>Does it work offline?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Yes. Once loaded, the calculator keeps working without an internet connection.</p>
           </div>
       </div>
       <p style="margin-top:12px;"><a href="/blog/tdee-calorie-calculator">Read the complete TDEE &amp; Calorie Macro Calculator guide, with worked examples and tips &rarr;</a></p>

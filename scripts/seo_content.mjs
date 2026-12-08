@@ -2563,6 +2563,68 @@ export const TOOL_CONTENT = {
       ['What gradient types are supported?', 'Linear and radial gradients, with full angle and color-stop control for both.'] ,
     ]
   },
+  'tdee-calorie-calculator': {
+    tagline: 'BMR, TDEE, daily macros and a per-meal split for any goal.',
+    intro: [
+      'How many calories you burn in a day decides everything from weight loss to muscle gain, yet most calculators hide the formula behind an app install or an account wall. The TDEE & Calorie Macro Calculator runs entirely in your browser: enter your sex, age, weight, height and activity level, pick a BMR formula, and get your resting metabolic rate, maintenance calories and a daily target in seconds.',
+      'It goes a step further than a single number. Choose Mifflin-St Jeor, Harris-Benedict (revised) or Katch-McArdle (with a body fat % input), set a fat-loss, maintenance or muscle-gain goal, adjust the protein-carb-fat split to your own diet, and see a per-meal breakdown across as many meals as you eat. Nothing is uploaded, nothing is stored, and every number recomputes locally the moment you change an input.'
+    ],
+    features: [
+      ['Three BMR formulas', 'Mifflin-St Jeor (default), Harris-Benedict revised, and Katch-McArdle with an optional body fat % input for lean-body-mass based estimates.'],
+      ['Metric and imperial units', 'Switch between kg/cm and lbs/ft; the tool converts heights and weights automatically while keeping the same result.'],
+      ['Custom macros and goals', 'Fat loss (-500 kcal), maintenance, lean muscle gain (+300 kcal), or a custom daily offset, plus fully editable protein, carbohydrate and fat percentages with gram amounts.'],
+      ['Per-meal split', 'Divide your daily target across 1–8 meals so you can plan breakfast, lunch, dinner and snacks with exact calories and macros per meal.'],
+      ['Formula transparency', 'Each result shows which formula produced it, so you can double-check the maths behind your number.'],
+      ['100% local and private', 'All calculations run in your browser tab. No account, no uploads, no tracking, no server side.'],
+    ],
+    steps: [
+      'Choose your units (metric or imperial) and enter sex, age, weight and height.',
+      'Pick your activity level and a BMR formula; add body fat % if you chose Katch-McArdle.',
+      'Select a goal preset or enter a custom daily calorie offset, then set your macro percentages.',
+      'Read your BMR, maintenance TDEE, daily target and macro grams, then review the per-meal breakdown.',
+      'Change any input to see a new result instantly — everything recomputes locally.'
+    ],
+    faqs: [
+      ['What is TDEE?', 'Total Daily Energy Expenditure: the calories your body burns in a day, including resting metabolism and activity.'],
+      ['Which BMR formula should I use?', 'Mifflin-St Jeor is the standard default. Use Katch-McArdle if you know your body fat percentage, since it estimates from lean body mass instead of total weight.'],
+      ['Are the results stored anywhere?', 'No. Everything is calculated in your browser and disappears when you close the tab — nothing is uploaded to KiloTools.'],
+      ['Does it work offline?', 'Yes. Once loaded, the calculator keeps working without an internet connection.'],
+      ['Can I use it on my phone?', 'Yes. The layout is responsive and works on mobile browsers and as an installed web app.']
+    ]
+  },
+
+  'compound-interest-calculator': {
+    tagline: 'Compound growth with contributions, tax, withdrawals, milestones and scenario comparison.',
+    intro: [
+      'Compound interest turns small regular deposits into large balances over time, but most calculators ignore the friction that actually matters: taxes on gains, inflation, and what happens when you start withdrawing. The Compound Interest Calculator models all of it inside your browser, with no account and no data leaving your device.',
+      'Enter your principal, pick a contribution rhythm (monthly, annual or one-time), set compounding frequency, add an estimated tax rate on gains and inflation rate, and see the year-by-year schedule, after-tax value, milestone timeline ($100k to $1M), a side-by-side scenario comparison, and a withdrawal-phase projection. A currency selector lets you view results in USD, EUR, GBP, INR, CAD or AUD, remembered in your browser.'
+    ],
+    features: [
+      ['Flexible contributions', 'Monthly, annual or one-time contributions, spread across your chosen compounding frequency.'],
+      ['Tax-aware results', 'Enter a tax rate on gains to see taxes paid, after-tax value and net growth over the full horizon.'],
+      ['Milestone timeline', 'See the exact year your balance crosses $100k, $250k, $500k and $1M (currency-adjusted).'],
+      ['Scenario comparison', 'Compare two different interest rates or contribution amounts side by side with a clear difference figure.'],
+      ['Withdrawal phase', 'Project how long your balance lasts with monthly withdrawals, or what remains after a fixed number of years.'],
+      ['Currency selector', 'Choose USD, EUR, GBP, INR, CAD or AUD; your choice is saved in your browser for next time.'],
+      ['Export and copy', 'Copy a one-line summary or export the full year-by-year schedule as CSV, all computed locally.'],
+    ],
+    steps: [
+      'Enter your initial principal, regular contribution amount and contribution frequency.',
+      'Set the annual interest rate, compounding frequency, time horizon, inflation rate and tax on gains.',
+      'Pick your currency, then read the gross future value, taxes paid, after-tax value and inflation-adjusted value.',
+      'Review the milestone timeline, compare Scenario A vs Scenario B, and check the withdrawal-phase projection.',
+      'Export the year-by-year table as CSV or copy the summary link to save your case.'
+    ],
+    faqs: [
+      ['Is this really free and private?', 'Yes. No account, no watermark, no daily limit, and all calculations run in your browser — nothing is uploaded.'],
+      ['How is tax on gains handled?', 'Each compounding period applies the tax rate to the interest earned that period, so the after-tax balance compounds realistically.'],
+      ['What does the withdrawal phase show?', 'It projects your balance after monthly withdrawals for a chosen number of years, including how long the money lasts before running out.'],
+      ['Can I change the currency?', 'Yes — USD, EUR, GBP, INR, CAD and AUD are supported, and your choice is remembered in your browser.'],
+      ['Does it work offline?', 'Yes. Once the page loads it works without a connection, and CSV export is handled entirely in the browser.']
+    ]
+  },
+
+
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */

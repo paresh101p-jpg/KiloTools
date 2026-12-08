@@ -1,29 +1,53 @@
 /*
  * Compound Interest Calculator — 100% client-side.
- * Calculates compound growth with regular contributions, inflation adjustment,
- * visual breakdown, year-by-year schedule, and CSV export.
+ * Compound growth with recurring contributions (monthly / annual / one-time),
+ * tax on gains, inflation adjustment, withdrawal (decumulation) phase,
+ * milestone timeline, side-by-side scenario comparison, year-by-year schedule
+ * and CSV export. Currency preference saved in your browser.
+ * No uploads, no sign-up, everything runs locally.
  */
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
+const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const btnStyle = 'padding:8px 14px;border:1px solid var(--border-outer);border-radius:8px;background:var(--surface);color:var(--text);font-size:0.84rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;';
 
-function money(n) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(Number.isFinite(n) ? n : 0);
-}
+const CURRENCIES = [
+  { code: 'USD', symbol: '$', fraction: 2 },
+  { code: 'EUR', symbol: '€', fraction: 2 },
+  { code: 'GBP', symbol: '£', fraction: 2 },
+  { code: 'INR', symbol: '₹', fraction: 2 },
+  { code: 'CAD', symbol: 'C$', fraction: 2 },
+  { code: 'AUD', symbol: 'A$', fraction: 2 },
+];
 
-function pct(n) {
-  return `${(Number.isFinite(n) ? n : 0).toFixed(1)}%`;
+function loadCurrency() {
+  try {
+    const saved = localStorage.getItem('kilotools_ci_currency');
+    if (saved) return saved;
+  } catch {}
+  return 'USD';
 }
 
 export function mount(container) {
+  const currencyCode = loadCurrency();
+  const currency = CURRENCIES.find((c) => c.code === currencyCode) || CURRENCIES[0];
+
+  function money(n) {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currency.code,
+      maximumFractionDigits: 0,
+    }).format(Number.isFinite(n) ? n : 0);
+  }
+
+  function pct(n) {
+    return `${(Number.isFinite(n) ? n : 0).toFixed(1)}%`;
+  }
+
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <p style="margin:0;color:var(--muted);font-size:0.88rem;">Compound interest calculator with monthly contributions, compounding frequency, inflation-adjusted real value, year-by-year breakdown, and CSV export — 100% local, no uploads.</p>
+        <p style="margin:0;color:var(--muted);font-size:0.88rem;">Compound interest calculator with recurring contributions (monthly, annual or one-time), compounding frequency, tax on gains, inflation-adjusted real value, withdrawal phase, milestone timeline, scenario comparison, year-by-year breakdown and CSV export — 100% local, no uploads.</p>
       </section>
 
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
@@ -35,14 +59,22 @@ export function mount(container) {
           <button id="ci-reset" type="button" style="${btnStyle}">Reset</button>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;min-width:0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;min-width:0;">
           <div>
-            <label for="ci-principal" style="font-size:0.82rem;color:var(--muted);display:block;">Initial Principal ($)</label>
+            <label for="ci-principal" style="font-size:0.82rem;color:var(--muted);display:block;">Initial Principal (${currency.symbol})</label>
             <input id="ci-principal" type="number" min="0" step="500" value="10000" style="${inputStyle}" />
           </div>
           <div>
-            <label for="ci-monthly" style="font-size:0.82rem;color:var(--muted);display:block;">Monthly Contribution ($)</label>
+            <label for="ci-monthly" style="font-size:0.82rem;color:var(--muted);display:block;">Regular Contribution (${currency.symbol})</label>
             <input id="ci-monthly" type="number" min="0" step="50" value="500" style="${inputStyle}" />
+          </div>
+          <div>
+            <label for="ci-contrib-freq" style="font-size:0.82rem;color:var(--muted);display:block;">Contribution Frequency</label>
+            <select id="ci-contrib-freq" style="${selectStyle}">
+              <option value="monthly" selected>Monthly</option>
+              <option value="annually">Annually</option>
+              <option value="none">One-time only</option>
+            </select>
           </div>
           <div>
             <label for="ci-rate" style="font-size:0.82rem;color:var(--muted);display:block;">Annual Interest Rate (%)</label>
@@ -54,7 +86,7 @@ export function mount(container) {
           </div>
           <div>
             <label for="ci-freq" style="font-size:0.82rem;color:var(--muted);display:block;">Compounding Frequency</label>
-            <select id="ci-freq" style="${inputStyle}">
+            <select id="ci-freq" style="${selectStyle}">
               <option value="365">Daily (365/yr)</option>
               <option value="12" selected>Monthly (12/yr)</option>
               <option value="4">Quarterly (4/yr)</option>
@@ -65,6 +97,16 @@ export function mount(container) {
           <div>
             <label for="ci-inflation" style="font-size:0.82rem;color:var(--muted);display:block;">Est. Inflation Rate (%)</label>
             <input id="ci-inflation" type="number" min="0" max="20" step="0.1" value="2.5" style="${inputStyle}" />
+          </div>
+          <div>
+            <label for="ci-tax" style="font-size:0.82rem;color:var(--muted);display:block;">Tax on Gains (%)</label>
+            <input id="ci-tax" type="number" min="0" max="100" step="0.1" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label for="ci-currency" style="font-size:0.82rem;color:var(--muted);display:block;">Currency</label>
+            <select id="ci-currency" style="${selectStyle}">
+              ${CURRENCIES.map((c) => `<option value="${c.code}"${c.code === currency.code ? ' selected' : ''}>${c.code}</option>`).join('')}
+            </select>
           </div>
         </div>
       </section>
@@ -80,22 +122,24 @@ export function mount(container) {
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;min-width:0;margin-bottom:14px;">
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
-            <div style="font-size:0.78rem;color:var(--muted);">Future Value</div>
-            <div id="ci-res-total" style="font-size:1.35rem;font-weight:700;color:#10b981;">$0</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Future Value (gross)</div>
+            <div id="ci-res-total" style="font-size:1.3rem;font-weight:700;color:#10b981;">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
-            <div style="font-size:0.78rem;color:var(--muted);">Total Contributions</div>
-            <div id="ci-res-contrib" style="font-size:1.2rem;font-weight:700;">$0</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Taxes on Gains</div>
+            <div id="ci-res-tax" style="font-size:1.3rem;font-weight:700;color:#ef4444;">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
-            <div style="font-size:0.78rem;color:var(--muted);">Total Interest Earned</div>
-            <div id="ci-res-interest" style="font-size:1.2rem;font-weight:700;color:#3b82f6;">$0</div>
+            <div style="font-size:0.78rem;color:var(--muted);">After-Tax Value</div>
+            <div id="ci-res-net" style="font-size:1.3rem;font-weight:700;color:#10b981;">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
-            <div style="font-size:0.78rem;color:var(--muted);">Inflation-Adjusted Value</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Inflation-Adjusted (real)</div>
             <div id="ci-res-real" style="font-size:1.2rem;font-weight:700;color:#f59e0b;">$0</div>
           </div>
         </div>
+
+        <div id="ci-milestones" style="margin-bottom:14px;min-width:0;"></div>
 
         <div style="margin-bottom:14px;">
           <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--bg);border:1px solid var(--border-outer);">
@@ -107,12 +151,13 @@ export function mount(container) {
         </div>
 
         <div style="overflow-x:auto;max-width:100%;">
-          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:460px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:560px;">
             <thead>
               <tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--muted);">
                 <th style="padding:8px 6px;">Year</th>
                 <th style="padding:8px 6px;">Total Deposited</th>
                 <th style="padding:8px 6px;">Interest Earned</th>
+                <th style="padding:8px 6px;">Tax Paid</th>
                 <th style="padding:8px 6px;">Ending Balance</th>
                 <th style="padding:8px 6px;">Real Value</th>
               </tr>
@@ -121,19 +166,65 @@ export function mount(container) {
           </table>
         </div>
       </section>
+
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Compare Two Scenarios</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
+            <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:6px;">Scenario A — Rate (%)</label>
+            <input id="ci-rate-a" type="number" min="0" max="50" step="0.1" value="7.5" style="${inputStyle}" />
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
+            <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:6px;">Scenario B — Rate (%)</label>
+            <input id="ci-rate-b" type="number" min="0" max="50" step="0.1" value="5.0" style="${inputStyle}" />
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;">
+            <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:6px;">Scenario B — Contribution (${currency.symbol}/mo)</label>
+            <input id="ci-monthly-b" type="number" min="0" step="50" value="500" style="${inputStyle}" />
+          </div>
+          <div style="display:flex;align-items:flex-end;min-width:0;">
+            <div id="ci-compare" style="font-size:0.9rem;color:var(--muted);min-width:0;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1.05rem;">Withdrawal Phase (Decumulation)</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Monthly Withdrawal (${currency.symbol})</label>
+            <input id="ci-withdraw" type="number" min="0" step="50" value="500" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Withdrawal Years</label>
+            <input id="ci-withdraw-years" type="number" min="1" max="40" step="1" value="20" style="${inputStyle}" />
+          </div>
+          <div style="display:flex;align-items:flex-end;min-width:0;">
+            <div id="ci-withdraw-result" style="font-size:0.9rem;color:var(--muted);min-width:0;"></div>
+          </div>
+        </div>
+      </section>
     </div>
   `;
 
   const elPrincipal = container.querySelector('#ci-principal');
   const elMonthly = container.querySelector('#ci-monthly');
+  const elContribFreq = container.querySelector('#ci-contrib-freq');
   const elRate = container.querySelector('#ci-rate');
   const elYears = container.querySelector('#ci-years');
   const elFreq = container.querySelector('#ci-freq');
   const elInflation = container.querySelector('#ci-inflation');
+  const elTax = container.querySelector('#ci-tax');
+  const elCurrency = container.querySelector('#ci-currency');
   const elTotal = container.querySelector('#ci-res-total');
-  const elContrib = container.querySelector('#ci-res-contrib');
-  const elInterest = container.querySelector('#ci-res-interest');
+  const elTaxOut = container.querySelector('#ci-res-tax');
+  const elNet = container.querySelector('#ci-res-net');
   const elReal = container.querySelector('#ci-res-real');
+  const elMile = container.querySelector('#ci-milestones');
   const elBarP = container.querySelector('#ci-bar-principal');
   const elBarC = container.querySelector('#ci-bar-contrib');
   const elBarI = container.querySelector('#ci-bar-interest');
@@ -142,9 +233,41 @@ export function mount(container) {
   const btnCopy = container.querySelector('#ci-copy');
   const btnCsv = container.querySelector('#ci-csv');
   const btnReset = container.querySelector('#ci-reset');
+  const elRateA = container.querySelector('#ci-rate-a');
+  const elRateB = container.querySelector('#ci-rate-b');
+  const elMonthlyB = container.querySelector('#ci-monthly-b');
+  const elCompare = container.querySelector('#ci-compare');
+  const elWithdraw = container.querySelector('#ci-withdraw');
+  const elWithdrawYears = container.querySelector('#ci-withdraw-years');
+  const elWithdrawResult = container.querySelector('#ci-withdraw-result');
 
   let lastRows = [];
   let lastSummary = '';
+  let currencySel = currency;
+
+  elCurrency.addEventListener('change', () => {
+    currencySel = CURRENCIES.find((c) => c.code === elCurrency.value) || CURRENCIES[0];
+    try { localStorage.setItem('kilotools_ci_currency', currencySel.code); } catch {}
+    calculate();
+  });
+
+  function fmtMoney(n) {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currencySel.code,
+      maximumFractionDigits: 0,
+    }).format(Number.isFinite(n) ? n : 0);
+  }
+
+  function contributionPerPeriod(P, M, freq, n) {
+    // contributions per compounding period
+    if (freq === 'none') return 0;
+    const perYear = freq === 'monthly' ? 12 : 1;
+    const perPeriod = perYear / n;
+    if (freq === 'monthly') return M / perPeriod; // spread monthly deposits across periods
+    if (freq === 'annually') return M / perPeriod;
+    return 0;
+  }
 
   function calculate() {
     const P = Math.max(0, Number(elPrincipal.value) || 0);
@@ -153,24 +276,41 @@ export function mount(container) {
     const years = Math.min(60, Math.max(1, Math.round(Number(elYears.value) || 1)));
     const n = Math.max(1, Number(elFreq.value) || 12);
     const inf = Math.max(0, Number(elInflation.value) || 0) / 100;
+    const tax = Math.max(0, Math.min(100, Number(elTax.value) || 0)) / 100;
+    const contribFreq = elContribFreq.value;
+
+    const monthlyEffective = Math.pow(1 + r / n, n / 12) - 1;
+    const periodsPerYear = n;
+    const totalPeriods = years * n;
 
     let balance = P;
     let totalDeposited = P;
+    let totalTaxPaid = 0;
     const rows = [];
 
     for (let y = 1; y <= years; y++) {
-      for (let m = 0; m < 12; m++) {
-        balance += M;
-        totalDeposited += M;
-        const monthlyEffective = Math.pow(1 + r / n, n / 12) - 1;
-        balance *= (1 + monthlyEffective);
+      const yearStart = balance;
+      const yearDepositsStart = totalDeposited;
+      const periodsThisYear = Math.min(n, totalPeriods - (y - 1) * n);
+      for (let p = 0; p < periodsThisYear; p++) {
+        const periodIndex = (y - 1) * n + p;
+        let contribution = 0;
+        if (contribFreq === 'monthly') contribution = M / n;
+        else if (contribFreq === 'annually' && p === 0) contribution = M;
+        balance += contribution;
+        totalDeposited += contribution;
+        const interestThisPeriod = balance * (r / n);
+        const taxThisPeriod = interestThisPeriod * tax;
+        balance += interestThisPeriod - taxThisPeriod;
+        totalTaxPaid += taxThisPeriod;
       }
-      const interest = Math.max(0, balance - totalDeposited);
+      const interestThisYear = Math.max(0, balance - yearStart - (totalDeposited - yearDepositsStart));
       const realValue = balance / Math.pow(1 + inf, y);
       rows.push({
         year: y,
         deposited: totalDeposited,
-        interest,
+        interest: interestThisYear,
+        tax: totalTaxPaid,
         balance,
         realValue,
       });
@@ -179,44 +319,104 @@ export function mount(container) {
     const finalRow = rows[rows.length - 1];
     const totalBal = finalRow.balance;
     const totalDep = finalRow.deposited;
-    const totalInt = finalRow.interest;
+    const totalInt = Math.max(0, finalRow.interest);
     const realVal = finalRow.realValue;
     const pureContrib = Math.max(0, totalDep - P);
 
-    elTotal.textContent = money(totalBal);
-    elContrib.textContent = money(totalDep);
-    elInterest.textContent = money(totalInt);
-    elReal.textContent = money(realVal);
+    elTotal.textContent = fmtMoney(totalBal);
+    elTaxOut.textContent = fmtMoney(totalTaxPaid);
+    elNet.textContent = fmtMoney(totalBal - totalTaxPaid);
+    elReal.textContent = fmtMoney(realVal);
 
     const denom = totalBal > 0 ? totalBal : 1;
-    const pPct = (P / denom) * 100;
-    const cPct = (pureContrib / denom) * 100;
-    const iPct = (totalInt / denom) * 100;
-    elBarP.style.width = `${pPct.toFixed(2)}%`;
-    elBarC.style.width = `${cPct.toFixed(2)}%`;
-    elBarI.style.width = `${iPct.toFixed(2)}%`;
-
+    elBarP.style.width = `${((P / denom) * 100).toFixed(2)}%`;
+    elBarC.style.width = `${((pureContrib / denom) * 100).toFixed(2)}%`;
+    elBarI.style.width = `${((Math.max(0, totalInt - totalTaxPaid) / denom) * 100).toFixed(2)}%`;
     elLegend.innerHTML = `
-      <span>● Initial: ${pct(pPct)}</span>
-      <span>● Contributions: ${pct(cPct)}</span>
-      <span>● Interest: ${pct(iPct)}</span>
+      <span>● Initial: ${pct((P / denom) * 100)}</span>
+      <span>● Contributions: ${pct((pureContrib / denom) * 100)}</span>
+      <span>● Interest (after tax): ${pct((Math.max(0, totalInt - totalTaxPaid) / denom) * 100)}</span>
     `;
+
+    const milestones = [100000, 250000, 500000, 1000000];
+    const hitLabels = [];
+    for (const m of milestones) {
+      const row = rows.find((row) => row.balance >= m);
+      if (row) hitLabels.push(`${fmtMoney(m)} reached in Year ${row.year}`);
+    }
+    elMile.innerHTML = hitLabels.length
+      ? `<strong style="font-size:0.82rem;color:var(--muted);">Milestones:</strong> ` + hitLabels.join('  ·  ')
+      : `<strong style="font-size:0.82rem;color:var(--muted);">Milestones:</strong> No milestone reached in this horizon.`;
+
 
     elTbody.innerHTML = rows.map((row) => `
       <tr style="border-bottom:1px solid var(--border-outer);">
         <td style="padding:7px 6px;font-weight:600;">Year ${row.year}</td>
-        <td style="padding:7px 6px;">${money(row.deposited)}</td>
-        <td style="padding:7px 6px;color:#3b82f6;">${money(row.interest)}</td>
-        <td style="padding:7px 6px;font-weight:600;color:#10b981;">${money(row.balance)}</td>
-        <td style="padding:7px 6px;color:#f59e0b;">${money(row.realValue)}</td>
+        <td style="padding:7px 6px;">${fmtMoney(row.deposited)}</td>
+        <td style="padding:7px 6px;color:#3b82f6;">${fmtMoney(row.interest)}</td>
+        <td style="padding:7px 6px;color:#ef4444;">${fmtMoney(row.tax)}</td>
+        <td style="padding:7px 6px;font-weight:600;color:#10b981;">${fmtMoney(row.balance)}</td>
+        <td style="padding:7px 6px;color:#f59e0b;">${fmtMoney(row.realValue)}</td>
       </tr>
     `).join('');
 
     lastRows = rows;
-    lastSummary = `Compound Interest Summary (${years} yrs @ ${(r * 100).toFixed(1)}%): Future Value ${money(totalBal)} | Total Deposited ${money(totalDep)} | Interest Earned ${money(totalInt)} | Inflation-Adjusted ${money(realVal)}`;
+    lastSummary = `Compound Interest Summary (${years} yrs @ ${(r * 100).toFixed(1)}%, ${contribFreq} contributions of ${fmtMoney(M)}): Future Value ${fmtMoney(totalBal)} | Total Deposited ${fmtMoney(totalDep)} | Interest ${fmtMoney(totalInt)} | Tax on Gains ${fmtMoney(totalTaxPaid)} | After-Tax ${fmtMoney(totalBal - totalTaxPaid)} | Inflation-Adjusted ${fmtMoney(realVal)}`;
+
+    // Comparison
+    const ra = Math.max(0, Number(elRateA.value) || 0) / 100;
+    const rb = Math.max(0, Number(elRateB.value) || 0) / 100;
+    const mb = Math.max(0, Number(elMonthlyB.value) || 0);
+    const projA = project(P, M, ra, years, n, inf, tax, contribFreq);
+    const projB = project(P, mb, rb, years, n, inf, tax, contribFreq);
+    const diff = projB.final - projA.final;
+    elCompare.innerHTML = `
+      <span style="font-weight:600;">Scenario A:</span> ${fmtMoney(projA.final)} &nbsp;|&nbsp;
+      <span style="font-weight:600;">Scenario B:</span> ${fmtMoney(projB.final)} &nbsp;|&nbsp;
+      <span style="color:${diff >= 0 ? '#10b981' : '#ef4444'};font-weight:600;">Difference: ${diff >= 0 ? '+' : ''}${fmtMoney(diff)}</span>`;
+
+    // Withdrawal phase
+    const wd = Math.max(0, Number(elWithdraw.value) || 0);
+    const wdYears = Math.min(40, Math.max(1, Math.round(Number(elWithdrawYears.value) || 20)));
+    let wb = totalBal;
+    let wdMonths = 0;
+    let wdTotalOut = 0;
+    const wdMonthlyRate = r / 12;
+    let depleted = false;
+    for (let mth = 1; mth <= wdYears * 12; mth++) {
+      if (wb <= 0) { depleted = true; break; }
+      wb = wb * (1 + wdMonthlyRate) - wd;
+      wdTotalOut += wd;
+      wdMonths = mth;
+    }
+    const remaining = Math.max(0, wb);
+    elWithdrawResult.innerHTML = depleted
+      ? `Withdrawals last <strong>${wdMonths} months</strong>, then funds run out. Total withdrawn: ${fmtMoney(wdTotalOut)}.`
+      : `After <strong>${wdYears} years</strong>, remaining balance: ${fmtMoney(remaining)} (total withdrawn ${fmtMoney(wdTotalOut)}).`;
   }
 
-  [elPrincipal, elMonthly, elRate, elYears, elFreq, elInflation].forEach((el) => {
+  function project(P, M, r, years, n, inf, tax, contribFreq) {
+    const monthlyEffective = Math.pow(1 + r / n, n / 12) - 1;
+    let balance = P;
+    let deposited = P;
+    const totalPeriods = years * n;
+    for (let p = 0; p < totalPeriods; p++) {
+      let contribution = 0;
+      if (contribFreq === 'monthly') contribution = M / n;
+      else if (contribFreq === 'annually' && p % n === 0) contribution = M;
+      balance += contribution;
+      deposited += contribution;
+      const interest = balance * (r / n);
+      balance += interest * (1 - tax);
+    }
+    return { final: balance, deposited };
+  }
+
+  [elPrincipal, elMonthly, elContribFreq, elRate, elYears, elFreq, elInflation, elTax, elCurrency].forEach((el) => {
+    el.addEventListener('input', calculate);
+    el.addEventListener('change', calculate);
+  });
+  [elRateA, elRateB, elMonthlyB, elWithdraw, elWithdrawYears].forEach((el) => {
     el.addEventListener('input', calculate);
     el.addEventListener('change', calculate);
   });
@@ -234,8 +434,8 @@ export function mount(container) {
 
   btnCsv.addEventListener('click', () => {
     try {
-      const header = 'Year,Total Deposited,Interest Earned,Ending Balance,Inflation-Adjusted Value\n';
-      const body = lastRows.map((r) => `${r.year},${r.deposited.toFixed(2)},${r.interest.toFixed(2)},${r.balance.toFixed(2)},${r.realValue.toFixed(2)}`).join('\n');
+      const header = 'Year,Total Deposited,Interest Earned,Tax on Gains,Ending Balance,Inflation-Adjusted Value\n';
+      const body = lastRows.map((r) => `${r.year},${r.deposited.toFixed(2)},${r.interest.toFixed(2)},${r.tax.toFixed(2)},${r.balance.toFixed(2)},${r.realValue.toFixed(2)}`).join('\n');
       const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
       if (typeof URL.createObjectURL !== 'function') return;
       const url = URL.createObjectURL(blob);
@@ -252,10 +452,17 @@ export function mount(container) {
   btnReset.addEventListener('click', () => {
     elPrincipal.value = '10000';
     elMonthly.value = '500';
+    elContribFreq.value = 'monthly';
     elRate.value = '7.5';
     elYears.value = '20';
     elFreq.value = '12';
     elInflation.value = '2.5';
+    elTax.value = '0';
+    elRateA.value = '7.5';
+    elRateB.value = '5.0';
+    elMonthlyB.value = '500';
+    elWithdraw.value = '500';
+    elWithdrawYears.value = '20';
     calculate();
   });
 

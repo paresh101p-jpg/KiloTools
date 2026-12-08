@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
+      "title": "Compound Interest Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-compound-interest-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/css-gradient-generator",
       "url": "https://kilotools.krishnavibez.in/blog/css-gradient-generator",
       "title": "CSS Gradient Generator: Free Tool, Examples, Tips & FAQ",
@@ -60,6 +78,24 @@
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
         "Privacy & PDF"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator",
+      "title": "TDEE & Calorie Macro Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-tdee-calorie-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
       ],
       "authors": [
         {
@@ -1905,24 +1941,6 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/compound-interest-calculator",
-      "title": "Compound Interest Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-compound-interest-calculator.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
       "id": "https://kilotools.krishnavibez.in/blog/hash-checksum-generator",
       "url": "https://kilotools.krishnavibez.in/blog/hash-checksum-generator",
       "title": "Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ",
@@ -1982,24 +2000,6 @@
       "title": "Random Wheel Spinner: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-random-wheel-spinner.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator",
-      "title": "TDEE & Calorie Macro Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-tdee-calorie-calculator.png",
       "date_published": "2026-12-04T09:00:00Z",
       "date_modified": "2026-12-04T09:00:00Z",
       "tags": [

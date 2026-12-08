@@ -8,15 +8,15 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'kilotools-v2';
-const TOOLS_CACHE = 'kilotools-tools-v2';
+const CACHE_NAME = 'kilotools-v13';
+const TOOLS_CACHE = 'kilotools-tools-v13';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=20261206e',
-  './app.js?v=20261206a',
+  './styles.css?v=20261208k',
+  './app.js?v=20261208k',
   './grammar-assistant.js?v=20261204g',
   './manifest.webmanifest',
   './favicon.svg',
