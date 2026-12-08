@@ -2984,6 +2984,32 @@ export const TOOL_CONTENT = {
       ['What is contribution margin?', 'Contribution margin is the selling price per unit minus the variable cost per unit — the amount each sale contributes toward covering fixed costs.'],
       ['Is my business data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'cd-calculator': {
+    tagline: 'Calculate your Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY.',
+    intro: [
+      'A Certificate of Deposit (CD) locks in a guaranteed interest rate for a fixed term, making it a popular low-risk savings vehicle. Because banks compound CD interest on different schedules — daily, monthly, quarterly, or annually — comparing two offers requires looking at the effective Annual Percentage Yield (APY).',
+      'This free, 100% client-side CD Calculator computes your exact ending balance at maturity, total interest earned, and effective APY across any term in months and multiple currencies.'
+    ],
+    features: [
+      'Maturity Balance & Interest: See your exact payout and total interest earned.',
+      'Compounding Frequency Selector: Compare Daily, Monthly, Quarterly, and Annual compounding.',
+      'Effective APY Calculation: Automatically converts APR and compounding frequency into APY.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your currency and compounding frequency.',
+      'Enter your Initial Deposit amount.',
+      'Enter the annual Interest Rate (APR %) and CD Term in months.',
+      'Review your Ending Balance at Maturity, Total Interest Earned, and Effective APY.'
+    ],
+    faqs: [
+      ['What is the difference between APR and APY on a CD?', 'APR is the stated annual interest rate, while APY includes the effect of compounding over the year.'],
+      ['Does daily compounding earn more than monthly?', 'Yes, slightly more because interest is calculated and added to your balance every day.'],
+      ['Is my savings data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };

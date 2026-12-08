@@ -2571,6 +2571,27 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 127,
+      "slug": "cd-calculator",
+      "name": "CD (Certificate of Deposit) Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>",
+      "description": "Calculate Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY with daily, monthly, quarterly, or annual compounding — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 90000,
+      "needsFix": false,
+      "features": [
+        "Calculates CD maturity balance and total interest earned",
+        "Supports Daily, Monthly, Quarterly, and Annual compounding",
+        "Displays Effective APY and Total Return %",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }
