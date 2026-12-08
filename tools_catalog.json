@@ -2592,6 +2592,26 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 128,
+      "slug": "dividend-calculator",
+      "name": "Dividend Yield & Income Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 74000,
+      "needsFix": false,
+      "features": [
+        "Calculates Annual, Quarterly, and Monthly Dividend Income",
+        "Computes Dividend Yield % and Total Portfolio Value",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

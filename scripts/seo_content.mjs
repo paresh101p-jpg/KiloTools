@@ -3010,6 +3010,32 @@ export const TOOL_CONTENT = {
       ['Does daily compounding earn more than monthly?', 'Yes, slightly more because interest is calculated and added to your balance every day.'],
       ['Is my savings data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'dividend-calculator': {
+    tagline: 'Calculate your Annual, Quarterly, and Monthly Dividend Income and Dividend Yield % in seconds.',
+    intro: [
+      'Dividend investing lets you build a steady stream of passive cash flow from stocks and ETFs. Knowing your exact dividend yield and monthly payout helps you plan retirement income, compare income stocks, and track portfolio milestones.',
+      'This free, 100% client-side Dividend Yield & Income Calculator computes your annual, quarterly, and monthly dividend payouts alongside your dividend yield percentage and total portfolio value across multiple currencies.'
+    ],
+    features: [
+      'Annual, Quarterly & Monthly Income: Instantly see your passive cash flow breakdown.',
+      'Dividend Yield %: Automatically computes yield from annual dividend per share and share price.',
+      'Portfolio Value: Tracks total position value based on shares held.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter the Current Share Price and Number of Shares Held.',
+      'Enter the Annual Dividend per Share.',
+      'Review your Annual, Quarterly, and Monthly Dividend Income plus Dividend Yield %.'
+    ],
+    faqs: [
+      ['How is dividend yield calculated?', 'Dividend Yield = (Annual Dividend per Share / Current Share Price) x 100.'],
+      ['Is dividend income paid monthly or quarterly?', 'Most US stocks pay quarterly, while some REITs and ETFs pay monthly. This calculator shows both.'],
+      ['Is my portfolio data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };
