@@ -737,16 +737,19 @@
       "slug": "us-rent-vs-buy-calculator",
       "name": "US Rent vs Buy Calculator",
       "category": "US Finance & Tax",
-      "description": "Compare 5-30 year net wealth of renting vs buying a home with mortgage rates, property tax, HOA, appreciation, and investment opportunity cost.",
+      "description": "Compare renting vs buying over 1-30 years with state tax and insurance defaults, break-even year, sensitivity grid, and a year-by-year amortization schedule.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-08",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
       "features": [
-        "Compares Buy Net Wealth vs Rent + Invest Portfolio over 1-30 years",
-        "Calculates exact Break-Even Year for buying vs renting",
-        "Factors in mortgage P&I, property tax, HOA/maintenance, and 6% selling costs",
-        "Models investment opportunity cost of down payment and monthly cash-flow differences",
-        "100% client-side in your browser — no sign-up or paywall"
+        "State-based defaults for property tax, home insurance and rent growth across all 50 states + DC",
+        "Compares Buy Net Wealth vs Rent + Invest portfolio over 1 to 30 years",
+        "Selling timeline sensitivity: see the result if you sell in year 3, 5, 7, 15 or 30",
+        "Appreciation vs investment return sensitivity grid with adjustable swing (1-3%)",
+        "Investment benchmarks: S&P 500, total market, 60/40, REITs, bonds, high-yield savings or custom",
+        "Year-by-year amortization and cash-flow schedule with one-click CSV download and print",
+        "Exact buy break-even year including 6% selling costs and closing costs",
+        "100% client-side in your browser - no sign-up, no paywall, no data upload"
       ],
       "id": "us-rent-vs-buy-calculator"
     },

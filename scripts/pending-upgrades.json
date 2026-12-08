@@ -12,20 +12,6 @@
       "discoveredAt": "2026-12-07T21:49:51.608Z"
     },
     {
-      "slug": "us-rent-vs-buy-calculator",
-      "name": "US Rent vs Buy Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-04",
-      "missingFeatures": [
-        "Location-Based Tax & Insurance Defaults: Auto-populate property tax rates, home insurance estimates, and average rent growth rates based on US state, county, or zip code selection.",
-        "Rent vs Buy Inflation Sensitivity Analysis: Advanced sliders for simultaneous custom sensitivity adjustments on home appreciation vs investment portfolio return rates.",
-        "Alternative Investment Asset Classes: Option to select different benchmark portfolios for the rent-and-invest strategy beyond a generic stock market return (e.g., REITs, bonds, high-yield savings).",
-        "Amortization & Cash Flow Schedule Table: Year-by-year downloadable or interactive breakdown table showing equity build-up, remaining mortgage balance, and net worth trajectory.",
-        "Selling Timeline Sensitivity: Dynamic calculation of financial impact if the property is sold earlier than the primary projection horizon (e.g., moving at year 3 vs year 7)."
-      ],
-      "discoveredAt": "2026-12-07T22:30:38.124Z"
-    },
-    {
       "slug": "http-request-tester",
       "name": "HTTP Request Tester",
       "category": "Developer & Security",

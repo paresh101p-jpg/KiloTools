@@ -1133,23 +1133,34 @@ export const TOOL_CONTENT = {
     ]
   },
   'us-rent-vs-buy-calculator': {
-    tagline: "US Rent vs Buy Calculator — free, private, and instant browser tool by KiloTools.",
+    tagline: "Compare renting vs buying a US home with real state tax and insurance defaults.",
     intro: [
-      "US Rent vs Buy Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "US Rent vs Buy Calculator answers the most expensive question in personal finance: should you rent or buy? It models both paths side by side for up to 30 years, then shows which one leaves you with more net wealth, exactly when buying breaks even, and how the answer changes if you move sooner than planned.",
+      "The 2026 upgrade adds location-aware defaults for all 50 states and Washington DC. Pick a state and it fills in the average effective property tax rate, typical homeowners insurance cost and local rent growth, so the numbers reflect where you actually live instead of national averages. A sensitivity grid, alternative investment benchmarks and a downloadable year-by-year amortization schedule let you stress-test the decision the way a financial planner would — all calculated locally in your browser."
     ],
     features: [
-
+      ["State-based defaults", "Select any US state and the tool pre-fills average property tax, home insurance and rent growth. Texas and New Jersey show very different maths from California or Hawaii."],
+      ["Buy vs rent net wealth", "Both scenarios run for 1 to 30 years, including mortgage principal and interest, taxes, insurance, HOA, maintenance, 6% selling costs and the investment growth of every dollar a renter saves."],
+      ["Selling timeline sensitivity", "A dedicated table shows the outcome if you sell in year 3, 5, 7, 15, 20 or 30, because moving early is where most buy-versus-rent projections fail."],
+      ["Appreciation vs return grid", "A colour-coded matrix swings home appreciation and investment returns by 1%, 2% or 3% at once, revealing how fragile or robust the answer is."],
+      ["Real investment benchmarks", "Choose S&P 500, total US market, 60/40 balanced, REITs, investment-grade bonds or high-yield savings instead of one generic stock market rate, then adjust it freely."],
+      ["Amortization and cash-flow CSV", "Every year lists home value, loan balance, equity, net worth if sold, the renter portfolio and the monthly gap. Download the schedule as CSV or print it for a lender or spouse."]
     ],
     steps: [
-      "Open US Rent vs Buy Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Pick your state so property tax, insurance and rent growth start from realistic local averages.",
+      "Enter the home price, down payment, mortgage rate and loan term you would actually qualify for.",
+      "Add monthly rent, HOA and maintenance, then choose the investment benchmark a renter's savings would be invested in.",
+      "Set the planning horizon and the year you would sell, then read the verdict, break-even year and selling-timeline table.",
+      "Stress-test the result in the sensitivity grid, and download the year-by-year schedule as CSV or print it."
     ],
     faqs: [
-
+      ["How does the tool calculate buy net wealth?", "It keeps the home value, the remaining mortgage balance and a 6% selling cost up to date every year, then subtracts the loan from the sale proceeds. That is the cash you would walk away with if you sold in that year."],
+      ["What does the renter invest in this model?", "A renter invests the down payment and closing costs they did not spend, plus the monthly difference whenever buying costs more than rent. Every contribution compounds at the investment return you choose."],
+      ["Where do the state tax and insurance defaults come from?", "They are approximate 2025 statewide averages for effective property tax rate, annual homeowners insurance and rent growth. They are starting points only — replace them with your actual county tax bill and insurance quote for a precise answer."],
+      ["Why does buying win in one state and renting in another?", "Property tax, insurance and local appreciation drive most of the difference. High-tax, high-insurance states like Texas, New Jersey and Florida can wipe out the equity advantage of owning even over 30 years."],
+      ["Should I include maintenance and HOA in the monthly buy cost?", "Yes. A common mistake is comparing only the mortgage payment to rent. Enter realistic HOA dues plus roughly 1% of home value per year for maintenance, or the buying case will look far better than it is."],
+      ["What is a realistic home appreciation rate?", "US home prices have grown about 3-4% a year over the long run, slightly above inflation. Try the sensitivity grid with 2% and 6% to see how much the verdict depends on that single assumption."],
+      ["Does the calculator upload my income or loan details?", "No. Every calculation runs inside your browser with JavaScript. Nothing is sent to a server, nothing is stored in an account, and the share link only encodes the numbers in the URL itself."]
     ]
   },
   'us-student-loan-payoff-calculator': {
