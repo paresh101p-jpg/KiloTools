@@ -2550,6 +2550,27 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 126,
+      "slug": "break-even-calculator",
+      "name": "Break-Even Point Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3v18h18\"/><path d=\"M18 9l-5 5-4-4-3 3\"/></svg>",
+      "description": "Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 90000,
+      "needsFix": false,
+      "features": [
+        "Calculates Break-Even Units and Break-Even Revenue",
+        "Computes Contribution Margin per unit and Contribution Margin Ratio %",
+        "Target Profit planner showing exact units and revenue needed",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

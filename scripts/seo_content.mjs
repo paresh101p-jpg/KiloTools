@@ -2958,6 +2958,32 @@ export const TOOL_CONTENT = {
       ['How do I calculate profit margin?', 'Subtract cost from revenue, divide by revenue, and multiply by 100.'],
       ['Is my pricing data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'break-even-calculator': {
+    tagline: 'Calculate your Break-Even Units, Break-Even Revenue, and Contribution Margin in seconds.',
+    intro: [
+      'Knowing your break-even point tells you the exact number of units you must sell before your business covers all fixed and variable costs and starts generating a profit. It is essential for pricing products, evaluating new launches, and setting realistic sales targets.',
+      'This free, 100% client-side Break-Even Point Calculator computes your break-even units, break-even revenue, contribution margin per unit, and the exact sales volume needed to hit a target profit — across multiple currencies with zero server uploads.'
+    ],
+    features: [
+      'Break-Even Units & Revenue: Instantly see how many units and dollars you need to cover costs.',
+      'Contribution Margin Analysis: Displays both dollar margin per unit and margin ratio %.',
+      'Target Profit Planner: Enter a desired profit goal to see required unit sales.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter your Total Fixed Costs (rent, salaries, software, overhead).',
+      'Enter your Variable Cost per Unit and Selling Price per Unit.',
+      'Optionally enter a Target Profit to see required sales volume.'
+    ],
+    faqs: [
+      ['What is the break-even point formula?', 'Break-Even Units = Fixed Costs / (Selling Price per Unit - Variable Cost per Unit).'],
+      ['What is contribution margin?', 'Contribution margin is the selling price per unit minus the variable cost per unit — the amount each sale contributes toward covering fixed costs.'],
+      ['Is my business data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };

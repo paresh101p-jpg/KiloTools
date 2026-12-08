@@ -131,10 +131,12 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Inflation & Purchasing Power Calculator](https://kilotools.krishnavibez.in/?tool=inflation-calculator): Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.
 - [ROI & Annualized Return Calculator](https://kilotools.krishnavibez.in/?tool=roi-calculator): Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.
 - [Profit Margin & Markup Calculator](https://kilotools.krishnavibez.in/?tool=profit-margin-calculator): Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally.
+- [Break-Even Point Calculator](https://kilotools.krishnavibez.in/?tool=break-even-calculator): Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit — 100% locally.
 
 ## Guides
 
 - [50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/budget-calculator): Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.
+- [Break-Even Point Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/break-even-calculator): Guide: Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit — 100% locally. Free, private and instant.
 - [Compound Interest Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
 - [CSS Gradient Generator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/css-gradient-generator): Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.
 - [Debt-to-Income Ratio Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/dti-ratio-calculator): Guide: Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max.
