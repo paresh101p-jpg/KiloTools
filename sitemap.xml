@@ -981,6 +981,13 @@
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-rule-of-72-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kilotools.krishnavibez.in/tools/cap-rate-calculator</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-cap-rate-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kilotools.krishnavibez.in/blog/budget-calculator</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -993,6 +1000,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-break-even-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/cap-rate-calculator</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-cap-rate-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/cd-calculator</loc>

@@ -3113,6 +3113,32 @@ export const TOOL_CONTENT = {
       ['How accurate is the Rule of 72?', 'It is very accurate for rates between 6% and 10%. For very high or very low rates, exact logarithmic compounding is more precise.'],
       ['Is my financial data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'cap-rate-calculator': {
+    tagline: 'Calculate Cap Rate %, Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties.',
+    intro: [
+      'Capitalization Rate (Cap Rate) is the go-to metric real estate investors use to compare rental properties on an apples-to-apples basis, independent of financing. By dividing Net Operating Income (NOI) by the property purchase price, Cap Rate reveals the unlevered annual yield of an investment.',
+      'This free, 100% client-side Cap Rate & Rental Property Calculator factors in vacancy rate and annual operating expenses to compute Effective Gross Income, NOI, Cap Rate %, and Gross Rent Multiplier (GRM) across multiple currencies.'
+    ],
+    features: [
+      'Cap Rate & NOI: Instantly calculates annual Net Operating Income and Capitalization Rate %.',
+      'Vacancy Rate Adjustment: Accounts for realistic vacancy loss before expenses.',
+      'Gross Rent Multiplier (GRM): Quick-check ratio of property price to gross annual rent.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter the Property Purchase Price and Gross Monthly Rent.',
+      'Set your expected Vacancy Rate (%) and Annual Operating Expenses.',
+      'Review Cap Rate %, Net Operating Income (NOI), and GRM.'
+    ],
+    faqs: [
+      ['What is a good Cap Rate for a rental property?', 'Many investors target 5% to 8% in stable markets, while higher-risk or value-add properties may target 8% to 10%+.'],
+      ['Does Cap Rate include mortgage payments?', 'No. Cap Rate measures unlevered return using Net Operating Income (NOI), which excludes debt service (mortgage principal and interest).'],
+      ['Is my property data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };

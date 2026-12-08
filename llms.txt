@@ -137,11 +137,13 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Simple Interest Calculator](https://kilotools.krishnavibez.in/?tool=simple-interest-calculator): Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.
 - [Mortgage Payoff & Extra Payment Calculator](https://kilotools.krishnavibez.in/?tool=mortgage-payoff-calculator): Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.
 - [Rule of 72 & Doubling Time Calculator](https://kilotools.krishnavibez.in/?tool=rule-of-72-calculator): Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.
+- [Cap Rate & Rental Property Calculator](https://kilotools.krishnavibez.in/?tool=cap-rate-calculator): Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties — 100% locally.
 
 ## Guides
 
 - [50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/budget-calculator): Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.
 - [Break-Even Point Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/break-even-calculator): Guide: Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit — 100% locally. Free, private and instant.
+- [Cap Rate & Rental Property Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/cap-rate-calculator): Guide: Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties — 100% locally.
 - [CD Calculator Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/cd-calculator): Guide: Calculate Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY with daily, monthly, quarterly, or annual.
 - [Compound Interest Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
 - [CSS Gradient Generator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/css-gradient-generator): Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.
