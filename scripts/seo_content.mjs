@@ -3250,6 +3250,35 @@ export const TOOL_CONTENT = {
       ['What barcode formats are supported?', 'It supports QR codes as well as EAN-13, EAN-8, Code 128, UPC-A, and UPC-E barcodes.'],
       ['Is my camera video recorded or sent anywhere?', 'No. All video frames are analyzed locally in memory and never leave your device.']
     ]
+  },
+  'markdown-to-html-converter': {
+    tagline: 'Convert Markdown to clean, semantic HTML with live preview and instant .html export.',
+    intro: [
+      'Writing documentation, blog posts, or README files in Markdown is fast, but publishing them often requires clean HTML. Our free Markdown to HTML Converter transforms your Markdown into semantic HTML instantly inside your browser.',
+      'Edit in a responsive split-pane workspace, toggle between Live Preview and Raw HTML, check live word and character counts, and copy or download your finished .html or .md file with zero server uploads.'
+    ],
+    features: [
+      'Real-time split-pane Markdown editor and live preview',
+      'Supports headings, bold, italic, inline code, fenced code blocks, lists, blockquotes, and links',
+      'Safe DOM-based preview with zero XSS risk',
+      'One-click Copy HTML, Download .html, and Download .md',
+      'Live word and character counter',
+      '100% client-side — your drafts never leave your device'
+    ],
+    steps: [
+      'Type or paste your Markdown into the Markdown Input editor (or click Load Sample).',
+      'Watch the Live Preview update in real time as you type.',
+      'Click Raw HTML to inspect the generated HTML markup.',
+      'Click Copy HTML to copy the markup to your clipboard.',
+      'Or click Download .html / Download .md to save the file locally.'
+    ],
+    faqs: [
+      ['Is this Markdown to HTML Converter free?', 'Yes, it is 100% free with no limits, no sign-up, and no ads.'],
+      ['Is my Markdown text uploaded to a server?', 'No. All parsing and HTML generation happen locally in your browser.'],
+      ['Can I download a complete HTML file?', 'Yes, clicking Download .html exports a complete HTML5 document ready to open in any browser.'],
+      ['Does it support code blocks and lists?', 'Yes, it supports fenced code blocks, inline code, ordered/unordered lists, blockquotes, links, and headings.'],
+      ['Does it work offline?', 'Yes, once loaded, KiloTools works offline as a PWA.']
+    ]
   }
 };
 

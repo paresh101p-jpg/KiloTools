@@ -2998,6 +2998,27 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false
+    },
+    {
+      "id": 148,
+      "slug": "markdown-to-html-converter",
+      "name": "Markdown to HTML Converter",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h18v10H3z\"/><path d=\"M6 14V10l2 2 2-2v4\"/><path d=\"M15 10v4m-2-2l2 2 2-2\"/></svg>",
+      "description": "Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download.",
+      "features": [
+        "Live split-pane Markdown editor with instant safe DOM preview",
+        "Supports headings, bold, italic, code blocks, links, lists, and blockquotes",
+        "Switch between Live Preview and Raw HTML output tabs",
+        "One-click Copy HTML, Download .html, and Download .md",
+        "100% client-side with zero server uploads or ads"
+      ],
+      "searchVolume": 74000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
     }
   ]
 }
