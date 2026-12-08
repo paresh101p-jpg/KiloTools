@@ -25,9 +25,9 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <link rel="alternate" type="application/rss+xml" title="KiloTools Blog RSS" href="https://kilotools.krishnavibez.in/feed.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US Student Loan Payoff Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings.","url":"https://kilotools.krishnavibez.in/tools/us-student-loan-payoff-calculator","image":"https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Compares standard payoff vs extra monthly payment timeline","Shows exact months saved and total interest saved","Built-in refinance rate comparison for extra savings","100% client-side in your browser — no sign-up or ads"],"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US Student Loan Payoff Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings.","url":"https://kilotools.krishnavibez.in/tools/us-student-loan-payoff-calculator","image":"https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Standard vs extra-payment payoff with exact months and interest saved","Bi-weekly payment toggle (26 half-payments = 1 extra payment/year)","Refinance rate comparison to see extra savings","Income-Driven Repayment (IDR) estimate for SAVE, PAYE, and IBR plans","Multi-loan consolidation calculator with weighted-average rate (federal 1/8% rounding)","Student loan interest tax deduction estimator (max $2,500) with AGI phaseout","Shareable result link, copy summary, 100% client-side — no sign-up"],"publisher":{"@type":"Organization","name":"KiloTools","url":"https://kilotools.krishnavibez.in/","logo":{"@type":"ImageObject","url":"https://kilotools.krishnavibez.in/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kilotools.krishnavibez.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://kilotools.krishnavibez.in/tools/"},{"@type":"ListItem","position":3,"name":"US Student Loan Payoff Calculator","item":"https://kilotools.krishnavibez.in/tools/us-student-loan-payoff-calculator"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is US Student Loan Payoff Calculator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}},{"@type":"Question","name":"Does US Student Loan Payoff Calculator upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. The tool runs in your browser and does not send your inputs to a KiloTools server."}},{"@type":"Question","name":"Does US Student Loan Payoff Calculator work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and KiloTools can be installed as a web app."}},{"@type":"Question","name":"How do I open US Student Loan Payoff Calculator?","acceptedAnswer":{"@type":"Answer","text":"Use the Open tool button on this page, or find it in the US Finance & Tax section of the KiloTools directory."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the bi-weekly student loan payment option work?","acceptedAnswer":{"@type":"Answer","text":"Bi-weekly mode treats your payment as 26 half-payments per year, which equals 13 full monthly payments. That one extra payment each year reduces principal faster and lowers total interest."}},{"@type":"Question","name":"Does this calculator support SAVE, PAYE, and IBR plans?","acceptedAnswer":{"@type":"Answer","text":"Yes. It provides planning estimates for SAVE, PAYE, and IBR using your AGI, family size, and federal poverty guidelines. Actual servicer calculations can differ based on loan type, certification, and current regulations."}},{"@type":"Question","name":"How is the student loan consolidation rate calculated?","acceptedAnswer":{"@type":"Answer","text":"The tool computes the weighted average of your loan rates by balance, then shows the federal-style rate rounded up to the nearest 1/8 of a percent. This helps you estimate a Direct Consolidation Loan rate."}},{"@type":"Question","name":"Can I estimate the student loan interest tax deduction?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator estimates deductible interest up to $2,500 per year and applies an approximate AGI phaseout (Single/HOH $80k–$95k, MFJ $165k–$195k; MFS generally not eligible). Confirm with a tax professional."}}]}</script>
   <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
     </div>
 
     <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">US Student Loan Payoff Calculator</h1>
-    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">US Student Loan Payoff Calculator — free, private, and instant browser tool by KiloTools.</p>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Free US student loan payoff calculator with extra payments, bi-weekly mode, IDR plans, consolidation, and tax deduction estimate.</p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
       <a href="/?tool=us-student-loan-payoff-calculator" class="btn-primary" style="text-decoration:none;">Open US Student Loan Payoff Calculator &rarr;</a>
@@ -67,32 +67,36 @@
 
     <section>
       <h2 style="font-size:1.2rem;margin-bottom:8px;">What US Student Loan Payoff Calculator does</h2>
-      <p style="margin:0 0 10px;">US Student Loan Payoff Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.</p>
-      <p style="margin:0 0 10px;">No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server.</p>
+      <p style="margin:0 0 10px;">The US Student Loan Payoff Calculator shows how fast you can become debt-free and how much interest you can save. Enter your balance, APR, and term to see the standard plan, then add extra monthly payments or switch on bi-weekly payments (26 half-payments = one extra payment per year) to watch the payoff date and total interest drop instantly.</p>
+      <p style="margin:0 0 10px;">It goes beyond a basic payoff chart: compare a refinance rate, estimate federal Income-Driven Repayment (SAVE, PAYE, IBR) monthly payments and potential forgiveness, combine multiple loans with a weighted-average consolidation rate, and estimate the student loan interest tax deduction (up to $2,500 with AGI phaseout). Everything runs 100% client-side in your browser — no sign-up, no data uploads.</p>
     </section>
 
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
       <div style="display:grid;gap:10px;">
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Compares standard payoff vs extra monthly pa…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Compares standard payoff vs extra monthly payment timeline</span>
+          <strong style="display:block;margin-bottom:4px;">Extra payment &amp; bi-weekly payoff</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">See months saved and total interest saved with extra monthly payments or a bi-weekly schedule (one extra payment per year).</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Shows exact months saved and total interest…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Shows exact months saved and total interest saved</span>
+          <strong style="display:block;margin-bottom:4px;">Refinance comparison</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Enter a new rate to compare total interest against your current loan and quantify refinance savings.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Built-in refinance rate comparison for extra…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Built-in refinance rate comparison for extra savings</span>
+          <strong style="display:block;margin-bottom:4px;">IDR plan estimator (SAVE/PAYE/IBR)</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Estimate monthly payments and potential forgiveness using AGI, family size, and federal poverty guidelines.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">100% client-side in your browser — no sign-u…</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">100% client-side in your browser — no sign-up or ads</span>
+          <strong style="display:block;margin-bottom:4px;">Multi-loan consolidation</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Combine multiple loans to get a weighted-average rate and the federal-style rate rounded up to 1/8%.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">100% local</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">All calculations run in your browser tab — nothing is uploaded or stored.</span>
+          <strong style="display:block;margin-bottom:4px;">Tax deduction estimator</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Estimate student loan interest deduction up to $2,500/year with Single/HOH and MFJ AGI phaseout.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Private &amp; shareable</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Copy a summary or shareable result link; all calculations run locally in your browser.</span>
         </div>
       </div>
     </section>
@@ -100,10 +104,10 @@
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
       <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
-          <li><strong>Step 1</strong> — Open US Student Loan Payoff Calculator and start from the default values.</li>
-          <li><strong>Step 2</strong> — Enter your own amounts, rates, or dates from your statement or bill.</li>
-          <li><strong>Step 3</strong> — Change one variable at a time to see how the result moves.</li>
-          <li><strong>Step 4</strong> — Read the breakdown, not just the headline figure.</li>
+          <li><strong>Step 1</strong> — Enter your total loan balance, interest rate, remaining term, and any extra monthly payment.</li>
+          <li><strong>Step 2</strong> — Turn on bi-weekly payments to model one extra payment per year and compare the new payoff time.</li>
+          <li><strong>Step 3</strong> — Add a refinance rate to see potential interest savings versus your current loan.</li>
+          <li><strong>Step 4</strong> — Enter AGI and family size to estimate SAVE, PAYE, and IBR monthly payments and possible forgiveness.</li>
       </ol>
     </section>
 
@@ -137,20 +141,20 @@
       <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
       <div style="display:grid;gap:12px;">
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Is US Student Loan Payoff Calculator really free?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Yes. There is no account, no watermark and no daily limit.</p>
+            <strong>How does the bi-weekly student loan payment option work?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Bi-weekly mode treats your payment as 26 half-payments per year, which equals 13 full monthly payments. That one extra payment each year reduces principal faster and lowers total interest.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Does US Student Loan Payoff Calculator upload my data?</strong>
-            <p style="color:var(--muted);margin-top:4px;">No. The tool runs in your browser and does not send your inputs to a KiloTools server.</p>
+            <strong>Does this calculator support SAVE, PAYE, and IBR plans?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Yes. It provides planning estimates for SAVE, PAYE, and IBR using your AGI, family size, and federal poverty guidelines. Actual servicer calculations can differ based on loan type, certification, and current regulations.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Does US Student Loan Payoff Calculator work on a phone?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Yes. The layout is responsive and KiloTools can be installed as a web app.</p>
+            <strong>How is the student loan consolidation rate calculated?</strong>
+            <p style="color:var(--muted);margin-top:4px;">The tool computes the weighted average of your loan rates by balance, then shows the federal-style rate rounded up to the nearest 1/8 of a percent. This helps you estimate a Direct Consolidation Loan rate.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>How do I open US Student Loan Payoff Calculator?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Use the Open tool button on this page, or find it in the US Finance &amp; Tax section of the KiloTools directory.</p>
+            <strong>Can I estimate the student loan interest tax deduction?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Yes. The calculator estimates deductible interest up to $2,500 per year and applies an approximate AGI phaseout (Single/HOH $80k–$95k, MFJ $165k–$195k; MFS generally not eligible). Confirm with a tax professional.</p>
           </div>
       </div>
       <p style="margin-top:12px;"><a href="/blog/us-student-loan-payoff-calculator">Read the complete US Student Loan Payoff Calculator guide, with worked examples and tips &rarr;</a></p>

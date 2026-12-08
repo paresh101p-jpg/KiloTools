@@ -1,44 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "us-self-employment-tax-calculator",
-      "name": "US Self-Employment Tax Calculator 2026",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-04",
-      "missingFeatures": [
-        "State Self-Employment Tax integration: Automatic calculation of state-specific self-employment or disability taxes (e.g., California SDI/PIT) alongside federal numbers",
-        "Filing status switcher: Ability to toggle between Single, Married Filing Jointly, Head of Household, and Married Filing Separately to accurately calculate the 0.9% Additional Medicare Tax threshold"
-      ],
-      "discoveredAt": "2026-12-07T21:49:51.608Z"
-    },
-    {
-      "slug": "http-request-tester",
-      "name": "HTTP Request Tester",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "OAuth 1.0/2.0 Authentication: Built-in support for generating and attaching OAuth tokens directly to requests",
-        "GraphQL Query Support: Specialized editor with syntax highlighting, variables pane, and schema introspection for GraphQL endpoints",
-        "Environment Variables & Environments: Ability to define and switch between different sets of variables (e.g., local, staging, production) within request URLs and headers",
-        "Response Body Visualizer & Parsers: Tabular view for JSON data, hex viewer for binary data, and auto-formatting for XML and HTML responses",
-        "Request History & Collections: LocalStorage-based persistence for organizing requests into folders and reviewing past execution history"
-      ],
-      "discoveredAt": "2026-12-08T00:30:33.957Z"
-    },
-    {
-      "slug": "us-student-loan-payoff-calculator",
-      "name": "US Student Loan Payoff Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-04",
-      "missingFeatures": [
-        "Income-Driven Repayment (IDR) comparison: model payments under SAVE, PAYE, or IBR plans",
-        "Loan consolidation calculator: combine multiple federal or private loans into a single weighted-average rate",
-        "Tax deduction estimator: calculate potential student loan interest tax deductions (up to $2,500/year)",
-        "Bi-weekly payment schedule toggle: see the impact of making payments every two weeks instead of monthly"
-      ],
-      "discoveredAt": "2026-12-08T04:30:40.254Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "http-request-tester": "2026-12-08",
     "us-student-loan-payoff-calculator": "2026-12-08"

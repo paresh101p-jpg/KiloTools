@@ -345,7 +345,7 @@
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/tools/us-student-loan-payoff-calculator</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png</image:loc></image:image>
@@ -909,6 +909,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-self-employment-tax-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/base64</loc>
@@ -1658,13 +1665,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-rmd-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://kilotools.krishnavibez.in/blog/word-counter</loc>

@@ -771,13 +771,16 @@
       "category": "US Finance & Tax",
       "description": "Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-08",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 10v6M2 10l10-5 10 5-10 5z\"/><path d=\"M6 12v5c3 3 9 3 12 0v-5\"/></svg>",
       "features": [
-        "Compares standard payoff vs extra monthly payment timeline",
-        "Shows exact months saved and total interest saved",
-        "Built-in refinance rate comparison for extra savings",
-        "100% client-side in your browser — no sign-up or ads"
+        "Standard vs extra-payment payoff with exact months and interest saved",
+        "Bi-weekly payment toggle (26 half-payments = 1 extra payment/year)",
+        "Refinance rate comparison to see extra savings",
+        "Income-Driven Repayment (IDR) estimate for SAVE, PAYE, and IBR plans",
+        "Multi-loan consolidation calculator with weighted-average rate (federal 1/8% rounding)",
+        "Student loan interest tax deduction estimator (max $2,500) with AGI phaseout",
+        "Shareable result link, copy summary, 100% client-side — no sign-up"
       ]
     },
     {

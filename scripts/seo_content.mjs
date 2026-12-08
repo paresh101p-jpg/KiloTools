@@ -1184,23 +1184,33 @@ export const TOOL_CONTENT = {
     ]
   },
   'us-student-loan-payoff-calculator': {
-    tagline: "US Student Loan Payoff Calculator — free, private, and instant browser tool by KiloTools.",
+    tagline: "Free US student loan payoff calculator with extra payments, bi-weekly mode, IDR plans, consolidation, and tax deduction estimate.",
     intro: [
-      "US Student Loan Payoff Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "The US Student Loan Payoff Calculator shows how fast you can become debt-free and how much interest you can save. Enter your balance, APR, and term to see the standard plan, then add extra monthly payments or switch on bi-weekly payments (26 half-payments = one extra payment per year) to watch the payoff date and total interest drop instantly.",
+      "It goes beyond a basic payoff chart: compare a refinance rate, estimate federal Income-Driven Repayment (SAVE, PAYE, IBR) monthly payments and potential forgiveness, combine multiple loans with a weighted-average consolidation rate, and estimate the student loan interest tax deduction (up to $2,500 with AGI phaseout). Everything runs 100% client-side in your browser — no sign-up, no data uploads."
     ],
     features: [
-
+      ["Extra payment & bi-weekly payoff", "See months saved and total interest saved with extra monthly payments or a bi-weekly schedule (one extra payment per year)."],
+      ["Refinance comparison", "Enter a new rate to compare total interest against your current loan and quantify refinance savings."],
+      ["IDR plan estimator (SAVE/PAYE/IBR)", "Estimate monthly payments and potential forgiveness using AGI, family size, and federal poverty guidelines."],
+      ["Multi-loan consolidation", "Combine multiple loans to get a weighted-average rate and the federal-style rate rounded up to 1/8%."],
+      ["Tax deduction estimator", "Estimate student loan interest deduction up to $2,500/year with Single/HOH and MFJ AGI phaseout."],
+      ["Private & shareable", "Copy a summary or shareable result link; all calculations run locally in your browser."]
     ],
     steps: [
-      "Open US Student Loan Payoff Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Enter your total loan balance, interest rate, remaining term, and any extra monthly payment.",
+      "Turn on bi-weekly payments to model one extra payment per year and compare the new payoff time.",
+      "Add a refinance rate to see potential interest savings versus your current loan.",
+      "Enter AGI and family size to estimate SAVE, PAYE, and IBR monthly payments and possible forgiveness.",
+      "Review the tax deduction estimate and add multiple loans to calculate a weighted-average consolidation rate, then copy or share the summary."
     ],
     faqs: [
-
+      ["How does the bi-weekly student loan payment option work?", "Bi-weekly mode treats your payment as 26 half-payments per year, which equals 13 full monthly payments. That one extra payment each year reduces principal faster and lowers total interest."],
+      ["Does this calculator support SAVE, PAYE, and IBR plans?", "Yes. It provides planning estimates for SAVE, PAYE, and IBR using your AGI, family size, and federal poverty guidelines. Actual servicer calculations can differ based on loan type, certification, and current regulations."],
+      ["How is the student loan consolidation rate calculated?", "The tool computes the weighted average of your loan rates by balance, then shows the federal-style rate rounded up to the nearest 1/8 of a percent. This helps you estimate a Direct Consolidation Loan rate."],
+      ["Can I estimate the student loan interest tax deduction?", "Yes. The calculator estimates deductible interest up to $2,500 per year and applies an approximate AGI phaseout (Single/HOH $80k–$95k, MFJ $165k–$195k; MFS generally not eligible). Confirm with a tax professional."],
+      ["Is my loan data uploaded or stored?", "No. All calculations run locally in your browser. KiloTools does not upload your balances, income, or results to a server."],
+      ["Is the US Student Loan Payoff Calculator free?", "Yes. It is 100% free to use with no sign-up, no ads, and no paywall."]
     ]
   },
   'tdee-calorie-calculator': {
