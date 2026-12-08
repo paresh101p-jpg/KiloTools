@@ -13,6 +13,19 @@
         "Word & Token Counter: Real-time calculation of input and output word counts and estimated Gemini token usage"
       ],
       "discoveredAt": "2026-12-08T16:30:36.482Z"
+    },
+    {
+      "slug": "pdf-merger",
+      "name": "PDF Merger (Local, Zero Upload)",
+      "category": "Privacy & PDF",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Custom page selection: choose specific pages or page ranges (e.g., 1-3, 5) from each PDF before merging",
+        "Page rotation: rotate individual pages or entire documents 90, 180, or 270 degrees prior to export",
+        "Password-protected PDFs: support for unlocking encrypted PDF files locally using a password before merging",
+        "Bookmark and outline preservation: retain original document bookmarks and table of contents in the merged output"
+      ],
+      "discoveredAt": "2026-12-08T18:30:40.657Z"
     }
   ],
   "checkedToday": {
@@ -22,6 +35,7 @@
     "compound-interest-calculator": "2026-12-08",
     "us-rmd-calculator": "2026-12-08",
     "us-hsa-fsa-calculator": "2026-12-08",
-    "ai-text-summarizer": "2026-12-08"
+    "ai-text-summarizer": "2026-12-08",
+    "pdf-merger": "2026-12-08"
   }
 }
