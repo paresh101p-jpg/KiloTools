@@ -40,6 +40,20 @@
         "Alternative Index Comparisons: Simultaneous calculation of alternative body composition metrics like Ponderal Index and Body Adiposity Index"
       ],
       "discoveredAt": "2026-12-08T20:22:56.529Z"
+    },
+    {
+      "slug": "word-counter",
+      "name": "Word Counter & Text Analyzer",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Readability score calculation: Analysis of text using standard formulas like Flesch-Kincaid and Gunning Fog to grade reading difficulty.",
+        "Keyword density table with filtering: Advanced table showing individual and multi-word phrases (bigrams/trigrams) excluding stop words.",
+        "Text transformation tools: Quick actions to remove extra spaces, strip line breaks, convert smart quotes, or remove duplicate lines.",
+        "Text-to-speech preview: Audio playback of the typed content using browser-native speech synthesis.",
+        "Goal-based progress tracker: Visual progress bar for word count targets (e.g., blog post or essay length requirements)."
+      ],
+      "discoveredAt": "2026-12-08T20:30:49.087Z"
     }
   ],
   "checkedToday": {
@@ -51,6 +65,7 @@
     "us-hsa-fsa-calculator": "2026-12-08",
     "ai-text-summarizer": "2026-12-08",
     "pdf-merger": "2026-12-08",
-    "bmi-calculator": "2026-12-08"
+    "bmi-calculator": "2026-12-08",
+    "word-counter": "2026-12-08"
   }
 }
