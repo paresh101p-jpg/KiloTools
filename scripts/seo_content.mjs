@@ -3088,6 +3088,31 @@ export const TOOL_CONTENT = {
       ['Should extra payments go toward principal?', 'Yes. Always specify to your lender that extra payments should be applied directly to principal.'],
       ['Is my loan data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'rule-of-72-calculator': {
+    tagline: 'Calculate how many years it takes to double your money using the Rule of 72 and exact compound math.',
+    intro: [
+      'The Rule of 72 is a classic mental-math shortcut for estimating how long an investment takes to double: simply divide 72 by your annual rate of return. While it is remarkably accurate for returns between 6% and 10%, exact logarithmic compounding gives the precise answer for any rate.',
+      'This free, 100% client-side Rule of 72 & Doubling Time Calculator compares the Rule of 72 estimate against exact compound doubling time, shows your tripling time (3x), and formats your doubled value in multiple currencies.'
+    ],
+    features: [
+      'Rule of 72 vs. Exact Math: Side-by-side comparison of 72/r and ln(2)/ln(1+r).',
+      '2x & 3x Milestones: Shows your doubled value and exact tripling time.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter your expected Annual Return or Interest Rate (%).',
+      'Enter your Starting Investment Amount.',
+      'Review Rule of 72 Doubling Time, Exact Doubling Time, and Tripling Time.'
+    ],
+    faqs: [
+      ['What is the Rule of 72?', 'The Rule of 72 states that dividing 72 by your annual interest rate gives the approximate number of years needed to double your money.'],
+      ['How accurate is the Rule of 72?', 'It is very accurate for rates between 6% and 10%. For very high or very low rates, exact logarithmic compounding is more precise.'],
+      ['Is my financial data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };

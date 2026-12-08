@@ -136,6 +136,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Dividend Yield & Income Calculator](https://kilotools.krishnavibez.in/?tool=dividend-calculator): Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share — 100% locally.
 - [Simple Interest Calculator](https://kilotools.krishnavibez.in/?tool=simple-interest-calculator): Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.
 - [Mortgage Payoff & Extra Payment Calculator](https://kilotools.krishnavibez.in/?tool=mortgage-payoff-calculator): Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.
+- [Rule of 72 & Doubling Time Calculator](https://kilotools.krishnavibez.in/?tool=rule-of-72-calculator): Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.
 
 ## Guides
 
@@ -156,6 +157,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [PPF Calculator (India): Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/ppf-calculator-india): Guide: Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal.
 - [Profit Margin & Markup Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/profit-margin-calculator): Guide: Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally. Free, private and instant.
 - [ROI & Annualized Return Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/roi-calculator): Guide: Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.
+- [Rule of 72 & Doubling Time Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/rule-of-72-calculator): Guide: Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.
 - [Simple Interest Calculator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/simple-interest-calculator): Guide: Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.
 - [SIP Calculator Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/sip-calculator): Guide: Plan mutual fund SIP investments with monthly contributions, lump sum, annual step-up, expected return, inflation adjustment, reverse goal mode and.
 - [TDEE & Calorie Macro Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Guide: Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.

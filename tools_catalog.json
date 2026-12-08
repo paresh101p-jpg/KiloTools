@@ -2653,6 +2653,26 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 131,
+      "slug": "rule-of-72-calculator",
+      "name": "Rule of 72 & Doubling Time Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20V10\"/><path d=\"M18 20V4\"/><path d=\"M6 20v-4\"/></svg>",
+      "description": "Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 60000,
+      "needsFix": false,
+      "features": [
+        "Compares Rule of 72 estimate vs. exact logarithmic doubling time",
+        "Calculates exact tripling time (3x) and doubled portfolio value",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }
