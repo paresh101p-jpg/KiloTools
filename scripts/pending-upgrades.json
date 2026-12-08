@@ -1,20 +1,6 @@
 {
   "tools": [
     {
-      "slug": "us-capital-gains-tax-calculator",
-      "name": "US Capital Gains Tax Calculator 2026-27",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-03",
-      "missingFeatures": [
-        "Crypto & Digital Asset Specifics: Specialized tracking for airdrops, hard forks, mining rewards, and wash sale rules specific to cryptocurrency.",
-        "Loss Harvesting Simulator: Offset strategy tool to calculate how capital losses can offset capital gains up to $3,000 and carry over excess losses.",
-        "Filing Status Breakdown: Side-by-side comparison of tax liability across Single, Married Filing Jointly, Married Filing Separately, and Head of Household statuses.",
-        "Historical Inflation Adjustment: Cost basis inflation adjustment calculators for specific asset classes.",
-        "Interactive Tax Bracket Visualizer: Graphical breakdown showing how gains stack on top of ordinary income to cross marginal tax thresholds."
-      ],
-      "discoveredAt": "2026-12-07T18:30:51.596Z"
-    },
-    {
       "slug": "local-pdf-redactor",
       "name": "Local PDF Redactor (Zero Upload)",
       "category": "Privacy & PDF",

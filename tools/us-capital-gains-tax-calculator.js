@@ -1,7 +1,9 @@
 /*
  * US Capital Gains Tax Calculator 2026-27 — 100% client-side.
  * Estimates federal capital gains tax (short-term vs long-term), 2026 brackets,
- * Net Investment Income Tax (NIIT) and optional state tax on asset sales.
+ * Net Investment Income Tax (NIIT), optional state tax, loss harvesting simulator,
+ * crypto/digital asset mode, inflation-adjusted real gain, filing status comparison,
+ * and interactive tax bracket visualizer.
  * No uploads, no sign-up, everything runs locally in your browser.
  */
 
@@ -19,6 +21,7 @@ function pc(n) {
 const LTCG_BRACKETS = {
   single: [ { max: 48350, rate: 0 }, { max: 533400, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
   married: [ { max: 96700, rate: 0 }, { max: 600000, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
+  mfs: [ { max: 48350, rate: 0 }, { max: 300000, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
   hoh: [ { max: 48350, rate: 0 }, { max: 533400, rate: 0.15 }, { max: Infinity, rate: 0.20 } ]
 };
 
@@ -34,6 +37,11 @@ const ORDINARY_BRACKETS = {
     { max: 394600, rate: 0.24 }, { max: 501050, rate: 0.32 }, { max: 751600, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ],
+  mfs: [
+    { max: 11925, rate: 0.10 }, { max: 48475, rate: 0.12 }, { max: 103350, rate: 0.22 },
+    { max: 197300, rate: 0.24 }, { max: 250525, rate: 0.32 }, { max: 375800, rate: 0.35 },
+    { max: Infinity, rate: 0.37 }
+  ],
   hoh: [
     { max: 17000, rate: 0.10 }, { max: 64850, rate: 0.12 }, { max: 103350, rate: 0.22 },
     { max: 197300, rate: 0.24 }, { max: 250500, rate: 0.32 }, { max: 626350, rate: 0.35 },
@@ -41,10 +49,15 @@ const ORDINARY_BRACKETS = {
   ]
 };
 
-const STATUS_LABEL = { single: 'Single', married: 'Married Filing Jointly', hoh: 'Head of Household' };
+const STATUS_LABEL = {
+  single: 'Single',
+  married: 'Married Filing Jointly',
+  mfs: 'Married Filing Separately',
+  hoh: 'Head of Household'
+};
 
 const NIIT_RATE = 0.038;
-const NIIT_THRESHOLD = { single: 200000, married: 250000, hoh: 200000 };
+const NIIT_THRESHOLD = { single: 200000, married: 250000, mfs: 125000, hoh: 200000 };
 
 // Approximate state capital-gains tax rates (most states tax gains as ordinary income).
 // States with no personal income tax: AK, FL, NV, NH, SD, TN, TX, WA, WY.
@@ -84,7 +97,6 @@ function ordinaryTax(taxable, status) {
 }
 
 function ltGainTax(gain, ordinaryIncome, status) {
-  // Ordinary income fills the lower brackets first; gains fill from where it left off.
   const brackets = LTCG_BRACKETS[status] || LTCG_BRACKETS.single;
   let tax = 0, remaining = gain, incomeSoFar = ordinaryIncome;
   for (const b of brackets) {
@@ -100,36 +112,82 @@ function ltGainTax(gain, ordinaryIncome, status) {
   return tax;
 }
 
+function getLtcgSlices(gain, ordinaryIncome, status) {
+  const brackets = LTCG_BRACKETS[status] || LTCG_BRACKETS.single;
+  const slices = [];
+  let remaining = Math.max(0, gain);
+  let incomeSoFar = Math.max(0, ordinaryIncome);
+  for (const b of brackets) {
+    if (remaining <= 0) break;
+    const top = b.max;
+    const space = Math.max(0, top - incomeSoFar);
+    if (space <= 0) { incomeSoFar = top; continue; }
+    const amt = Math.min(remaining, space);
+    slices.push({ rate: b.rate, amount: amt, tax: amt * b.rate });
+    remaining -= amt;
+    incomeSoFar += amt;
+  }
+  return slices;
+}
+
+function calcForStatus(taxableGain, ordinaryIncome, status, longTerm, includeNIIT, stateRate) {
+  let fedTax = 0;
+  if (taxableGain > 0) {
+    if (longTerm) {
+      fedTax = ltGainTax(taxableGain, ordinaryIncome, status);
+    } else {
+      fedTax = Math.max(0, ordinaryTax(ordinaryIncome + taxableGain, status) - ordinaryTax(ordinaryIncome, status));
+    }
+  }
+  let niit = 0;
+  if (includeNIIT && taxableGain > 0) {
+    const magi = ordinaryIncome + taxableGain;
+    const thr = NIIT_THRESHOLD[status];
+    if (magi > thr) niit = NIIT_RATE * Math.min(taxableGain, magi - thr);
+  }
+  const stateTax = Math.max(0, taxableGain) * stateRate;
+  const totalTax = fedTax + niit + stateTax;
+  return { fedTax, niit, stateTax, totalTax };
+}
+
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
 
       <!-- About -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <p style="margin:0 0 8px;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal + NIIT + State · All figures are estimates; consult a tax professional for filing.</p>
+        <p style="margin:0;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal + NIIT + State · Crypto &amp; Loss Harvesting · Bracket Visualizer · All figures are estimates.</p>
       </section>
 
       <!-- Inputs -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/><line x1="12" y1="22" x2="12" y2="2"/><path d="M5 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1"/></svg>
-          Sale Details
+          Sale &amp; Asset Details
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Purchase price per share ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Asset Type</label>
+            <select id="cg-asset-type" style="${selectStyle}">
+              <option value="stock">Stocks / ETFs / Real Estate</option>
+              <option value="crypto">Crypto / Digital Assets</option>
+              <option value="crypto-reward">Crypto Airdrop / Mining / Staking</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Purchase price / FMV per unit ($)</label>
             <input id="cg-purchase" type="number" min="0" step="0.01" value="100" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Sale price per share ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Sale price per unit ($)</label>
             <input id="cg-sale" type="number" min="0" step="0.01" value="150" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Number of shares</label>
-            <input id="cg-shares" type="number" min="0" step="1" value="100" style="${inputStyle}" />
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Quantity (shares / coins)</label>
+            <input id="cg-shares" type="number" min="0" step="any" value="100" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Purchase date</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Purchase / Receipt date</label>
             <input id="cg-buy-date" type="date" value="2025-06-01" style="${inputStyle}" />
           </div>
           <div>
@@ -141,11 +199,10 @@ export function mount(container) {
             <select id="cg-status" style="${selectStyle}">
               <option value="single">Single</option>
               <option value="married">Married Filing Jointly</option>
+              <option value="mfs">Married Filing Separately</option>
               <option value="hoh">Head of Household</option>
             </select>
           </div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:10px;min-width:0;">
           <div>
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Other annual taxable income ($)</label>
             <input id="cg-income" type="number" min="0" step="1000" value="60000" style="${inputStyle}" />
@@ -162,10 +219,21 @@ export function mount(container) {
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Custom state rate (%)</label>
             <input id="cg-state-rate" type="number" min="0" step="0.1" value="0" style="${inputStyle}" />
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Capital Loss Offset ($)</label>
+            <input id="cg-loss-harvest" type="number" min="0" step="100" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Annual Inflation Rate (%)</label>
+            <input id="cg-inflation" type="number" min="0" max="25" step="0.1" value="3.0" style="${inputStyle}" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
             <input id="cg-niit" type="checkbox" checked style="width:16px;height:16px;cursor:pointer;" />
             <span style="font-size:0.82rem;color:var(--muted);">Include 3.8% NIIT</span>
-          </div>
+          </label>
+          <span id="cg-crypto-note" style="font-size:0.8rem;color:var(--muted);display:none;"></span>
         </div>
       </section>
 
@@ -185,7 +253,7 @@ export function mount(container) {
             <div style="font-size:1.35rem;font-weight:700;color:var(--muted);" id="res-basis">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
-            <div style="font-size:0.8rem;color:var(--muted);">Total Capital Gain</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Net Taxable Gain</div>
             <div style="font-size:1.35rem;font-weight:700;" id="res-gain">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
@@ -217,11 +285,60 @@ export function mount(container) {
             <div style="font-size:1.35rem;font-weight:700;" id="res-effective">0%</div>
           </div>
         </div>
-        <div style="display:flex;gap:10px;min-width:0;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;min-width:0;">
           <button id="btn-copy" class="btn-ghost btn-sm">Copy Results</button>
           <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
         </div>
         <p id="cg-status-msg" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
+      </section>
+
+      <!-- Tax Bracket Visualizer -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">Interactive Tax Bracket Visualizer</h3>
+        <p style="margin:0 0 10px;font-size:0.82rem;color:var(--muted);">Shows how your capital gain stacks on top of your ordinary taxable income.</p>
+        <div id="cg-bracket-bar" style="display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--border-outer);margin-bottom:10px;"></div>
+        <div id="cg-bracket-legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--muted);"></div>
+      </section>
+
+      <!-- Loss Harvesting & Inflation Adjustment -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Loss Harvesting &amp; Inflation-Adjusted Gain</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Loss Harvesting Tax Saved</div>
+            <div style="font-size:1.25rem;font-weight:700;color:#059669;" id="res-harvest-saved">$0</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="res-harvest-note">—</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Ordinary Income Deduction / Carryover</div>
+            <div style="font-size:1.1rem;font-weight:700;" id="res-carryover">$0</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Up to $3,000/yr ($1,500 MFS) offsets ordinary income</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Inflation-Adjusted Cost Basis</div>
+            <div style="font-size:1.25rem;font-weight:700;" id="res-real-basis">$0</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="res-real-gain">Real gain: $0 (IRS taxes nominal)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filing Status Comparison -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Filing Status Breakdown (Side-by-Side)</h3>
+        <div style="overflow-x:auto;min-width:0;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-outer);">
+                <th style="text-align:left;padding:8px 4px;color:var(--muted);">Filing Status</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Federal</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">NIIT</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">State</th>
+                <th style="text-align:right;padding:8px 4px;color:var(--muted);">Total Tax</th>
+              </tr>
+            </thead>
+            <tbody id="cg-status-compare"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- Detail -->
@@ -239,7 +356,7 @@ export function mount(container) {
             <tbody id="cg-detail-table"></tbody>
           </table>
         </div>
-        <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">Short-term gains (held under 1 year) are taxed as ordinary income. Long-term gains use 0%/15%/20% brackets. NIIT applies at 3.8% when MAGI exceeds $200,000 (single/HOH) or $250,000 (married filing jointly). State tax uses an approximate top rate; some states exclude or partially exempt gains.</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">Short-term gains (held under 1 year) are taxed as ordinary income. Long-term gains use 0%/15%/20% brackets. NIIT applies at 3.8% when MAGI exceeds $200,000 (single/HOH), $250,000 (married filing jointly), or $125,000 (married filing separately). State tax uses an approximate top rate.</p>
       </section>
 
     </div>
@@ -249,6 +366,7 @@ export function mount(container) {
   const statusMsg = q('#cg-status-msg');
 
   function compute() {
+    const assetType = q('#cg-asset-type').value;
     const purchase = Number(q('#cg-purchase').value) || 0;
     const sale = Number(q('#cg-sale').value) || 0;
     const shares = Number(q('#cg-shares').value) || 0;
@@ -259,11 +377,12 @@ export function mount(container) {
     const buyDate = q('#cg-buy-date').value;
     const sellDate = q('#cg-sell-date').value;
     const includeNIIT = q('#cg-niit').checked;
+    const lossHarvest = Math.max(0, Number(q('#cg-loss-harvest').value) || 0);
+    const inflationPct = Math.max(0, Number(q('#cg-inflation').value) || 0) / 100;
 
-    const gainPerShare = sale - purchase;
-    const totalGain = gainPerShare * shares;
     const proceeds = sale * shares;
     const basis = purchase * shares;
+    const rawGain = (sale - purchase) * shares;
 
     let days = 0, longTerm = false, holdingText = '—';
     if (buyDate && sellDate) {
@@ -274,41 +393,55 @@ export function mount(container) {
       holdingText = longTerm ? 'Long-term (≥ 1 year)' : 'Short-term (< 1 year)';
     }
 
-    let fedTax = 0, niit = 0, fedNote = '';
-    if (longTerm) {
-      fedTax = ltGainTax(Math.max(0, totalGain), otherIncome, status);
-      fedNote = 'Long-term: 0% / 15% / 20% brackets';
-    } else {
-      const baseTax = ordinaryTax(otherIncome, status);
-      const withGain = ordinaryTax(otherIncome + Math.max(0, totalGain), status);
-      fedTax = Math.max(0, withGain - baseTax);
-      fedNote = 'Short-term: taxed as ordinary income';
-    }
-
-    if (includeNIIT) {
-      const magi = otherIncome + Math.max(0, totalGain);
-      const thr = NIIT_THRESHOLD[status];
-      if (magi > thr && totalGain > 0) niit = NIIT_RATE * Math.min(totalGain, magi - thr);
-    }
+    // Loss harvesting offset
+    const netGain = rawGain - lossHarvest;
+    const taxableGain = Math.max(0, netGain);
+    const maxOrdDeduction = status === 'mfs' ? 1500 : 3000;
+    const excessLoss = netGain < 0 ? Math.abs(netGain) : 0;
+    const ordDeduction = Math.min(maxOrdDeduction, excessLoss);
+    const carryover = Math.max(0, excessLoss - ordDeduction);
 
     let stateRate = 0, stateLabel = 'None';
     if (stateV === 'custom') { stateRate = customRate / 100; stateLabel = 'Custom'; }
     else if (stateV && STATE_RATES[stateV] !== undefined) { stateRate = STATE_RATES[stateV]; stateLabel = STATE_NAMES[stateV]; }
-    const stateTax = Math.max(0, totalGain) * stateRate;
 
-    const totalTax = fedTax + niit + stateTax;
-    const afterTax = proceeds - totalTax;
-    const effective = totalGain > 0 ? totalTax / totalGain : 0;
+    const current = calcForStatus(taxableGain, otherIncome, status, longTerm, includeNIIT, stateRate);
+    const withoutHarvest = calcForStatus(Math.max(0, rawGain), otherIncome, status, longTerm, includeNIIT, stateRate);
+    const harvestSaved = Math.max(0, withoutHarvest.totalTax - current.totalTax);
 
-    return { purchase, sale, shares, status, otherIncome, stateV, stateLabel, stateRate,
-      gainPerShare, totalGain, proceeds, basis, days, longTerm, holdingText,
-      fedTax, niit, stateTax, totalTax, afterTax, effective, fedNote, perShareTax: shares > 0 ? totalTax / shares : 0 };
+    // Inflation-adjusted basis
+    const yearsHeld = Math.max(0, days / 365.25);
+    const realBasis = basis * Math.pow(1 + inflationPct, yearsHeld);
+    const realGain = proceeds - realBasis;
+
+    const afterTax = proceeds - current.totalTax;
+    const effective = taxableGain > 0 ? current.totalTax / taxableGain : 0;
+
+    return {
+      assetType, purchase, sale, shares, status, otherIncome, stateV, stateLabel, stateRate,
+      rawGain, lossHarvest, netGain, taxableGain, ordDeduction, carryover, harvestSaved,
+      proceeds, basis, realBasis, realGain, days, longTerm, holdingText, includeNIIT,
+      fedTax: current.fedTax, niit: current.niit, stateTax: current.stateTax, totalTax: current.totalTax,
+      afterTax, effective, perShareTax: shares > 0 ? current.totalTax / shares : 0
+    };
   }
 
   function render(r) {
+    const cryptoNote = q('#cg-crypto-note');
+    if (r.assetType === 'crypto') {
+      cryptoNote.style.display = 'inline';
+      cryptoNote.textContent = 'Crypto note: Wash-sale rules currently apply to securities, not spot crypto.';
+    } else if (r.assetType === 'crypto-reward') {
+      cryptoNote.style.display = 'inline';
+      cryptoNote.textContent = 'Airdrops/mining/staking: FMV at receipt is ordinary income; subsequent gain/loss is capital.';
+    } else {
+      cryptoNote.style.display = 'none';
+    }
+
     q('#res-proceeds').textContent = money(r.proceeds);
     q('#res-basis').textContent = money(r.basis);
-    q('#res-gain').textContent = money(r.totalGain);
+    q('#res-gain').textContent = money(r.netGain);
+    q('#res-gain').style.color = r.netGain >= 0 ? '#059669' : '#ef4444';
     q('#res-holding').textContent = r.holdingText;
     q('#res-holding').style.color = r.longTerm ? '#059669' : '#ef4444';
     q('#res-fed').textContent = money(r.fedTax);
@@ -318,16 +451,75 @@ export function mount(container) {
     q('#res-aftertax').textContent = money(r.afterTax);
     q('#res-effective').textContent = pc(r.effective);
 
+    // Loss harvesting & inflation
+    q('#res-harvest-saved').textContent = money(r.harvestSaved);
+    q('#res-harvest-note').textContent = r.lossHarvest > 0
+      ? `Offsetting ${money(Math.min(Math.max(0, r.rawGain), r.lossHarvest))} of gains`
+      : 'Enter a capital loss above to simulate';
+    q('#res-carryover').textContent = `${money(r.ordDeduction)} / ${money(r.carryover)}`;
+    q('#res-real-basis').textContent = money(r.realBasis);
+    q('#res-real-gain').textContent = `Real gain: ${money(r.realGain)} (IRS taxes nominal)`;
+
+    // Bracket Visualizer
+    const bar = q('#cg-bracket-bar');
+    const legend = q('#cg-bracket-legend');
+    const totalStack = r.otherIncome + r.taxableGain;
+    if (totalStack <= 0) {
+      bar.innerHTML = '';
+      legend.textContent = 'Enter income or gain to visualize tax brackets.';
+    } else {
+      const colors = { 0: '#10b981', 0.15: '#f59e0b', 0.20: '#ef4444', ord: '#6366f1', stcg: '#ec4899' };
+      const ordPct = (r.otherIncome / totalStack) * 100;
+      let barHtml = `<div title="Ordinary Income: ${money(r.otherIncome)}" style="width:${ordPct.toFixed(2)}%;background:${colors.ord};"></div>`;
+      let legHtml = `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${colors.ord};margin-right:4px;"></span>Ordinary Income (${money(r.otherIncome)})</span>`;
+
+      if (r.taxableGain > 0) {
+        if (r.longTerm) {
+          const slices = getLtcgSlices(r.taxableGain, r.otherIncome, r.status);
+          for (const s of slices) {
+            const w = (s.amount / totalStack) * 100;
+            const c = colors[s.rate] || '#ef4444';
+            barHtml += `<div title="${pc(s.rate)} LTCG: ${money(s.amount)}" style="width:${w.toFixed(2)}%;background:${c};"></div>`;
+            legHtml += `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:4px;"></span>${pc(s.rate)} LTCG (${money(s.amount)})</span>`;
+          }
+        } else {
+          const stPct = (r.taxableGain / totalStack) * 100;
+          barHtml += `<div title="Short-Term Gain: ${money(r.taxableGain)}" style="width:${stPct.toFixed(2)}%;background:${colors.stcg};"></div>`;
+          legHtml += `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${colors.stcg};margin-right:4px;"></span>Short-Term Gain (${money(r.taxableGain)})</span>`;
+        }
+      }
+      bar.innerHTML = barHtml;
+      legend.innerHTML = legHtml;
+    }
+
+    // Filing status comparison
+    const compareBody = q('#cg-status-compare');
+    compareBody.innerHTML = Object.keys(STATUS_LABEL).map((st) => {
+      const res = calcForStatus(r.taxableGain, r.otherIncome, st, r.longTerm, r.includeNIIT, r.stateRate);
+      const isCurrent = st === r.status;
+      return `
+        <tr style="border-bottom:1px solid var(--border-outer);${isCurrent ? 'font-weight:700;background:var(--bg);' : ''}">
+          <td style="padding:6px 4px;color:var(--text);">${STATUS_LABEL[st]}${isCurrent ? ' (Selected)' : ''}</td>
+          <td style="padding:6px 4px;text-align:right;color:var(--muted);">${money(res.fedTax)}</td>
+          <td style="padding:6px 4px;text-align:right;color:var(--muted);">${money(res.niit)}</td>
+          <td style="padding:6px 4px;text-align:right;color:var(--muted);">${money(res.stateTax)}</td>
+          <td style="padding:6px 4px;text-align:right;color:#ef4444;">${money(res.totalTax)}</td>
+        </tr>`;
+    }).join('');
+
+    // Detail table
     const tbody = q('#cg-detail-table');
     const rows = [
-      { label: 'Total capital gain', value: money(r.totalGain), note: '(Sale price − purchase price) × shares' },
-      { label: 'Federal capital gains tax', value: money(r.fedTax), note: r.fedNote },
+      { label: 'Gross capital gain', value: money(r.rawGain), note: '(Sale price − purchase price) × quantity' },
+      { label: 'Loss harvesting offset', value: '-' + money(r.lossHarvest), note: 'Reduces taxable capital gain' },
+      { label: 'Net taxable gain', value: money(r.taxableGain), note: 'Used for federal, NIIT, and state tax' },
+      { label: 'Federal capital gains tax', value: money(r.fedTax), note: r.longTerm ? 'Long-term: 0% / 15% / 20% brackets' : 'Short-term: ordinary income brackets' },
       { label: 'Net Investment Income Tax (3.8%)', value: money(r.niit), note: 'Only if MAGI over threshold' },
       { label: 'State tax (' + r.stateLabel + ')', value: money(r.stateTax), note: r.stateRate ? 'Approx. top rate × gain' : '—' },
       { label: 'Total tax', value: money(r.totalTax), note: 'Federal + NIIT + State' },
       { label: 'After-tax proceeds', value: money(r.afterTax), note: 'Sale proceeds − total tax' },
-      { label: 'Effective rate on gain', value: pc(r.effective), note: 'Total tax ÷ total gain' },
-      { label: 'Tax per share', value: money(r.perShareTax), note: 'Total tax ÷ shares' },
+      { label: 'Effective rate on gain', value: pc(r.effective), note: 'Total tax ÷ taxable gain' },
+      { label: 'Tax per unit', value: money(r.perShareTax), note: 'Total tax ÷ quantity' },
     ];
     tbody.innerHTML = rows.map((row) => `
       <tr style="border-bottom:1px solid var(--border-outer);">
@@ -336,12 +528,9 @@ export function mount(container) {
         <td style="padding:6px 4px;color:var(--muted);font-size:0.8rem;">${row.note}</td>
       </tr>`).join('');
 
-    const gainColor = r.totalGain >= 0 ? '#059669' : '#ef4444';
-    q('#res-gain').style.color = gainColor;
-
     statusMsg.style.color = 'var(--badge-text, #065f46)';
     statusMsg.textContent =
-      'Gain: ' + money(r.totalGain) + ' · ' + r.holdingText + ' · Est. total tax: ' + money(r.totalTax) +
+      'Net Gain: ' + money(r.netGain) + ' · ' + r.holdingText + ' · Est. total tax: ' + money(r.totalTax) +
       ' · Effective rate: ' + pc(r.effective) + ' · After-tax proceeds: ' + money(r.afterTax) + '.';
   }
 
@@ -355,7 +544,7 @@ export function mount(container) {
 
   q('#btn-copy').addEventListener('click', () => {
     const r = compute();
-    const txt = `US Capital Gains Tax 2026-27: Proceeds ${money(r.proceeds)} | Cost Basis ${money(r.basis)} | Gain ${money(r.totalGain)} | ${r.holdingText} | Federal ${money(r.fedTax)} | NIIT ${money(r.niit)} | State ${money(r.stateTax)} | Total Tax ${money(r.totalTax)} | After-Tax Proceeds ${money(r.afterTax)} | Effective ${pc(r.effective)}`;
+    const txt = `US Capital Gains Tax 2026-27: Proceeds ${money(r.proceeds)} | Cost Basis ${money(r.basis)} | Net Gain ${money(r.netGain)} | ${r.holdingText} | Federal ${money(r.fedTax)} | NIIT ${money(r.niit)} | State ${money(r.stateTax)} | Total Tax ${money(r.totalTax)} | After-Tax Proceeds ${money(r.afterTax)} | Effective ${pc(r.effective)}`;
     navigator.clipboard.writeText(txt).then(() => {
       statusMsg.style.color = 'var(--badge-text, #065f46)';
       statusMsg.textContent = 'Results copied to clipboard.';
@@ -363,6 +552,7 @@ export function mount(container) {
   });
 
   q('#btn-reset').addEventListener('click', () => {
+    q('#cg-asset-type').value = 'stock';
     q('#cg-purchase').value = '100';
     q('#cg-sale').value = '150';
     q('#cg-shares').value = '100';
@@ -372,6 +562,8 @@ export function mount(container) {
     q('#cg-income').value = '60000';
     q('#cg-state').value = '';
     q('#cg-state-rate').value = '0';
+    q('#cg-loss-harvest').value = '0';
+    q('#cg-inflation').value = '3.0';
     q('#cg-niit').checked = true;
     runAll();
     statusMsg.textContent = '';

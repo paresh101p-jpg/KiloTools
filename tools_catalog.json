@@ -704,15 +704,14 @@
       "category": "US Finance & Tax",
       "description": "Calculate capital gains tax on stock, crypto & real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no uploads.",
       "features": [
-        "Short-term vs long-term capital gains tax with separate 2026 federal rates.",
-        "Holding period auto-detected from purchase and sale dates (under 1 year = short-term).",
-        "Net Investment Income Tax (NIIT) 3.8% applied for high-MAGI earners.",
-        "Optional state capital gains tax for all 50 states plus a custom rate.",
-        "Cost-basis, sale proceeds and per-share tax breakdown.",
-        "Runs 100% in your browser — no uploads, no sign-up, no data leaves your device."
+        "Short-term vs long-term 2026 federal tax brackets",
+        "Crypto & digital asset mode (airdrops, mining, staking, wash-sale notes)",
+        "Loss harvesting simulator ($3,000 / $1,500 MFS offset & carryover)",
+        "Interactive tax bracket visualizer & side-by-side filing status comparison",
+        "Inflation-adjusted cost basis & 3.8% NIIT + 50-state tax support"
       ],
       "status": "live",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-08",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/><line x1='12' y1='22' x2='12' y2='2'/><path d='M5 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1'/></svg>"
     },
     {

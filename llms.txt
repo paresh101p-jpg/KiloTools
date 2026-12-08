@@ -125,6 +125,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 ## Guides
 
 - [CSS Gradient Generator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/css-gradient-generator): Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.
+- [US Capital Gains Tax Calculator 2026-27 Guide | KiloTools](https://kilotools.krishnavibez.in/blog/us-capital-gains-tax-calculator): Guide: Calculate capital gains tax on stock, crypto and real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no.
 - [Base64 Encode & Decode: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/base64): Guide: Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options — 100% local.
 - [Case Converter Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/case-converter): Guide: Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed — with copy on every case.
 - [Color Contrast Checker: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/color-contrast): Guide: Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer.
@@ -238,7 +239,6 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [US Student Loan Payoff Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator): Guide: Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings. Free, private and instant.
 - [Word Counter & Text Analyzer: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/word-counter): Guide: Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.
 - [HTTP Request Tester: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/http-request-tester): Guide: Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.
-- [US Capital Gains Tax Calculator 2026-27 Guide | KiloTools](https://kilotools.krishnavibez.in/blog/us-capital-gains-tax-calculator): Guide: Calculate capital gains tax on stock, crypto and real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no.
 
 ## Site
 
