@@ -145,6 +145,19 @@
       "type": "security",
       "severity": "high",
       "rule": "inline-script",
+      "title": "Inline script in index.html",
+      "file": "index.html",
+      "evidence": "<script>",
+      "fix": "Move the script to an external .js file so script-src can stay self-only.",
+      "id": "636627725241",
+      "status": "open",
+      "foundAt": "2026-12-08T19:12:57.517Z",
+      "lastSeenAt": "2026-12-08T19:12:57.517Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "inline-script",
       "title": "Inline script in prototypes/aurora-cards-preview.html",
       "file": "prototypes/aurora-cards-preview.html",
       "evidence": "<script>",
@@ -2894,7 +2907,7 @@
       "id": "c9572ef0f745",
       "status": "open",
       "foundAt": "2026-12-08T16:07:45.519Z",
-      "lastSeenAt": "2026-12-08T18:37:49.910Z"
+      "lastSeenAt": "2026-12-08T19:12:57.517Z"
     },
     {
       "type": "tool",
@@ -3348,23 +3361,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-08T18:37:49.910Z",
+  "updatedAt": "2026-12-08T19:12:57.517Z",
   "summary": {
-    "open": 1,
-    "security": 0,
+    "open": 2,
+    "security": 1,
     "website": 0,
     "tool": 1,
     "critical": 1,
-    "high": 0
+    "high": 1
   },
   "lastAuditFiles": {
-    "js": 172,
-    "html": 306
+    "js": 173,
+    "html": 308
   },
   "lastFunctionalTests": {
-    "tested": 148,
-    "mounted": 148,
-    "interacted": 147,
+    "tested": 149,
+    "mounted": 149,
+    "interacted": 148,
     "failures": 1
   }
 }
