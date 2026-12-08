@@ -26,12 +26,25 @@
         "Comparison Scenarios: Ability to compare two different interest rates or contribution amounts side by side"
       ],
       "discoveredAt": "2026-12-08T07:40:00.472Z"
+    },
+    {
+      "slug": "us-rmd-calculator",
+      "name": "US Required Minimum Distribution (RMD) Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Roth IRA conversion planner: estimate tax impact of converting traditional IRA funds to Roth to reduce future RMD liabilities",
+        "Multiple account aggregator: combine balances across traditional IRAs, 401ks, and 403bs into a single consolidated RMD calculation schedule",
+        "Historical birthdate boundary checker: automatically pinpoint exact SECURE 1.0 vs SECURE 2.0 birth year thresholds (e.g., born in 1951 vs 1952) to remove ambiguity"
+      ],
+      "discoveredAt": "2026-12-08T08:30:34.879Z"
     }
   ],
   "checkedToday": {
     "http-request-tester": "2026-12-08",
     "us-student-loan-payoff-calculator": "2026-12-08",
     "tdee-calorie-calculator": "2026-12-08",
-    "compound-interest-calculator": "2026-12-08"
+    "compound-interest-calculator": "2026-12-08",
+    "us-rmd-calculator": "2026-12-08"
   }
 }
