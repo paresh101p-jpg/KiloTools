@@ -26,6 +26,20 @@
         "Bookmark and outline preservation: retain original document bookmarks and table of contents in the merged output"
       ],
       "discoveredAt": "2026-12-08T18:30:40.657Z"
+    },
+    {
+      "slug": "bmi-calculator",
+      "name": "BMI Calculator (Metric & Imperial)",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Child & Teen BMI Calculator: Age and gender-specific percentiles for ages 2-19 based on CDC growth charts.",
+        "Pregnancy BMI Indicator: Alternative body mass index interpretations and weight gain tracking for pregnant individuals.",
+        "BMI Trend & History Tracker: Local storage tracking to save past entries and visualize changes over time.",
+        "Detailed Health Risk Breakdown: Comprehensive disease risk analysis associated with specific BMI classifications and waist circumference.",
+        "Alternative Index Comparisons: Simultaneous calculation of alternative body composition metrics like Ponderal Index and Body Adiposity Index"
+      ],
+      "discoveredAt": "2026-12-08T20:22:56.529Z"
     }
   ],
   "checkedToday": {
@@ -36,6 +50,7 @@
     "us-rmd-calculator": "2026-12-08",
     "us-hsa-fsa-calculator": "2026-12-08",
     "ai-text-summarizer": "2026-12-08",
-    "pdf-merger": "2026-12-08"
+    "pdf-merger": "2026-12-08",
+    "bmi-calculator": "2026-12-08"
   }
 }
