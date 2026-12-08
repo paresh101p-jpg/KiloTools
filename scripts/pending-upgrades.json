@@ -12,11 +12,26 @@
         "Detailed Meal Breakdown: Splitting daily calorie and macro targets into customizable numbers of meals per day"
       ],
       "discoveredAt": "2026-12-08T06:30:35.958Z"
+    },
+    {
+      "slug": "compound-interest-calculator",
+      "name": "Compound Interest Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Regular Contributions: Support for recurring monthly or annual deposits alongside initial principal",
+        "Tax Rate on Gains: Calculation of net returns after capital gains or income taxes",
+        "Withdrawal Phase: Support for drawdown or decumulation phase after the accumulation period",
+        "Milestone Timeline: Highlighting specific years when milestones like $100k or $1M are reached",
+        "Comparison Scenarios: Ability to compare two different interest rates or contribution amounts side by side"
+      ],
+      "discoveredAt": "2026-12-08T07:40:00.472Z"
     }
   ],
   "checkedToday": {
     "http-request-tester": "2026-12-08",
     "us-student-loan-payoff-calculator": "2026-12-08",
-    "tdee-calorie-calculator": "2026-12-08"
+    "tdee-calorie-calculator": "2026-12-08",
+    "compound-interest-calculator": "2026-12-08"
   }
 }
