@@ -2694,6 +2694,27 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 133,
+      "slug": "debt-snowball-calculator",
+      "name": "Debt Snowball vs. Avalanche Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 74000,
+      "needsFix": false,
+      "features": [
+        "Side-by-side Debt Snowball vs. Debt Avalanche payoff comparison",
+        "Add unlimited debts with custom balance, APR %, and minimum payment",
+        "Extra monthly payment slider to accelerate debt freedom",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

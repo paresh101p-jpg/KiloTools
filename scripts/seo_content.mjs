@@ -3139,6 +3139,30 @@ export const TOOL_CONTENT = {
       ['Does Cap Rate include mortgage payments?', 'No. Cap Rate measures unlevered return using Net Operating Income (NOI), which excludes debt service (mortgage principal and interest).'],
       ['Is my property data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'debt-snowball-calculator': {
+    tagline: 'Compare Debt Snowball vs. Debt Avalanche payoff timelines and total interest saved.',
+    intro: [
+      'When paying off multiple credit cards or loans, two proven strategies stand out: the Debt Snowball (paying off the smallest balance first for quick psychological wins) and the Debt Avalanche (paying off the highest APR first to minimize total interest).',
+      'This free, 100% client-side Debt Snowball vs. Avalanche Calculator lets you enter all your debts and extra monthly payment to compare both strategies side-by-side in real time across multiple currencies.'
+    ],
+    features: [
+      'Snowball vs. Avalanche Side-by-Side: Compare exact payoff months and total interest paid.',
+      'Unlimited Debts: Add or remove credit cards, auto loans, and personal loans.',
+      'Extra Monthly Payment: See how adding even $100–$250/month accelerates your debt-free date.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with zero server uploads.'
+    ],
+    steps: [
+      'Select your currency and enter your Extra Monthly Payment.',
+      'Enter each debt name, current balance, APR %, and minimum monthly payment.',
+      'Compare the Debt Snowball and Debt Avalanche payoff times and total interest.'
+    ],
+    faqs: [
+      ['Which is better: Debt Snowball or Debt Avalanche?', 'Debt Avalanche saves the most money on interest, while Debt Snowball gives faster early wins by eliminating small balances first.'],
+      ['Is my debt information private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };

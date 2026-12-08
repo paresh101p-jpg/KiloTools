@@ -138,6 +138,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Mortgage Payoff & Extra Payment Calculator](https://kilotools.krishnavibez.in/?tool=mortgage-payoff-calculator): Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.
 - [Rule of 72 & Doubling Time Calculator](https://kilotools.krishnavibez.in/?tool=rule-of-72-calculator): Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.
 - [Cap Rate & Rental Property Calculator](https://kilotools.krishnavibez.in/?tool=cap-rate-calculator): Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties — 100% locally.
+- [Debt Snowball vs. Avalanche Calculator](https://kilotools.krishnavibez.in/?tool=debt-snowball-calculator): Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.
 
 ## Guides
 
@@ -147,6 +148,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [CD Calculator Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/cd-calculator): Guide: Calculate Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY with daily, monthly, quarterly, or annual.
 - [Compound Interest Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/compound-interest-calculator): Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.
 - [CSS Gradient Generator: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/css-gradient-generator): Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.
+- [Debt Snowball vs. Avalanche Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/debt-snowball-calculator): Guide: Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.
 - [Debt-to-Income Ratio Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/dti-ratio-calculator): Guide: Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max.
 - [Dividend Yield & Income Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/dividend-calculator): Guide: Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share.
 - [GST Calculator (India): Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/gst-calculator): Guide: Calculate GST (CGST/SGST/IGST) on goods and services with inclusive/exclusive modes, intra-state/inter-state breakdown, and reverse GST — 100% local.
