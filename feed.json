@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/ai-text-cleaner",
+      "url": "https://toolsmaya.com/blog/ai-text-cleaner",
+      "title": "AI Text Cleaner & Markdown Stripper Guide | KiloTools",
+      "summary": "Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.",
+      "image": "https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/budget-calculator",
       "url": "https://toolsmaya.com/blog/budget-calculator",
       "title": "50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ",

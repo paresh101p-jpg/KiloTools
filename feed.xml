@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 KiloTools</copyright>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>KiloTools build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>KiloTools Blog</title>
     <link>https://toolsmaya.com/blog/</link>
   </image>
+  <item>
+    <title>AI Text Cleaner &amp; Markdown Stripper Guide | KiloTools</title>
+    <link>https://toolsmaya.com/blog/ai-text-cleaner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-text-cleaner</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>KiloTools</dc:creator>
+    <category>General Utilities</category>
+    <description>Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png" width="1200" height="630" />
+  </item>
   <item>
     <title>50/30/20 Budget Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://toolsmaya.com/blog/budget-calculator</link>
