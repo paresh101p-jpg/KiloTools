@@ -2894,7 +2894,7 @@
       "id": "c9572ef0f745",
       "status": "open",
       "foundAt": "2026-12-08T16:07:45.519Z",
-      "lastSeenAt": "2026-12-08T16:12:27.458Z"
+      "lastSeenAt": "2026-12-08T16:20:54.755Z"
     },
     {
       "type": "tool",
@@ -3348,7 +3348,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-08T16:12:27.458Z",
+  "updatedAt": "2026-12-08T16:20:54.755Z",
   "summary": {
     "open": 1,
     "security": 0,
@@ -3358,13 +3358,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 170,
-    "html": 302
+    "js": 171,
+    "html": 304
   },
   "lastFunctionalTests": {
-    "tested": 146,
-    "mounted": 146,
-    "interacted": 145,
+    "tested": 147,
+    "mounted": 147,
+    "interacted": 146,
     "failures": 1
   }
 }
