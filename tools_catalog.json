@@ -2867,6 +2867,63 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false
+    },
+    {
+      "slug": "ai-essay-writer",
+      "name": "AI Essay & Thesis Writer",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Write structured essays, thesis statements, research paper outlines, and homework explanations locally with your own Gemini API key.",
+      "features": [
+        "6 academic modes",
+        "High school & college levels",
+        "Word counter & instant copy",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 390000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "ai-poem-lyrics-generator",
+      "name": "AI Poem & Lyrics Generator",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Generate rhyming poems, song lyrics, rap verses, and haikus in 6 moods locally using your own Gemini API key.",
+      "features": [
+        "6 poem & lyrics styles",
+        "6 mood presets",
+        "Instant copy",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 260000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
+    },
+    {
+      "slug": "ai-social-career-writer",
+      "name": "AI Social & Career Bio Writer",
+      "category": "General Utilities",
+      "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Create LinkedIn summaries, job descriptions, Instagram/TikTok captions, X threads, and short video scripts with your Gemini API key.",
+      "features": [
+        "5 social & career formats",
+        "Hashtag & hook support",
+        "Instant copy",
+        "100% client-side BYOK privacy"
+      ],
+      "searchVolume": 175000,
+      "status": "live",
+      "updatedAt": "2026-12-08",
+      "createdAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "needsFix": false
     }
   ]
 }

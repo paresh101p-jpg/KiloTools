@@ -615,6 +615,25 @@ async function openTool(tool, push = true) {
     guideLink.href = `blog/${tool.slug}`;
     guideLink.setAttribute('aria-label', `How to use ${tool.name} — read the guide`);
   }
+  const bmBtn = el('tool-bookmark-btn');
+  if (bmBtn) {
+    const BM_KEY = 'kilotools_bookmarks';
+    const getBm = () => { try { return JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch { return []; } };
+    const syncBm = () => {
+      const saved = getBm().includes(tool.slug);
+      bmBtn.textContent = saved ? '★ Bookmarked' : '☆ Bookmark';
+      bmBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    };
+    syncBm();
+    bmBtn.onclick = () => {
+      const list = getBm();
+      const idx = list.indexOf(tool.slug);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(tool.slug);
+      try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch {}
+      syncBm();
+    };
+  }
   el('report-status').textContent = '';
   renderRelatedTools(tool);
 

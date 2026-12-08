@@ -69,11 +69,47 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-essay-writer",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-essay-writer",
+      "title": "AI Essay & Thesis Writer: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Write structured essays, thesis statements, research paper outlines, and homework explanations locally with your own Gemini API key. Free, private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-essay-writer.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/ai-paraphraser",
       "url": "https://kilotools.krishnavibez.in/blog/ai-paraphraser",
       "title": "AI Paraphraser & Rewriter: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Rewrite sentences, paragraphs, and articles for clarity, fluency, or uniqueness in 6 modes using your own Gemini API key. Free, private and instant.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-paraphraser.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-poem-lyrics-generator",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-poem-lyrics-generator",
+      "title": "AI Poem & Lyrics Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate rhyming poems, song lyrics, rap verses, and haikus in 6 moods locally using your own Gemini API key. Free, private and instant.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-poem-lyrics-generator.png",
       "date_published": "2026-12-08T09:00:00Z",
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
@@ -96,6 +132,24 @@
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
         "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/ai-social-career-writer",
+      "url": "https://kilotools.krishnavibez.in/blog/ai-social-career-writer",
+      "title": "AI Social & Career Bio Writer: Free Tool, Examples & FAQ",
+      "summary": "Guide: Create LinkedIn summaries, job descriptions, Instagram/TikTok captions, X threads, and short video scripts with your Gemini API key. Free, private.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-ai-social-career-writer.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "General Utilities"
       ],
       "authors": [
         {
