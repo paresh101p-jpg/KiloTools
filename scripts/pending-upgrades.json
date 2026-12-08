@@ -1,11 +1,27 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "ai-text-summarizer",
+      "name": "AI Text Summarizer & Rewriter (BYOK Gemini)",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Multiple Summary Formats: Support for executive summaries, TL;DRs, paragraph summaries, and Q&A extraction styles",
+        "Tone & Style Presets: One-click rewriting specifically tailored for formal, casual, persuasive, academic, or pirate tones",
+        "Custom Prompting: Ability to input custom instructions or system prompts alongside the text for specialized rewriting tasks",
+        "Export Options: Export summarized or rewritten text directly as a Markdown, TXT, or PDF file",
+        "Word & Token Counter: Real-time calculation of input and output word counts and estimated Gemini token usage"
+      ],
+      "discoveredAt": "2026-12-08T16:30:36.482Z"
+    }
+  ],
   "checkedToday": {
     "http-request-tester": "2026-12-08",
     "us-student-loan-payoff-calculator": "2026-12-08",
     "tdee-calorie-calculator": "2026-12-08",
     "compound-interest-calculator": "2026-12-08",
     "us-rmd-calculator": "2026-12-08",
-    "us-hsa-fsa-calculator": "2026-12-08"
+    "us-hsa-fsa-calculator": "2026-12-08",
+    "ai-text-summarizer": "2026-12-08"
   }
 }
