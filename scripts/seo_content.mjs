@@ -2625,6 +2625,38 @@ export const TOOL_CONTENT = {
   },
 
 
+
+  'sip-calculator': {
+    tagline: 'SIP maturity with lump sum, step-up top-up, reverse goal mode and inflation adjustment.',
+    intro: [
+      'Most mutual fund calculators show a single maturity number and skip what actually matters: annual step-ups as your salary grows, inflation eroding purchasing power, and how much you really need to invest each month to hit a target. The SIP Calculator models all of it inside your browser, with no account and no data leaving your device.',
+      'Enter your monthly SIP, optional lump sum, expected annual return and investment horizon. Add an annual step-up percentage to model salary hikes, set an inflation rate to see real value, and view the maturity amount, total invested, wealth gained, a year-by-year schedule, a milestone timeline (₹1 lakh to ₹1 crore), and a reverse goal mode that tells you the exact monthly investment needed for any target. A currency selector lets you view results in INR, USD, EUR or GBP, remembered in your browser.'
+    ],
+    features: [
+      ['SIP plus lump sum', 'Monthly SIP and optional one-time lump sum, both compounding at your expected return across the full horizon.'],
+      ['Annual step-up top-up', 'Increase the monthly SIP by a fixed percentage every year to model salary hikes and lifestyle changes.'],
+      ['Reverse goal mode', 'Enter a target amount and get the precise monthly SIP needed to reach it, working backwards from your goal.'],
+      ['Inflation-adjusted value', 'See the maturity amount in today’s purchasing power after your chosen inflation rate.'],
+      ['Milestone timeline', 'Discover the year your balance crosses ₹1 lakh, ₹5 lakh, ₹10 lakh, ₹25 lakh, ₹50 lakh and ₹1 crore.'],
+      ['Year-by-year schedule', 'Full invested vs value table for every year, exportable as CSV, all computed locally.'],
+      ['Currency selector', 'Choose INR, USD, EUR or GBP; your choice is saved in your browser for next time.'],
+    ],
+    steps: [
+      'Enter your monthly SIP amount, optional lump sum, expected annual return and investment horizon.',
+      'Add an annual step-up percentage and an inflation rate if you want real-value projections.',
+      'Pick your currency, then read the maturity value, total invested, wealth gained and inflation-adjusted figure.',
+      'Review the milestone timeline and the year-by-year table, then use reverse goal mode to size your SIP for a target.',
+      'Export the schedule as CSV or copy the one-line summary to save your plan.'
+    ],
+    faqs: [
+      ['Is this really free and private?', 'Yes. No account, no watermark, no daily limit, and all calculations run in your browser — nothing is uploaded.'],
+      ['How does step-up work?', 'Each year the monthly SIP increases by the step-up percentage you enter, so a 10% step-up on a ₹5,000 SIP makes year two ₹5,500 per month.'],
+      ['What does reverse goal mode show?', 'Enter your target corpus and the calculator finds the monthly SIP (plus optional lump sum) needed to reach it within your chosen horizon.'],
+      ['Can I change the currency?', 'Yes — INR, USD, EUR and GBP are supported, and your choice is remembered in your browser.'],
+      ['Does it work offline?', 'Yes. Once the page loads it works without a connection, and CSV export is handled entirely in the browser.']
+    ]
+  },
+
 };
 
 /* Core pages that get the same head/OG treatment but are not tools. */

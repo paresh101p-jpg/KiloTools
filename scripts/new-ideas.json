@@ -1,7 +1,18 @@
 {
   "version": 1,
   "lastChecked": "2026-12-05",
-  "ideas": [],
+  "ideas": [
+    {
+      "idea": "SIP (Systematic Investment Plan) Calculator",
+      "slug": "sip-calculator",
+      "source": "auto waterfall research (knowledge fallback — web search unavailable)",
+      "category": "General Utilities",
+      "date": "2026-12-08",
+      "volume": "very high (~50k-100k+/mo India for 'SIP calculator'; mutual fund SIP terms much more globally)",
+      "gap": "BankBazaar/Groww/ET Money SIP calculators are ad-heavy, cluttered and push fund sales; no clean no-sign-up tool with reverse goal mode, step-up (annual top-up) % and inflation-adjusted maturity in one screen",
+      "built": false
+    }
+  ],
   "notifiedIdeas": [
     {
       "idea": "PDF Merger (Local, Zero Upload)",
