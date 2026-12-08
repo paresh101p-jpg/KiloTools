@@ -2907,6 +2907,32 @@ export const TOOL_CONTENT = {
       ['Why does inflation matter for retirement?', 'If your retirement savings earn less than the inflation rate, your real purchasing power shrinks every year.'],
       ['Is my data sent to any server?', 'No. All calculations run 100% locally in your browser.']
     ]
+  },
+
+  'roi-calculator': {
+    tagline: 'Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple in seconds.',
+    intro: [
+      'Return on Investment (ROI) is the universal yardstick for comparing stocks, real estate, marketing campaigns, and business projects. While total ROI shows your overall percentage gain, it ignores time — a 50% return in 1 year is very different from a 50% return over 10 years.',
+      'This free, 100% client-side ROI & Annualized Return Calculator computes both your Total ROI and your Compound Annual Growth Rate (CAGR), along with net profit and investment multiple, across multiple currencies with zero server uploads.'
+    ],
+    features: [
+      'Total ROI & Net Profit: Instantly see your percentage return and dollar gain or loss.',
+      'Annualized ROI (CAGR): Normalizes returns across any holding period in years.',
+      'Investment Multiple: Shows how many times your initial capital grew (e.g., 1.55x).',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter the initial Amount Invested (cost basis).',
+      'Enter the Amount Returned (final value).',
+      'Set the Holding Period in years and review Total ROI, CAGR, and Net Profit.'
+    ],
+    faqs: [
+      ['What is the formula for ROI?', 'ROI = ((Final Value - Initial Investment) / Initial Investment) x 100.'],
+      ['What is Annualized ROI (CAGR)?', 'CAGR is the smoothed annual rate of return over the holding period: ((Final / Initial) ^ (1 / Years) - 1) x 100.'],
+      ['Is my investment data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };
