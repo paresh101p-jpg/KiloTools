@@ -8,12 +8,12 @@
  *
  * Deploy first, then run:
  *   node scripts/ping_indexnow.mjs
- *   node scripts/ping_indexnow.mjs https://kilotools.krishnavibez.in/blog/new.html
+ *   node scripts/ping_indexnow.mjs https://toolsmaya.com/blog/new.html
  */
 import fs from 'fs';
 
-const SITE = 'https://kilotools.krishnavibez.in';
-const HOST = 'kilotools.krishnavibez.in';
+const SITE = 'https://toolsmaya.com';
+const HOST = 'toolsmaya.com';
 const KEY = '8f3c1d7a9b2e4f6c8a1d3e5b7c9f0a2d';
 const KEY_FILE = `${KEY}.txt`;
 

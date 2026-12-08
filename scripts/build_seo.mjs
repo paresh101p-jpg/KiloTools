@@ -19,7 +19,7 @@ import path from 'path';
 import { CORE_PAGES } from './seo_content.mjs';
 
 const ROOT = process.cwd();
-const SITE = 'https://kilotools.krishnavibez.in';
+const SITE = 'https://toolsmaya.com';
 // Blog-only architecture: guides live in /blog/<slug>.html. No static
 // /tools/<slug>/ landing pages are generated (tools open via /?tool=<slug>).
 const TODAY = new Date().toISOString().slice(0, 10);

@@ -577,7 +577,7 @@ export async function testTool(tool) {
   // 'error' / 'unhandledrejection' listeners below.
   const virtualConsole = VirtualConsole ? new VirtualConsole() : undefined;
   const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>', {
-    url: 'https://kilotools.krishnavibez.in/',
+    url: 'https://toolsmaya.com/',
     pretendToBeVisual: true,
     runScripts: 'outside-only',
     ...(virtualConsole ? { virtualConsole } : {})

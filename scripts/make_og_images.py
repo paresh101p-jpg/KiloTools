@@ -167,7 +167,7 @@ def render(path, title, category, kicker):
     small = font(REG, 24)
     draw.text(
         (pad, footer_y),
-        "kilotools.krishnavibez.in",
+        "toolsmaya.com",
         font=font(SEMI, 24),
         fill="#cbd5e1",
     )

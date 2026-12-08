@@ -11,7 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import { google } from 'googleapis';
 
-const SITE = 'https://kilotools.krishnavibez.in';
+const SITE = 'https://toolsmaya.com';
 const SUBMITTED_FILE = 'scripts/submitted-urls.json';
 
 const saJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;

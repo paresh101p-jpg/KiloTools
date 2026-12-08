@@ -36,7 +36,7 @@ const esc = (v = '') =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const SITE = 'https://kilotools.krishnavibez.in';
+const SITE = 'https://toolsmaya.com';
 
 function makeTitle(name) {
   const short = name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();

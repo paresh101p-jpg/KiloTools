@@ -59,7 +59,7 @@ User-agent: Bingbot
 Allow: /
 
 # Feeds and machine-readable indexes
-Sitemap: https://kilotools.krishnavibez.in/sitemap.xml
-# AI index: https://kilotools.krishnavibez.in/llms.txt
-# RSS feed: https://kilotools.krishnavibez.in/feed.xml
-# JSON feed: https://kilotools.krishnavibez.in/feed.json
+Sitemap: https://toolsmaya.com/sitemap.xml
+# AI index: https://toolsmaya.com/llms.txt
+# RSS feed: https://toolsmaya.com/feed.xml
+# JSON feed: https://toolsmaya.com/feed.json

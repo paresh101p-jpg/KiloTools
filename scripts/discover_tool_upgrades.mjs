@@ -17,7 +17,7 @@ if (!API_KEY) {
 
 const CATALOG_FILE = 'tools_catalog.json';
 const PENDING_FILE = 'scripts/pending-upgrades.json';
-const SITE_URL = 'https://kilotools.krishnavibez.in/';
+const SITE_URL = 'https://toolsmaya.com/';
 
 async function getRealTrafficMap() {
   const map = {};

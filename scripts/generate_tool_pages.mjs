@@ -13,7 +13,7 @@ import fs from 'fs';
 import path from 'path';
 import { buildContent, landingTitle, metaFor } from './tool_content.mjs';
 
-const SITE = 'https://kilotools.krishnavibez.in';
+const SITE = 'https://toolsmaya.com';
 const GA_ID = 'G-92DVV1X949';
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));

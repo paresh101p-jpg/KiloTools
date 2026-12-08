@@ -7,7 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const SITE = 'https://kilotools.krishnavibez.in';
+const SITE = 'https://toolsmaya.com';
 const errors = [];
 const warns = [];
 const ok = [];
@@ -43,7 +43,7 @@ function checkPage(file, { article = false } = {}) {
 
   if (countMeta(head, 'property="og:image"') !== 1) errors.push(`${file}: og:image count != 1`);
   const ogImage = one(head, /<meta property="og:image" content="([^"]+)"/) || '';
-  if (!/^https:\/\/kilotools\.krishnavibez\.in\/assets\/og\/[a-z0-9-]+\.png$/.test(ogImage)) {
+  if (!/^https:\/\/toolsmaya\.com\/assets\/og\/[a-z0-9-]+\.png$/.test(ogImage)) {
     errors.push(`${file}: og:image not an absolute OG asset (${ogImage})`);
   }
   if (countMeta(head, 'name="twitter:card"') !== 1) errors.push(`${file}: twitter:card count != 1`);
@@ -124,7 +124,7 @@ for (const img of imageLocs) {
 const feed = read('feed.xml');
 if (!/<rss version="2.0"/.test(feed)) errors.push('feed.xml: not RSS 2.0');
 if (!/xmlns:media=/.test(feed)) errors.push('feed.xml: missing media namespace');
-if (!/<atom:link href="https:\/\/kilotools\.krishnavibez\.in\/feed\.xml" rel="self"/.test(feed)) errors.push('feed.xml: missing atom self link');
+if (!/<atom:link href="https:\/\/toolsmaya\.com\/feed\.xml" rel="self"/.test(feed)) errors.push('feed.xml: missing atom self link');
 const feedItems = [...feed.matchAll(/<item>[\s\S]*?<\/item>/g)];
 if (feedItems.length !== guideCount) warns.push(`feed.xml: ${feedItems.length} items (expected ${guideCount})`);
 for (const [item] of feedItems) {
@@ -151,7 +151,7 @@ for (const t of tools) {
 }
 const full = read('llms-full.txt');
 if (full.length < 30000) warns.push(`llms-full.txt only ${full.length} bytes`);
-if (!/URL: https:\/\/kilotools\.krishnavibez\.in\//.test(full)) errors.push('llms-full.txt: missing page headers');
+if (!/URL: https:\/\/toolsmaya\.com\//.test(full)) errors.push('llms-full.txt: missing page headers');
 
 /* ------------------------------ robots/keys ----------------------------- */
 const robots = read('robots.txt');

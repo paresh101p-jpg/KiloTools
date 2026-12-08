@@ -2,1645 +2,1645 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>KiloTools Blog — Free Browser Tool Guides</title>
-  <link>https://kilotools.krishnavibez.in/blog/</link>
+  <link>https://toolsmaya.com/blog/</link>
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 KiloTools</copyright>
   <lastBuildDate>Tue, 08 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>KiloTools build_seo.mjs</generator>
-  <atom:link href="https://kilotools.krishnavibez.in/feed.xml" rel="self" type="application/rss+xml" />
+  <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
-    <url>https://kilotools.krishnavibez.in/assets/og/blog.png</url>
+    <url>https://toolsmaya.com/assets/og/blog.png</url>
     <title>KiloTools Blog</title>
-    <link>https://kilotools.krishnavibez.in/blog/</link>
+    <link>https://toolsmaya.com/blog/</link>
   </image>
   <item>
     <title>50/30/20 Budget Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/budget-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/budget-calculator</guid>
+    <link>https://toolsmaya.com/blog/budget-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/budget-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-budget-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-budget-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-budget-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-budget-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Blog &amp; Paragraph Writer: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-blog-writer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-blog-writer</guid>
+    <link>https://toolsmaya.com/blog/ai-blog-writer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-blog-writer</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Generate SEO-optimized blog posts, outlines, introductions, and paragraphs with target keywords using your own Gemini API key. Free, private and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-blog-writer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-blog-writer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-blog-writer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-blog-writer.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Email &amp; Cover Letter Writer: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-email-writer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-email-writer</guid>
+    <link>https://toolsmaya.com/blog/ai-email-writer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-email-writer</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Draft professional emails, cold outreach, follow-ups, resignation letters, and job cover letters locally with your Gemini API key. Free, private and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-email-writer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-email-writer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-email-writer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-email-writer.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Essay &amp; Thesis Writer: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-essay-writer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-essay-writer</guid>
+    <link>https://toolsmaya.com/blog/ai-essay-writer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-essay-writer</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Write structured essays, thesis statements, research paper outlines, and homework explanations locally with your own Gemini API key. Free, private.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-essay-writer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-essay-writer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-essay-writer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-essay-writer.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Paraphraser &amp; Rewriter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-paraphraser</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-paraphraser</guid>
+    <link>https://toolsmaya.com/blog/ai-paraphraser</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-paraphraser</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Rewrite sentences, paragraphs, and articles for clarity, fluency, or uniqueness in 6 modes using your own Gemini API key. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-paraphraser.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-paraphraser.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-paraphraser.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-paraphraser.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Poem &amp; Lyrics Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-poem-lyrics-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-poem-lyrics-generator</guid>
+    <link>https://toolsmaya.com/blog/ai-poem-lyrics-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-poem-lyrics-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Generate rhyming poems, song lyrics, rap verses, and haikus in 6 moods locally using your own Gemini API key. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-poem-lyrics-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-poem-lyrics-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-poem-lyrics-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-poem-lyrics-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI SEO Meta &amp; FAQ Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-seo-meta-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-seo-meta-generator</guid>
+    <link>https://toolsmaya.com/blog/ai-seo-meta-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-seo-meta-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate high-CTR SEO title tags, meta descriptions, LSI keywords, and search-intent FAQs using your own Gemini API key. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-seo-meta-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-seo-meta-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-seo-meta-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-seo-meta-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Social &amp; Career Bio Writer: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-social-career-writer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-social-career-writer</guid>
+    <link>https://toolsmaya.com/blog/ai-social-career-writer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-social-career-writer</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Create LinkedIn summaries, job descriptions, Instagram/TikTok captions, X threads, and short video scripts with your Gemini API key. Free, private.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-social-career-writer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-social-career-writer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-social-career-writer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-social-career-writer.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Story Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-story-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-story-generator</guid>
+    <link>https://toolsmaya.com/blog/ai-story-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-story-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Free client-side AI story and plot generator with genre, POV, length, and story continuer controls using your own Gemini API key. Free, private and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-story-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-story-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-story-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-story-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Break-Even Point Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/break-even-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/break-even-calculator</guid>
+    <link>https://toolsmaya.com/blog/break-even-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/break-even-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit — 100% locally. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-break-even-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-break-even-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-break-even-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-break-even-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Cap Rate &amp; Rental Property Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/cap-rate-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/cap-rate-calculator</guid>
+    <link>https://toolsmaya.com/blog/cap-rate-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/cap-rate-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-cap-rate-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-cap-rate-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-cap-rate-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-cap-rate-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>CD Calculator Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/cd-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/cd-calculator</guid>
+    <link>https://toolsmaya.com/blog/cd-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/cd-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY with daily, monthly, quarterly, or annual.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-cd-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-cd-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-cd-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-cd-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Compound Interest Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/compound-interest-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/compound-interest-calculator</guid>
+    <link>https://toolsmaya.com/blog/compound-interest-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/compound-interest-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-compound-interest-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-compound-interest-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-compound-interest-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-compound-interest-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>CSS Gradient Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/css-gradient-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/css-gradient-generator</guid>
+    <link>https://toolsmaya.com/blog/css-gradient-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/css-gradient-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-css-gradient-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-css-gradient-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-css-gradient-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-css-gradient-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Debt Snowball vs. Avalanche Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/debt-snowball-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/debt-snowball-calculator</guid>
+    <link>https://toolsmaya.com/blog/debt-snowball-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/debt-snowball-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-debt-snowball-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-debt-snowball-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-debt-snowball-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-debt-snowball-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Debt-to-Income Ratio Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/dti-ratio-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/dti-ratio-calculator</guid>
+    <link>https://toolsmaya.com/blog/dti-ratio-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/dti-ratio-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-dti-ratio-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-dti-ratio-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-dti-ratio-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-dti-ratio-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Dividend Yield &amp; Income Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/dividend-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/dividend-calculator</guid>
+    <link>https://toolsmaya.com/blog/dividend-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/dividend-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-dividend-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-dividend-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-dividend-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-dividend-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Favicon Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/favicon-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/favicon-generator</guid>
+    <link>https://toolsmaya.com/blog/favicon-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/favicon-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Generate favicon.ico, Apple Touch Icon (180x180), Android Chrome PNGs, site.webmanifest, and HTML head tags from text, emoji, or any image.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-favicon-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-favicon-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-favicon-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-favicon-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Google SERP Snippet Previewer: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/serp-snippet-preview</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/serp-snippet-preview</guid>
+    <link>https://toolsmaya.com/blog/serp-snippet-preview</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/serp-snippet-preview</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Preview how your SEO title, URL, and meta description look in Google Search results with live character limits — 100% offline. Free, private and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-serp-snippet-preview.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-serp-snippet-preview.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-serp-snippet-preview.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-serp-snippet-preview.png" width="1200" height="630" />
   </item>
   <item>
     <title>GST Calculator (India): Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gst-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gst-calculator</guid>
+    <link>https://toolsmaya.com/blog/gst-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gst-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate GST (CGST/SGST/IGST) on goods and services with inclusive/exclusive modes, intra-state/inter-state breakdown, and reverse GST — 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gst-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gst-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gst-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gst-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>House Affordability Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/house-affordability-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/house-affordability-calculator</guid>
+    <link>https://toolsmaya.com/blog/house-affordability-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/house-affordability-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Estimate how much house you can afford based on annual income, monthly debts, down payment, interest rate, property tax, and 28/36 lender rules .</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-house-affordability-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-house-affordability-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-house-affordability-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-house-affordability-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>HTTP Request Tester: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/http-request-tester</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/http-request-tester</guid>
+    <link>https://toolsmaya.com/blog/http-request-tester</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/http-request-tester</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Test HTTP APIs from your browser with environments/variables, OAuth2/Bearer/Basic/API key auth, GraphQL mode, response visualizer (JSON table, hex.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-http-request-tester.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-http-request-tester.png" width="1200" height="630" />
   </item>
   <item>
     <title>Income Tax Calculator (India): Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/income-tax-calculator-india</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/income-tax-calculator-india</guid>
+    <link>https://toolsmaya.com/blog/income-tax-calculator-india</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/income-tax-calculator-india</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate Indian income tax under old vs new tax regime with slab-wise breakdown, deductions (80C, 80D, standard deduction), surcharge and cess .</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-income-tax-calculator-india.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-income-tax-calculator-india.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-income-tax-calculator-india.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-income-tax-calculator-india.png" width="1200" height="630" />
   </item>
   <item>
     <title>Inflation &amp; Purchasing Power Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/inflation-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/inflation-calculator</guid>
+    <link>https://toolsmaya.com/blog/inflation-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/inflation-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-inflation-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-inflation-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-inflation-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-inflation-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Keyword Density &amp; Readability Analyzer Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/keyword-density-checker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/keyword-density-checker</guid>
+    <link>https://toolsmaya.com/blog/keyword-density-checker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/keyword-density-checker</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Analyze keyword density, word count, sentence count, and estimated reading time for any article or web page — 100% offline. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-keyword-density-checker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-keyword-density-checker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-keyword-density-checker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-keyword-density-checker.png" width="1200" height="630" />
   </item>
   <item>
     <title>Local PDF Redactor (Zero Upload): Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/local-pdf-redactor</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/local-pdf-redactor</guid>
+    <link>https://toolsmaya.com/blog/local-pdf-redactor</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/local-pdf-redactor</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Privacy &amp; PDF</category>
     <description>Guide: Redact real PDFs and images in your browser. Auto-detect SSNs, emails, phones and card numbers, search and redact, and download a flattened PDF where.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-local-pdf-redactor.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-local-pdf-redactor.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-local-pdf-redactor.png" width="1200" height="630" />
   </item>
   <item>
     <title>Markdown to HTML Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/markdown-to-html-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/markdown-to-html-converter</guid>
+    <link>https://toolsmaya.com/blog/markdown-to-html-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/markdown-to-html-converter</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-markdown-to-html-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-markdown-to-html-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-markdown-to-html-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-markdown-to-html-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>Mortgage Payoff &amp; Extra Payment Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/mortgage-payoff-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/mortgage-payoff-calculator</guid>
+    <link>https://toolsmaya.com/blog/mortgage-payoff-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/mortgage-payoff-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-mortgage-payoff-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-mortgage-payoff-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-mortgage-payoff-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-mortgage-payoff-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>PPF Calculator (India): Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ppf-calculator-india</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ppf-calculator-india</guid>
+    <link>https://toolsmaya.com/blog/ppf-calculator-india</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ppf-calculator-india</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ppf-calculator-india.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ppf-calculator-india.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ppf-calculator-india.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ppf-calculator-india.png" width="1200" height="630" />
   </item>
   <item>
     <title>Profit Margin &amp; Markup Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/profit-margin-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/profit-margin-calculator</guid>
+    <link>https://toolsmaya.com/blog/profit-margin-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/profit-margin-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-profit-margin-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-profit-margin-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-profit-margin-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-profit-margin-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>QR Code Scanner Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/qr-code-scanner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/qr-code-scanner</guid>
+    <link>https://toolsmaya.com/blog/qr-code-scanner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/qr-code-scanner</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Scan QR codes and barcodes from any uploaded image or live camera 100% locally in your browser with instant URL and text copy. Free, private and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-scanner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-scanner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-qr-code-scanner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-qr-code-scanner.png" width="1200" height="630" />
   </item>
   <item>
     <title>ROI &amp; Annualized Return Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/roi-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/roi-calculator</guid>
+    <link>https://toolsmaya.com/blog/roi-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/roi-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-roi-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-roi-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-roi-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-roi-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Rule of 72 &amp; Doubling Time Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/rule-of-72-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/rule-of-72-calculator</guid>
+    <link>https://toolsmaya.com/blog/rule-of-72-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/rule-of-72-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-rule-of-72-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-rule-of-72-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-rule-of-72-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-rule-of-72-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Simple Interest Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/simple-interest-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/simple-interest-calculator</guid>
+    <link>https://toolsmaya.com/blog/simple-interest-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/simple-interest-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-simple-interest-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-simple-interest-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-simple-interest-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-simple-interest-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>SIP Calculator Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/sip-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/sip-calculator</guid>
+    <link>https://toolsmaya.com/blog/sip-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/sip-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Plan mutual fund SIP investments with monthly contributions, lump sum, annual step-up, expected return, inflation adjustment, reverse goal mode and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-sip-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-sip-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-sip-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-sip-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>SVG Wave Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/svg-wave-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/svg-wave-generator</guid>
+    <link>https://toolsmaya.com/blog/svg-wave-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/svg-wave-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Create smooth, sharp, or layered SVG waves with gradient fills, flip, and instant SVG or PNG export in your browser. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-svg-wave-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-svg-wave-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-svg-wave-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-svg-wave-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>TDEE &amp; Calorie Macro Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator</guid>
+    <link>https://toolsmaya.com/blog/tdee-calorie-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/tdee-calorie-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-tdee-calorie-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-tdee-calorie-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-tdee-calorie-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-tdee-calorie-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Capital Gains Tax Calculator 2026-27 Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-capital-gains-tax-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-capital-gains-tax-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-capital-gains-tax-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-capital-gains-tax-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate capital gains tax on stock, crypto and real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-capital-gains-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-capital-gains-tax-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-capital-gains-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-capital-gains-tax-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US HSA &amp; FSA Savings Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-hsa-fsa-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-hsa-fsa-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-hsa-fsa-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-hsa-fsa-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-hsa-fsa-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-hsa-fsa-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-hsa-fsa-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Rent vs Buy Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-rent-vs-buy-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-rent-vs-buy-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-rent-vs-buy-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-rent-vs-buy-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Compare renting vs buying over 1-30 years with state tax and insurance defaults, break-even year, sensitivity grid, and a year-by-year amortization.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-rent-vs-buy-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-rent-vs-buy-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-rent-vs-buy-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-rent-vs-buy-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Required Minimum Distribution (RMD) Calculator Guide |</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-rmd-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-rmd-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-rmd-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-rmd-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate your annual Required Minimum Distribution (RMD) from age and prior-year IRA balance using IRS tables, with SECURE 2.0 age-73 rule.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-rmd-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-rmd-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-rmd-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-rmd-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Self-Employment Tax Calculator 2026 Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-self-employment-tax-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-self-employment-tax-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate 2026 Schedule SE (15.3% Social Security and Medicare), 50% SE deduction, 20% QBI deduction, federal income tax, state income tax plus state.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-self-employment-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-self-employment-tax-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-self-employment-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-self-employment-tax-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Student Loan Payoff Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-student-loan-payoff-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-student-loan-payoff-calculator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate standard vs extra-payment student loan payoff timeline, total interest saved, and refinance rate savings. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-student-loan-payoff-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-student-loan-payoff-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-student-loan-payoff-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>YouTube Title, Tags &amp; Script Generator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/youtube-seo-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/youtube-seo-generator</guid>
+    <link>https://toolsmaya.com/blog/youtube-seo-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/youtube-seo-generator</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Create viral YouTube titles, SEO descriptions, 15+ tags, and 30-second opening hooks locally with your own Gemini API key. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-youtube-seo-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-youtube-seo-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-youtube-seo-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-youtube-seo-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Base64 Encode &amp; Decode: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/base64</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/base64</guid>
+    <link>https://toolsmaya.com/blog/base64</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/base64</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options — 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-base64.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-base64.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-base64.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-base64.png" width="1200" height="630" />
   </item>
   <item>
     <title>Case Converter Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/case-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/case-converter</guid>
+    <link>https://toolsmaya.com/blog/case-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/case-converter</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed — with copy on every case.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-case-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-case-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-case-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-case-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>Color Contrast Checker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/color-contrast</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/color-contrast</guid>
+    <link>https://toolsmaya.com/blog/color-contrast</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/color-contrast</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-color-contrast.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-color-contrast.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-color-contrast.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-color-contrast.png" width="1200" height="630" />
   </item>
   <item>
     <title>Color Palette Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/color-palette-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/color-palette-generator</guid>
+    <link>https://toolsmaya.com/blog/color-palette-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/color-palette-generator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate harmonious color palettes (monochromatic, analogous, complementary, triadic, tetradic) from a base color, with export (CSS/SCSS/JSON/PNG).</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-color-palette-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-color-palette-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-color-palette-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-color-palette-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Credit Card Utilization Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/credit-card-utilization-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/credit-card-utilization-calculator</guid>
+    <link>https://toolsmaya.com/blog/credit-card-utilization-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/credit-card-utilization-calculator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Enter each credit card's balance and limit to compute per-card and overall credit utilization (balance ÷ limit). Shows a color-coded gauge and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-credit-card-utilization-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-credit-card-utilization-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>CSS Box Shadow Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/css-box-shadow-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/css-box-shadow-generator</guid>
+    <link>https://toolsmaya.com/blog/css-box-shadow-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/css-box-shadow-generator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Build box-shadow CSS with a live preview. Set horizontal and vertical offsets, blur and spread, pick a color, and toggle inset. The generated rule.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-css-box-shadow-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-css-box-shadow-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-css-box-shadow-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-css-box-shadow-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Emergency Fund Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/emergency-fund-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/emergency-fund-calculator</guid>
+    <link>https://toolsmaya.com/blog/emergency-fund-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/emergency-fund-calculator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-emergency-fund-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-emergency-fund-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-emergency-fund-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>JSON Formatter &amp; Validator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/json-formatter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/json-formatter</guid>
+    <link>https://toolsmaya.com/blog/json-formatter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/json-formatter</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-json-formatter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-json-formatter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-json-formatter.png" width="1200" height="630" />
   </item>
   <item>
     <title>Meta Tag Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/meta-tags</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/meta-tags</guid>
+    <link>https://toolsmaya.com/blog/meta-tags</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/meta-tags</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-meta-tags.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-meta-tags.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-meta-tags.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-meta-tags.png" width="1200" height="630" />
   </item>
   <item>
     <title>Net Worth Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/net-worth-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/net-worth-calculator</guid>
+    <link>https://toolsmaya.com/blog/net-worth-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/net-worth-calculator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Add assets (cash, investments, property, vehicles) and liabilities (credit card, loan, mortgage, other) to compute total assets, total debt and net.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-net-worth-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-net-worth-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-net-worth-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-net-worth-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Pregnancy Due Date Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/pregnancy-due-date-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/pregnancy-due-date-calculator</guid>
+    <link>https://toolsmaya.com/blog/pregnancy-due-date-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/pregnancy-due-date-calculator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Enter the first day of your last period, conception date or IVF transfer date to get the estimated due date, weeks and days along, days remaining.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-pregnancy-due-date-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-pregnancy-due-date-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-pregnancy-due-date-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-pregnancy-due-date-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Robots.txt Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/robots-txt</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/robots-txt</guid>
+    <link>https://toolsmaya.com/blog/robots-txt</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/robots-txt</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay — 100% local, nothing leaves your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-robots-txt.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-robots-txt.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-robots-txt.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-robots-txt.png" width="1200" height="630" />
   </item>
   <item>
     <title>Savings Goal Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/savings-goal-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/savings-goal-calculator</guid>
+    <link>https://toolsmaya.com/blog/savings-goal-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/savings-goal-calculator</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, real purchasing power.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-savings-goal-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-savings-goal-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-savings-goal-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-savings-goal-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Unix Timestamp Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/unixtimestamp</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/unixtimestamp</guid>
+    <link>https://toolsmaya.com/blog/unixtimestamp</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/unixtimestamp</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-unixtimestamp.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-unixtimestamp.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-unixtimestamp.png" width="1200" height="630" />
   </item>
   <item>
     <title>URL Encoder &amp; Decoder: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/url-encoder</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/url-encoder</guid>
+    <link>https://toolsmaya.com/blog/url-encoder</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/url-encoder</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Encode and decode URLs or text with component and full-URL modes, custom character rules, batch conversion, hex bytes and local history.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-url-encoder.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-url-encoder.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-url-encoder.png" width="1200" height="630" />
   </item>
   <item>
     <title>UUID Generator Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/uuid</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/uuid</guid>
+    <link>https://toolsmaya.com/blog/uuid</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/uuid</guid>
     <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-uuid.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-uuid.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-uuid.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-uuid.png" width="1200" height="630" />
   </item>
   <item>
     <title>401 &amp; Roth IRA Retirement Visualizer Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/roth-ira-401k-visualizer</guid>
+    <link>https://toolsmaya.com/blog/roth-ira-401k-visualizer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/roth-ira-401k-visualizer</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-roth-ira-401k-visualizer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-roth-ira-401k-visualizer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-roth-ira-401k-visualizer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-roth-ira-401k-visualizer.png" width="1200" height="630" />
   </item>
   <item>
     <title>Age Calculator &amp; Date Difference: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/age-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/age-calculator</guid>
+    <link>https://toolsmaya.com/blog/age-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/age-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-age-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-age-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-age-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-age-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Archery Score Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/archery-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/archery-calculator</guid>
+    <link>https://toolsmaya.com/blog/archery-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/archery-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Archery score calculator: total score, average per arrow, hits and misses, wind adjustment, and maximum possible score for FITA, NFAA 900, World.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-archery-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-archery-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-archery-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-archery-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Bulk Image Compressor &amp; WebP/AVIF Converter Guide |</title>
-    <link>https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/bulk-webp-avif-converter</guid>
+    <link>https://toolsmaya.com/blog/bulk-webp-avif-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/bulk-webp-avif-converter</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Compress and convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-bulk-webp-avif-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-bulk-webp-avif-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-bulk-webp-avif-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-bulk-webp-avif-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>EV Charging Cost Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ev-charging-cost-calculator</guid>
+    <link>https://toolsmaya.com/blog/ev-charging-cost-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ev-charging-cost-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ev-charging-cost-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ev-charging-cost-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ev-charging-cost-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ev-charging-cost-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Fraction &amp; Unit Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/fraction-unit-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/fraction-unit-converter</guid>
+    <link>https://toolsmaya.com/blog/fraction-unit-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/fraction-unit-converter</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Converters</category>
     <description>Guide: Convert fractions, mixed numbers, decimals, tape-measure and metric lengths — inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-fraction-unit-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-fraction-unit-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-fraction-unit-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-fraction-unit-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Business Profit Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-business-profit-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-business-profit-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-business-profit-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-business-profit-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Compare GTA 6 business profits and ROI to decide what to buy and run next. Free, private and instant. No sign-up, no uploads. Runs 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-business-profit-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-business-profit-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-business-profit-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-business-profit-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Car Export Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-car-export-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-car-export-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-car-export-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-car-export-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Calculate GTA 6 car export profit after repairs and time. Know which vehicle is worth selling now. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-car-export-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-car-export-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-car-export-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-car-export-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Character Name Generator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-name-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-name-generator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-name-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-name-generator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Generate GTA 6 character or crew names and get roleplay loadout suggestions. Free, private and instant. No sign-up, no uploads. Runs 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-name-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-name-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-name-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-name-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Character Stat Planner: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-stat-build-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-stat-build-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-stat-build-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-stat-build-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan GTA 6 character stats and get recommended activities based on your build. Free, private and instant. No sign-up, no uploads. Runs 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-stat-build-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-stat-build-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-stat-build-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-stat-build-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Contact Favor Tracker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-contact-favor-tracker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-contact-favor-tracker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-contact-favor-tracker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-contact-favor-tracker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Track GTA 6 NPC contacts, favors, and cooldowns so you never miss a reward or call. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-contact-favor-tracker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-contact-favor-tracker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-contact-favor-tracker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-contact-favor-tracker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Download Size Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-download-size-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-download-size-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-download-size-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-download-size-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Estimate GTA 6 download size/time and check if you will be ready before launch night. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-download-size-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-download-size-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-download-size-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-download-size-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Drug Deal Tracker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-drug-deal-tracker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-drug-deal-tracker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-drug-deal-tracker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-drug-deal-tracker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Track GTA 6 buy/sell deals and sort by best profit. Pick the most profitable run before you move. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-drug-deal-tracker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-drug-deal-tracker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-drug-deal-tracker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-drug-deal-tracker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 FPS Performance Estimator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-fps-performance-estimator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-fps-performance-estimator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-fps-performance-estimator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-fps-performance-estimator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Estimate GTA 6 FPS for your PC setup and get a settings action plan to improve performance. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-fps-performance-estimator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-fps-performance-estimator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-fps-performance-estimator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-fps-performance-estimator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Fuel Range Planner: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-fuel-range-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-fuel-range-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-fuel-range-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-fuel-range-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan GTA 6 long drives and escapes. Check if your fuel can reach the destination before a mission. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-fuel-range-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-fuel-range-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-fuel-range-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-fuel-range-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Heist Approach Planner: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-heist-approach-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-heist-approach-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-heist-approach-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-heist-approach-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan GTA 6 heist approach: stealth, loud, or smart. Assign crew, entry, getaway, and risk. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-heist-approach-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-heist-approach-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-heist-approach-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-heist-approach-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Heist Payout Splitter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-heist-payout-splitter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-heist-payout-splitter</guid>
+    <link>https://toolsmaya.com/blog/gta-6-heist-payout-splitter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-heist-payout-splitter</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Split GTA 6 heist payouts fairly and plan how many runs your crew needs to hit a target. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-heist-payout-splitter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-heist-payout-splitter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-heist-payout-splitter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-heist-payout-splitter.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Heist Role Assigner: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-heist-role-assigner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-heist-role-assigner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-heist-role-assigner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-heist-role-assigner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Assign GTA 6 heist roles and cut percentages. Balance crew cuts to 100% before launch. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-heist-role-assigner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-heist-role-assigner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-heist-role-assigner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-heist-role-assigner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Inventory Organizer: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-inventory-organizer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-inventory-organizer</guid>
+    <link>https://toolsmaya.com/blog/gta-6-inventory-organizer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-inventory-organizer</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Organize your GTA 6 stash and pick what to carry for the next mission. Simple checklist planner. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-inventory-organizer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-inventory-organizer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-inventory-organizer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-inventory-organizer.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Lab Production Timer: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-lab-production-timer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-lab-production-timer</guid>
+    <link>https://toolsmaya.com/blog/gta-6-lab-production-timer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-lab-production-timer</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Track GTA 6 business/lab production cycles. Start a timer and know exactly when to sell stock. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-lab-production-timer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-lab-production-timer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-lab-production-timer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-lab-production-timer.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 License Plate Maker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-license-plate-maker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-license-plate-maker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-license-plate-maker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-license-plate-maker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Make a custom GTA 6 license plate, download PNG, and get vehicle-fit style tips. Free, private and instant. No sign-up, no uploads. Runs 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-license-plate-maker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-license-plate-maker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-license-plate-maker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-license-plate-maker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Map Size Comparison: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-map-size-comparison</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-map-size-comparison</guid>
+    <link>https://toolsmaya.com/blog/gta-6-map-size-comparison</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-map-size-comparison</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Compare GTA 6 Leonida map size with other open worlds and plan trip travel time for missions. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-map-size-comparison.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-map-size-comparison.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-map-size-comparison.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-map-size-comparison.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Mission Payout Planner: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-mission-payout-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-mission-payout-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-mission-payout-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-mission-payout-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan GTA 6 mission payouts, find best $/hr mission, and calculate runs to hit your goal. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-mission-payout-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-mission-payout-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-mission-payout-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-mission-payout-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Mission Replay Planner: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-mission-replay-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-mission-replay-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-mission-replay-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-mission-replay-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan which GTA 6 missions to replay for max cash and RP. Calculate runs, time, and progress to your goal. Free, private and instant. No sign-up, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-mission-replay-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-mission-replay-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-mission-replay-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-mission-replay-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Money Grind Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-money-grind-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-money-grind-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-money-grind-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-money-grind-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan your GTA 6 money grind with hours, days, and session targets to hit your goal. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-money-grind-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-money-grind-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-money-grind-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-money-grind-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Nightclub Tracker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-nightclub-tracker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-nightclub-tracker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-nightclub-tracker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-nightclub-tracker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Track GTA 6 nightclub popularity and safe income. See when to collect and when to promote. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-nightclub-tracker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-nightclub-tracker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-nightclub-tracker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-nightclub-tracker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 PC Requirements Checker: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-pc-requirements-checker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-pc-requirements-checker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-pc-requirements-checker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-pc-requirements-checker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Check if your PC can run GTA 6 and get a practical upgrade priority plan for smooth gameplay. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-pc-requirements-checker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-pc-requirements-checker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-pc-requirements-checker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-pc-requirements-checker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Police Evade Planner: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-police-evade-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-police-evade-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-police-evade-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-police-evade-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan how to escape cops in GTA 6. Get evade time estimate and step-by-step escape tips by stars and terrain. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-police-evade-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-police-evade-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-police-evade-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-police-evade-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Pre-Order Price Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-preorder-price-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-preorder-price-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-preorder-price-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-preorder-price-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Estimate GTA 6 pre-order total by edition, tax, and currency, then build a weekly savings plan. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-preorder-price-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-preorder-price-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-preorder-price-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-preorder-price-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Property Investment Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-property-investment-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-property-investment-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-property-investment-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-property-investment-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Compare GTA 6 property investments by ROI. See net income, payback days, and best buy for your playstyle. Free, private and instant. No sign-up, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-property-investment-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-property-investment-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-property-investment-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-property-investment-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Radio Station Picker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-radio-station-picker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-radio-station-picker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-radio-station-picker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-radio-station-picker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Pick the best GTA 6 radio vibe for what you are doing: cruising, heist, chase, or free roam. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-radio-station-picker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-radio-station-picker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-radio-station-picker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-radio-station-picker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Release Countdown: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-release-countdown</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-release-countdown</guid>
+    <link>https://toolsmaya.com/blog/gta-6-release-countdown</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-release-countdown</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Live GTA 6 release countdown plus a launch prep planner to schedule tasks before November 19, 2026. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-release-countdown.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-release-countdown.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-release-countdown.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-release-countdown.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Release Time Zone Converter: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-release-timezone-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-release-timezone-converter</guid>
+    <link>https://toolsmaya.com/blog/gta-6-release-timezone-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-release-timezone-converter</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Convert GTA 6 release time to your timezone and plan your launch play session. Free, private and instant. No sign-up, no uploads. Runs 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-release-timezone-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-release-timezone-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-release-timezone-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-release-timezone-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 RP Level Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-rp-level-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-rp-level-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-rp-level-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-rp-level-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Calculate GTA 6 RP needed to level up and get a daily grind session plan. Free, private and instant. No sign-up, no uploads. Runs 100% in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-rp-level-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-rp-level-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-rp-level-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-rp-level-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Safe Code Cracker Helper: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-safe-code-cracker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-safe-code-cracker</guid>
+    <link>https://toolsmaya.com/blog/gta-6-safe-code-cracker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-safe-code-cracker</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Narrow down GTA 6 safe codes with clues. Generate possible combinations and crack faster in-game. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-safe-code-cracker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-safe-code-cracker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-safe-code-cracker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-safe-code-cracker.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Safe Cracking Timer: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-safe-cracking-timer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-safe-cracking-timer</guid>
+    <link>https://toolsmaya.com/blog/gta-6-safe-cracking-timer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-safe-cracking-timer</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Practice GTA 6 safe cracking timing. Hit stop in the green window and improve your mini-game reflexes. Free, private and instant. No sign-up, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-safe-cracking-timer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-safe-cracking-timer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-safe-cracking-timer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-safe-cracking-timer.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Stash Locator Tracker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-stash-locator-map</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-stash-locator-map</guid>
+    <link>https://toolsmaya.com/blog/gta-6-stash-locator-map</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-stash-locator-map</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Track GTA 6 stash locations you found. Checklist by region with collected value and remaining count. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-stash-locator-map.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-stash-locator-map.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-stash-locator-map.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-stash-locator-map.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Territory Control Planner: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-territory-control-planner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-territory-control-planner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-territory-control-planner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-territory-control-planner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Plan GTA 6 territory control income. See net profit per hour/day by zones and defense cost. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-territory-control-planner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-territory-control-planner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-territory-control-planner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-territory-control-planner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Trivia Quiz: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-trivia-quiz</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-trivia-quiz</guid>
+    <link>https://toolsmaya.com/blog/gta-6-trivia-quiz</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-trivia-quiz</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Play a GTA 6 trivia quiz and get a training plan based on your score. Free, private and instant. No sign-up, no uploads. Runs 100% in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-trivia-quiz.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-trivia-quiz.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-trivia-quiz.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-trivia-quiz.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Vehicle Handling Tuner: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-vehicle-handling-tuner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-vehicle-handling-tuner</guid>
+    <link>https://toolsmaya.com/blog/gta-6-vehicle-handling-tuner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-vehicle-handling-tuner</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Tune GTA 6 vehicle handling sliders for races. Get a balance and race score for your setup. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-vehicle-handling-tuner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-vehicle-handling-tuner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-vehicle-handling-tuner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-vehicle-handling-tuner.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Vehicle Upgrade Cost Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-vehicle-upgrade-cost-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-vehicle-upgrade-cost-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-vehicle-upgrade-cost-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-vehicle-upgrade-cost-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Calculate GTA 6 vehicle upgrade costs and get a smart buy order for best value. Free, private and instant. No sign-up, no uploads. Runs 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-vehicle-upgrade-cost-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-vehicle-upgrade-cost-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-vehicle-upgrade-cost-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-vehicle-upgrade-cost-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 vs GTA 5 Comparison Tool: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-gta5-comparison-tool</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-gta5-comparison-tool</guid>
+    <link>https://toolsmaya.com/blog/gta-6-gta5-comparison-tool</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-gta5-comparison-tool</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Compare GTA 6 vs GTA 5 features and get a quick upgrade/pre-order decision helper. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-gta5-comparison-tool.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-gta5-comparison-tool.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-gta5-comparison-tool.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-gta5-comparison-tool.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Wanted Decay Timer: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-wanted-decay-timer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-wanted-decay-timer</guid>
+    <link>https://toolsmaya.com/blog/gta-6-wanted-decay-timer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-wanted-decay-timer</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Run a GTA 6 wanted-level hide timer. Know how long to stay hidden until stars clear. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-wanted-decay-timer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-wanted-decay-timer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-wanted-decay-timer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-wanted-decay-timer.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Wanted Level Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-wanted-level-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-wanted-level-calculator</guid>
+    <link>https://toolsmaya.com/blog/gta-6-wanted-level-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-wanted-level-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Simulate GTA 6 wanted levels and get a step-by-step escape action plan. Free, private and instant. No sign-up, no uploads. Runs 100% in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-wanted-level-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-wanted-level-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-wanted-level-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-wanted-level-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Weapon DPS vs Armor: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-weapon-dps-vs-armor</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-weapon-dps-vs-armor</guid>
+    <link>https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Compare GTA 6 weapon DPS against enemy armor. See shots-to-kill and time-to-kill before a fight. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-weapon-dps-vs-armor.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-weapon-dps-vs-armor.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-weapon-dps-vs-armor.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-weapon-dps-vs-armor.png" width="1200" height="630" />
   </item>
   <item>
     <title>GTA 6 Weapon Loadout Builder: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gta-6-weapon-loadout-builder</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gta-6-weapon-loadout-builder</guid>
+    <link>https://toolsmaya.com/blog/gta-6-weapon-loadout-builder</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gta-6-weapon-loadout-builder</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Gaming &amp; Fun</category>
     <description>Guide: Build a GTA 6 mission loadout. Balance weapons, armor, and carry weight before you roll out. Free, private and instant. No sign-up, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-weapon-loadout-builder.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gta-6-weapon-loadout-builder.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gta-6-weapon-loadout-builder.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gta-6-weapon-loadout-builder.png" width="1200" height="630" />
   </item>
   <item>
     <title>Hindu Calendar &amp; Panchang: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/hindu-calendar</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/hindu-calendar</guid>
+    <link>https://toolsmaya.com/blog/hindu-calendar</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/hindu-calendar</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Hindu lunar calendar and panchang: Tithi, Paksha, lunar day and festival list for any month from 2000 to 2100. Calculations run locally in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-hindu-calendar.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-hindu-calendar.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-hindu-calendar.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-hindu-calendar.png" width="1200" height="630" />
   </item>
   <item>
     <title>JWT Decoder &amp; Inspector: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/jwt-decoder</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/jwt-decoder</guid>
+    <link>https://toolsmaya.com/blog/jwt-decoder</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/jwt-decoder</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Decode and inspect JWT header and payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-jwt-decoder.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-jwt-decoder.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-jwt-decoder.png" width="1200" height="630" />
   </item>
   <item>
     <title>Loan EMI Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/emi-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/emi-calculator</guid>
+    <link>https://toolsmaya.com/blog/emi-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/emi-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-emi-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-emi-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-emi-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-emi-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Mortgage &amp; HOA Payment Simulator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/mortgage-hoa-simulator</guid>
+    <link>https://toolsmaya.com/blog/mortgage-hoa-simulator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/mortgage-hoa-simulator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-mortgage-hoa-simulator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-mortgage-hoa-simulator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-mortgage-hoa-simulator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-mortgage-hoa-simulator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US 1099 Freelance Invoice PDF Maker Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-freelance-invoice-generator</guid>
+    <link>https://toolsmaya.com/blog/us-freelance-invoice-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-freelance-invoice-generator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-freelance-invoice-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-freelance-invoice-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-freelance-invoice-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-freelance-invoice-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Credit Card Payoff Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/credit-card-payoff-calculator</guid>
+    <link>https://toolsmaya.com/blog/credit-card-payoff-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/credit-card-payoff-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-credit-card-payoff-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-credit-card-payoff-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-credit-card-payoff-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Federal Income Tax Calculator 2026-27 Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-federal-income-tax-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-federal-income-tax-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-federal-income-tax-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-federal-income-tax-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-federal-income-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-federal-income-tax-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Hourly to Salary &amp; Overtime Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/hourly-to-salary-overtime</guid>
+    <link>https://toolsmaya.com/blog/hourly-to-salary-overtime</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/hourly-to-salary-overtime</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-hourly-to-salary-overtime.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-hourly-to-salary-overtime.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Sales Tax Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-sales-tax-calculator</guid>
+    <link>https://toolsmaya.com/blog/us-sales-tax-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-sales-tax-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100%.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-sales-tax-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-sales-tax-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-sales-tax-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>US Tip Calculator &amp; Bill Splitter: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/tip-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/tip-calculator</guid>
+    <link>https://toolsmaya.com/blog/tip-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/tip-calculator</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-tip-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-tip-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-tip-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>World Time Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/world-time-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/world-time-converter</guid>
+    <link>https://toolsmaya.com/blog/world-time-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/world-time-converter</guid>
     <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Converters</category>
     <description>Guide: Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-world-time-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-world-time-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-world-time-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>Auto Loan Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/auto-loan-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/auto-loan-calculator</guid>
+    <link>https://toolsmaya.com/blog/auto-loan-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/auto-loan-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-auto-loan-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-auto-loan-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Car Insurance Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/car-insurance-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/car-insurance-calculator</guid>
+    <link>https://toolsmaya.com/blog/car-insurance-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/car-insurance-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate car insurance annual premium with driver age, vehicle year, violations, mileage, coverage level and discounts. 100% local. Free, private.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-car-insurance-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-car-insurance-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-car-insurance-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-car-insurance-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Color Picker Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/color-picker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/color-picker</guid>
+    <link>https://toolsmaya.com/blog/color-picker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/color-picker</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-color-picker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-color-picker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-color-picker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-color-picker.png" width="1200" height="630" />
   </item>
   <item>
     <title>Concrete Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/concrete-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/concrete-calculator</guid>
+    <link>https://toolsmaya.com/blog/concrete-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/concrete-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-concrete-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-concrete-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-concrete-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-concrete-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Debt Consolidation Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/debt-consolidation-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/debt-consolidation-calculator</guid>
+    <link>https://toolsmaya.com/blog/debt-consolidation-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/debt-consolidation-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-debt-consolidation-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-debt-consolidation-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-debt-consolidation-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-debt-consolidation-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Discount Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/discount-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/discount-calculator</guid>
+    <link>https://toolsmaya.com/blog/discount-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/discount-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-discount-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-discount-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-discount-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-discount-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Fraction to Decimal &amp; Inch to MM Converter Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/fraction-to-decimal</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/fraction-to-decimal</guid>
+    <link>https://toolsmaya.com/blog/fraction-to-decimal</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/fraction-to-decimal</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Converters</category>
     <description>Guide: Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100%.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-fraction-to-decimal.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-fraction-to-decimal.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-fraction-to-decimal.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-fraction-to-decimal.png" width="1200" height="630" />
   </item>
   <item>
     <title>GPA &amp; Final Grade Calculator: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/gpa-grade-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/gpa-grade-calculator</guid>
+    <link>https://toolsmaya.com/blog/gpa-grade-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/gpa-grade-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-gpa-grade-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-gpa-grade-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-gpa-grade-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gpa-grade-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Image Compressor Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/image-compressor</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/image-compressor</guid>
+    <link>https://toolsmaya.com/blog/image-compressor</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/image-compressor</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-image-compressor.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-image-compressor.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-image-compressor.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-image-compressor.png" width="1200" height="630" />
   </item>
   <item>
     <title>Image EXIF &amp; GPS Metadata Stripper Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/exif-metadata-remover</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/exif-metadata-remover</guid>
+    <link>https://toolsmaya.com/blog/exif-metadata-remover</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/exif-metadata-remover</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Privacy &amp; PDF</category>
     <description>Guide: Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-exif-metadata-remover.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png" width="1200" height="630" />
   </item>
   <item>
     <title>Image Resizer Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/image-resizer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/image-resizer</guid>
+    <link>https://toolsmaya.com/blog/image-resizer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/image-resizer</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-image-resizer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-image-resizer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-image-resizer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-image-resizer.png" width="1200" height="630" />
   </item>
   <item>
     <title>Image to PDF Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/image-to-pdf</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/image-to-pdf</guid>
+    <link>https://toolsmaya.com/blog/image-to-pdf</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/image-to-pdf</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-image-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-image-to-pdf.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-image-to-pdf.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-image-to-pdf.png" width="1200" height="630" />
   </item>
   <item>
     <title>Mortgage Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/mortgage-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/mortgage-calculator</guid>
+    <link>https://toolsmaya.com/blog/mortgage-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/mortgage-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-mortgage-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-mortgage-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-mortgage-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-mortgage-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Passport &amp; Visa Photo Maker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/us-passport-photo-maker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/us-passport-photo-maker</guid>
+    <link>https://toolsmaya.com/blog/us-passport-photo-maker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/us-passport-photo-maker</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets .</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-us-passport-photo-maker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-us-passport-photo-maker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-us-passport-photo-maker.png" width="1200" height="630" />
   </item>
   <item>
     <title>Password Strength Checker: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/password-strength-checker</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/password-strength-checker</guid>
+    <link>https://toolsmaya.com/blog/password-strength-checker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/password-strength-checker</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-password-strength-checker.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-password-strength-checker.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-password-strength-checker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-password-strength-checker.png" width="1200" height="630" />
   </item>
   <item>
     <title>Paycheck &amp; Take-Home Pay Calculator Guide | KiloTools</title>
-    <link>https://kilotools.krishnavibez.in/blog/paycheck-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/paycheck-calculator</guid>
+    <link>https://toolsmaya.com/blog/paycheck-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/paycheck-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-paycheck-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-paycheck-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Personal Loan Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/personal-loan-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/personal-loan-calculator</guid>
+    <link>https://toolsmaya.com/blog/personal-loan-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/personal-loan-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Calculate personal loan monthly payment, total interest, and payoff schedule with loan amount, APR, term, credit score and optional extra payment..</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-personal-loan-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-personal-loan-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-personal-loan-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-personal-loan-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>QR Code Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/qr-code-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/qr-code-generator</guid>
+    <link>https://toolsmaya.com/blog/qr-code-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/qr-code-generator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Image &amp; Media</category>
     <description>Guide: Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colors, custom shapes, CTA frames, bulk CSV export and no expiry. Free and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-qr-code-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-qr-code-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-qr-code-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Random Number Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/random-number-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/random-number-generator</guid>
+    <link>https://toolsmaya.com/blog/random-number-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/random-number-generator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free, private and.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-random-number-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-random-number-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-random-number-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-random-number-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Refinance Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/refinance-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/refinance-calculator</guid>
+    <link>https://toolsmaya.com/blog/refinance-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/refinance-calculator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Guide: Compare current mortgage with refinance — new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100%.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-refinance-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-refinance-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-refinance-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-refinance-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Strong Password, Passphrase &amp; PIN Generator Guide |</title>
-    <link>https://kilotools.krishnavibez.in/blog/strong-password-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/strong-password-generator</guid>
+    <link>https://toolsmaya.com/blog/strong-password-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/strong-password-generator</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-strong-password-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-strong-password-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-strong-password-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-strong-password-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Text to Speech Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/text-to-speech</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/text-to-speech</guid>
+    <link>https://toolsmaya.com/blog/text-to-speech</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/text-to-speech</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-text-to-speech.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-text-to-speech.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" width="1200" height="630" />
   </item>
   <item>
     <title>Unit Converter Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/unit-converter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/unit-converter</guid>
+    <link>https://toolsmaya.com/blog/unit-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/unit-converter</guid>
     <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-unit-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-unit-converter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-unit-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-unit-converter.png" width="1200" height="630" />
   </item>
   <item>
     <title>AI Text Summarizer &amp; Rewriter: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/ai-text-summarizer</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/ai-text-summarizer</guid>
+    <link>https://toolsmaya.com/blog/ai-text-summarizer</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/ai-text-summarizer</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-ai-text-summarizer.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-ai-text-summarizer.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png" width="1200" height="630" />
   </item>
   <item>
     <title>BMI Calculator Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/bmi-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/bmi-calculator</guid>
+    <link>https://toolsmaya.com/blog/bmi-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/bmi-calculator</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft).</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-bmi-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-bmi-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-bmi-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-bmi-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Hash &amp; Checksum Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/hash-checksum-generator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/hash-checksum-generator</guid>
+    <link>https://toolsmaya.com/blog/hash-checksum-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/hash-checksum-generator</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Guide: Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads. Free, private and instant.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-hash-checksum-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-hash-checksum-generator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>PDF Merger (Local, Zero Upload): Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/pdf-merger</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/pdf-merger</guid>
+    <link>https://toolsmaya.com/blog/pdf-merger</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/pdf-merger</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>Privacy &amp; PDF</category>
     <description>Guide: Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-pdf-merger.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-pdf-merger.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-pdf-merger.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-pdf-merger.png" width="1200" height="630" />
   </item>
   <item>
     <title>Percentage Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/percentage-calculator</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/percentage-calculator</guid>
+    <link>https://toolsmaya.com/blog/percentage-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/percentage-calculator</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-percentage-calculator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-percentage-calculator.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-percentage-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-percentage-calculator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Random Wheel Spinner: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/random-wheel-spinner</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/random-wheel-spinner</guid>
+    <link>https://toolsmaya.com/blog/random-wheel-spinner</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/random-wheel-spinner</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-random-wheel-spinner.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-random-wheel-spinner.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png" width="1200" height="630" />
   </item>
   <item>
     <title>Typing Speed Test: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/typing-speed-test</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/typing-speed-test</guid>
+    <link>https://toolsmaya.com/blog/typing-speed-test</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/typing-speed-test</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-typing-speed-test.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-typing-speed-test.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-typing-speed-test.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-typing-speed-test.png" width="1200" height="630" />
   </item>
   <item>
     <title>Word Counter &amp; Text Analyzer: Free Tool, Examples &amp; FAQ</title>
-    <link>https://kilotools.krishnavibez.in/blog/word-counter</link>
-    <guid isPermaLink="true">https://kilotools.krishnavibez.in/blog/word-counter</guid>
+    <link>https://toolsmaya.com/blog/word-counter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/word-counter</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>KiloTools</dc:creator>
     <category>General Utilities</category>
     <description>Guide: Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.</description>
-    <media:content url="https://kilotools.krishnavibez.in/assets/og/tool-word-counter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://kilotools.krishnavibez.in/assets/og/tool-word-counter.png" width="1200" height="630" />
+    <media:content url="https://toolsmaya.com/assets/og/tool-word-counter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-word-counter.png" width="1200" height="630" />
   </item>
 </channel>
 </rss>
