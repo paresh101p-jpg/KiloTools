@@ -2992,10 +2992,11 @@
       "evidence": "ai-social-career-writer",
       "fix": "Give every tool a unique id.",
       "id": "f3e699597766",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-04T06:23:56.529Z",
-      "lastSeenAt": "2026-12-08T15:39:23.610Z",
-      "reopenedAt": "2026-12-08T15:30:08.392Z"
+      "lastSeenAt": "2026-12-08T15:58:36.132Z",
+      "reopenedAt": "2026-12-08T15:30:08.392Z",
+      "fixedAt": "2026-12-08T16:00:18.331Z"
     },
     {
       "type": "tool",
@@ -3334,14 +3335,14 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-08T15:39:23.610Z",
+  "updatedAt": "2026-12-08T16:00:18.331Z",
   "summary": {
-    "open": 1,
+    "open": 0,
     "security": 0,
     "website": 0,
-    "tool": 1,
+    "tool": 0,
     "critical": 0,
-    "high": 1
+    "high": 0
   },
   "lastAuditFiles": {
     "js": 168,

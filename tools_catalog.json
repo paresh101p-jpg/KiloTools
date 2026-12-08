@@ -2733,7 +2733,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 134
     },
     {
       "slug": "ai-blog-writer",
@@ -2752,7 +2753,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 135
     },
     {
       "slug": "ai-paraphraser",
@@ -2771,7 +2773,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 136
     },
     {
       "slug": "ai-email-writer",
@@ -2790,7 +2793,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 137
     },
     {
       "slug": "ai-seo-meta-generator",
@@ -2809,7 +2813,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 138
     },
     {
       "slug": "youtube-seo-generator",
@@ -2828,7 +2833,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 139
     },
     {
       "slug": "serp-snippet-preview",
@@ -2847,7 +2853,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 140
     },
     {
       "slug": "keyword-density-checker",
@@ -2866,7 +2873,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 141
     },
     {
       "slug": "ai-essay-writer",
@@ -2885,7 +2893,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 142
     },
     {
       "slug": "ai-poem-lyrics-generator",
@@ -2904,7 +2913,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 143
     },
     {
       "slug": "ai-social-career-writer",
@@ -2923,7 +2933,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "id": 144
     }
   ]
 }
