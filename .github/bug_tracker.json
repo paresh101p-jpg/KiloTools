@@ -2989,12 +2989,12 @@
       "rule": "catalog-duplicate-id",
       "title": "Duplicate tool id undefined",
       "file": "tools_catalog.json",
-      "evidence": "keyword-density-checker",
+      "evidence": "ai-social-career-writer",
       "fix": "Give every tool a unique id.",
       "id": "f3e699597766",
       "status": "open",
       "foundAt": "2026-12-04T06:23:56.529Z",
-      "lastSeenAt": "2026-12-08T15:30:08.392Z",
+      "lastSeenAt": "2026-12-08T15:39:23.610Z",
       "reopenedAt": "2026-12-08T15:30:08.392Z"
     },
     {
@@ -3334,7 +3334,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-08T15:30:08.392Z",
+  "updatedAt": "2026-12-08T15:39:23.610Z",
   "summary": {
     "open": 1,
     "security": 0,
@@ -3344,13 +3344,13 @@
     "high": 1
   },
   "lastAuditFiles": {
-    "js": 165,
-    "html": 292
+    "js": 168,
+    "html": 298
   },
   "lastFunctionalTests": {
-    "tested": 141,
-    "mounted": 141,
-    "interacted": 141,
+    "tested": 144,
+    "mounted": 144,
+    "interacted": 144,
     "failures": 0
   }
 }
