@@ -5,7 +5,8 @@
  * textContent — no dynamic code execution and no unsanitized innerHTML with user input.
  */
 
-const STORAGE_KEY = 'kilotools_ai_summarizer_key';
+const STORAGE_KEY = 'kilotools_gemini_key';
+const LEGACY_KEY = 'kilotools_ai_summarizer_key';
 const MODEL = 'gemini-2.0-flash';
 const API_BASE = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
@@ -19,13 +20,19 @@ const TONE_OPTIONS = ['Neutral', 'Professional', 'Casual', 'Simple & clear'];
 const SAMPLE = `The KiloTools suite is a collection of free, privacy-first browser utilities that run entirely on the user's device. Nothing is uploaded to a server, so files and personal data never leave the browser. Tools include US finance calculators, PDF redactors, image converters, password generators, and more. Each tool is built for speed and accuracy, with a focus on everyday workflows for students, freelancers, and small-business owners. Because everything is local, tools work offline after the first visit and impose no sign-up, watermarks, or usage limits.`;
 
 function savedKey() {
-  try { return localStorage.getItem(STORAGE_KEY) || ''; } catch { return ''; }
+  try { return localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY) || ''; } catch { return ''; }
 }
 function saveKey(key) {
-  try { localStorage.setItem(STORAGE_KEY, key || ''); } catch {}
+  try {
+    localStorage.setItem(STORAGE_KEY, key || '');
+    localStorage.setItem(LEGACY_KEY, key || '');
+  } catch {}
 }
 function clearKey() {
-  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_KEY);
+  } catch {}
 }
 
 export function mount(container) {
