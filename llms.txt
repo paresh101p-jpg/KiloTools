@@ -130,6 +130,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [50/30/20 Budget Calculator](https://kilotools.krishnavibez.in/?tool=budget-calculator): Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings & Debt with live actual-vs-target tracking and multi-currency support — 100% locally.
 - [Inflation & Purchasing Power Calculator](https://kilotools.krishnavibez.in/?tool=inflation-calculator): Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.
 - [ROI & Annualized Return Calculator](https://kilotools.krishnavibez.in/?tool=roi-calculator): Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.
+- [Profit Margin & Markup Calculator](https://kilotools.krishnavibez.in/?tool=profit-margin-calculator): Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally.
 
 ## Guides
 
@@ -144,6 +145,7 @@ KiloTools is built for exact, verifiable results: pixel-accurate image export, r
 - [Inflation & Purchasing Power Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/inflation-calculator): Guide: Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.
 - [Local PDF Redactor (Zero Upload): Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/local-pdf-redactor): Guide: Redact real PDFs and images in your browser. Auto-detect SSNs, emails, phones and card numbers, search and redact, and download a flattened PDF where.
 - [PPF Calculator (India): Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/ppf-calculator-india): Guide: Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal.
+- [Profit Margin & Markup Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/profit-margin-calculator): Guide: Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally. Free, private and instant.
 - [ROI & Annualized Return Calculator Guide | KiloTools](https://kilotools.krishnavibez.in/blog/roi-calculator): Guide: Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.
 - [SIP Calculator Guide: Free Tool, Examples, Tips & FAQ](https://kilotools.krishnavibez.in/blog/sip-calculator): Guide: Plan mutual fund SIP investments with monthly contributions, lump sum, annual step-up, expected return, inflation adjustment, reverse goal mode and.
 - [TDEE & Calorie Macro Calculator: Free Tool, Examples & FAQ](https://kilotools.krishnavibez.in/blog/tdee-calorie-calculator): Guide: Calculate BMR, Total Daily Energy Expenditure (TDEE), and daily protein, carbs, and fat macros for fat loss, maintenance, or muscle gain.

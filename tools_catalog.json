@@ -2530,6 +2530,26 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
       ]
+    },
+    {
+      "id": 125,
+      "slug": "profit-margin-calculator",
+      "name": "Profit Margin & Markup Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"19\" y1=\"5\" x2=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/></svg>",
+      "description": "Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 165000,
+      "needsFix": false,
+      "features": [
+        "Calculates Gross Profit Margin % and Markup % side-by-side",
+        "Displays Gross Profit and Cost % of Revenue",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

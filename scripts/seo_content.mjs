@@ -2933,6 +2933,31 @@ export const TOOL_CONTENT = {
       ['What is Annualized ROI (CAGR)?', 'CAGR is the smoothed annual rate of return over the holding period: ((Final / Initial) ^ (1 / Years) - 1) x 100.'],
       ['Is my investment data private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
+  },
+
+  'profit-margin-calculator': {
+    tagline: 'Calculate Gross Profit Margin %, Markup %, and Gross Profit from your cost and selling price.',
+    intro: [
+      'Confusing profit margin with markup is one of the most common pricing mistakes in retail, e-commerce, and freelancing. Margin measures profit as a percentage of your selling price (revenue), while markup measures profit as a percentage of your cost.',
+      'This free, 100% client-side Profit Margin & Markup Calculator computes both metrics side-by-side along with your gross profit and cost ratio, across multiple currencies with zero server uploads.'
+    ],
+    features: [
+      'Margin & Markup Side-by-Side: Instantly see both Gross Margin % and Markup %.',
+      'Gross Profit & Cost Ratio: Displays exact dollar profit and cost percentage of revenue.',
+      'Multi-Currency Support: Works in USD, INR, EUR, GBP, CAD, and AUD.',
+      '100% Private & Shareable: Runs locally in your browser with optional shareable links.'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter your Cost of Goods (COGS).',
+      'Enter your Selling Price / Revenue.',
+      'Review Gross Profit Margin %, Markup %, and Gross Profit.'
+    ],
+    faqs: [
+      ['What is the difference between margin and markup?', 'Margin = (Revenue - Cost) / Revenue. Markup = (Revenue - Cost) / Cost. A 50% markup equals a 33.33% profit margin.'],
+      ['How do I calculate profit margin?', 'Subtract cost from revenue, divide by revenue, and multiply by 100.'],
+      ['Is my pricing data private?', 'Yes. Everything runs 100% locally in your browser.']
+    ]
   }
 
 };
