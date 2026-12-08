@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "kilotools-web",
     "public": ".",
     "ignore": [
       "firebase.json",
