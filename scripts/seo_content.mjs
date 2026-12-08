@@ -1002,23 +1002,33 @@ export const TOOL_CONTENT = {
     ]
   },
   'http-request-tester': {
-    tagline: "HTTP Request Tester — free, private, and instant browser tool by KiloTools.",
+    tagline: "Test APIs in your browser with auth, GraphQL, environments and history — no account.",
     intro: [
-      "HTTP Request Tester handles a task that should take seconds. Paste your input, read the result, and copy it back into your work — no sign-up wall, no upload step, and no queue.",
-      "The processing runs in your browser with JavaScript. There is no upload endpoint and no account, so sensitive text, tokens, or values never leave your device."
+      "HTTP Request Tester is a lightweight, browser-based API client for developers who need to fire a request and inspect the response without installing a desktop app or creating an account. Pick a method (GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS), set the URL, add query params, headers and a body, then send — the response comes back with status, time, size, pretty-printed JSON/XML, a table view, raw headers and a hex preview.",
+      "Unlike hosted API tools, everything runs 100% client-side. Your endpoints, tokens and payloads stay in your browser; request history and collections are saved only in localStorage on your device. It also supports environments with {{variables}}, auth helpers (Bearer, Basic, API key, OAuth 2.0 access token), a GraphQL query editor, and one-click cURL export so you can hand a reproducible command to a teammate or CI script. Note: cross-origin calls are subject to the target server's CORS policy, which is a browser security rule, not a tool limitation."
     ],
     features: [
-
+      ["Every HTTP method, real responses", "Send GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS requests with custom headers, query params and a body. See status code, latency, response size and content type at a glance."],
+      ["Auth built in (including OAuth 2.0 token)", "Attach Bearer tokens, Basic auth credentials, API keys (header or query) or an OAuth 2.0 access token you already obtained — no manual header typing."],
+      ["GraphQL query editor", "Write a GraphQL query and JSON variables, then apply them as a ready-to-send POST body. Great for quick schema pokes and debugging resolvers."],
+      ["Environments & {{variables}}", "Define variables like {{baseUrl}} or {{token}} per environment (Default, Staging, Production) and reuse them across URL, headers and body without copy-paste."],
+      ["Response visualizer", "Inspect responses as pretty JSON/XML, raw text, a flattened table (perfect for JSON arrays), response headers, or a hex preview for binary-ish payloads."],
+      ["History, collections & cURL", "Every request is saved to local history; pin important ones into named collections. Export any request as a ready-to-run cURL command."]
     ],
     steps: [
-      "Open HTTP Request Tester and paste the text, token, or value you are working with.",
-      "Choose the format, algorithm, or output style that matches your target system.",
-      "Read the output live as it updates while you type.",
-      "Copy the result using the copy control to avoid transcription errors.",
-      "Test an edge case such as empty or malformed input to see how errors are reported."
+      "Enter the request URL (you can use {{variables}} like {{baseUrl}}/users) and pick the HTTP method.",
+      "Open Params, Headers, Auth or Body to add query params, custom headers, a Bearer/Basic/API key/OAuth token, and a JSON or form body.",
+      "For GraphQL, switch to the GraphQL tab, write your query and variables, then click Apply to request body.",
+      "Press Send and inspect the response in Pretty, Raw, Table, Headers or Hex view; copy the body or export as cURL.",
+      "Save the request to a collection and switch environments to replay it against staging or production with different {{variables}}."
     ],
     faqs: [
-
+      ["Is my API token or data uploaded anywhere?", "No. The request goes directly from your browser to the endpoint you enter. Tokens, headers, history and collections are stored only in your browser's localStorage on this device."],
+      ["Why do I get a CORS or network error?", "Browsers block cross-origin requests when the target server does not send CORS headers. That is a server-side policy, not a bug in the tool. Public CORS-friendly APIs (like jsonplaceholder.typicode.com) work instantly; for locked-down APIs use a server-side proxy or run the call from your backend."],
+      ["Does it support OAuth 2.0?", "Yes for the common case: paste an OAuth 2.0 access token you already have and it is sent as a Bearer token. Full OAuth redirect/token-exchange flows require a server callback, so they are outside a 100% client-side tool."],
+      ["Can I test GraphQL endpoints?", "Yes. Use the GraphQL tab to write a query and variables, then apply it — the tool builds the {query, variables} JSON body and sends a POST for you."],
+      ["What are environments and variables?", "Environments let you keep sets of values (like baseUrl or token). Reference them as {{name}} anywhere in the URL, headers or body and switch environments to retarget the same request."],
+      ["Can I replay or share a request?", "Yes. Every send is logged to local History, and you can save named requests into Collections. Use Copy as cURL to share an exact, runnable command with teammates."]
     ]
   },
   'emergency-fund-calculator': {
@@ -1113,23 +1123,33 @@ export const TOOL_CONTENT = {
     ]
   },
   'us-self-employment-tax-calculator': {
-    tagline: "US Self-Employment Tax Calculator 2026 — free, private, and instant browser tool by KiloTools.",
+    tagline: "Calculate 2026 self-employment tax by state and filing status in one screen.",
     intro: [
-      "US Self-Employment Tax Calculator 2026 helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "US Self-Employment Tax Calculator 2026 converts a freelance or 1099 profit into the number that actually matters: the total tax you owe and the quarterly payment that keeps the IRS happy. It runs the full Schedule SE maths — 92.35% of net earnings, 12.4% Social Security up to the 184,500 wage base, 2.9% Medicare and the 0.9% Additional Medicare Tax — and then carries the 50% SE tax deduction into a federal income tax estimate with an optional 20% QBI (Section 199A) deduction.",
+      "The 2026 upgrade makes the estimate far more realistic. A filing status switcher covers Single, Married Filing Jointly, Married Filing Separately and Head of Household, each with its own bracket table and Additional Medicare threshold, so the extra 0.9% is not calculated against the wrong income level. A state selector for all 50 states and Washington DC adds state income tax plus the state disability or paid-leave premium where one exists, including California SDI, Washington PFML, Massachusetts PFML, New York PFL, New Jersey TDI/FLI, Colorado FAMLI, Oregon Paid Leave, Maryland FAMLI, Minnesota Paid Leave and Rhode Island TDI. Every rate is editable and only your last selected state is remembered, locally on your device."
     ],
     features: [
-
+      ["State self-employment tax integration", "Pick your state and the tool applies a typical effective state income tax rate plus any employee-side disability or paid-leave premium, such as California SDI at 1.2% or Washington PFML. The premium appears as its own row so you can see exactly what the program costs you."],
+      ["All four filing statuses", "Single, Married Filing Jointly, Married Filing Separately and Head of Household each use the correct 2026 bracket table, standard deduction and 0.9% Additional Medicare threshold — 125,000 for MFS, 200,000 for Single and HOH, 250,000 for MFJ."],
+      ["Full Schedule SE breakdown", "Net profit, taxable SE earnings at 92.35%, Social Security, Medicare, Additional Medicare and the total SE tax are listed line by line instead of hidden inside one number."],
+      ["W-2 wage base offset", "If you already paid Social Security through a day job, enter those wages and the calculator only charges the remaining wage base, avoiding double taxation for side-hustlers."],
+      ["Deductions applied in the right order", "The 50% SE tax deduction and the 20% QBI estimate reduce taxable income before federal tax is computed, with a checkbox to switch QBI off if you do not qualify."],
+      ["Quarterly payments and copyable summary", "See the Q1-Q4 2026 IRS due dates with the equal payment for each, then copy a plain-text summary for your records, a CPA call or a spouse."]
     ],
     steps: [
-      "Open US Self-Employment Tax Calculator 2026 and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Enter gross 1099 income, deductible business expenses and any W-2 wages you already earned this year.",
+      "Choose your filing status, then pick your state so the state income tax rate and any disability or paid-leave premium fill in automatically.",
+      "Override the state rate or premium if your situation differs, and untick the QBI box if the Section 199A deduction does not apply to you.",
+      "Read the breakdown: Schedule SE, federal income tax, state income tax, state disability, total tax and effective rate.",
+      "Copy the summary or note the quarterly amount and pay it on the April 15, June 15, September 15 and January 15 due dates."
     ],
     faqs: [
-
+      ["How is self-employment tax calculated for 2026?", "Take net self-employment profit, multiply by 92.35%, then apply 12.4% Social Security up to the Social Security wage base and 2.9% Medicare on all of it. Add 0.9% Additional Medicare above your filing-status threshold. The tool does all four steps and shows each line separately."],
+      ["Does it include state income tax and state disability?", "Yes. Choose one of the 50 states or DC and the calculator fills in a typical 2026 state income tax rate plus any employee-side disability or paid-leave premium, including California SDI, Washington PFML, Massachusetts PFML, New York PFL, New Jersey TDI/FLI, Colorado FAMLI, Oregon Paid Leave, Maryland FAMLI, Minnesota Paid Leave, Maine Paid Family Leave, Delaware Paid Leave and Rhode Island TDI. You can edit every percentage."],
+      ["Why does filing status change my tax?", "Filing status changes the income tax brackets, the standard deduction and the 0.9% Additional Medicare threshold. Married Filing Separately, for example, hits the additional Medicare tax at 125,000 of combined wages instead of 250,000, which can be a real surprise for two-income couples."],
+      ["What if I already paid Social Security through a W-2 job?", "Enter those W-2 wages in the optional field. The calculator subtracts them from the 184,500 Social Security wage base first, so you pay the 12.4% only on what is left instead of paying twice."],
+      ["Is the 20% QBI deduction exact?", "It is a planning estimate. Real Section 199A limits depend on taxable income, qualified business income, W-2 wages and property, and some service businesses phase out at higher incomes. Use the checkbox to model both scenarios and confirm with a tax professional."],
+      ["Does this tool send my income anywhere?", "No. Every calculation runs in your browser, nothing is uploaded and no account is needed. The only thing saved is your last selected state, stored locally on your device."]
     ]
   },
   'us-rent-vs-buy-calculator': {

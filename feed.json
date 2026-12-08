@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://kilotools.krishnavibez.in/blog/http-request-tester",
+      "url": "https://kilotools.krishnavibez.in/blog/http-request-tester",
+      "title": "HTTP Request Tester: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Test HTTP APIs from your browser with environments/variables, OAuth2/Bearer/Basic/API key auth, GraphQL mode, response visualizer (JSON table, hex.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
       "id": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
       "url": "https://kilotools.krishnavibez.in/blog/local-pdf-redactor",
       "title": "Local PDF Redactor (Zero Upload): Free Tool, Examples & FAQ",
@@ -74,6 +92,24 @@
       "title": "US Rent vs Buy Calculator: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Compare renting vs buying over 1-30 years with state tax and insurance defaults, break-even year, sensitivity grid, and a year-by-year amortization.",
       "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-rent-vs-buy-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "KiloTools",
+          "url": "https://kilotools.krishnavibez.in/"
+        }
+      ]
+    },
+    {
+      "id": "https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator",
+      "url": "https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator",
+      "title": "US Self-Employment Tax Calculator 2026 Guide | KiloTools",
+      "summary": "Guide: Calculate 2026 Schedule SE (15.3% Social Security and Medicare), 50% SE deduction, 20% QBI deduction, federal income tax, state income tax plus state.",
+      "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-self-employment-tax-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
@@ -2013,24 +2049,6 @@
       ]
     },
     {
-      "id": "https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator",
-      "url": "https://kilotools.krishnavibez.in/blog/us-self-employment-tax-calculator",
-      "title": "US Self-Employment Tax Calculator 2026 Guide | KiloTools",
-      "summary": "Guide: Calculate 2026 Schedule SE (15.3% Social Security and Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-us-self-employment-tax-calculator.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
       "id": "https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator",
       "url": "https://kilotools.krishnavibez.in/blog/us-student-loan-payoff-calculator",
       "title": "US Student Loan Payoff Calculator: Free Tool, Examples & FAQ",
@@ -2058,24 +2076,6 @@
       "date_modified": "2026-12-04T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "KiloTools",
-          "url": "https://kilotools.krishnavibez.in/"
-        }
-      ]
-    },
-    {
-      "id": "https://kilotools.krishnavibez.in/blog/http-request-tester",
-      "url": "https://kilotools.krishnavibez.in/blog/http-request-tester",
-      "title": "HTTP Request Tester: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.",
-      "image": "https://kilotools.krishnavibez.in/assets/og/tool-http-request-tester.png",
-      "date_published": "2026-12-03T09:00:00Z",
-      "date_modified": "2026-12-03T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {

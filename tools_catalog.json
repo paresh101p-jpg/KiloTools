@@ -635,9 +635,18 @@
       "name": "HTTP Request Tester",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/><path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/></svg>",
-      "description": "Perform HTTP GET, POST, PUT, DELETE requests locally, inspect response headers, body, latency and generate cURL commands. No tracking, 100% private.",
+      "description": "Test HTTP APIs from your browser with environments/variables, OAuth2/Bearer/Basic/API key auth, GraphQL mode, response visualizer (JSON table, hex, headers), cURL export, and local history & collections. 100% private.",
       "status": "live",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-08",
+      "features": [
+        "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS with custom headers and query params",
+        "Auth helpers: Bearer token, Basic auth, API key (header/query), OAuth 2.0 access token",
+        "GraphQL mode with query + variables editor and one-click JSON body apply",
+        "Environments & {{variables}} for base URLs, tokens and reusable values",
+        "Response visualizer: pretty JSON/XML, raw, table view, headers, and hex preview",
+        "Request history & collections saved locally in your browser (localStorage)",
+        "Copy response body or a ready-to-run cURL command; 100% client-side, no tracking"
+      ]
     },
     {
       "id": 30,
@@ -720,12 +729,14 @@
       "slug": "us-self-employment-tax-calculator",
       "name": "US Self-Employment Tax Calculator 2026",
       "category": "US Finance & Tax",
-      "description": "Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal/state tax, and Q1-Q4 quarterly payments.",
+      "description": "Calculate 2026 Schedule SE (15.3% Social Security & Medicare), 50% SE deduction, 20% QBI deduction, federal income tax, state income tax plus state disability/paid-leave premiums, and Q1-Q4 quarterly payments.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-08",
       "features": [
-        "2026 Schedule SE calculation (12.4% Social Security up to 84,500 wage base + 2.9% Medicare + 0.9% Additional Medicare)",
-        "Automatic W-2 wage base offset for side-hustlers with day jobs",
+        "State self-employment tax integration: pick any US state or DC and the tool adds state income tax plus state disability/paid-leave premiums such as CA SDI, WA PFML, MA PFML and NY PFL",
+        "Filing status switcher: Single, Married Filing Jointly, Married Filing Separately and Head of Household, each with the correct 0.9% Additional Medicare threshold and bracket table",
+        "2026 Schedule SE calculation (12.4% Social Security up to the 184,500 wage base + 2.9% Medicare + 0.9% Additional Medicare)",
+        "Automatic W-2 wage base offset for side-hustlers with a day job",
         "50% Self-Employment tax deduction and 20% QBI (Section 199A) deduction estimate",
         "Q1-Q4 2026 IRS quarterly estimated tax payment schedule with exact due dates",
         "100% client-side in your browser — no sign-up or data uploads"
