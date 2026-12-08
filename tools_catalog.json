@@ -2426,6 +2426,27 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false
+    },
+    {
+      "id": 120,
+      "slug": "dti-ratio-calculator",
+      "name": "Debt-to-Income (DTI) Ratio Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max housing budget — 100% locally.",
+      "status": "live",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "rankDate": "2026-12-08",
+      "searchVolume": 110000,
+      "needsFix": false,
+      "features": [
+        "Separate Front-End (housing only) and Back-End (all monthly debts) DTI calculation",
+        "Instant lender qualification checks for Conventional (36%/43%), VA (41%), and FHA (50%)",
+        "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
+        "Monthly or Annual gross income toggle with automatic 28% max housing budget",
+        "Shareable result link and embeddable widget support — 100% client-side"
+      ]
     }
   ]
 }

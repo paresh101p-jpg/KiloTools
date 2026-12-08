@@ -2794,6 +2794,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'dti-ratio-calculator': {
+    tagline: 'Calculate your front-end and back-end Debt-to-Income (DTI) ratio with Conventional, FHA, and VA lender benchmarks.',
+    intro: [
+      'Your Debt-to-Income (DTI) ratio is one of the primary numbers mortgage lenders, landlords, and auto-loan underwriters check before approving an application. It compares your recurring monthly debt obligations against your gross pre-tax monthly income, showing how much of your paycheck is already committed to existing payments.',
+      'This free, 100% client-side DTI calculator separates your front-end ratio (housing costs alone) from your back-end ratio (housing plus auto loans, student loans, credit card minimums, and other debts). It also checks your numbers against Conventional (36% ideal, 43% max), VA (41%), and FHA (50%) benchmarks, and supports multiple currencies so anyone can plan a budget privately.'
+    ],
+    features: [
+      'Front-End vs. Back-End DTI: Separately tracks housing-only DTI and total debt DTI so you know where you stand.',
+      'Lender Qualification Benchmarks: Instant eligibility checks for Conventional, FHA, and VA loan guidelines.',
+      '28% Max Housing Budget: Automatically calculates the recommended maximum monthly rent or mortgage payment for your income.',
+      'Multi-Currency Support: Switch between USD, INR, EUR, GBP, CAD, and AUD with localized number formatting.',
+      'Monthly or Annual Income Toggle: Enter either your monthly paycheck or annual salary without manual division.',
+      '100% Private & Shareable: All calculations run locally in your browser with optional shareable result links.'
+    ],
+    steps: [
+      'Select your preferred currency and choose whether to enter Monthly or Annual Gross Income.',
+      'Enter your pre-tax gross income before taxes, health insurance, or retirement deductions.',
+      'Add your monthly housing payment (rent or mortgage principal, interest, taxes, and insurance).',
+      'Enter your other recurring monthly debt minimums (auto loans, student loans, credit cards, personal loans).',
+      'Review your Front-End and Back-End DTI percentages, lender eligibility badges, and remaining cash flow.'
+    ],
+    faqs: [
+      ['What is a good Debt-to-Income (DTI) ratio?', 'Most lenders consider a back-end DTI of 36% or lower to be healthy, with no more than 28% going toward housing (the 28/36 rule).'],
+      ['What is the difference between front-end and back-end DTI?', 'Front-end DTI only counts your monthly housing cost (rent or mortgage PITI) divided by gross income. Back-end DTI includes housing plus all other recurring monthly debt payments.'],
+      ['What DTI ratio do I need for a mortgage?', 'Conventional loans typically prefer 36% or less (up to 43%–45% with strong credit), VA loans use a 41% guideline, and FHA loans can allow up to 50% with compensating factors.'],
+      ['Should I use gross or net income for DTI?', 'Lenders always calculate DTI using your gross (pre-tax) income, not your take-home pay.'],
+      ['Are my financial numbers uploaded to a server?', 'No. Everything runs 100% locally in your browser. Nothing is stored or transmitted to any server.']
+    ]
+  }
 
 };
 
