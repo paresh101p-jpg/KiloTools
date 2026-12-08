@@ -24,9 +24,23 @@
         "Request History & Collections: LocalStorage-based persistence for organizing requests into folders and reviewing past execution history"
       ],
       "discoveredAt": "2026-12-08T00:30:33.957Z"
+    },
+    {
+      "slug": "us-student-loan-payoff-calculator",
+      "name": "US Student Loan Payoff Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Income-Driven Repayment (IDR) comparison: model payments under SAVE, PAYE, or IBR plans",
+        "Loan consolidation calculator: combine multiple federal or private loans into a single weighted-average rate",
+        "Tax deduction estimator: calculate potential student loan interest tax deductions (up to $2,500/year)",
+        "Bi-weekly payment schedule toggle: see the impact of making payments every two weeks instead of monthly"
+      ],
+      "discoveredAt": "2026-12-08T04:30:40.254Z"
     }
   ],
   "checkedToday": {
-    "http-request-tester": "2026-12-08"
+    "http-request-tester": "2026-12-08",
+    "us-student-loan-payoff-calculator": "2026-12-08"
   }
 }
