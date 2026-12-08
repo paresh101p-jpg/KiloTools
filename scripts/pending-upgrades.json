@@ -1,7 +1,22 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "tdee-calorie-calculator",
+      "name": "TDEE & Calorie Macro Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Alternative BMR Formulas: Option to calculate using Katch-McArdle or Harris-Benedict formulas alongside Mifflin-St Jeor",
+        "Body Fat Percentage Estimator: Visual guide or input field to factor in body fat percentage for more accurate BMR calculations",
+        "Custom Macro Ratios: Ability to manually adjust macro percentages or grams for protein, carbs, and fat instead of being locked to a fixed 30/40/30 split",
+        "Detailed Meal Breakdown: Splitting daily calorie and macro targets into customizable numbers of meals per day"
+      ],
+      "discoveredAt": "2026-12-08T06:30:35.958Z"
+    }
+  ],
   "checkedToday": {
     "http-request-tester": "2026-12-08",
-    "us-student-loan-payoff-calculator": "2026-12-08"
+    "us-student-loan-payoff-calculator": "2026-12-08",
+    "tdee-calorie-calculator": "2026-12-08"
   }
 }
