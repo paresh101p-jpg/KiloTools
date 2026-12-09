@@ -3237,6 +3237,28 @@
         "Shareable result link and .txt download — one click each.",
         "100% local: every prompt builds in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 159,
+      "slug": "youtube-thumbnail-downloader",
+      "name": "YouTube Thumbnail Downloader",
+      "category": "Image & Media",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M23 4.993L19 6.493 19 18v-6c0-1.105-.895-2-2-2H6c-1.105 0-2 .895-2 2v6c0 1.105.895 2 2 2v6c0 1.105.895 2 2 2h12c1.105 0 2-.895 2-2V8.493l-4-1.5zM8 9v4l8-3-8-3z'/><path d='M15 5c.69 0 1.25.45 1.5 1.118C16.977 6.694 18 8.43 18 12c0 3.57-1.023 5.306-2.5 6.882A1.5 1.5 0 0 1 15 19c-.69 0-1.25-.45-1.5-1.118C13.023 17.306 12 15.57 12 12c0-3.57 1.023-5.306 2.5-6.882A1.5 1.5 0 0 1 15 5z'/></svg>",
+      "description": "Paste any YouTube video URL and download its thumbnail in every available quality — max resolution, high quality, medium, standard definition and default. 100% local, no API key, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "300000",
+      "features": [
+        "Auto video ID extraction from youtube.com/watch, youtu.be, youtube.com/embed and youtube.com/v links.",
+        "Download thumbnails in max resolution, high quality, medium, standard definition and default.",
+        "Preview the thumbnail full-size before downloading.",
+        "Copy the direct thumbnail link to clipboard in one click.",
+        "One-click download with a descriptive filename.",
+        "100% local: everything runs in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }

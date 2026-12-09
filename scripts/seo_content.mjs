@@ -3583,6 +3583,35 @@ export const TOOL_CONTENT = {
       ['Are my prompts uploaded?', 'No. Everything runs in your own browser. The prompt is built client-side and only leaves the page when you copy or download it yourself.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'youtube-thumbnail-downloader': {
+    tagline: 'Paste any YouTube video URL and download its thumbnail in every available quality.',
+    intro: [
+      'YouTube stores every video thumbnail in several qualities, but there is no built-in button to download them. This tool takes any YouTube video URL, extracts the video ID, and shows you every available thumbnail quality — max resolution, high quality, medium, standard definition and default — so you can preview and download the one you need.',
+      'Everything runs in your browser. There is no API key to buy, no account to create, and nothing is uploaded. The thumbnail loads directly from YouTube\'s own image servers.'
+    ],
+    features: [
+      ['Auto video ID extraction', 'Paste a youtube.com/watch, youtu.be, youtube.com/embed or youtube.com/v link and the 11-character video ID is pulled out automatically.'],
+      ['All thumbnail qualities', 'Max resolution, high quality, medium, standard definition and default — pick the one that fits your project.'],
+      ['Preview before download', 'See the thumbnail full-size in the browser before you save it.'],
+      ['Copy direct link', 'Copy the direct thumbnail image URL to your clipboard in one tap.'],
+      ['One-click download', 'Download the selected thumbnail as a JPG file with a descriptive filename.'],
+      ['100% client-side', 'No API key, no sign-up, no upload — everything happens in your own browser.']
+    ],
+    steps: [
+      'Paste a YouTube video URL into the input box.',
+      'Tap Fetch thumbnails to load every available quality.',
+      'Pick a quality (max resolution, high, medium, standard or default).',
+      'Preview the thumbnail, then copy the link or download the image.'
+    ],
+    faqs: [
+      ['Is the YouTube Thumbnail Downloader free?', 'Yes. Every quality option, the preview, the copy button and the download button are free with no watermark or sign-up.'],
+      ['Do I need an API key?', 'No. This tool reads the video ID from your input and loads thumbnails directly from YouTube\'s image servers — no key, no account, no upload.'],
+      ['Which YouTube links are supported?', 'youtube.com/watch, youtu.be, youtube.com/embed and youtube.com/v links are all supported. The tool extracts the 11-character video ID automatically.'],
+      ['Are my links uploaded?', 'No. Everything runs in your own browser. The video ID is read from your input and thumbnails load directly from YouTube — nothing is uploaded or stored on a server.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

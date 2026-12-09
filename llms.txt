@@ -164,6 +164,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SVG to PNG, WebP & JPG Converter](https://toolsmaya.com/?tool=svg-to-png-converter): Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100% local.
 - [VAT Calculator (UK & EU)](https://toolsmaya.com/?tool=vat-calculator): Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.
 - [AI Image Prompt Generator](https://toolsmaya.com/?tool=ai-image-prompt-generator): Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and aspect ratio controls — 100% local, no API key needed.
+- [YouTube Thumbnail Downloader](https://toolsmaya.com/?tool=youtube-thumbnail-downloader): Paste any YouTube video URL and download its thumbnail in every available quality — max resolution, high quality, medium, standard definition and default. 100% local, no API key, no sign-up.
 
 ## Guides
 
@@ -186,6 +187,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Typing Speed Test: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/typing-speed-test): Guide: Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.
 - [VAT Calculator (UK & EU): Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/vat-calculator): Guide: Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print.
 - [Word Counter & Text Analyzer: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/word-counter): Guide: Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal..
+- [YouTube Thumbnail Downloader: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/youtube-thumbnail-downloader): Guide: Paste any YouTube video URL and download its thumbnail in every available quality — max resolution, high quality, medium, standard definition and.
 - [50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/budget-calculator): Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.
 - [AI Blog & Paragraph Writer: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-blog-writer): Guide: Generate SEO-optimized blog posts, outlines, introductions, and paragraphs with target keywords using your own Gemini API key. Free, private and.
 - [AI Email & Cover Letter Writer: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-email-writer): Guide: Draft professional emails, cold outreach, follow-ups, resignation letters, and job cover letters locally with your Gemini API key. Free, private and.
