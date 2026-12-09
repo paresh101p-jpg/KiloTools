@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T17:17:33.608Z",
-  "count": 4,
+  "generatedAt": "2026-12-09T17:28:25.873Z",
+  "count": 5,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -40,6 +40,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool module fails to load: Minecraft XP Level Calculator"
+      ]
+    },
+    "minecraft-name-generator": {
+      "name": "Minecraft Name Generator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool module fails to load: Minecraft Name Generator"
       ]
     }
   }
