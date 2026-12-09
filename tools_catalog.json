@@ -3599,6 +3599,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 176,
+      "slug": "minecraft-breeding-calculator",
+      "name": "Minecraft Breeding Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path></svg>",
+      "description": "Calculate food needed to breed animals and grow babies in Minecraft. Plan your farm with exact food counts, pairs, growth time, and cooldown — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Calculate food needed for target number of babies",
+        "Supports cow, sheep, pig, chicken, wolf, cat, horse, rabbit, axolotl, turtle",
+        "Shows parent pairs and food items needed",
+        "Shows baby growth time and breed cooldown",
+        "100% client-side calculation; no server"
+      ],
+      "searchVolume": 250000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

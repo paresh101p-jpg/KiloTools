@@ -4067,6 +4067,34 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'minecraft-breeding-calculator': {
+    tagline: 'Calculate food needed to breed Minecraft animals and grow babies — plan your farm exactly.',
+    intro: [
+      'The Minecraft Breeding Calculator helps you plan your animal farm. Choose the animal, enter how many babies you want, and get the exact food items and parent pairs needed.',
+      'Supports cow, sheep, pig, chicken, wolf, cat, horse, rabbit, axolotl, and turtle. Each breed needs 2 food items (one per parent) and produces 1 baby. Babies take about 20 minutes to grow into adults. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Calculate food needed for target number of babies',
+      'Supports cow, sheep, pig, chicken, wolf, cat, horse, rabbit, axolotl, turtle',
+      'Shows parent pairs and food items needed',
+      'Shows baby growth time and breed cooldown',
+      '100% client-side calculation; no server'
+    ],
+    steps: [
+      'Select the animal from the dropdown.',
+      'Enter the number of babies you want.',
+      'Click Calculate to see food needed, pairs, growth time, and cooldown.',
+      'Gather the food items and breed the animals in-game.',
+      'Wait for babies to grow (about 20 minutes).'
+    ],
+    faqs: [
+      ['Is this Minecraft breeding calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['How many food items per breed?', 'Each breed needs 2 food items (1 per parent) and produces 1 baby.'],
+      ['How long do babies take to grow?', 'About 20 minutes (1 in-game day) to grow into adults.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
 
