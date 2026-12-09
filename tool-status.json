@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T10:07:39.767Z",
-  "count": 6,
+  "generatedAt": "2026-12-09T10:16:13.716Z",
+  "count": 7,
   "tools": {
     "gta-6-weapon-loadout-builder": {
       "name": "GTA 6 Weapon Loadout Builder",
@@ -66,6 +66,16 @@
       "issues": [
         "CRITICAL: Live tool \"GTA 6 Safe Code Cracker Helper\" has no module",
         "HIGH: Tool has no mount(): GTA 6 Safe Code Cracker Helper"
+      ]
+    },
+    "base64-encoder-decoder": {
+      "name": "Base64 Encoder & Decoder",
+      "category": "Developer & Security",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Base64 Encoder & Decoder"
       ]
     }
   }
