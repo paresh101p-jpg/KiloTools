@@ -3216,6 +3216,27 @@
         "100% local: every calculation runs in your browser — no uploads, no account, no ads."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2'/><path d='M8 9h8M8 13h4M12 7v10M16 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'/></svg>"
+    },
+    {
+      "id": 158,
+      "slug": "ai-image-prompt-generator",
+      "name": "AI Image Prompt Generator",
+      "category": "Image & Media",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M2 12s3-4 9-4 9 4 9 4-3 4-9 4-9-4-9-4zm9-4.5c2.121 0 3.621 1.329 4.5 3.375C16.5 10.171 18 11.329 18 12.5s-1.5 2.329-4.5 2.329S13.5 13.671 13.5 12.5 16.879 11.125 17.5 7.5zm0 9c-2.121 0-3.621-1.329-4.5-3.375C10.5 13.829 9 12.671 9 12.5s1.5-2.329 4.5-2.329S18 11.329 18 12.5s-1.5 2.329-4.5 2.329z'/></svg>",
+      "description": "Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and aspect ratio controls — 100% local, no API key needed.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "120000",
+      "features": [
+        "Ready-to-copy prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux.",
+        "Style, lighting, camera and aspect ratio controls.",
+        "Negative prompt and extra details fields for fine-tuning.",
+        "Shareable result link and .txt download — one click each.",
+        "100% local: every prompt builds in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }

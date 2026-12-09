@@ -3553,6 +3553,36 @@ export const TOOL_CONTENT = {
       ['What do the g and i flags mean?', 'g (global) finds all matches instead of stopping after the first; i (ignoreCase) makes matching case-insensitive.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'ai-image-prompt-generator': {
+    tagline: 'Ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux.',
+    intro: [
+      'Good AI images start with a good prompt. This generator helps you write complete, ready-to-copy prompts for Midjourney v6, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. You pick a subject, style, lighting, camera and aspect ratio, and the tool assembles a polished prompt you can paste into your generator of choice.',
+      'Everything runs in your browser. There is no API key to buy, no account to create, and nothing is uploaded to a server. The prompt you build stays on your device until you copy or download it yourself.'
+    ],
+    features: [
+      ['Six AI generator presets', 'Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux.1 — each formats the prompt for its target.'],
+      ['Style, lighting and camera controls', 'Choose from Photorealistic, Cinematic, Anime, Cyberpunk and more, plus lighting and lens options.'],
+      ['Aspect ratio selector', 'Square, widescreen, vertical, standard, photo and cinema ratios appended automatically.'],
+      ['Extra details and negative prompt', 'Add fine-tuning terms and tell the generator what to avoid.'],
+      ['Copy, download and share', 'Copy the prompt to clipboard, download it as a .txt file, or share the exact setup through a link.'],
+      ['100% client-side', 'No API key, no sign-up, no upload — all prompt building happens in your own browser.']
+    ],
+    steps: [
+      'Pick your target AI generator from the dropdown.',
+      'Enter the subject or scene you want to create.',
+      'Choose a style, lighting and camera look, then set the aspect ratio.',
+      'Add extra details or a negative prompt if needed, then tap Generate.',
+      'Copy the result, download it as a .txt file, or share the setup link.'
+    ],
+    faqs: [
+      ['Is the AI Image Prompt Generator free?', 'Yes. Every generator preset, style, lighting, camera option, the copy button, the download button and the shareable link are free with no watermark or sign-up.'],
+      ['Do I need an API key?', 'No. This tool builds the prompt text locally in your browser. You copy the result and paste it into your own AI image generator — no key, no account, no upload.'],
+      ['Which AI generators are supported?', 'Midjourney v6, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux.1. Pick your target generator and the prompt is formatted for it.'],
+      ['Are my prompts uploaded?', 'No. Everything runs in your own browser. The prompt is built client-side and only leaves the page when you copy or download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

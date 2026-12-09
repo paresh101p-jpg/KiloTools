@@ -163,9 +163,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Regex Tester & Debugger](https://toolsmaya.com/?tool=regex-tester): Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode.
 - [SVG to PNG, WebP & JPG Converter](https://toolsmaya.com/?tool=svg-to-png-converter): Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100% local.
 - [VAT Calculator (UK & EU)](https://toolsmaya.com/?tool=vat-calculator): Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.
+- [AI Image Prompt Generator](https://toolsmaya.com/?tool=ai-image-prompt-generator): Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and aspect ratio controls — 100% local, no API key needed.
 
 ## Guides
 
+- [AI Image Prompt Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-image-prompt-generator): Guide: Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and.
 - [AI Text Cleaner & Markdown Stripper Guide | Tools Maya](https://toolsmaya.com/blog/ai-text-cleaner): Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.
 - [AI Text Summarizer & Rewriter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-text-summarizer): Guide: Summarise and rewrite text with your own Gemini API key: four summary formats, tone presets, custom instructions, export and a live token estimate..
 - [BMI Calculator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/bmi-calculator): Guide: Adult, child and pregnancy BMI with healthy ranges, waist risk context, alternative indices and a local trend chart. Metric or imperial, nothing.

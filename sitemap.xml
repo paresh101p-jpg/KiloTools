@@ -1163,6 +1163,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vat-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/ai-image-prompt-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-image-prompt-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/ai-image-prompt-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-image-prompt-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-text-cleaner</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
