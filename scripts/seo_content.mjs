@@ -3494,6 +3494,35 @@ export const TOOL_CONTENT = {
       ['What is the difference between og:title and twitter:title?', 'Twitter/X falls back to og:title if twitter:title is omitted, but including both ensures maximum compatibility across all crawlers.'],
       ['Is this tool free?', 'Yes, 100% free with no sign-up, no watermarks, and no ads.']
     ]
+  },
+  'regex-tester': {
+    tagline: 'Test JavaScript regular expressions with live match highlighting, capture groups, and replace mode.',
+    intro: [
+      'Writing and debugging regular expressions by trial and error in application code wastes time. A single unescaped dot or greedy quantifier can silently match the wrong string or break validation in production.',
+      'Tools Maya Regex Tester & Debugger gives you instant visual feedback as you type. Highlight every match in real time, inspect numbered capture groups and character indices, toggle flags (g, i, m, s, u), test common presets (Email, URL, IPv4, Date, Hex Color), and preview regex replacements—all 100% client-side with zero ads.'
+    ],
+    features: [
+      'Real-time match highlighting as you type your pattern or test string',
+      'Detailed match list showing match index and numbered capture groups ($1, $2, ...)',
+      'Full support for JavaScript regex flags: g, i, m, s, u, y',
+      '1-click presets for Email, URL, IPv4, Date (YYYY-MM-DD), and Hex Color',
+      'Live Replace mode with backreference support',
+      '100% client-side execution — your logs, tokens, and test data stay private'
+    ],
+    steps: [
+      'Enter your regular expression pattern (without surrounding slashes) in the pattern input, or click a Preset.',
+      'Set your desired flags (e.g. g for global, i for case-insensitive, m for multiline).',
+      'Paste or type your sample text into the Test String box.',
+      'Inspect the highlighted matches and capture groups listed below.',
+      'Optionally enter a Replacement string to preview the transformed output.'
+    ],
+    faqs: [
+      ['Which regex engine does this tool use?', 'It uses your browser’s native JavaScript (ECMAScript) RegExp engine, supporting lookaheads, lookbehinds, and named or numbered capture groups.'],
+      ['Is my test text sent to any server?', 'No. All matching and replacement run 100% locally in your browser.'],
+      ['How do I use capture groups in Replace mode?', 'Wrap part of your pattern in parentheses like (\\d{4})-(\\d{2}) and reference them in the replacement field as $1, $2.'],
+      ['What do the g and i flags mean?', 'g (global) finds all matches instead of stopping after the first; i (ignoreCase) makes matching case-insensitive.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

@@ -3150,6 +3150,28 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 155,
+      "slug": "regex-tester",
+      "name": "Regex Tester & Debugger",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3v10\"/><path d=\"M12.67 5.5 21.33 10.5\"/><path d=\"M12.67 10.5 21.33 5.5\"/><circle cx=\"6.5\" cy=\"16.5\" r=\"3.5\"/></svg>",
+      "description": "Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode.",
+      "features": [
+        "Live regex match highlighting as you type",
+        "Capture group & match index inspection",
+        "Supports g, i, m, s, u, y flags",
+        "1-click presets for Email, URL, IPv4, Date, Hex Color",
+        "Live Replace mode with capture group backreferences ($1, $2)",
+        "100% client-side — zero ads, zero server uploads"
+      ],
+      "searchVolume": 200000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

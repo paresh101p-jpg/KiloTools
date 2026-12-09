@@ -160,6 +160,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SQL Formatter & Beautifier](https://toolsmaya.com/?tool=sql-formatter): Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options.
 - [Cron Expression Generator & Explainer](https://toolsmaya.com/?tool=cron-expression-generator): Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times.
 - [Open Graph & Social Card Previewer](https://toolsmaya.com/?tool=og-image-preview): Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags.
+- [Regex Tester & Debugger](https://toolsmaya.com/?tool=regex-tester): Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode.
 
 ## Guides
 
@@ -172,6 +173,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-merger): Guide: Combine PDFs in your browser with page ranges, per-file rotation, local password unlock and an optional table-of-contents page. No uploads, no sign-up.
 - [Percentage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/percentage-calculator): Guide: Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin — in six currencies with CSV history export.
 - [Random Wheel Spinner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/random-wheel-spinner): Guide: Spin a wheel to pick a winner: presets, colour themes, sound options, share links, embeds and winner export. No ads over the wheel, no login.
+- [Regex Tester & Debugger: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/regex-tester): Guide: Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode. Free, private and.
 - [Signature Maker — Draw, Type & Transparent PNG Guide |](https://toolsmaya.com/blog/signature-maker): Guide: Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.
 - [SQL Formatter & Beautifier: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/sql-formatter): Guide: Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options. Free, private and instant.
 - [Strong Password, Passphrase & PIN Generator Guide | Tools](https://toolsmaya.com/blog/strong-password-generator): Guide: Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard.

@@ -177,6 +177,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/regex-tester",
+      "url": "https://toolsmaya.com/blog/regex-tester",
+      "title": "Regex Tester & Debugger: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode. Free, private and.",
+      "image": "https://toolsmaya.com/assets/og/tool-regex-tester.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/signature-maker",
       "url": "https://toolsmaya.com/blog/signature-maker",
       "title": "Signature Maker — Draw, Type & Transparent PNG Guide |",
