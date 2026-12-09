@@ -100,10 +100,25 @@
         "Customizable Themes: Multiple visual color themes and font choices for the typing interface."
       ],
       "discoveredAt": "2026-12-09T02:30:35.460Z"
+    },
+    {
+      "slug": "hash-checksum-generator",
+      "name": "Hash & Checksum Generator",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "HMAC Generator: compute keyed-hash message authentication codes with custom secret keys",
+        "Multi-file batch hashing: process and compare checksums for multiple files simultaneously",
+        "Base64 & Hex output formatting: toggle digest output between different encodings",
+        "File hash verification: drag and drop a file alongside an expected hash to verify integrity",
+        "Additional algorithms: support for SHA-3, BLAKE2, and RIPEMD-160 cryptographic hashes"
+      ],
+      "discoveredAt": "2026-12-09T04:30:36.743Z"
     }
   ],
   "checkedToday": {
     "percentage-calculator": "2026-12-09",
-    "typing-speed-test": "2026-12-09"
+    "typing-speed-test": "2026-12-09",
+    "hash-checksum-generator": "2026-12-09"
   }
 }
