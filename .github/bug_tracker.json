@@ -2993,7 +2993,7 @@
       "id": "a0cb11c2dba7",
       "status": "open",
       "foundAt": "2026-12-09T16:40:12.594Z",
-      "lastSeenAt": "2026-12-09T17:35:39.131Z"
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
     },
     {
       "type": "tool",
@@ -3027,6 +3027,19 @@
       "type": "tool",
       "severity": "critical",
       "rule": "tool-import-fail",
+      "title": "Tool module fails to load: Minecraft Breeding Calculator",
+      "file": "tools/minecraft-breeding-calculator.js",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:135:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "fix": "Fix the syntax/runtime error so the module imports cleanly.",
+      "id": "b53f8eba42c3",
+      "status": "open",
+      "foundAt": "2026-12-09T17:42:55.557Z",
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Circle Generator",
       "file": "tools/minecraft-circle-generator.js",
       "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:289:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
@@ -3034,7 +3047,7 @@
       "id": "651ed5560ddb",
       "status": "open",
       "foundAt": "2026-12-09T16:55:54.948Z",
-      "lastSeenAt": "2026-12-09T17:35:39.131Z"
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
     },
     {
       "type": "tool",
@@ -3047,7 +3060,7 @@
       "id": "d79f52740c8b",
       "status": "open",
       "foundAt": "2026-12-09T17:28:15.067Z",
-      "lastSeenAt": "2026-12-09T17:35:39.131Z"
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
     },
     {
       "type": "tool",
@@ -3060,7 +3073,7 @@
       "id": "6d8dbcd4294f",
       "status": "open",
       "foundAt": "2026-12-09T17:35:39.131Z",
-      "lastSeenAt": "2026-12-09T17:35:39.131Z"
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
     },
     {
       "type": "tool",
@@ -3073,7 +3086,7 @@
       "id": "3efa69ccd8b7",
       "status": "open",
       "foundAt": "2026-12-09T17:09:04.287Z",
-      "lastSeenAt": "2026-12-09T17:35:39.131Z"
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
     },
     {
       "type": "tool",
@@ -3086,7 +3099,7 @@
       "id": "77f66761228c",
       "status": "open",
       "foundAt": "2026-12-09T17:17:21.762Z",
-      "lastSeenAt": "2026-12-09T17:35:39.131Z"
+      "lastSeenAt": "2026-12-09T17:42:55.557Z"
     },
     {
       "type": "tool",
@@ -3708,23 +3721,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T17:35:39.131Z",
+  "updatedAt": "2026-12-09T17:42:55.557Z",
   "summary": {
-    "open": 6,
+    "open": 7,
     "security": 0,
     "website": 0,
-    "tool": 6,
-    "critical": 6,
+    "tool": 7,
+    "critical": 7,
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 199,
-    "html": 360
+    "js": 200,
+    "html": 362
   },
   "lastFunctionalTests": {
-    "tested": 175,
+    "tested": 176,
     "mounted": 169,
     "interacted": 169,
-    "failures": 6
+    "failures": 7
   }
 }
