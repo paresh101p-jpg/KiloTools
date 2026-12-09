@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "toolsmaya-web-46cb8",
     "public": ".",
     "ignore": [
       "firebase.json",
