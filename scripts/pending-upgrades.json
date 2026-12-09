@@ -114,11 +114,27 @@
         "Additional algorithms: support for SHA-3, BLAKE2, and RIPEMD-160 cryptographic hashes"
       ],
       "discoveredAt": "2026-12-09T04:30:36.743Z"
+    },
+    {
+      "slug": "strong-password-generator",
+      "name": "Strong Password, Passphrase & PIN Generator",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Memorable Passphrase Generator: Diceware-style entropy using EFF large wordlists with customizable separator characters",
+        "PIN & Memorable Number Code Generator: Dedicated numeric PIN generator with pattern-avoidance algorithms (e.g. avoiding sequential numbers and repeating digits)",
+        "Entropy & Crack Time Estimator: Real-time calculation of bit strength and estimated brute-force crack time under various attack scenarios",
+        "Cryptographic Hash Display: Instant live calculation of MD5, SHA-1, SHA-256, and SHA-512 hashes for the generated passwords",
+        "Advanced Custom Character Sets: Ability to define custom character pools or enforce specific inclusion rules (e.g. at least two symbols, no starting with numbers)",
+        "Clipboard Auto-Clear Timer: Configurable clipboard auto-destruction timer to wipe the generated password from memory after a set number of seconds"
+      ],
+      "discoveredAt": "2026-12-09T05:41:03.753Z"
     }
   ],
   "checkedToday": {
     "percentage-calculator": "2026-12-09",
     "typing-speed-test": "2026-12-09",
-    "hash-checksum-generator": "2026-12-09"
+    "hash-checksum-generator": "2026-12-09",
+    "strong-password-generator": "2026-12-09"
   }
 }
