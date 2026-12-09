@@ -170,6 +170,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Gitignore Generator](https://toolsmaya.com/?tool=gitignore-generator): Generate a .gitignore file for your project by combining templates — Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and download — 100% local, no sign-up.
 - [HTML Encoder & Decoder](https://toolsmaya.com/?tool=html-encoder-decoder): Encode plain text into HTML entities (&amp; &lt; &gt; &quot;) and decode HTML entities back to plain text. Live preview as you type — 100% local, no sign-up.
 - [CSS Minifier](https://toolsmaya.com/?tool=css-minifier): Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type — 100% local, no sign-up.
+- [Placeholder Image Generator](https://toolsmaya.com/?tool=placeholder-image-generator): Generate custom placeholder images with your own size, text and colors. Download as PNG — live preview, 100% local, no sign-up.
 
 ## Guides
 
@@ -186,6 +187,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Open Graph & Social Card Previewer Guide | Tools Maya](https://toolsmaya.com/blog/og-image-preview): Guide: Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags. Free, private and.
 - [PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-merger): Guide: Combine PDFs in your browser with page ranges, per-file rotation, local password unlock and an optional table-of-contents page. No uploads, no sign-up.
 - [Percentage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/percentage-calculator): Guide: Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin — in six currencies with CSV history export.
+- [Placeholder Image Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/placeholder-image-generator): Guide: Generate custom placeholder images with your own size, text and colors. Download as PNG — live preview, 100% local, no sign-up. Free, private and.
 - [Random Wheel Spinner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/random-wheel-spinner): Guide: Spin a wheel to pick a winner: presets, colour themes, sound options, share links, embeds and winner export. No ads over the wheel, no login.
 - [Regex Tester & Debugger: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/regex-tester): Guide: Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode. Free, private and.
 - [Signature Maker — Draw, Type & Transparent PNG Guide |](https://toolsmaya.com/blog/signature-maker): Guide: Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.

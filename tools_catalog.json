@@ -3365,6 +3365,29 @@
         "Shareable link for your CSS input.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 165,
+      "slug": "placeholder-image-generator",
+      "name": "Placeholder Image Generator",
+      "category": "Image & Media",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><polyline points='21 15 16 10 5 21'/></svg>",
+      "description": "Generate custom placeholder images with your own size, text and colors. Download as PNG — live preview, 100% local, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "40500",
+      "features": [
+        "Custom width and height in pixels (up to 2000 × 2000).",
+        "Custom placeholder text (defaults to dimensions).",
+        "Custom background and text colors.",
+        "Live canvas preview.",
+        "Download as PNG.",
+        "Shareable link for your configuration.",
+        "100% local: images are drawn on canvas in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }

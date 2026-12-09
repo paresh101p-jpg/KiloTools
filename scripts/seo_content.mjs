@@ -3756,6 +3756,35 @@ export const TOOL_CONTENT = {
       ['Is my CSS uploaded?', 'No. Everything runs in your own browser. The minification is client-side and only leaves the page when you copy or download it yourself.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'placeholder-image-generator': {
+    tagline: 'Generate custom placeholder images with your own size, text and colors. Download as PNG.',
+    intro: [
+      'Placeholder images stand in for real images while you design layouts, build prototypes or develop websites. Instead of hunting for a suitable stock photo, you can generate a placeholder with exactly the dimensions, text and colors you need. This tool draws the image on an HTML canvas in your browser — pick width and height, add custom text, choose background and text colors, preview live, and download as PNG.',
+      'Everything runs in your browser. There is no API key to buy, no account to create, and nothing is uploaded. Your image stays on your device until you download it.'
+    ],
+    features: [
+      ['Custom size', 'Set any width and height in pixels (up to 2000 × 2000).'],
+      ['Custom text', 'Add your own placeholder text, or let it default to the dimensions.'],
+      ['Custom colors', 'Pick any background and text color with color pickers.'],
+      ['Live preview', 'The canvas updates instantly as you change options.'],
+      ['Download as PNG', 'Save the generated image as a .png file.'],
+      ['100% client-side', 'No API key, no sign-up, no upload — everything is drawn in your own browser.']
+    ],
+    steps: [
+      'Set the width and height in pixels.',
+      'Add custom placeholder text (optional).',
+      'Pick background and text colors.',
+      'Preview the result and download it as PNG.'
+    ],
+    faqs: [
+      ['Is the Placeholder Image Generator free?', 'Yes. Custom sizing, colors, live preview and PNG download are free with no watermark or sign-up.'],
+      ['Do I need an API key?', 'No. Images are drawn on a canvas in your browser — no key, no account, no upload.'],
+      ['What image format is the download?', 'PNG. The generated image downloads as a .png file with your chosen dimensions.'],
+      ['Is my configuration uploaded?', 'No. Everything runs in your own browser. The image is drawn client-side and only leaves the page when you download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 
