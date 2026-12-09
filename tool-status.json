@@ -1,17 +1,5 @@
 {
-  "generatedAt": "2026-12-09T06:59:18.342Z",
-  "count": 1,
-  "tools": {
-    "time-card-calculator": {
-      "name": "Time Card Calculator — Weekly Hours, Overtime & Pay",
-      "category": "US Finance & Tax",
-      "status": "live",
-      "beta": true,
-      "reason": "2 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Time Card Calculator — Weekly Hours, Overtime & Pay",
-        "MEDIUM: document.write() used in tools/time-card-calculator.js"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-09T07:12:10.863Z",
+  "count": 0,
+  "tools": {}
 }

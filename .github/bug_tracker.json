@@ -388,9 +388,10 @@
       "evidence": "Can enable script injection.",
       "fix": "Use DOM APIs instead.",
       "id": "6de8c4143f3e",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T06:59:03.850Z",
-      "lastSeenAt": "2026-12-09T06:59:03.850Z"
+      "lastSeenAt": "2026-12-09T07:06:00.518Z",
+      "fixedAt": "2026-12-09T07:09:02.137Z"
     },
     {
       "type": "security",
@@ -3342,9 +3343,10 @@
       "evidence": "w.document.write is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "0b5c7900d61a",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T06:59:03.850Z",
-      "lastSeenAt": "2026-12-09T06:59:03.850Z"
+      "lastSeenAt": "2026-12-09T07:03:07.240Z",
+      "fixedAt": "2026-12-09T07:06:00.518Z"
     },
     {
       "type": "tool",
@@ -3389,14 +3391,14 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T06:59:03.850Z",
+  "updatedAt": "2026-12-09T07:09:31.489Z",
   "summary": {
-    "open": 2,
-    "security": 1,
+    "open": 0,
+    "security": 0,
     "website": 0,
-    "tool": 1,
+    "tool": 0,
     "critical": 0,
-    "high": 1
+    "high": 0
   },
   "lastAuditFiles": {
     "js": 175,
@@ -3406,6 +3408,6 @@
     "tested": 151,
     "mounted": 151,
     "interacted": 151,
-    "failures": 1
+    "failures": 0
   }
 }
