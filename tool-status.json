@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T10:45:31.093Z",
-  "count": 7,
+  "generatedAt": "2026-12-09T10:52:30.868Z",
+  "count": 8,
   "tools": {
     "gta-6-weapon-loadout-builder": {
       "name": "GTA 6 Weapon Loadout Builder",
@@ -76,6 +76,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Base64 Encoder & Decoder"
+      ]
+    },
+    "placeholder-image-generator": {
+      "name": "Placeholder Image Generator",
+      "category": "Image & Media",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Placeholder Image Generator"
       ]
     }
   }

@@ -839,7 +839,7 @@
       "id": "e90bb10a43ab",
       "status": "open",
       "foundAt": "2026-12-07T13:10:56.073Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z",
+      "lastSeenAt": "2026-12-09T10:52:16.317Z",
       "reopenedAt": "2026-12-09T09:49:05.673Z"
     },
     {
@@ -2880,7 +2880,7 @@
       "id": "f37bbef5e5f5",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -2893,7 +2893,7 @@
       "id": "2417c24c96ec",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -2906,7 +2906,7 @@
       "id": "a8d248a444d2",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -2919,7 +2919,7 @@
       "id": "df9c5e667779",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -2932,7 +2932,7 @@
       "id": "4f600c6bf0f7",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -2945,7 +2945,7 @@
       "id": "ef4287a37915",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3000,7 +3000,7 @@
       "id": "76964784e7b0",
       "status": "open",
       "foundAt": "2026-12-09T10:16:01.604Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3015,6 +3015,19 @@
       "foundAt": "2026-12-08T16:07:45.519Z",
       "lastSeenAt": "2026-12-09T05:53:49.179Z",
       "fixedAt": "2026-12-09T05:58:20.360Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Placeholder Image Generator",
+      "file": "tools/placeholder-image-generator.js",
+      "evidence": "TypeError: Cannot read properties of null (reading 'length')\n    at draw (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:204:78)\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "e25012e80e21",
+      "status": "open",
+      "foundAt": "2026-12-09T10:52:16.317Z",
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3478,7 +3491,7 @@
       "id": "32cb0a5aa509",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3491,7 +3504,7 @@
       "id": "bb6c28d5e5ff",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3504,7 +3517,7 @@
       "id": "f22ec5535934",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3517,7 +3530,7 @@
       "id": "5deb884609d0",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3530,7 +3543,7 @@
       "id": "3d848ec8b766",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3543,7 +3556,7 @@
       "id": "7c852c6612bb",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T10:45:16.480Z"
+      "lastSeenAt": "2026-12-09T10:52:16.317Z"
     },
     {
       "type": "tool",
@@ -3560,23 +3573,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T10:45:16.480Z",
+  "updatedAt": "2026-12-09T10:52:16.317Z",
   "summary": {
-    "open": 14,
+    "open": 15,
     "security": 0,
     "website": 1,
-    "tool": 13,
-    "critical": 7,
+    "tool": 14,
+    "critical": 8,
     "high": 6
   },
   "lastAuditFiles": {
-    "js": 182,
-    "html": 338
+    "js": 183,
+    "html": 340
   },
   "lastFunctionalTests": {
-    "tested": 164,
-    "mounted": 158,
+    "tested": 165,
+    "mounted": 159,
     "interacted": 157,
-    "failures": 7
+    "failures": 8
   }
 }
