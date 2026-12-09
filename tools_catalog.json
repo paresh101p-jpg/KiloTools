@@ -3343,6 +3343,28 @@
         "Copy result to clipboard, download as .txt, or share via link.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 164,
+      "slug": "css-minifier",
+      "name": "CSS Minifier",
+      "category": "Developer & Security",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 6V4m0 2v12M4 9h16'/><path d='M3 12a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'/></svg>",
+      "description": "Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type — 100% local, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "60500",
+      "features": [
+        "Remove CSS comments and unnecessary whitespace.",
+        "Shrink CSS file size for faster page loads.",
+        "Live preview as you type with byte savings stats.",
+        "Copy minified CSS or download as styles.min.css.",
+        "Shareable link for your CSS input.",
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }

@@ -3727,6 +3727,35 @@ export const TOOL_CONTENT = {
       ['Is my data uploaded?', 'No. Everything runs in your own browser. The conversion is client-side and only leaves the page when you copy or download it yourself.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'css-minifier': {
+    tagline: 'Minify CSS by removing comments and whitespace to shrink file size.',
+    intro: [
+      'CSS files often contain comments, indentation, line breaks and extra spaces that help humans read them but are ignored by browsers. Minification strips all of that out, producing a smaller file that downloads and parses faster — with zero change to how the styles render. This tool removes comments, collapses whitespace, tightens punctuation and drops redundant semicolons, all live as you type.',
+      'Everything runs in your browser. There is no API key to buy, no account to create, and nothing is uploaded. Your CSS stays on your device until you copy or download it.'
+    ],
+    features: [
+      ['Strip comments', 'Removes all /* ... */ block comments from your CSS.'],
+      ['Collapse whitespace', 'Removes indentation, line breaks and extra spaces.'],
+      ['Tighten punctuation', 'Removes spaces around { } : ; , and other CSS punctuation.'],
+      ['Byte savings', 'Shows original vs. minified size and percentage saved.'],
+      ['Copy and download', 'Copy the minified CSS or download it as styles.min.css.'],
+      ['100% client-side', 'No API key, no sign-up, no upload — all minification happens in your own browser.']
+    ],
+    steps: [
+      'Paste your CSS into the input box.',
+      'Read the minified result and the byte savings shown below.',
+      'Copy the minified CSS or download it as styles.min.css.',
+      'Use the minified file in your project and share the setup link if needed.'
+    ],
+    faqs: [
+      ['Is the CSS Minifier free?', 'Yes. Minification, live preview, byte savings, copy, download and the shareable link are free with no watermark or sign-up.'],
+      ['Do I need an API key?', 'No. CSS minification is done in your browser — no key, no account, no upload.'],
+      ['Will minified CSS render the same?', 'Yes. Minification only removes comments, whitespace and redundant semicolons — the browser renders minified CSS identically to the original.'],
+      ['Is my CSS uploaded?', 'No. Everything runs in your own browser. The minification is client-side and only leaves the page when you copy or download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

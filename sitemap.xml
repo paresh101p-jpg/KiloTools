@@ -1205,6 +1205,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-html-encoder-decoder.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/css-minifier</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-minifier.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-image-prompt-generator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1245,6 +1252,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cron-expression-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/css-minifier</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-minifier.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/gitignore-generator</loc>

@@ -123,6 +123,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/css-minifier",
+      "url": "https://toolsmaya.com/blog/css-minifier",
+      "title": "CSS Minifier Guide: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type — 100% local, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-css-minifier.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/gitignore-generator",
       "url": "https://toolsmaya.com/blog/gitignore-generator",
       "title": "Gitignore Generator: Free Tool, Examples, Tips & FAQ",
