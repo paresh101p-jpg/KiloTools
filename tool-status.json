@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T17:09:15.793Z",
-  "count": 3,
+  "generatedAt": "2026-12-09T17:17:33.608Z",
+  "count": 4,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -30,6 +30,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool module fails to load: Minecraft Sphere Generator"
+      ]
+    },
+    "minecraft-xp-level-calculator": {
+      "name": "Minecraft XP Level Calculator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool module fails to load: Minecraft XP Level Calculator"
       ]
     }
   }
