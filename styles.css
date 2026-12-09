@@ -893,11 +893,19 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-#tool-guide-link:hover,
-#tool-bookmark-btn:hover {
+#tool-guide-link {
   border-color: #6366f1;
   background: #eef2ff;
   color: #4f46e5;
+}
+#tool-bookmark-btn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+}
+#tool-guide-link:hover,
+#tool-bookmark-btn:hover {
+  filter: brightness(0.96);
 }
 .tm-inline-share-btn {
   margin-left: 8px;
