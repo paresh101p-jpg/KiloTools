@@ -1078,7 +1078,7 @@ export const TOOL_CONTENT = {
       "Save the request to a collection and switch environments to replay it against staging or production with different {{variables}}."
     ],
     faqs: [
-      ["Is my API token or data uploaded anywhere?", "No. The request goes directly from your browser to the endpoint you enter. Tokens, headers, history and collections are stored only in your browser's localStorage on this device."],
+      ["Is my API token or data uploaded anywhere?", "No. The request goes directly from your browser to the endpoint you enter. Tokens, headers, history and collections are stored only in your browser localStorage on this device."],
       ["Why do I get a CORS or network error?", "Browsers block cross-origin requests when the target server does not send CORS headers. That is a server-side policy, not a bug in the tool. Public CORS-friendly APIs (like jsonplaceholder.typicode.com) work instantly; for locked-down APIs use a server-side proxy or run the call from your backend."],
       ["Does it support OAuth 2.0?", "Yes for the common case: paste an OAuth 2.0 access token you already have and it is sent as a Bearer token. Full OAuth redirect/token-exchange flows require a server callback, so they are outside a 100% client-side tool."],
       ["Can I test GraphQL endpoints?", "Yes. Use the GraphQL tab to write a query and variables, then apply it — the tool builds the {query, variables} JSON body and sends a POST for you."],
@@ -4095,8 +4095,123 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'minecraft-seed-analyzer': {
+    tagline: 'Analyze Minecraft world seeds, convert block↔chunk coordinates, and get structure hints.',
+    intro: [
+      'The Minecraft Seed Analyzer helps you understand your world seed and convert block coordinates to chunk coordinates. Enter a number or text seed to see its type and structure hints.',
+      'Supports both numeric seeds and text seeds (hashed to a number). The block→chunk converter divides block coords by 16 and floors to get chunk coords. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Analyze any Minecraft world seed (number or text)',
+      'Convert block coordinates to chunk coordinates',
+      'Get structure hints based on seed',
+      'Shows seed type (positive/negative)',
+      '100% client-side calculation; no server'
+    ],
+    steps: [
+      'Enter your Minecraft world seed (number or text).',
+      'Click Analyze Seed to see seed type and structure hints.',
+      'Use the Block → Chunk converter to find chunk coordinates.',
+      'Divide block X/Z by 16 and floor to get chunk X/Z.',
+      'Explore in-game to confirm structure locations.'
+    ],
+    faqs: [
+      ['Is this Minecraft seed analyzer free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Can I analyze text seeds?', 'Yes. Text seeds are hashed to a number for analysis.'],
+      ['How do I convert blocks to chunks?', 'Chunks are 16×16 blocks. Divide block coords by 16 and floor the result.'],
+      ['Is my data sent to a server?', 'No. All analysis happens 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
+  },
+  'minecraft-enchantment-calculator': {
+    tagline: 'Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed.',
+    intro: [
+      'The Minecraft Enchantment Calculator helps you prepare for the enchantment table. Enter an enchantment level (1-30) to see the XP levels needed, lapis lazuli cost, and bookshelves required.',
+      'Also convert the number of bookshelves you have into the maximum enchantment level you can reach. Level 30 needs 15 bookshelves. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Calculate XP levels needed for enchantment level 1-30',
+      'Show lapis lazuli cost (1-3)',
+      'Show bookshelves needed for the level',
+      'Convert bookshelves to max enchantment level',
+      '100% client-side calculation; no server'
+    ],
+    steps: [
+      'Enter the enchantment level you want (1 to 30).',
+      'Click Calculate to see XP cost, lapis cost, and bookshelves needed.',
+      'Enter your available bookshelves to see the max enchantment level.',
+      'Gather XP, lapis, and bookshelves, then enchant in-game.',
+      'Remember: enchantment results are random.'
+    ],
+    faqs: [
+      ['Is this Minecraft enchantment calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['How many bookshelves for level 30?', 'You need 15 bookshelves around the enchantment table for level 30 enchantments.'],
+      ['Is the lapis cost exact?', 'Lapis cost is 1-3 and scales with the enchantment level shown in-game.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
+  },
+  'minecraft-coordinate-distance': {
+    tagline: 'Calculate the distance between two block coordinates in Minecraft.',
+    intro: [
+      'The Minecraft Coordinate Distance calculator helps you find the distance between two sets of block coordinates. Enter two points to get the 3D distance, horizontal distance, and vertical difference.',
+      'Also includes nether conversion: nether X/Z = overworld ÷ 8, and overworld X/Z = nether × 8. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Calculate 3D distance between two block coordinates',
+      'Show horizontal (XZ) distance and vertical difference',
+      'Show ΔX / ΔY / ΔZ deltas',
+      'Nether conversion (÷8 overworld → nether)',
+      '100% client-side calculation; no server'
+    ],
+    steps: [
+      'Enter the X, Y, Z coordinates of point 1.',
+      'Enter the X, Y, Z coordinates of point 2.',
+      'Click Calculate to see 3D distance, horizontal distance, and vertical difference.',
+      'Enter an overworld X/Z to convert it to nether coordinates.',
+      'Use the results to plan travel and nether portals in-game.'
+    ],
+    faqs: [
+      ['Is this Minecraft coordinate distance calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['What is the formula for 3D distance?', 'Distance = √(ΔX² + ΔY² + ΔZ²). Horizontal distance uses only X and Z.'],
+      ['How does nether conversion work?', 'Nether = Overworld ÷ 8 for X and Z. Overworld = Nether × 8. Y is unchanged.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
+  },
+  'minecraft-server-status': {
+    tagline: 'Save and format Minecraft server addresses with direct connect links.',
+    intro: [
+      'The Minecraft Server Status tool helps you save your favorite Minecraft server addresses and format them for direct connect. Browsers cannot ping game ports directly, so live status is not checked — you record and store servers yourself.',
+      'Add a server address and port to get a direct connect string. Saved servers stay in your browser localStorage only — nothing is uploaded. Everything runs in your browser — no sign-up, no watermark.'
+    ],
+    features: [
+      'Save Minecraft server addresses and ports locally',
+      'Format direct connect strings (address:port)',
+      'Remove saved servers anytime',
+      'Stored in browser localStorage only',
+      '100% client-side; no server contact'
+    ],
+    steps: [
+      'Enter the server address (e.g. play.example.com).',
+      'Enter the port (default 25565).',
+      'Click Add server to save and see the direct connect string.',
+      'Use the direct connect string in a compatible launcher.',
+      'Remove servers you no longer need from the saved list.'
+    ],
+    faqs: [
+      ['Is this Minecraft server status tool free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Can it check live server status?', 'No. Browsers cannot ping game ports directly, so status is recorded by you, not fetched live.'],
+      ['Where are saved servers stored?', 'In your browser localStorage only. Clearing site data removes them.'],
+      ['Is my data sent to a server?', 'No. Nothing is uploaded or contacted.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
+
+
 
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

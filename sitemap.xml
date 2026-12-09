@@ -1296,6 +1296,34 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/minecraft-seed-analyzer</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-seed-analyzer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/minecraft-enchantment-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-enchantment-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/minecraft-coordinate-distance</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/minecraft-server-status</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-server-status.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-image-prompt-generator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1408,6 +1436,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-circle-generator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/minecraft-coordinate-distance</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/minecraft-enchantment-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-enchantment-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/minecraft-name-generator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1415,11 +1457,25 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-name-generator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/minecraft-seed-analyzer</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-seed-analyzer.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/minecraft-sensitivity-converter</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/minecraft-server-status</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-server-status.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/minecraft-sphere-generator</loc>

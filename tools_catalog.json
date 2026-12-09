@@ -3620,6 +3620,90 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 177,
+      "slug": "minecraft-seed-analyzer",
+      "name": "Minecraft Seed Analyzer",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M10 10H7\"></path><path d=\"M14 14h-3\"></path><path d=\"M10 14H7\"></path><path d=\"M14 10h-3\"></path></svg>",
+      "description": "Analyze Minecraft world seeds, convert block↔chunk coordinates, and get structure hints — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Analyze any Minecraft world seed (number or text)",
+        "Convert block coordinates to chunk coordinates",
+        "Get structure hints based on seed",
+        "Shows seed type (positive/negative)",
+        "100% client-side calculation; no server"
+      ],
+      "searchVolume": 200000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
+    },
+    {
+      "id": 178,
+      "slug": "minecraft-enchantment-calculator",
+      "name": "Minecraft Enchantment Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><polyline points=\"11 4 16 9 11 14\"></polyline></svg>",
+      "description": "Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed for your enchantment table — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Calculate XP levels needed for enchantment level 1-30",
+        "Show lapis lazuli cost (1-3)",
+        "Show bookshelves needed for the level",
+        "Convert bookshelves to max enchantment level",
+        "100% client-side calculation; no server"
+      ],
+      "searchVolume": 220000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
+    },
+    {
+      "slug": "minecraft-coordinate-distance",
+      "name": "Minecraft Coordinate Distance",
+      "description": "Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether conversion — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Calculate 3D distance between two block coordinates",
+        "Show horizontal (XZ) distance and vertical difference",
+        "Show ΔX / ΔY / ΔZ deltas",
+        "Nether conversion (÷8 overworld → nether)",
+        "100% client-side calculation; no server"
+      ],
+      "searchVolume": 180000,
+      "id": 179,
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"18\" y1=\"8\" x2=\"23\" y2=\"13\"></line><line x1=\"18\" y1=\"13\" x2=\"23\" y2=\"8\"></line></svg>",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
+    },
+    {
+      "slug": "minecraft-server-status",
+      "name": "Minecraft Server Status",
+      "description": "Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly — status is recorded by you, stored locally — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Save Minecraft server addresses and ports locally",
+        "Format direct connect strings (address:port)",
+        "Remove saved servers anytime",
+        "Stored in browser localStorage only",
+        "100% client-side; no server contact"
+      ],
+      "searchVolume": 150000,
+      "id": 180,
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"18\" y1=\"8\" x2=\"23\" y2=\"13\"></line><line x1=\"18\" y1=\"13\" x2=\"23\" y2=\"8\"></line></svg>",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }
