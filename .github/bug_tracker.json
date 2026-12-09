@@ -383,6 +383,19 @@
       "type": "security",
       "severity": "medium",
       "rule": "document-write",
+      "title": "document.write() used in tools/time-card-calculator.js",
+      "file": "tools/time-card-calculator.js",
+      "evidence": "Can enable script injection.",
+      "fix": "Use DOM APIs instead.",
+      "id": "6de8c4143f3e",
+      "status": "open",
+      "foundAt": "2026-12-09T06:59:03.850Z",
+      "lastSeenAt": "2026-12-09T06:59:03.850Z"
+    },
+    {
+      "type": "security",
+      "severity": "medium",
+      "rule": "document-write",
       "title": "document.write() used in tools/us-freelance-invoice-generator.js",
       "file": "tools/us-freelance-invoice-generator.js",
       "evidence": "Can enable script injection.",
@@ -3324,6 +3337,19 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Time Card Calculator — Weekly Hours, Overtime & Pay",
+      "file": "tools/time-card-calculator.js",
+      "evidence": "w.document.write is not a function",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "0b5c7900d61a",
+      "status": "open",
+      "foundAt": "2026-12-09T06:59:03.850Z",
+      "lastSeenAt": "2026-12-09T06:59:03.850Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: US 1099 Freelance Invoice PDF Maker",
       "file": "tools/us-freelance-invoice-generator.js",
       "evidence": "Cannot read properties of undefined (reading 'document')",
@@ -3363,23 +3389,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T06:46:46.917Z",
+  "updatedAt": "2026-12-09T06:59:03.850Z",
   "summary": {
-    "open": 0,
-    "security": 0,
+    "open": 2,
+    "security": 1,
     "website": 0,
-    "tool": 0,
+    "tool": 1,
     "critical": 0,
-    "high": 0
+    "high": 1
   },
   "lastAuditFiles": {
-    "js": 174,
-    "html": 310
+    "js": 175,
+    "html": 312
   },
   "lastFunctionalTests": {
-    "tested": 150,
-    "mounted": 150,
-    "interacted": 150,
-    "failures": 0
+    "tested": 151,
+    "mounted": 151,
+    "interacted": 151,
+    "failures": 1
   }
 }
