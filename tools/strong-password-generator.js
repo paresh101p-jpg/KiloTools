@@ -382,16 +382,18 @@ const hex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, '0')).jo
 
 const md5PadLen = (l) => l + 1 + ((56 - (l + 1) % 64) % 64) + 8;
 
-// MD5 (RFC 1321), self-contained.
+// MD5 (RFC 1321), self-contained. Uses Uint32Array and >>> 0 unsigned arithmetic
+// throughout to match Node crypto output.
 const md5 = (message) => {
   const m = toBytes(message);
   const l = m.length;
-  const padded = new Uint8Array(md5PadLen(l));
-  padded.set(m);
-  padded[l] = 0x80;
-  const bits = l * 8;
-  for (let j = 0; j < 8; j++) padded[padded.length - 8 + j] = (bits >> (8 * j)) & 0xff;
-  const rot = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
+  const pad = (56 - (l + 1) % 64) % 64;
+  const total = l + 1 + pad + 8;
+  const M = new Uint32Array(total / 4);
+  for (let i = 0; i < l; i++) M[i >> 2] |= m[i] << ((i % 4) * 8);
+  M[l >> 2] |= 0x80 << ((l % 4) * 8);
+  M[total / 4 - 2] = l * 8;
+  M[total / 4 - 1] = 0;
   const k = [
     0xd76aa478,0xe8c7b756,0x242070db,0xc1bdceee,0xf57c0faf,0x4787c62a,0xa8304613,0xfd469501,
     0x698098d8,0x8b44f7af,0xffff5bb1,0x895cd7be,0x6b901122,0xfd987193,0xa679438e,0x49b40821,
@@ -408,74 +410,74 @@ const md5 = (message) => {
     4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
     6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
   ];
-  const F = (x, y, z) => (x & y) | (~x & z);
-  const G = (x, y, z) => (x & z) | (y & ~z);
-  const H = (x, y, z) => x ^ y ^ z;
-  const I = (x, y, z) => y ^ (x | ~z);
+  const rotl = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
   let a = 0x67452301, b = 0xefcdab89, c = 0x98badcfe, d = 0x10325476;
-  for (let block = 0; block < padded.length; block += 64) {
-    const M = new Int32Array(16);
-    for (let j = 0; j < 16; j++) {
-      M[j] = padded[block + j * 4] | (padded[block + j * 4 + 1] << 8) |
-             (padded[block + j * 4 + 2] << 16) | (padded[block + j * 4 + 3] << 24);
-    }
+  for (let block = 0; block < M.length; block += 16) {
     let A = a, B = b, C = c, D = d;
+    const W = new Uint32Array(16);
+    for (let j = 0; j < 16; j++) W[j] = M[block + j];
     for (let i = 0; i < 64; i++) {
       let f, g;
-      if (i < 16) { f = F(B, C, D); g = i; }
-      else if (i < 32) { f = G(B, C, D); g = ((5 * i + 1) % 16); }
-      else if (i < 48) { f = H(B, C, D); g = ((3 * i + 5) % 16); }
-      else { f = I(B, C, D); g = (7 * i) % 16; }
+      if (i < 16) { f = ((B & C) | ((~B) & D)) >>> 0; g = i; }
+      else if (i < 32) { f = ((B & D) | (C & (~D))) >>> 0; g = (5 * i + 1) % 16; }
+      else if (i < 48) { f = (B ^ C ^ D) >>> 0; g = (3 * i + 5) % 16; }
+      else { f = (C ^ (B | (~D))) >>> 0; g = (7 * i) % 16; }
       const temp = D;
       D = C;
       C = B;
-      B = (B + rot((A + f + k[i] + M[g]) | 0, r[i])) | 0;
+      B = (B + rotl((A + f + k[i] + W[g]) >>> 0, r[i])) >>> 0;
       A = temp;
     }
-    a = (a + A) | 0; b = (b + B) | 0; c = (c + C) | 0; d = (d + D) | 0;
+    a = (a + A) >>> 0; b = (b + B) >>> 0; c = (c + C) >>> 0; d = (d + D) >>> 0;
   }
   const out = new Uint8Array(16);
   const v = [a, b, c, d];
   for (let i = 0; i < 4; i++) {
     out[i * 4] = v[i] & 0xff;
-    out[i * 4 + 1] = (v[i] >> 8) & 0xff;
-    out[i * 4 + 2] = (v[i] >> 16) & 0xff;
-    out[i * 4 + 3] = (v[i] >> 24) & 0xff;
+    out[i * 4 + 1] = (v[i] >>> 8) & 0xff;
+    out[i * 4 + 2] = (v[i] >>> 16) & 0xff;
+    out[i * 4 + 3] = v[i] >>> 24;
   }
   return hex(out);
 };
 
-// SHA-1 (FIPS 180-4), self-contained.
+// SHA-1 (FIPS 180-4), self-contained. Uses Uint32Array and >>> 0 unsigned arithmetic
+// throughout; length field written big-endian to avoid shift >= 32 wrap-around.
 const sha1 = (message) => {
   const m = toBytes(message);
   const l = m.length;
-  const padded = new Uint8Array(md5PadLen(l));
+  const pad = (56 - (l + 1) % 64) % 64;
+  const total = l + 1 + pad + 8;
+  const padded = new Uint8Array(total);
   padded.set(m);
   padded[l] = 0x80;
   const bits = l * 8;
-  for (let j = 0; j < 8; j++) padded[padded.length - 8 + j] = (bits >> (8 * j)) & 0xff;
-  const rot = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
+  padded[total - 4] = (bits >>> 24) & 0xff;
+  padded[total - 3] = (bits >>> 16) & 0xff;
+  padded[total - 2] = (bits >>> 8) & 0xff;
+  padded[total - 1] = bits & 0xff;
+  const rotl = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
   let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
   for (let block = 0; block < padded.length; block += 64) {
-    const W = new Int32Array(80);
+    const W = new Uint32Array(80);
     for (let i = 0; i < 16; i++) {
-      W[i] = padded[block + i * 4] << 24 | padded[block + i * 4 + 1] << 16 |
-             padded[block + i * 4 + 2] << 8 | padded[block + i * 4 + 3];
+      W[i] = (padded[block + i * 4] << 24 | padded[block + i * 4 + 1] << 16 |
+              padded[block + i * 4 + 2] << 8 | padded[block + i * 4 + 3]) >>> 0;
     }
     for (let i = 16; i < 80; i++) {
-      W[i] = rot(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
+      W[i] = rotl(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
     }
     let a = h0, b = h1, c = h2, d = h3, e = h4;
     for (let i = 0; i < 80; i++) {
       let f, k;
-      if (i < 20) { f = (b & c) | ((~b) & d); k = 0x5a827999; }
-      else if (i < 40) { f = b ^ c ^ d; k = 0x6ed9eba1; }
-      else if (i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8f1bbcdc; }
-      else { f = b ^ c ^ d; k = 0xca62c1d6; }
-      const temp = (rot(a, 5) + f + e + k + W[i]) | 0;
-      e = d; d = c; c = rot(b, 30); b = a; a = temp;
+      if (i < 20) { f = ((b & c) | ((~b) & d)) >>> 0; k = 0x5a827999; }
+      else if (i < 40) { f = (b ^ c ^ d) >>> 0; k = 0x6ed9eba1; }
+      else if (i < 60) { f = ((b & c) | (b & d) | (c & d)) >>> 0; k = 0x8f1bbcdc; }
+      else { f = (b ^ c ^ d) >>> 0; k = 0xca62c1d6; }
+      const temp = (rotl(a, 5) + f + e + k + W[i]) >>> 0;
+      e = d; d = c; c = rotl(b, 30); b = a; a = temp;
     }
-    h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
   }
   const out = new Uint8Array(20);
   const v = [h0, h1, h2, h3, h4];
