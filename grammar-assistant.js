@@ -77,7 +77,7 @@
     ta.setAttribute('spellcheck', 'true');
 
     const bar = document.createElement('div');
-    bar.className = 'kilo-grammar-bar';
+    bar.className = 'maya-grammar-bar';
     bar.style.cssText =
       'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;' +
       'margin-top:6px;margin-bottom:4px;padding:6px 10px;border-radius:8px;' +

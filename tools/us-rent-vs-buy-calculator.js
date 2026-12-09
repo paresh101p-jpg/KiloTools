@@ -610,7 +610,7 @@ export function mount(root) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'kilo-rent-vs-buy-schedule.csv';
+    a.download = 'maya-rent-vs-buy-schedule.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

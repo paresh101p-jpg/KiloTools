@@ -239,7 +239,7 @@ export function mount(root) {
 
   // Restore the last used state (local preference only).
   try {
-    const savedState = localStorage.getItem('kilo-se-state');
+    const savedState = localStorage.getItem('maya-se-state') || localStorage.getItem('kilo-se-state');
     if (savedState && STATE_RULES[savedState]) {
       stateCodeEl.value = savedState;
       applyState(savedState);
@@ -362,7 +362,7 @@ export function mount(root) {
 
   stateCodeEl.addEventListener('change', () => {
     applyState(stateCodeEl.value);
-    try { localStorage.setItem('kilo-se-state', stateCodeEl.value); } catch (e) { /* ignore */ }
+    try { localStorage.setItem('maya-se-state', stateCodeEl.value); } catch (e) { /* ignore */ }
     update();
   });
 
@@ -395,7 +395,7 @@ export function mount(root) {
     qbiEl.checked = true;
     msgEl.textContent = '';
     stateNoteEl.textContent = 'Custom rate: enter your own state income tax rate above.';
-    try { localStorage.removeItem('kilo-se-state'); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem('maya-se-state'); localStorage.removeItem('kilo-se-state'); } catch (e) { /* ignore */ }
     update();
   });
 
