@@ -91,8 +91,8 @@
     if (cfg.provider === "gemini") {
       const isAuthKey = cfg.apiKey.startsWith("AQ.");
       const url = isAuthKey
-        ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${cfg.apiKey}`;
+        ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${cfg.apiKey}`;
       const headers = { "Content-Type": "application/json" };
       if (isAuthKey) headers["x-goog-api-key"] = cfg.apiKey;
       const res = await fetch(url, {
