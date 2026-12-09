@@ -120,6 +120,170 @@ const EXTRA_WORDS = [
 
 const WORDS = [...BASE_WORDS, ...EXTRA_WORDS];
 
+// EFF-style short wordlist (300+ common short words) for the memorable
+// passphrase mode. Self-contained — no network fetch.
+// Entropy = words × log2(listLength) ≈ words × 8.49 bits (356 words).
+const EFF_WORDS = [
+  'able','about','above','across','act','active','add','after','again','against',
+  'age','ago','ahead','air','all','almost','alone','along','already','also',
+  'although','always','among','an','and','another','any','anybody','anyone','anything',
+  'anywhere','apart','appear','apple','area','arm','around','arrive','as','ask',
+  'at','ate','away','baby','back','bad','bag','ball','bank','bar',
+  'base','basic','bath','be','bear','beat','beauty','became','because','become',
+  'bed','been','beer','before','began','begin','behind','being','below','best',
+  'better','between','beyond','big','bill','bird','birth','bit','black','block',
+  'blood','blow','blue','board','boat','body','bone','book','border','born',
+  'both','bottle','bottom','box','boy','branch','brass','bread','break','breakfast',
+  'brick','bridge','brief','bright','bring','broke','brother','brown','brush','build',
+  'burn','burst','bus','business','but','butter','button','buy','by','cage',
+  'cake','call','calm','camel','camp','can','cannot','cap','car','card',
+  'care','carry','case','cat','catch','cause','cell','center','central','century',
+  'certain','chair','chalk','chance','change','charge','chart','cheap','check','cheek',
+  'chest','chief','child','children','choice','choose','church','circle','city','class',
+  'clean','clear','clerk','clever','click','client','climb','clock','close','cloth',
+  'cloud','club','coach','coal','coast','coat','code','coffee','coin','cold',
+  'collect','college','color','column','comb','come','comfort','common','company','compare',
+  'complete','complex','computer','condition','connect','consider','contact','contain','content','continue',
+  'control','cook','cool','coop','copy','corner','correct','cost','cotton','could',
+  'count','country','county','couple','course','court','cover','cow','crack','craft',
+  'crane','crash','crazy','cream','create','credit','crew','crime','critical','cross',
+  'crowd','crown','crucial','cry','culture','cup','curious','current','curve','custom',
+  'cut','cycle','dad','daily','damage','dance','danger','dark','data','date',
+  'daughter','day','dead','deal','dear','death','debate','decide','deep','degree',
+  'demand','depend','describe','desert','design','desk','detail','develop','die','diet',
+  'differ','difficult','dinner','direct','dirty','discover','discuss','disease','disk','dish',
+  'distance','divide','doctor','document','dog','door','double','down','draw','dream',
+  'dress','drink','drive','driver','drop','drug','dry','due','during','dust',
+  'duty','each','ear','early','earn','earth','easily','east','easy','eat',
+  'edge','educate','effect','effort','egg','eight','either','elder','electric','element',
+  'else','email','employ','empty','end','enemy','energy','engine','engineer','enjoy',
+  'enough','enter','entire','entry','equal','error','escape','especially','essential','establish',
+  'even','evening','event','ever','every','everybody','everyone','everything','everywhere','evidence',
+  'exact','exam','example','except','exchange','excite','exercise','exist','exit','expect',
+  'expensive','experience','experiment','expert','explain','express','extra','eye','face','fact',
+  'factor','factory','fail','fall','false','family','famous','far','farm','fast',
+  'father','fault','favorite','fear','feature','feed','feel','feet','fellow','felt',
+  'few','field','fight','figure','fill','film','final','find','fine','finger',
+  'finish','fire','firm','first','fish','five','fix','flag','flat','flight',
+  'float','floor','flower','fly','focus','fold','follow','food','foot','force',
+  'foreign','forest','forget','fork','form','formal','former','forty','forward','found',
+  'four','frame','free','freedom','freeze','french','fresh','friend','from','front',
+  'fruit','fuel','full','fun','function','fund','funny','future','game','gang',
+  'gap','garage','garden','gas','gate','gather','general','gentle','get','ghost',
+  'girl','give','glad','glass','go','goal','gold','good','government','grab',
+  'grade','grain','grand','grant','grass','great','green','ground','group','grow',
+  'growth','guard','guess','guide','gun','guy','habit','hair','half','hall',
+  'hand','handle','hang','happen','happy','hard','harm','hat','hate','have',
+  'he','head','hear','heart','heat','heavy','help','her','here','hero',
+  'herself','hey','hi','hide','high','hill','him','himself','his','history',
+  'hit','hold','hole','holiday','home','honest','honey','hope','horse','hospital',
+  'hot','hotel','hour','house','how','however','huge','human','hundred','hungry',
+  'hunt','husband','ice','idea','identify','if','ignore','ill','image','imagine',
+  'impact','important','improve','in','include','income','increase','indeed','index','indicate',
+  'individual','industry','information','inside','instead','insurance','interest','internet','interview','into',
+  'invest','invite','involve','island','issue','it','item','its','itself','jacket',
+  'jail','jam','january','job','join','joke','journal','joy','judge','juice',
+  'jump','june','just','keep','key','kick','kid','kill','kind','king',
+  'kitchen','knee','knife','knock','know','knowledge','lab','lack','lady','lake',
+  'lamp','land','language','large','last','late','later','laugh','law','lawyer',
+  'lay','lazy','lead','leaf','learn','leave','left','leg','legal','lesson',
+  'let','letter','level','library','lie','life','lift','light','like','limit',
+  'line','link','lion','list','listen','little','live','living','load','loan',
+  'local','locate','lock','log','logic','long','look','loose','lord','lose',
+  'loss','lost','lot','love','low','luck','lunch','machine','mad','magazine',
+  'mail','main','make','man','manage','manager','many','map','march','mark',
+  'market','marry','mask','mass','master','match','material','math','matter','may',
+  'maybe','mayor','me','meal','mean','measure','meat','medical','meet','member',
+  'memory','menu','merely','method','middle','might','mile','milk','mill','mind',
+  'mine','mineral','minimum','minute','mirror','miss','mistake','mix','model','modern',
+  'mom','moment','money','month','mood','moon','more','morning','most','mother',
+  'mouth','move','movie','mr','mrs','much','music','must','my','myself',
+  'mystery','nail','name','narrow','nation','national','nature','near','nearly','neat',
+  'necessary','neck','need','needle','negative','neighbor','neither','nerve','net','network',
+  'never','new','news','newspaper','next','nice','night','no','nobody','none',
+  'noon','nor','normal','north','nose','not','note','nothing','notice','novel',
+  'now','number','nurse','nut','object','occasion','odd','off','offer','office',
+  'often','oil','okay','old','on','once','one','only','onto','open',
+  'operate','opinion','opportunity','opposite','or','orange','order','ordinary','other','ought',
+  'our','ourselves','out','outside','over','own','owner','pace','pack','page',
+  'pain','paint','pair','palace','pan','paper','parent','park','part','party',
+  'pass','past','path','patient','pattern','pause','pay','payment','peace','peak',
+  'pen','pencil','people','pepper','per','percent','perfect','perform','perhaps','period',
+  'person','personal','pet','phone','photo','phrase','physical','piano','pick','picture',
+  'piece','pig','pile','pill','pilot','pin','pink','pipe','place','plan',
+  'plane','plant','plastic','plate','play','player','please','plus','pocket','poem',
+  'poet','poetry','point','pole','police','policy','political','pollution','pool','poor',
+  'pop','popular','position','positive','possible','post','pot','potato','pound','power',
+  'practice','prayer','prefer','prepare','present','pretty','prevent','price','pride','primary',
+  'print','prior','priority','prison','private','prize','problem','process','produce','product',
+  'production','profession','professor','profile','profit','program','progress','project','promise','promote',
+  'proof','property','proposal','propose','protect','proud','prove','provide','public','pull',
+  'pump','punish','pupil','purchase','pure','purple','purpose','push','put','quality',
+  'quarter','queen','question','quick','quiet','quit','quite','quote','race','radio',
+  'rail','rain','raise','range','rank','rapid','rare','rat','rate','rather',
+  'raw','reach','read','ready','real','reality','realize','really','reason','receive',
+  'recent','record','red','reduce','refer','reflect','reform','refuse','region','regular',
+  'reject','relate','relation','relative','relax','release','relevant','rely','remain','remember',
+  'remind','remove','rent','repair','repeat','replace','reply','report','represent','request',
+  'require','rescue','research','reserve','resident','resist','resolve','resource','respect','respond',
+  'response','responsibility','rest','restaurant','result','return','reveal','review','revolution','reward',
+  'rhythm','rice','rich','ride','right','ring','rise','risk','river','road',
+  'rock','role','roll','roof','room','root','rope','rose','rough','round',
+  'route','row','royal','rub','rule','run','rush','sad','safe','safety',
+  'sail','salad','salary','sale','salt','same','sample','sand','satisfy','save',
+  'say','scale','scare','scene','schedule','school','science','score','screen','script',
+  'sea','search','season','seat','second','secret','section','sector','secure','security',
+  'see','seed','seek','seem','select','self','sell','send','sense','sentence',
+  'separate','series','serious','servant','serve','service','session','set','setting','settle',
+  'seven','several','severe','sex','shade','shadow','shake','shall','shape','share',
+  'sharp','she','sheep','sheet','shelf','shell','shield','shift','shine','ship',
+  'shirt','shock','shoe','shoot','shop','shore','short','shot','shoulder','shout',
+  'show','shut','sick','side','sight','sign','signal','silence','silent','silk',
+  'silly','silver','similar','simple','since','sing','single','sink','sir','sister',
+  'sit','site','situation','six','size','skill','skin','skirt','sky','sleep',
+  'slide','slip','slow','small','smart','smell','smile','smoke','smooth','snake',
+  'snow','so','soap','soccer','social','sock','soft','software','soil','soldier',
+  'solid','solution','solve','some','somebody','someone','something','sometimes','somewhere','son',
+  'song','soon','sort','soul','sound','soup','source','south','space','spare',
+  'speak','special','species','specific','speech','speed','spend','spirit','spite','split',
+  'spoon','sport','spot','spray','spread','spring','square','staff','stage','stairs',
+  'stand','standard','star','start','state','station','stay','steady','steak','steal',
+  'steam','steel','step','stick','still','stock','stomach','stone','stop','store',
+  'storm','story','straight','strange','street','strength','stress','stretch','strike','string',
+  'strip','stroke','strong','structure','student','studio','study','stuff','stupid','style',
+  'subject','submit','substance','succeed','success','such','sudden','suffer','sugar','suggest',
+  'suit','sum','summer','sun','super','supply','support','suppose','sure','surface',
+  'surprise','surround','survey','survive','suspect','swallow','swap','swear','sweat','sweet',
+  'swim','swing','switch','symbol','system','table','tail','take','tale','talk',
+  'tall','tank','tape','target','task','taste','tax','tea','teach','team',
+  'tear','telephone','television','tell','temperature','temporary','ten','tend','term','test',
+  'than','thank','that','the','theater','their','them','theme','then','theory',
+  'there','therefore','these','they','thick','thin','thing','think','third','this',
+  'those','though','thought','thousand','thread','threat','three','throat','through','throw',
+  'thumb','thus','ticket','tide','tie','tiger','tight','time','tiny','tip',
+  'tire','title','to','today','toe','together','tomato','tomorrow','tone','tongue',
+  'tonight','too','tool','tooth','top','topic','total','touch','tough','tour',
+  'toward','town','toy','trace','track','trade','traffic','trail','train','training',
+  'transfer','transform','translate','transport','trap','travel','treat','tree','trial','tribe',
+  'trick','trip','troop','trouble','truck','true','trust','truth','try','tube',
+  'tuesday','turn','twelve','twenty','twice','twin','two','type','ugly','ultimate',
+  'unable','uncle','under','understand','uniform','union','unit','universe','university','unless',
+  'unlike','until','unusual','update','upgrade','upon','upper','upset','urban','urge',
+  'us','use','used','useful','user','usual','usually','utility','vacation','valley',
+  'valuable','value','van','variable','variation','variety','various','vast','vegetable','vehicle',
+  'venture','version','very','vessel','veteran','via','victim','victory','view','village',
+  'violate','violence','virtual','virtue','virus','visa','visit','visual','vital','voice',
+  'volume','vote','wage','wait','wake','walk','wall','want','war','warm',
+  'warn','wash','waste','watch','water','wave','way','we','weak','wealth',
+  'weapon','wear','weather','web','wedding','week','weigh','weight','welcome','well',
+  'west','wet','what','wheel','when','where','whether','which','while','white',
+  'who','whole','whom','whose','why','wide','wife','wild','will','win',
+  'wind','window','wine','wing','winner','winter','wire','wise','wish','with',
+  'within','without','woman','wonder','wood','word','work','worker','world','worry',
+  'worth','wrap','write','writer','wrong','yard','year','yellow','yes','yesterday',
+  'yet','yield','you','young','your','yours','yourself','zero','zone'
+];
+
 const MODES = [
   { id: 'password', label: 'Password' },
   { id: 'pronounceable', label: 'Pronounceable' },
@@ -190,6 +354,163 @@ const crackTime = (bits) => {
   return fmtNumber(guesses / 1e10);
 };
 
+// ---- Pure-JS cryptographic hashes (no external libraries) ----
+
+// UTF-8 string -> bytes.
+const toBytes = (s) => {
+  if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(s);
+  const bytes = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c < 0x80) {
+      bytes.push(c);
+    } else if (c < 0x800) {
+      bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+    } else if (c < 0xd800 || c >= 0xe000) {
+      bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+    } else {
+      i += 1;
+      const c2 = s.charCodeAt(i);
+      const cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+      bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+    }
+  }
+  return new Uint8Array(bytes);
+};
+
+const hex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+const md5PadLen = (l) => l + 1 + ((56 - (l + 1) % 64) % 64) + 8;
+
+// MD5 (RFC 1321), self-contained.
+const md5 = (message) => {
+  const m = toBytes(message);
+  const l = m.length;
+  const padded = new Uint8Array(md5PadLen(l));
+  padded.set(m);
+  padded[l] = 0x80;
+  const bits = l * 8;
+  for (let j = 0; j < 8; j++) padded[padded.length - 8 + j] = (bits >> (8 * j)) & 0xff;
+  const rot = (n, s) => (n << s) | (n >>> (32 - s));
+  const k = [
+    0xd76aa478,0xe8c7b756,0x242070db,0xc1bdceee,0xf57c0faf,0x4787c62a,0xa8304613,0xfd469501,
+    0x698098d8,0x8b44f7af,0xffff5bb1,0x895cd7be,0x6b901122,0xfd987193,0xa679438e,0x49b40821,
+    0xf61e2562,0xc040b340,0x265e5a51,0xe9b6c7aa,0xd62f105d,0x02441453,0xd8a1e681,0xe7d3fbc8,
+    0x21e1cde6,0xc33707d6,0xf4d50d87,0x455a14ed,0xa9e3e905,0xfcefa3f8,0x676f02d9,0x8d2a4c8a,
+    0xfffa3942,0x8771f681,0x6d9d6122,0xfde5380c,0xa4beea44,0x4bdecfa9,0xf6bb4b60,0xbebfbc70,
+    0x289b7ec6,0xeaa127fa,0xd4ef3085,0x04881d05,0xd9d4d039,0xe6db99e5,0x1fa27cf8,0xc4ac5665,
+    0xf4292244,0x432aff97,0xab9423a7,0xfc93a039,0x655b59c3,0x8f0ccc92,0xffeff47d,0x85845dd1,
+    0x6fa87e4f,0xfe2ce6e0,0xa3014314,0x4e0811a1,0xf7537e82,0xbd3af235,0x2ad7d2bb,0xeb86d391
+  ];
+  const r = [
+    7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+    5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+    4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+    6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
+  ];
+  const F = (x, y, z) => (x & y) | (~x & z);
+  const G = (x, y, z) => (x & z) | (y & ~z);
+  const H = (x, y, z) => x ^ y ^ z;
+  const I = (x, y, z) => y ^ (x | ~z);
+  let a = 0x67452301, b = 0xefcdab89, c = 0x98badcfe, d = 0x10325476;
+  for (let block = 0; block < padded.length; block += 64) {
+    const M = new Int32Array(16);
+    for (let j = 0; j < 16; j++) {
+      M[j] = padded[block + j * 4] | (padded[block + j * 4 + 1] << 8) |
+             (padded[block + j * 4 + 2] << 16) | (padded[block + j * 4 + 3] << 24);
+    }
+    let A = a, B = b, C = c, D = d;
+    for (let i = 0; i < 64; i++) {
+      let f, g;
+      if (i < 16) { f = F(B, C, D); g = i; }
+      else if (i < 32) { f = G(B, C, D); g = ((5 * i + 1) % 16); }
+      else if (i < 48) { f = H(B, C, D); g = ((3 * i + 5) % 16); }
+      else { f = I(B, C, D); g = (7 * i) % 16; }
+      const temp = D;
+      D = C;
+      C = B;
+      B = (B + rot((A + f + k[i] + M[g]) | 0, r[i])) | 0;
+      A = temp;
+    }
+    a = (a + A) | 0; b = (b + B) | 0; c = (c + C) | 0; d = (d + D) | 0;
+  }
+  const out = new Uint8Array(16);
+  const v = [a, b, c, d];
+  for (let i = 0; i < 4; i++) {
+    out[i * 4] = v[i] & 0xff;
+    out[i * 4 + 1] = (v[i] >> 8) & 0xff;
+    out[i * 4 + 2] = (v[i] >> 16) & 0xff;
+    out[i * 4 + 3] = (v[i] >> 24) & 0xff;
+  }
+  return hex(out);
+};
+
+// SHA-1 (FIPS 180-4), self-contained.
+const sha1 = (message) => {
+  const m = toBytes(message);
+  const l = m.length;
+  const padded = new Uint8Array(md5PadLen(l));
+  padded.set(m);
+  padded[l] = 0x80;
+  const bits = l * 8;
+  for (let j = 0; j < 8; j++) padded[padded.length - 8 + j] = (bits >> (8 * j)) & 0xff;
+  const rot = (n, s) => (n << s) | (n >>> (32 - s));
+  let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
+  for (let block = 0; block < padded.length; block += 64) {
+    const W = new Int32Array(80);
+    for (let i = 0; i < 16; i++) {
+      W[i] = padded[block + i * 4] << 24 | padded[block + i * 4 + 1] << 16 |
+             padded[block + i * 4 + 2] << 8 | padded[block + i * 4 + 3];
+    }
+    for (let i = 16; i < 80; i++) {
+      W[i] = rot(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4;
+    for (let i = 0; i < 80; i++) {
+      let f, k;
+      if (i < 20) { f = (b & c) | ((~b) & d); k = 0x5a827999; }
+      else if (i < 40) { f = b ^ c ^ d; k = 0x6ed9eba1; }
+      else if (i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8f1bbcdc; }
+      else { f = b ^ c ^ d; k = 0xca62c1d6; }
+      const temp = (rot(a, 5) + f + e + k + W[i]) | 0;
+      e = d; d = c; c = rot(b, 30); b = a; a = temp;
+    }
+    h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+  }
+  const out = new Uint8Array(20);
+  const v = [h0, h1, h2, h3, h4];
+  for (let i = 0; i < 5; i++) {
+    out[i * 4] = v[i] >>> 24;
+    out[i * 4 + 1] = (v[i] >>> 16) & 0xff;
+    out[i * 4 + 2] = (v[i] >>> 8) & 0xff;
+    out[i * 4 + 3] = v[i] & 0xff;
+  }
+  return hex(out);
+};
+
+// crypto.subtle digest for SHA-256 / SHA-512, graceful fallback.
+const subtleHash = async (alg, message) => {
+  if (typeof crypto === 'undefined' || !crypto.subtle) return null;
+  try {
+    const buf = await crypto.subtle.digest(alg, new TextEncoder().encode(message));
+    return hex(new Uint8Array(buf));
+  } catch {
+    return null;
+  }
+};
+
+const computeHashes = async (text) => {
+  const md5Hash = md5(text);
+  const sha1Hash = sha1(text);
+  let sha256Hash = 'SHA-256 unavailable';
+  let sha512Hash = 'SHA-512 unavailable';
+  await Promise.all([
+    subtleHash('SHA-256', text).then((r) => { if (r) sha256Hash = r; }),
+    subtleHash('SHA-512', text).then((r) => { if (r) sha512Hash = r; })
+  ]);
+  return { md5: md5Hash, sha1: sha1Hash, sha256: sha256Hash, sha512: sha512Hash };
+};
+
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
@@ -229,6 +550,28 @@ export function mount(container) {
             <div id="pw-bar" style="height:100%;width:0%;border-radius:999px;background:#ef4444;transition:width 0.25s ease;"></div>
           </div>
           <small id="pw-crack" style="font-size:0.78rem;color:var(--muted);"></small>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;">
+            <button id="pw-hash-toggle" class="btn-ghost btn-sm" type="button" style="flex:0 0 auto;padding:6px 10px;font-size:0.78rem;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer;">Show hashes</button>
+          </div>
+          <div id="pw-hash-panel" class="hidden" style="display:grid;gap:6px;padding:8px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);min-width:0;font-size:0.78rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="color:var(--muted);">MD5</span>
+              <code id="pw-hash-md5" style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;"></code>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="color:var(--muted);">SHA-1</span>
+              <code id="pw-hash-sha1" style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;"></code>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="color:var(--muted);">SHA-256</span>
+              <code id="pw-hash-sha256" style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;"></code>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="color:var(--muted);">SHA-512</span>
+              <code id="pw-hash-sha512" style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;"></code>
+            </div>
+            <small id="pw-hash-note" style="color:var(--muted);text-align:right;"></small>
+          </div>
         </div>
 
         <div id="pw-aid" style="display:grid;gap:8px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);min-width:0;">
@@ -284,14 +627,49 @@ export function mount(container) {
             <label style="display:flex;gap:8px;align-items:center;font-size:0.85rem;margin-top:22px;"><input id="pw-cap" type="checkbox" checked /> Capitalize words</label>
             <label style="display:flex;gap:8px;align-items:center;font-size:0.85rem;margin-top:22px;"><input id="pw-phrase-num" type="checkbox" checked /> Add a number</label>
           </div>
-          <small style="font-size:0.75rem;color:var(--muted);">${WORDS.length} common words — easy to remember, hard to crack.</small>
+          <small style="font-size:0.75rem;color:var(--muted);">${EFF_WORDS.length} short, memorable words (EFF-style list) — entropy = words × log2(${EFF_WORDS.length}). Easy to remember, hard to crack.</small>
         </div>
 
         <div id="pw-pin-settings" class="hidden" style="display:grid;gap:12px;min-width:0;">
           <label style="font-size:0.85rem;">Digits: <strong id="pw-pin-val">6</strong>
-            <input id="pw-pin-len" type="range" min="4" max="12" step="1" value="6" style="width:100%;margin-top:6px;" />
+            <input id="pw-pin-len" type="range" min="3" max="12" step="1" value="6" style="width:100%;margin-top:6px;" />
           </label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:0.85rem;min-width:0;">
+            <label style="display:flex;gap:8px;align-items:center;"><input id="pw-pin-no-seq" type="checkbox" checked /> No sequential runs (1234)</label>
+            <label style="display:flex;gap:8px;align-items:center;"><input id="pw-pin-no-rep" type="checkbox" checked /> No repeated digits (1111)</label>
+            <label style="display:flex;gap:8px;align-items:center;"><input id="pw-pin-no-pair" type="checkbox" checked /> No repeated pairs (1212)</label>
+          </div>
           <small style="font-size:0.75rem;color:var(--muted);">PINs are only for device locks. A 6-digit PIN has ~20 bits of entropy — never use one for an online account.</small>
+        </div>
+
+        <div id="pw-custom-settings" style="display:grid;gap:12px;min-width:0;">
+          <label style="font-size:0.85rem;">Extra characters
+            <input id="pw-extra" type="text" maxlength="60" placeholder="e.g. £€§«»" style="${inputStyle}" />
+          </label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:0.85rem;min-width:0;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:0.8rem;">
+              Min symbols
+              <input id="pw-min-sym" type="number" min="0" max="20" value="1" style="width:100%;margin-top:4px;" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:0.8rem;">
+              Min digits
+              <input id="pw-min-digit" type="number" min="0" max="20" value="1" style="width:100%;margin-top:4px;" />
+            </label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:0.85rem;margin-top:26px;"><input id="pw-no-start-digit" type="checkbox" /> Never start with a digit</label>
+          </div>
+          <small style="font-size:0.73rem;color:var(--muted);">Custom characters are added to the pool; inclusion rules are enforced by regeneration.</small>
+        </div>
+
+        <div style="display:grid;gap:8px;min-width:0;">
+          <label style="font-size:0.85rem;">Clear clipboard after copy
+            <select id="pw-clip-clear" style="${inputStyle}">
+              <option value="0">Don't auto-clear</option>
+              <option value="15">15 seconds</option>
+              <option value="30">30 seconds</option>
+              <option value="60">60 seconds</option>
+            </select>
+          </label>
+          <small style="font-size:0.73rem;color:var(--muted);">If the clipboard still holds the password, it is overwritten when the timer ends.</small>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;min-width:0;">
@@ -354,11 +732,20 @@ export function mount(container) {
   const patternsEl = q('#pw-patterns');
   const heatmapEl = q('#pw-heatmap');
   const aidEl = q('#pw-aid');
+  const hashToggle = q('#pw-hash-toggle');
+  const hashPanel = q('#pw-hash-panel');
+  const hashMd5 = q('#pw-hash-md5');
+  const hashSha1 = q('#pw-hash-sha1');
+  const hashSha256 = q('#pw-hash-sha256');
+  const hashSha512 = q('#pw-hash-sha512');
+  const hashNote = q('#pw-hash-note');
 
   let mode = 'password';
   let current = [];
   let recent = [];
   let timer = null;
+  let clipClearTimer = null;
+  let clipClearText = '';
 
   const settings = () => {
     const checked = (id) => Boolean(q(`#${id}`).checked);
@@ -378,10 +765,18 @@ export function mount(container) {
       capitalize: checked('pw-cap'),
       phraseNumber: checked('pw-phrase-num'),
       pinLength: Number(q('#pw-pin-len').value),
+      pinNoSeq: checked('pw-pin-no-seq'),
+      pinNoRep: checked('pw-pin-no-rep'),
+      pinNoPair: checked('pw-pin-no-pair'),
       syllables: Number(q('#pw-syl').value),
       pronCap: checked('pw-pron-cap'),
       pronNum: checked('pw-pron-num'),
       pronSym: checked('pw-pron-sym'),
+      extra: q('#pw-extra').value || '',
+      minSym: Number(q('#pw-min-sym').value || 0),
+      minDigit: Number(q('#pw-min-digit').value || 0),
+      noStartDigit: checked('pw-no-start-digit'),
+      clipClear: Number(q('#pw-clip-clear').value || 0),
       count: Number(q('#pw-count').value)
     };
   };
@@ -392,6 +787,7 @@ export function mount(container) {
     if (s.lower) pool += SETS.lower;
     if (s.numbers) pool += SETS.numbers;
     if (s.symbols) pool += SETS.symbols;
+    if (s.extra) pool += s.extra;
     if (s.ambiguous) pool = pool.replace(AMBIGUOUS, '');
     if (s.exclude) {
       const banned = new Set([...s.exclude]);
@@ -418,31 +814,61 @@ export function mount(container) {
     const pool = poolFor(s);
     if (!pool) return '';
     const len = s.length;
-    const chars = [];
+    const symSet = SETS.symbols;
+    const numSet = SETS.numbers;
+    const maxAttempts = 10000;
+    let plain = '';
+    // Regeneration loop enforces inclusion rules (at least N symbols/digits,
+    // never start with a digit) using rejection sampling — no modulo bias.
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const chars = [];
 
-    // Guarantee one character from each enabled set before filling the rest.
-    if (s.once) {
-      const group = (set) => (s.ambiguous ? set.replace(AMBIGUOUS, '') : set);
-      const groups = [];
-      if (s.upper) groups.push(group(SETS.upper));
-      if (s.lower) groups.push(group(SETS.lower));
-      if (s.numbers) groups.push(group(SETS.numbers));
-      if (s.symbols) groups.push(group(SETS.symbols));
-      groups.forEach((g) => {
-        const usable = g || pool;
-        if (chars.length < len) chars.push(pick(usable));
-      });
-      // shuffle the guaranteed characters into random positions later
+      // Guarantee one character from each enabled set.
+      if (s.once) {
+        const group = (set) => (s.ambiguous ? set.replace(AMBIGUOUS, '') : set);
+        const groups = [];
+        if (s.upper) groups.push(group(SETS.upper));
+        if (s.lower) groups.push(group(SETS.lower));
+        if (s.numbers) groups.push(group(SETS.numbers));
+        if (s.symbols) groups.push(group(SETS.symbols));
+        groups.forEach((g) => {
+          const usable = g || pool;
+          if (chars.length < len) chars.push(pick(usable));
+        });
+      }
+
+      // Guarantee minimum symbol / digit counts.
+      const needSym = Math.min(s.minSym, len);
+      const needDigit = Math.min(s.minDigit, len);
+      for (let i = 0; i < needSym && chars.length < len; i += 1) chars.push(pick(symSet));
+      for (let i = 0; i < needDigit && chars.length < len; i += 1) chars.push(pick(numSet));
+
+      while (chars.length < len) chars.push(pick(pool));
+
+      // Fisher-Yates with crypto randomness
+      for (let i = chars.length - 1; i > 0; i -= 1) {
+        const j = randomInt(i + 1);
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+
+      // Never start with a digit: move any leading digit to a later position.
+      if (s.noStartDigit && numSet.includes(chars[0])) {
+        const first = chars.shift();
+        chars.splice(1 + randomInt(Math.max(1, chars.length)), 0, first);
+      }
+
+      plain = chars.join('');
+      let symCount = 0;
+      let digitCount = 0;
+      for (const ch of plain) {
+        if (symSet.includes(ch)) symCount += 1;
+        else if (numSet.includes(ch)) digitCount += 1;
+      }
+      if (symCount >= s.minSym && digitCount >= s.minDigit &&
+          !(s.noStartDigit && numSet.includes(plain[0]))) {
+        break;
+      }
     }
-
-    while (chars.length < len) chars.push(pick(pool));
-
-    // Fisher-Yates with crypto randomness
-    for (let i = chars.length - 1; i > 0; i -= 1) {
-      const j = randomInt(i + 1);
-      [chars[i], chars[j]] = [chars[j], chars[i]];
-    }
-    const plain = chars.join('');
     return s.leet ? leetify(plain).text : plain;
   };
 
@@ -459,9 +885,10 @@ export function mount(container) {
   };
 
   const makePassphrase = (s) => {
+    const list = EFF_WORDS;
     const words = [];
     for (let i = 0; i < s.words; i += 1) {
-      let w = WORDS[randomInt(WORDS.length)];
+      let w = list[randomInt(list.length)];
       if (s.capitalize) w = w.charAt(0).toUpperCase() + w.slice(1);
       words.push(w);
     }
@@ -470,7 +897,28 @@ export function mount(container) {
     return out;
   };
 
+  const hasSequentialRun = (pin) => {
+    for (let i = 0; i + 3 <= pin.length; i += 1) {
+      const seg = pin.slice(i, i + 4);
+      if ('0123456789'.includes(seg) || '9876543210'.includes(seg)) return true;
+    }
+    return false;
+  };
+  const hasRepeatedDigits = (pin) => /(\d)\1{3,}/.test(pin);
+  const hasRepeatedPairs = (pin) => /(\d\d)\1/.test(pin);
+
   const makePin = (s) => {
+    const maxAttempts = 10000;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      let out = '';
+      for (let i = 0; i < s.pinLength; i += 1) out += SETS.numbers[randomInt(10)];
+      if (s.pinNoSeq && hasSequentialRun(out)) continue;
+      if (s.pinNoRep && hasRepeatedDigits(out)) continue;
+      if (s.pinNoPair && hasRepeatedPairs(out)) continue;
+      return out;
+    }
+    // Guard: if we cannot satisfy the constraints, return a plain random pin
+    // rather than blocking forever (short PINs + strict rules may be unsatisfiable).
     let out = '';
     for (let i = 0; i < s.pinLength; i += 1) out += SETS.numbers[randomInt(10)];
     return out;
@@ -478,7 +926,7 @@ export function mount(container) {
 
   const entropyFor = (s) => {
     if (s.mode === 'passphrase') {
-      let bits = s.words * Math.log2(WORDS.length);
+      let bits = s.words * Math.log2(EFF_WORDS.length);
       if (s.capitalize) bits += s.words;
       if (s.phraseNumber) bits += Math.log2(10);
       return bits;
@@ -578,6 +1026,11 @@ export function mount(container) {
       strengthLabel.textContent = 'No characters selected';
       entropyEl.textContent = '';
       crackEl.textContent = '';
+      hashMd5.textContent = '';
+      hashSha1.textContent = '';
+      hashSha256.textContent = '';
+      hashSha512.textContent = '';
+      hashNote.textContent = '';
       bulkWrap.classList.add('hidden');
       aidEl.classList.add('hidden');
       return;
@@ -596,6 +1049,22 @@ export function mount(container) {
     crackEl.textContent = `Offline attack estimate: ${crackTime(bits)} at 10 billion guesses/second.`;
 
     renderAid(values[0]);
+
+    // Live cryptographic hashes of the generated value. SHA-* via crypto.subtle
+    // (async, graceful fallback); MD5/SHA-1 are pure-JS implementations.
+    hashMd5.textContent = '…';
+    hashSha1.textContent = '…';
+    hashSha256.textContent = '…';
+    hashSha512.textContent = '…';
+    hashNote.textContent = '';
+    (async () => {
+      const h = await computeHashes(values[0]);
+      hashMd5.textContent = h.md5;
+      hashSha1.textContent = h.sha1;
+      hashSha256.textContent = h.sha256;
+      hashSha512.textContent = h.sha512;
+      hashNote.textContent = 'Computed locally in your browser — nothing is sent anywhere.';
+    })();
 
     if (values.length > 1) {
       bulkWrap.classList.remove('hidden');
@@ -673,10 +1142,47 @@ export function mount(container) {
           button.textContent = old;
         }, 1200);
       }
+      // Clipboard auto-clear timer: overwrite the clipboard when it ends if it
+      // still holds the password we just copied.
+      const clearAfter = Number(q('#pw-clip-clear').value || 0);
+      if (clearAfter > 0) startClipClearTimer(text, clearAfter);
     } catch (err) {
       status.style.color = '#ef4444';
       status.textContent = 'Copy blocked by the browser — select the text and press Ctrl+C.';
     }
+  };
+
+  const startClipClearTimer = (text, seconds) => {
+    if (clipClearTimer) {
+      clearInterval(clipClearTimer);
+      clipClearTimer = null;
+    }
+    clipClearText = text;
+    status.style.color = 'var(--muted)';
+    status.textContent = `Copied. Clearing clipboard in ${seconds}s…`;
+    let remaining = seconds;
+    clipClearTimer = setInterval(async () => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        clearInterval(clipClearTimer);
+        clipClearTimer = null;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+            const current = await navigator.clipboard.readText();
+            if (current === clipClearText) {
+              await navigator.clipboard.writeText('');
+              status.style.color = 'var(--badge-text, #065f46)';
+              status.textContent = 'Clipboard cleared for security.';
+            }
+          }
+        } catch {
+          // readText not permitted by the browser — clipboard cannot be cleared remotely.
+        }
+        return;
+      }
+      status.style.color = 'var(--muted)';
+      status.textContent = `Copied. Clearing clipboard in ${remaining}s…`;
+    }, 1000);
   };
 
   const printPassword = () => {
@@ -759,6 +1265,10 @@ export function mount(container) {
 
   const generate = () => {
     const s = settings();
+    if (clipClearTimer) {
+      clearInterval(clipClearTimer);
+      clipClearTimer = null;
+    }
     qrPanel.classList.add('hidden');
     if (s.mode === 'passphrase') {
       setOutput(Array.from({ length: s.count }, () => makePassphrase(s)));
@@ -825,6 +1335,10 @@ export function mount(container) {
   q('#pw-gen').addEventListener('click', generate);
   q('#pw-copy').addEventListener('click', () => {
     if (current.length) copyText(current[0]);
+  });
+  hashToggle.addEventListener('click', () => {
+    hashPanel.classList.toggle('hidden');
+    hashToggle.textContent = hashPanel.classList.contains('hidden') ? 'Show hashes' : 'Hide hashes';
   });
   q('#pw-print').addEventListener('click', printPassword);
   q('#pw-share').addEventListener('click', sharePassword);

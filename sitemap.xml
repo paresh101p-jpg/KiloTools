@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/strong-password-generator</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-strong-password-generator.png</image:loc></image:image>
@@ -387,28 +387,28 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/ai-text-summarizer</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/pdf-merger</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-merger.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/bmi-calculator</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bmi-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/word-counter</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-word-counter.png</image:loc></image:image>
@@ -478,21 +478,21 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/random-wheel-spinner</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/percentage-calculator</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/typing-speed-test</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-typing-speed-test.png</image:loc></image:image>
@@ -506,7 +506,7 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/hash-checksum-generator</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png</image:loc></image:image>
@@ -1112,6 +1112,69 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/ai-text-summarizer</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/bmi-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bmi-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/hash-checksum-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/pdf-merger</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-merger.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/percentage-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/random-wheel-spinner</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/strong-password-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-strong-password-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/typing-speed-test</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-typing-speed-test.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/word-counter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-word-counter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/budget-calculator</loc>
@@ -2073,13 +2136,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-refinance-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/strong-password-generator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-strong-password-generator.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/text-to-speech</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -2092,61 +2148,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-unit-converter.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/ai-text-summarizer</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/bmi-calculator</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bmi-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/hash-checksum-generator</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/pdf-merger</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-merger.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/percentage-calculator</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/random-wheel-spinner</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/typing-speed-test</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-typing-speed-test.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/word-counter</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-word-counter.png</image:loc></image:image>
   </url>
 </urlset>

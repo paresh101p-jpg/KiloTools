@@ -33,6 +33,168 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/ai-text-summarizer",
+      "url": "https://toolsmaya.com/blog/ai-text-summarizer",
+      "title": "AI Text Summarizer & Rewriter: Free Tool, Examples & FAQ",
+      "summary": "Guide: Summarise and rewrite text with your own Gemini API key: four summary formats, tone presets, custom instructions, export and a live token estimate..",
+      "image": "https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/bmi-calculator",
+      "url": "https://toolsmaya.com/blog/bmi-calculator",
+      "title": "BMI Calculator Guide: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Adult, child and pregnancy BMI with healthy ranges, waist risk context, alternative indices and a local trend chart. Metric or imperial, nothing.",
+      "image": "https://toolsmaya.com/assets/og/tool-bmi-calculator.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/hash-checksum-generator",
+      "url": "https://toolsmaya.com/blog/hash-checksum-generator",
+      "title": "Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums — all in your browser.",
+      "image": "https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/pdf-merger",
+      "url": "https://toolsmaya.com/blog/pdf-merger",
+      "title": "PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ",
+      "summary": "Guide: Combine PDFs in your browser with page ranges, per-file rotation, local password unlock and an optional table-of-contents page. No uploads, no sign-up.",
+      "image": "https://toolsmaya.com/assets/og/tool-pdf-merger.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Privacy & PDF"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/percentage-calculator",
+      "url": "https://toolsmaya.com/blog/percentage-calculator",
+      "title": "Percentage Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin — in six currencies with CSV history export.",
+      "image": "https://toolsmaya.com/assets/og/tool-percentage-calculator.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/random-wheel-spinner",
+      "url": "https://toolsmaya.com/blog/random-wheel-spinner",
+      "title": "Random Wheel Spinner: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Spin a wheel to pick a winner: presets, colour themes, sound options, share links, embeds and winner export. No ads over the wheel, no login.",
+      "image": "https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/strong-password-generator",
+      "url": "https://toolsmaya.com/blog/strong-password-generator",
+      "title": "Strong Password, Passphrase & PIN Generator Guide | Tools",
+      "summary": "Guide: Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard.",
+      "image": "https://toolsmaya.com/assets/og/tool-strong-password-generator.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/typing-speed-test",
+      "url": "https://toolsmaya.com/blog/typing-speed-test",
+      "title": "Typing Speed Test: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.",
+      "image": "https://toolsmaya.com/assets/og/tool-typing-speed-test.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/word-counter",
+      "url": "https://toolsmaya.com/blog/word-counter",
+      "title": "Word Counter & Text Analyzer: Free Tool, Examples & FAQ",
+      "summary": "Guide: Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal..",
+      "image": "https://toolsmaya.com/assets/og/tool-word-counter.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/budget-calculator",
       "url": "https://toolsmaya.com/blog/budget-calculator",
       "title": "50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ",
@@ -2499,24 +2661,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/strong-password-generator",
-      "url": "https://toolsmaya.com/blog/strong-password-generator",
-      "title": "Strong Password, Passphrase & PIN Generator Guide | Tools",
-      "summary": "Guide: Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export.",
-      "image": "https://toolsmaya.com/assets/og/tool-strong-password-generator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/text-to-speech",
       "url": "https://toolsmaya.com/blog/text-to-speech",
       "title": "Text to Speech Guide: Free Tool, Examples, Tips & FAQ",
@@ -2542,150 +2686,6 @@
       "image": "https://toolsmaya.com/assets/og/tool-unit-converter.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/ai-text-summarizer",
-      "url": "https://toolsmaya.com/blog/ai-text-summarizer",
-      "title": "AI Text Summarizer & Rewriter: Free Tool, Examples & FAQ",
-      "summary": "Guide: Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser.",
-      "image": "https://toolsmaya.com/assets/og/tool-ai-text-summarizer.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/bmi-calculator",
-      "url": "https://toolsmaya.com/blog/bmi-calculator",
-      "title": "BMI Calculator Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft).",
-      "image": "https://toolsmaya.com/assets/og/tool-bmi-calculator.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/hash-checksum-generator",
-      "url": "https://toolsmaya.com/blog/hash-checksum-generator",
-      "title": "Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/pdf-merger",
-      "url": "https://toolsmaya.com/blog/pdf-merger",
-      "title": "PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ",
-      "summary": "Guide: Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.",
-      "image": "https://toolsmaya.com/assets/og/tool-pdf-merger.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "Privacy & PDF"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/percentage-calculator",
-      "url": "https://toolsmaya.com/blog/percentage-calculator",
-      "title": "Percentage Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your.",
-      "image": "https://toolsmaya.com/assets/og/tool-percentage-calculator.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/random-wheel-spinner",
-      "url": "https://toolsmaya.com/blog/random-wheel-spinner",
-      "title": "Random Wheel Spinner: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.",
-      "image": "https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/typing-speed-test",
-      "url": "https://toolsmaya.com/blog/typing-speed-test",
-      "title": "Typing Speed Test: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.",
-      "image": "https://toolsmaya.com/assets/og/tool-typing-speed-test.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/word-counter",
-      "url": "https://toolsmaya.com/blog/word-counter",
-      "title": "Word Counter & Text Analyzer: Free Tool, Examples & FAQ",
-      "summary": "Guide: Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.",
-      "image": "https://toolsmaya.com/assets/og/tool-word-counter.png",
-      "date_published": "2026-12-04T09:00:00Z",
-      "date_modified": "2026-12-04T09:00:00Z",
       "tags": [
         "General Utilities"
       ],

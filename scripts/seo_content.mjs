@@ -15,20 +15,26 @@ export const TOOL_CONTENT = {
     ],
     features: [
       ['Cryptographic randomness', 'Uses the browser CSPRNG with rejection sampling instead of Math.random().'],
-      ['Live entropy and crack time', 'Every password shows its bits of entropy and an offline cracking estimate.'],
-      ['Passwords, passphrases, PINs', 'Random strings with custom symbol sets, word-based passphrases, or numeric PINs.'],
-      ['Bulk copy and export', 'Generate a batch, copy everything at once, or download a .txt for your password manager.']
+      ['Live entropy and crack time', 'Every password shows its bits of entropy and an estimated offline crack time at 10 billion guesses per second.'],
+      ['Memorable passphrases', 'Build word-based passphrases from a built-in EFF-style wordlist with your own separator, capitalisation and number placement.'],
+      ['PIN generator with pattern rules', 'Numeric PINs that can refuse sequential runs, repeated digits and repeated pairs.'],
+      ['Inclusion rules', 'Require a minimum number of symbols or digits, add extra characters, or forbid starting with a digit.'],
+      ['Hash display', 'See MD5, SHA-1, SHA-256 and SHA-512 digests of the generated value for testing and verification.'],
+      ['Clipboard auto-clear and batch export', 'Clear the clipboard on a timer, copy one password, or download a .txt batch for your password manager.']
     ],
     steps: [
       'Choose Password, Passphrase or PIN at the top of the tool.',
       'Set the length, word count or digit count you need.',
-      'Toggle uppercase, digits, symbols and ambiguous characters.',
-      'Copy a single result or download the whole batch as a text file.'
+      'Toggle uppercase, digits, symbols and ambiguous characters, and add any inclusion rules.',
+      'Read the entropy and crack-time estimate before you commit to the result.',
+      'Copy one password with the auto-clear timer, or download the whole batch as a text file.'
     ],
     faqs: [
       ['Is the password generated on my device?', 'Yes. The characters come from crypto.getRandomValues() in your own browser. There is no network request, so the password never crosses the internet.'],
       ['Are generated passwords stored anywhere?', 'No. Nothing is saved in a database, and nothing survives a page refresh. Copy or download the password before you close the tab.'],
       ['How long should a password be?', 'Sixteen or more random characters is roughly 100 bits of entropy and is a solid default. A five or six word passphrase is easier to type and can be just as strong.'],
+      ['How is the passphrase entropy calculated?', 'Entropy is the word count multiplied by log2 of the wordlist size, so a six-word phrase from a 300-word list is about 49 bits — add words rather than symbols to gain the most.'],
+      ['What do the PIN pattern rules do?', 'They reject PINs that contain runs like 1234 or 9876, repeated digits like 1111, or repeated pairs like 1212, then regenerate until a clean PIN is produced.'],
       ['Why show crack time if it is only an estimate?', 'The estimate assumes offline guessing against a fast hash at 10 billion guesses per second. It is a comparison tool, not a guarantee, but it makes the gap between 8 and 20 characters obvious.']
     ]
   },
@@ -514,83 +520,97 @@ export const TOOL_CONTENT = {
   },
 
   'bmi-calculator': {
-    tagline: 'BMI calculator — body mass index, weight category, and healthy range in metric or imperial.',
+    tagline: 'BMI calculator — adult and child BMI, pregnancy weight-gain ranges, waist risk and trend tracking.',
     intro: [
-      'Body Mass Index (BMI) is a quick way to see whether your weight is in a healthy range for your height. This calculator works in metric (kg, cm) or imperial (lb, ft/in), shows your BMI number, your weight category, and the healthy weight range for your height — all in your browser.',
-      'Enter your weight and height, choose your unit system, and read your BMI with the category (underweight, healthy, overweight, or obese). No data is uploaded or stored.'
+      'Body Mass Index (BMI) is a quick way to see whether your weight is in a healthy range for your height. This calculator works in metric (kg, cm) or imperial (lb, ft/in), shows your BMI number, your weight category, and the healthy weight range for your height — plus the alternative indices (Ponderal Index and Body Adiposity Index) that some clinicians use alongside it.',
+      'It also covers the cases a plain BMI box gets wrong: children and teenagers aged 2 to 19 are scored against CDC-style percentile cut-offs, pregnancy shows the recommended total weight-gain range from pre-pregnancy BMI, and an optional waist measurement adds the risk thresholds that BMI alone misses. Saved results build a local trend chart so you can see direction over weeks.'
     ],
     features: [
-      ['Metric and imperial', 'Enter weight in kg or lb, and height in cm or ft/in.'],
-      ['BMI number and category', 'See your BMI value and whether it falls in underweight, healthy, overweight, or obese range.'],
-      ['Healthy weight range', 'View the recommended weight range for your height.'],
-      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
-      ['Mobile-friendly', 'Works on phones and tablets; install as a web app for one-tap access.'],
+      ['Metric and imperial', 'Enter weight in kg or lb and height in cm or ft/in.'],
+      ['Adult BMI and category', 'BMI value, weight category and the healthy weight range for your height.'],
+      ['Child and teen BMI (2–19)', 'Age and sex-specific percentile screening against CDC-style cut-offs, clearly marked as approximate.'],
+      ['Pregnancy weight-gain ranges', 'Recommended total gain for a singleton pregnancy based on pre-pregnancy BMI, shown in kg and lb.'],
+      ['Waist-based risk context', 'Optional waist measurement with elevated-risk thresholds for men and women, plus condition risk notes by category.'],
+      ['Alternative indices', 'Ponderal Index and Body Adiposity Index calculated next to BMI.'],
+      ['Trend tracker', 'Saved results are stored on your device and drawn as a small chart of recent readings.']
     ],
     steps: [
-      'Choose your unit system: metric (kg, cm) or imperial (lb, ft/in).',
-      'Enter your weight and height.',
-      'Read your BMI number and weight category.',
-      'Check the healthy weight range for your height.',
+      'Choose metric or imperial at the top.',
+      'Pick the mode you need: adult, child and teen, or pregnancy.',
+      'Enter weight, height, and age or waist where the mode asks for them.',
+      'Read the category, the healthy range, and the explanatory notes.',
+      'Save the result to add it to your local trend chart.'
     ],
     faqs: [
-      ['Is BMI accurate for everyone?', 'BMI is a screening tool, not a diagnosis. Athletes, older adults, and pregnant people may need different assessments — consult a health professional.'],
-      ['Is my data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
-      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
-      ['What is a healthy BMI?', 'For most adults, a BMI between 18.5 and 24.9 is considered healthy.']
+      ['Is BMI accurate for everyone?', 'BMI is a screening tool, not a diagnosis. Athletes, older adults, pregnant people and children need different assessments — always consult a health professional.'],
+      ['How is child BMI different?', 'Children are compared with other children of the same age and sex using percentile cut-offs, so the same BMI can be healthy at one age and high at another. The tool labels these results as approximate screening only.'],
+      ['What weight gain is expected in pregnancy?', 'The tool shows the Institute of Medicine ranges for a singleton pregnancy by pre-pregnancy BMI. Your clinician may give different advice for twins or a specific condition.'],
+      ['What is the Body Adiposity Index?', 'BAI estimates body fat from hip circumference and height (hip / height^1.5 − 18) and does not need a weight measurement.'],
+      ['Is my data uploaded?', 'No. The calculation runs entirely in your browser tab, and history stays in local storage on your device.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
     ]
   },
 
   'percentage-calculator': {
-    tagline: 'Percentage calculator — find percentage, increase, decrease, and difference between two numbers.',
+    tagline: 'Percentage calculator — percent of, change, difference, fraction, tip and margin, in any currency.',
     intro: [
-      'Percentage calculations come up every day — discounts, tips, tax, marks, and growth. This calculator finds what percent one number is of another, increases or decreases a value by a percentage, and shows the difference between two numbers — instantly and privately.',
-      'Enter your numbers, pick the calculation type, and read the answer. Everything runs in your browser — no values are uploaded or stored.'
+      'Percentage maths turns up everywhere: a discount at the till, a tip on a restaurant bill, a pay rise, a tax rate, exam marks, or the growth between two months of sales. This calculator puts the six versions people actually need in one tab: what X percent of Y is, increase or decrease by a percentage, the percentage difference between two numbers, a fraction converted to a percentage, a tip and bill split, and a mark-up versus margin breakdown.',
+      'Everything runs in your browser tab. Nothing you type is uploaded, and a currency selector (USD, INR, EUR, GBP, CAD, AUD) formats money the way your country does. Every calculation you run can be exported as a CSV for your records.'
     ],
     features: [
-      ['Find a percentage of a number', 'Calculate what X percent of Y is.'],
-      ['Increase or decrease by percent', 'Add or subtract a percentage from a value.'],
-      ['Percentage difference', 'Find the percent change or difference between two numbers.'],
-      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
-      ['Instant results', 'Change any input and the output recalculates immediately.'],
+      ['Find a percentage of a number', 'Answer questions like "15% of 240" with the working shown.'],
+      ['Increase or decrease by percent', 'Add or subtract a percentage from a value — useful for discounts, tax, and raises.'],
+      ['Percentage difference', 'Compare two numbers symmetrically with |a-b| / ((a+b)/2) × 100, not just a change from one to the other.'],
+      ['Fraction to percentage', 'Turn 3/4 into 75% with the decimal value alongside it.'],
+      ['Tip and bill split', 'Pick 10, 15, 18 or 20 percent, choose how many people are paying, and see the tip, total and per-person amount.'],
+      ['Mark-up and margin', 'Work out gross profit, margin percent and mark-up percent from cost and revenue — and see why the two percentages differ.'],
+      ['Currency and CSV export', 'Format results in six major currencies and download your recent calculations as a CSV file.']
     ],
     steps: [
-      'Choose the calculation type: percentage of, increase/decrease, or difference.',
-      'Enter your numbers.',
-      'Read the result instantly.',
-      'Copy the result if needed.',
+      'Pick the calculation type at the top: percentage of, increase/decrease, difference, fraction, tip, or mark-up.',
+      'Enter your numbers — the result updates as you type.',
+      'Choose your currency in the tip and margin modes so totals are formatted correctly.',
+      'Read the explanation line under the result to check how the number was reached.',
+      'Download the history as a CSV if you need a record of several calculations.'
     ],
     faqs: [
       ['Is the percentage calculator free?', 'Yes. There is no account, no watermark and no daily limit.'],
-      ['Does it upload my numbers?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
+      ['Does it upload my numbers?', 'No. Every calculation runs in your browser tab. Nothing is sent to a server.'],
+      ['What is the difference between percentage change and percentage difference?', 'Percentage change compares a new value to an original value (one direction matters). Percentage difference compares two values symmetrically, dividing by their average.'],
+      ['Is mark-up the same as margin?', 'No. Margin is profit divided by revenue, mark-up is profit divided by cost. A 50 percent mark-up is only a 33 percent margin.'],
       ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
       ['Can I use it offline?', 'Yes. Once loaded, the page works offline as a PWA.']
     ]
   },
 
   'pdf-merger': {
-    tagline: 'PDF merger — combine multiple PDFs into one file, entirely in your browser.',
+    tagline: 'PDF merger — combine PDFs with page ranges, rotation and a table of contents, in your browser.',
     intro: [
       'Merging PDFs should not require uploading your files to a stranger\'s server. This merger combines multiple PDFs into a single document right in your browser tab — no upload, no sign-up, and your files never leave your device.',
-      'Select the PDFs you want to combine, arrange them in the order you need, and download the merged file. Everything is processed locally, so sensitive documents stay private.'
+      'Beyond a plain join, you can pick exact page ranges per file (like 1-3,5), rotate individual files 90, 180 or 270 degrees, unlock files you know the password for, and optionally add a table-of-contents page that lists every merged file with its page offset. Everything is processed locally, so contracts, invoices and medical records stay private.'
     ],
     features: [
-      ['Merge multiple PDFs', 'Combine two or more PDF files into one document.'],
-      ['Reorder pages', 'Drag and drop to arrange files before merging.'],
-      ['Local processing', 'All merging happens in your browser — no uploads, no server storage.'],
-      ['No sign-up', 'Open and use instantly. No account required.'],
-      ['Download merged PDF', 'Save the combined file to your device.'],
+      ['Merge multiple PDFs', 'Combine two or more files into one document in the order you choose.'],
+      ['Custom page ranges', 'Select pages per file with ranges such as 1-3,5,8-10 instead of taking whole documents.'],
+      ['Page rotation', 'Rotate any source file by 90, 180 or 270 degrees before it is copied into the result.'],
+      ['Encrypted PDF handling', 'Enter a password for a protected file and it is unlocked locally — or you get an honest message if the file cannot be opened.'],
+      ['Optional table of contents', 'Add a generated contents page listing each merged file and where its pages start.'],
+      ['Zero upload', 'All parsing and writing happens in your browser tab — no server storage, no sign-up, no watermark.']
     ],
     steps: [
       'Select the PDF files you want to merge.',
-      'Arrange them in the order you need.',
-      'Click merge to combine them.',
-      'Download the merged PDF to your device.',
+      'Set an optional page range and rotation for each file.',
+      'Enter a password for any encrypted file you have permission to open.',
+      'Tick "Add table of contents page" if you want a generated contents list.',
+      'Merge and download the combined PDF to your device.'
     ],
     faqs: [
       ['Is the PDF merger free?', 'Yes. There is no account, no watermark and no daily limit.'],
       ['Are my PDFs uploaded?', 'No. Everything is processed in your browser — your files never leave your device.'],
-      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
-      ['Can I reorder files before merging?', 'Yes. You can arrange the files in your preferred order before merging.']
+      ['Can I merge only some pages of a file?', 'Yes. Type a range such as 1-3,5 and only those pages are copied.'],
+      ['Can it open password-protected PDFs?', 'If you know the password, the tool tries to unlock the file locally. Password recovery is not possible — if the file cannot be opened you will see a clear message.'],
+      ['Does it keep my PDF bookmarks?', 'The browser PDF library cannot copy outlines, so the tool offers a generated table-of-contents page instead.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive, though very large PDFs merge faster on a desktop.']
     ]
   },
 
@@ -622,29 +642,34 @@ export const TOOL_CONTENT = {
   },
 
   'word-counter': {
-    tagline: 'Word counter — count words, characters, sentences, and reading time instantly.',
+    tagline: 'Word counter — count words, characters and reading time, with readability scores and keyword density.',
     intro: [
-      'Whether you are writing an essay, a social media post, or a meta description, knowing your word and character count matters. This counter shows words, characters (with and without spaces), sentences, paragraphs, and estimated reading time — as you type.',
-      'Paste or type your text and see all counts update instantly. Everything runs in your browser — your text is never uploaded or stored.'
+      'Whether you are writing an essay, a social media post, or a meta description, knowing your word and character count matters. This counter shows words, characters (with and without spaces), sentences, paragraphs, and estimated reading and speaking time — as you type.',
+      'It also grades the text: Flesch Reading Ease, Flesch-Kincaid grade and Gunning Fog tell you how hard it is to read, while a keyword density table breaks down single words and two-word phrases with a stop-word filter. Quick clean-up actions fix double spaces, stray line breaks, smart quotes and duplicate lines, and a word goal with a progress bar tracks longer pieces.'
     ],
     features: [
-      ['Word count', 'Count the total number of words in your text.'],
-      ['Character count', 'Count characters with and without spaces.'],
-      ['Sentence and paragraph count', 'See how many sentences and paragraphs your text has.'],
-      ['Reading time', 'Estimated reading time based on average reading speed.'],
-      ['Nothing uploaded', 'Your text stays in your browser — never sent to a server.'],
+      ['Live word and character count', 'Words, characters with and without spaces, sentences, paragraphs, reading time and speaking time.'],
+      ['Readability scores', 'Flesch Reading Ease, Flesch-Kincaid grade level and Gunning Fog with a plain-English label.'],
+      ['Keyword density table', 'Single words and two-word phrases with counts and percentages, plus a stop-word toggle and filter box.'],
+      ['Text clean-up actions', 'Remove extra spaces, strip line breaks, convert smart quotes, and delete duplicate lines in one click.'],
+      ['Text-to-speech preview', 'Hear the text read aloud using your browser voice, and stop it at any time.'],
+      ['Word goal tracker', 'Set a target word count and watch a progress bar fill — the goal is remembered on your device.'],
+      ['Nothing uploaded', 'Your text stays in your browser — never sent to a server.']
     ],
     steps: [
       'Type or paste your text into the field.',
-      'Read the word, character, sentence, and paragraph counts.',
-      'Check the estimated reading time.',
-      'Copy or edit your text as needed.',
+      'Read the live word, character, sentence and paragraph counts.',
+      'Check the readability scores to see what grade level the text reads at.',
+      'Scan the keyword density table and filter for a specific term.',
+      'Use the clean-up buttons to normalise spacing, quotes or duplicate lines, and set a word goal if you are drafting.'
     ],
     faqs: [
       ['Is the word counter free?', 'Yes. There is no account, no watermark and no daily limit.'],
       ['Is my text uploaded?', 'No. The count runs entirely in your browser tab. Nothing is sent to a server.'],
-      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
-      ['Does it count spaces?', 'Yes — it shows characters both with and without spaces.']
+      ['What do the readability scores mean?', 'Flesch Reading Ease scores higher for simpler text (60 to 70 is plain English). Flesch-Kincaid and Gunning Fog estimate the school grade needed to understand the text.'],
+      ['Does it count spaces?', 'Yes — it shows characters both with and without spaces.'],
+      ['Can I check keyword density for SEO?', 'Yes. The keyword table counts single words and two-word phrases and ignores common stop words so the result is useful.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
     ]
   },
 
@@ -1364,23 +1389,33 @@ export const TOOL_CONTENT = {
     ]
   },
   'ai-text-summarizer': {
-    tagline: "AI Text Summarizer & Rewriter (BYOK Gemini) — free, private, and instant browser tool by Tools Maya.",
+    tagline: 'AI text summarizer and rewriter that runs on your own Gemini API key — no account, no upload to us.',
     intro: [
-      "AI Text Summarizer & Rewriter (BYOK Gemini) is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
+      'Long articles, meeting notes and research papers take time to read, and generic summariser sites want an account before they show you a single line. This tool talks directly to Google Gemini from your browser using an API key you paste in yourself, so there is no middle server, no sign-up with us, and no text stored on our side.',
+      'You choose the output you need: an executive summary for a decision-maker, a bullet TL;DR, a single tight paragraph, or questions and answers pulled out of the source. Rewriting has tone presets from formal to pirate, custom instructions, and export to Markdown, plain text or a print-to-PDF page. A live counter shows input and output length plus an estimated token count before you spend a request.'
     ],
     features: [
-
+      ['Four summary formats', 'Executive summary, TL;DR bullets, paragraph summary, or Q&A extraction from the same source text.'],
+      ['Tone and style presets', 'Rewrite in a formal, casual, persuasive, academic or pirate voice with one click.'],
+      ['Custom instructions', 'Add your own prompt additions for a specific audience, word limit or structure.'],
+      ['Export options', 'Download the result as Markdown or TXT, or print it to PDF from a clean print view.'],
+      ['Word and token counter', 'Live input and output word counts with an estimated Gemini token count so you can judge cost before sending.'],
+      ['Bring your own key', 'Your API key is stored only in this browser and requests go straight to Google — never through a Tools Maya server.']
     ],
     steps: [
-      "Open AI Text Summarizer & Rewriter (BYOK Gemini); there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
+      'Paste your Gemini API key once — it is saved locally in your browser.',
+      'Paste the text you want to summarise or rewrite.',
+      'Pick a summary format or a tone preset.',
+      'Add custom instructions if you need a specific audience or length.',
+      'Generate, then copy or export the result as Markdown, text, or a printed PDF.'
     ],
     faqs: [
-
+      ['Is this really free?', 'The tool itself is free. Google Gemini API usage is billed to your own key, and the free tier is enough for casual use.'],
+      ['Where is my API key stored?', 'In your browser local storage only. It is sent to Google when you make a request, never to Tools Maya.'],
+      ['Is my text uploaded to Tools Maya?', 'No. The request goes from your browser straight to Google. There is no Tools Maya server in the middle.'],
+      ['Which Gemini models can I use?', 'Any model your key can access — the tool lets you pick from the current Gemini text models.'],
+      ['What if my key is rejected?', 'You will see a specific inline error for a missing key, an invalid key, a rate limit or a network failure, so you know what to fix.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and works in mobile browsers.']
     ]
   },
   'random-number-generator': {
@@ -1504,43 +1539,64 @@ export const TOOL_CONTENT = {
     ]
   },
   'random-wheel-spinner': {
-    tagline: "Random Wheel Spinner — free, private, and instant browser tool by Tools Maya.",
+    tagline: 'Random wheel spinner with presets, custom colours, shareable links and a winner history export.',
     intro: [
-      "Random Wheel Spinner is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
+      'A spinning wheel settles an argument faster than a vote, whether you are picking a restaurant, assigning chores or choosing a name in a classroom. This spinner draws the wheel on a canvas in your browser, animates the spin, and shows the winner — with no ads covering the wheel and no login.',
+      'Start from a preset (yes or no, food, numbers, days of the week, team names) or paste your own list. Recolour the slices with one of five themes, switch the sound between tick and soft click, drop a logo in the centre, then copy a share link that rebuilds the exact same wheel for the next person. Every winner is logged locally and can be exported as CSV or JSON.'
     ],
     features: [
-
+      ['Preset wheels', 'Yes or no, food picker, numbers 1–10, days of the week and team names load in one tap.'],
+      ['Visual themes', 'Five slice palettes plus text colour and border style, remembered on your device.'],
+      ['Sound options', 'Off, tick or soft click, generated with WebAudio so no audio files are downloaded.'],
+      ['Shareable link and embed', 'Copy a link that restores the same wheel, or an iframe snippet for a blog or classroom page.'],
+      ['Centre logo', 'Add your own image to the middle of the wheel.'],
+      ['Winner history export', 'Download every spin with its timestamp as CSV or JSON.']
     ],
     steps: [
-      "Open Random Wheel Spinner; there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
+      'Load a preset or type your own slices, one per line.',
+      'Pick a colour theme and the sound you want.',
+      'Optionally add a logo to the centre of the wheel.',
+      'Spin and read the winner.',
+      'Copy the share link or download the history when you are done.'
     ],
     faqs: [
-
+      ['Is the wheel truly random?', 'The winner is chosen with the browser cryptographic random generator rather than a plain Math.random call, then the wheel animates to that slice.'],
+      ['Can I keep the same options for next time?', 'Yes. Make the wheel, copy the share link, and the link restores every slice and option.'],
+      ['Does the sound work on phones?', 'Yes, once you have interacted with the page, which happens on the first spin.'],
+      ['Can I use it in a classroom on a projector?', 'Yes. The wheel scales to the screen, and the embed snippet lets you place it on a class page.'],
+      ['Is my slice list uploaded?', 'No. Everything stays in your browser tab; the only thing that leaves is a link you copy yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, the wheel keeps working as an installed web app.']
     ]
   },
   'typing-speed-test': {
-    tagline: "Typing Speed Test — free, private, and instant browser tool by Tools Maya.",
+    tagline: 'Typing speed test with WPM graphs, error analysis, custom text and a local score history.',
     intro: [
-      "Typing Speed Test is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
+      'Typing speed only improves when you can measure it and see where you slow down. This test shows live words per minute and accuracy while you type a passage, then breaks the result down: a second-by-second WPM and accuracy chart, the characters you mistype most, and the two-letter combinations that trip you up.',
+      'Practice with built-in words, punctuation-heavy quotes or a code snippet, or paste your own text. Three display themes, optional key sounds and a local history that tracks your personal best and average make it a tool you can come back to weekly. Results are stored on your device, not on a leaderboard server.'
     ],
     features: [
-
+      ['Live WPM and accuracy', 'Speed and accuracy update as you type, with a clear pass or finish state.'],
+      ['Performance graphs', 'Inline SVG charts of WPM and accuracy per second for the whole test.'],
+      ['Error analysis', 'Your most mistyped characters and two-character combinations, ranked.'],
+      ['Custom practice text', 'Paste any passage you want to practise and use it for the next test.'],
+      ['Multiple text modes', 'Words, punctuation-heavy quotes, and code snippets.'],
+      ['Themes and sound', 'Light, dark and solarized typing panels with optional key sounds.'],
+      ['Local history and personal best', 'Every finished test is saved on your device with average WPM and a clear-history option.']
     ],
     steps: [
-      "Open Typing Speed Test; there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
+      'Pick a text mode, or paste your own practice passage.',
+      'Press start and type the text as accurately as you can.',
+      'Watch live WPM and accuracy as you go.',
+      'Finish the passage to see your charts and error breakdown.',
+      'Repeat with the same text to beat your personal best from the history table.'
     ],
     faqs: [
-
+      ['How is WPM calculated?', 'Standard word-based WPM: correct characters divided by five, normalised to the elapsed minute. Gross and net speed differ because errors are counted.'],
+      ['Is my typing data uploaded?', 'No. Keystrokes, results and history stay in your browser tab and local storage.'],
+      ['Does it work with a phone keyboard?', 'Yes, though autocorrect can inflate accuracy — turn it off for an honest score.'],
+      ['Can I practise my own text?', 'Yes. Paste a passage and it becomes the test text.'],
+      ['What does the error analysis show?', 'The characters and two-character pairs you mistyped most often in that run, so you can target them.'],
+      ['Does it save my scores?', 'Yes, up to 25 recent tests on your device, with personal best and average shown.']
     ]
   },
   'gpa-grade-calculator': {
@@ -1564,23 +1620,33 @@ export const TOOL_CONTENT = {
     ]
   },
   'hash-checksum-generator': {
-    tagline: "Hash & Checksum Generator — free, private, and instant browser tool by Tools Maya.",
+    tagline: 'Hash and checksum generator — MD5, SHA hashes, HMAC, batch file hashing and integrity checks.',
     intro: [
-      "Hash & Checksum Generator handles a task that should take seconds. Paste your input, read the result, and copy it back into your work — no sign-up wall, no upload step, and no queue.",
-      "The processing runs in your browser with JavaScript. There is no upload endpoint and no account, so sensitive text, tokens, or values never leave your device."
+      'A hash is how you prove a download, a backup or an API payload has not changed. This generator computes MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests of any text or file in your browser, with an instant live update as you type and a copy button that avoids transcription mistakes.',
+      'For real verification work it also does HMAC with a secret key, hashes many files at once into a table you can export as CSV, switches the digest between hex and Base64, and compares a file against an expected checksum so you get a clear match or mismatch instead of eyeballing long strings.'
     ],
     features: [
-
+      ['Text and file hashing', 'Paste text or drop a file and get the digest instantly.'],
+      ['Five algorithms', 'MD5, SHA-1, SHA-256, SHA-384 and SHA-512, with an honest message for algorithms your browser does not support.'],
+      ['HMAC with a secret key', 'Keyed hashing for API signatures, using the Web Crypto HMAC implementation.'],
+      ['Batch file hashing', 'Hash multiple files at once and export the file, size and digest table as CSV.'],
+      ['Hex or Base64 output', 'Switch the digest encoding without recalculating by hand.'],
+      ['Checksum verification', 'Paste the expected hash and see a clear match or mismatch result.']
     ],
     steps: [
-      "Open Hash & Checksum Generator and paste the text, token, or value you are working with.",
-      "Choose the format, algorithm, or output style that matches your target system.",
-      "Read the output live as it updates while you type.",
-      "Copy the result using the copy control to avoid transcription errors.",
-      "Test an edge case such as empty or malformed input to see how errors are reported."
+      'Pick an algorithm and the output encoding.',
+      'Paste your text or choose a file.',
+      'Read the digest, or copy it with the copy button.',
+      'For HMAC, enter the secret key before hashing.',
+      'To verify a download, paste the published checksum and confirm it matches.'
     ],
     faqs: [
-
+      ['Which hash should I use?', 'SHA-256 is the safe default for integrity checks and signatures. MD5 and SHA-1 are included only for compatibility with legacy checksums — both are broken for security purposes.'],
+      ['Is my file uploaded?', 'No. Files are read in the browser and hashed locally; nothing is transmitted.'],
+      ['What is HMAC used for?', 'HMAC signs a message with a shared secret, which is how many webhooks and APIs prove a request really came from them.'],
+      ['Why do I get a not supported message for SHA-3?', 'SHA-3 and BLAKE2 are not exposed by every browser Web Crypto build. The tool reports that honestly rather than showing a fake digest.'],
+      ['Can I hash many files at once?', 'Yes. Select multiple files, get a table of results, and export it as CSV for your release notes.'],
+      ['Does Base64 output change the hash?', 'No. It is the same bytes in a different encoding, so the value is identical once decoded.']
     ]
   },
   'paycheck-calculator': {

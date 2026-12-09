@@ -18,16 +18,16 @@
       "name": "Strong Password, Passphrase & PIN Generator",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",
-      "description": "Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export — 100% locally.",
+      "description": "Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard auto-clear.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-09",
       "features": [
-        "Memorable leetspeak mode (E→3, A→@) for passwords that are easy to recall",
-        "Pronounceable password engine with syllable-based words you can say out loud",
-        "Bulk generation up to 500 passwords with CSV and TXT export",
-        "QR code export to move a password to your phone without typing",
-        "Keyboard-walk, repeat and common-word pattern detection with a QWERTY key heatmap",
-        "Custom character exclusion list plus look-alike filtering (O/0, l/1, I)"
+        "Cryptographic randomness with rejection sampling instead of Math.random.",
+        "Memorable passphrases from a built-in EFF-style wordlist with custom separator and capitalisation.",
+        "PIN generator that avoids sequential runs, repeated digits and repeated pairs.",
+        "Live entropy and offline crack-time estimate for every result.",
+        "Hash display for MD5, SHA-1, SHA-256 and SHA-512 of the generated value.",
+        "Inclusion rules, extra character sets, clipboard auto-clear and batch .txt export."
       ]
     },
     {
@@ -889,17 +889,17 @@
       "slug": "ai-text-summarizer",
       "name": "AI Text Summarizer & Rewriter (BYOK Gemini)",
       "category": "General Utilities",
-      "description": "Summarize and rewrite text using your own Gemini API key — 100% client-side, zero server cost, no sign-up. Your text and API key stay in your browser only.",
+      "description": "Summarise and rewrite text with your own Gemini API key: four summary formats, tone presets, custom instructions, export and a live token estimate. 100% browser-side, no account.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>",
       "features": [
-        "Summarize long text into short, medium, or detailed bullet points",
-        "Rewrite text for clarity, tone, and flow while preserving meaning",
-        "Bring-your-own Gemini API key stored in localStorage — zero server cost",
-        "100% client-side: nothing is uploaded, no sign-up, no usage limits",
-        "Copy, clear, and sample-text helpers built in",
-        "Privacy-first: your text and key never leave your browser"
+        "Four summary formats: executive summary, TL;DR bullets, paragraph summary and Q&A extraction.",
+        "Tone and style presets for rewriting: formal, casual, persuasive, academic and pirate.",
+        "Custom instructions field appended to the prompt for a specific audience or length.",
+        "Export results as Markdown, TXT or a print-to-PDF page.",
+        "Live word counter and estimated Gemini token count for input and output.",
+        "Bring-your-own Gemini API key stored only in the browser — no Tools Maya server in the middle."
       ]
     },
     {
@@ -907,15 +907,16 @@
       "slug": "pdf-merger",
       "name": "PDF Merger (Local, Zero Upload)",
       "category": "Privacy & PDF",
-      "description": "Merge multiple PDFs into one PDF in your browser — reorder files, remove pages, download instantly. 100% local, zero uploads, no sign-up, no watermark.",
+      "description": "Combine PDFs in your browser with page ranges, per-file rotation, local password unlock and an optional table-of-contents page. No uploads, no sign-up.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "features": [
-        "Merge multiple PDF files into a single PDF — all inside your browser.",
-        "Drag files to reorder them before merging; remove any file with one click.",
-        "Page count shown for every file plus a total before download.",
-        "100% client-side: no uploads, no sign-up, no file-size limits, no watermark.",
-        "Output is a flattened PDF (each page rendered as an image) — ideal for scans, forms, and documents."
+        "Custom page ranges per file such as 1-3,5,8-10 before merging.",
+        "Page rotation of 90, 180 or 270 degrees for any source file.",
+        "Local password entry for encrypted PDFs with an honest message when a file cannot be unlocked.",
+        "Optional generated table-of-contents page listing each merged file and its page offset.",
+        "Merge multiple PDFs in your chosen order with zero uploads and no sign-up.",
+        "Download the merged PDF directly to your device."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='14' rx='1'/><rect x='14' y='3' width='7' height='14' rx='1'/><path d='M12 10l2 2 2-2'/><line x1='12' y1='16' x2='12' y2='22'/></svg>"
     },
@@ -924,15 +925,16 @@
       "slug": "bmi-calculator",
       "name": "BMI Calculator (Metric & Imperial)",
       "category": "General Utilities",
-      "description": "Calculate Body Mass Index (BMI) with WHO categories, ideal weight range, and a color-coded gauge — supports metric (kg/cm) and imperial (lbs/ft) units, 100% locally.",
+      "description": "Adult, child and pregnancy BMI with healthy ranges, waist risk context, alternative indices and a local trend chart. Metric or imperial, nothing uploaded.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "features": [
-        "BMI value with WHO adult category (Underweight, Normal, Overweight, Obese).",
-        "Metric (kg/cm) and Imperial (lbs/ft) unit toggle with live conversion.",
-        "Color-coded gauge needle showing where your BMI falls on the scale.",
-        "Healthy weight range for your height plus a plain-language note.",
-        "Copy result, print, and clear controls — 100% local, no sign-up."
+        "Adult BMI with weight category and healthy weight range in metric or imperial units.",
+        "Child and teen BMI for ages 2-19 using CDC-style percentile cut-offs.",
+        "Pregnancy weight-gain ranges from pre-pregnancy BMI (IOM, singleton) in kg and lb.",
+        "Waist-circumference risk context with thresholds for men and women.",
+        "Alternative indices: Ponderal Index and Body Adiposity Index.",
+        "Local BMI history with a trend chart of recent readings."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M9 12l2 2 4-4M12 22V2'/></svg>"
     },
@@ -941,15 +943,16 @@
       "slug": "word-counter",
       "name": "Word Counter & Text Analyzer",
       "category": "General Utilities",
-      "description": "Live word, character, sentence, paragraph, reading-time and keyword-density analysis as you type — 100% client-side, no uploads, no sign-up.",
+      "description": "Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal. 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "features": [
-        "Word, character (with and without spaces), sentence and paragraph counts in real time.",
-        "Reading time and speaking time estimates based on average speeds.",
-        "Top keyword frequency and density as you type.",
-        "Uppercase/lowercase letter breakdown.",
-        "Copy, clear and sample-text controls — 100% local, no sign-up."
+        "Live word, character, sentence, paragraph, reading-time and speaking-time counts.",
+        "Readability scores: Flesch Reading Ease, Flesch-Kincaid grade and Gunning Fog.",
+        "Keyword density table for single words and two-word phrases with stop-word filter.",
+        "Text clean-up actions: remove extra spaces, strip line breaks, fix smart quotes, remove duplicate lines.",
+        "Text-to-speech preview using the browser voice engine.",
+        "Word goal tracker with progress bar saved in local storage."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M4 12h16M4 18h16M12 18h-8M12 6h-6'/></svg>"
     },
@@ -1112,16 +1115,16 @@
       "slug": "random-wheel-spinner",
       "name": "Random Wheel Spinner",
       "category": "General Utilities",
-      "description": "Spin a colorful wheel to pick a random winner from any list of names or options — elimination mode, weights, sound and confetti, 100% in your browser.",
+      "description": "Spin a wheel to pick a winner: presets, colour themes, sound options, share links, embeds and winner export. No ads over the wheel, no login.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "features": [
-        "Unlimited entries with optional weights (name | 2) that change each slice size.",
-        "Smooth weighted-random spin with ticking sound and a confetti celebration.",
-        "Elimination mode removes the winner automatically — perfect for giveaways.",
-        "Winner history, copy winner or list, shuffle, sort, reset and clear controls.",
-        "Your list is saved locally in the browser; nothing is uploaded or tracked.",
-        "Mobile-first responsive canvas wheel with zero ads and zero sign-up."
+        "Preset wheels for yes or no, food, numbers, days of the week and team names.",
+        "Five slice colour themes with text colour and border customisation saved locally.",
+        "Sound options: off, tick or soft click generated with WebAudio.",
+        "Shareable link that restores the exact wheel, plus an iframe embed snippet.",
+        "Optional centre logo drawn on the wheel canvas.",
+        "Winner history export as CSV or JSON."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/></svg>"
     },
@@ -1130,16 +1133,16 @@
       "slug": "percentage-calculator",
       "name": "Percentage Calculator",
       "category": "General Utilities",
-      "description": "Solve every percentage problem instantly — X% of Y, what percent, increase/decrease and reverse percentage with step-by-step working, 100% in your browser.",
+      "description": "Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin — in six currencies with CSV history export.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "features": [
-        "Four modes: X% of Y, X is what percent of Y, percentage increase/decrease and reverse percentage.",
-        "Step-by-step working for every answer, not just the final number.",
-        "Live calculation as you type, with comma, decimal and percent-sign support.",
-        "One-tap examples, recent calculations, copy result and clear history.",
-        "Handles negatives, zero guards and rounds cleanly to 4 decimals.",
-        "100% client-side, mobile-first, zero ads, zero sign-up, works offline after first load."
+        "Percentage of a number, increase or decrease by percent, and percentage difference.",
+        "Fraction to percentage converter with decimal output.",
+        "Tip and bill-split calculator with quick 10/15/18/20 percent buttons and six currencies.",
+        "Mark-up and margin calculator showing gross profit, margin percent and mark-up percent.",
+        "Currency selector using Intl.NumberFormat, remembered on your device.",
+        "Download calculation history as CSV."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='19' y1='5' x2='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/></svg>"
     },
@@ -1148,16 +1151,16 @@
       "slug": "typing-speed-test",
       "name": "Typing Speed Test",
       "category": "General Utilities",
-      "description": "Test your typing speed in 15, 30 or 60 seconds — live WPM, accuracy, character highlighting and personal bests, 100% in your browser, no sign-up.",
+      "description": "Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.",
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "features": [
-        "15, 30 and 60 second timed tests with a live countdown.",
-        "Real-time WPM, accuracy and raw WPM calculated from correct characters.",
-        "Character-level highlighting for correct letters, mistakes and the cursor.",
-        "Personal best per duration saved locally on your device.",
-        "Paste and drop are blocked so every score is genuinely typed.",
-        "Mobile-friendly invisible input, zero ads, zero sign-up, fully client-side."
+        "Live WPM and accuracy while typing, with separate words, quotes and code text modes.",
+        "Performance graphs of WPM and accuracy per second drawn as inline SVG.",
+        "Error analysis ranking your most mistyped characters and two-character combinations.",
+        "Custom practice text: paste any passage and use it as the test.",
+        "Themes (light, dark, solarized) and optional WebAudio key sounds.",
+        "Local test history with personal best and average, up to 25 recent runs."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6'/></svg>"
     },
@@ -1184,17 +1187,17 @@
       "id": "hash-checksum-generator",
       "name": "Hash & Checksum Generator",
       "category": "Developer & Security",
-      "description": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 checksums for text and files — 100% local in your browser, zero uploads.",
+      "description": "Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums — all in your browser.",
       "features": [
-        "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests for any text input",
-        "File hashing — select a file and get checksums without uploading it",
-        "Live hashing as you type with selectable algorithms",
-        "Copy individual results or download all hashes as a text file",
-        "Verify checksum mode — paste an expected hash to compare",
-        "100% client-side via Web Crypto API — nothing leaves your browser"
+        "Text and file hashing across MD5, SHA-1, SHA-256, SHA-384 and SHA-512.",
+        "HMAC generation with a secret key using Web Crypto.",
+        "Batch file hashing with a file, size and digest table exportable as CSV.",
+        "Digest output switchable between hex and Base64.",
+        "Checksum verification against an expected hash with match or mismatch result.",
+        "Honest not-supported message for algorithms the browser does not expose."
       ],
       "status": "live",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-09",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><rect x='3' y='13' width='18' height='7' rx='2' ry='2'/><path d='M7 17h10M7 13h10'/></svg>"
     },
     {
