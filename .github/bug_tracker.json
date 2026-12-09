@@ -2993,7 +2993,7 @@
       "id": "a0cb11c2dba7",
       "status": "open",
       "foundAt": "2026-12-09T16:40:12.594Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3034,7 +3034,7 @@
       "id": "b53f8eba42c3",
       "status": "open",
       "foundAt": "2026-12-09T17:42:55.557Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3047,7 +3047,7 @@
       "id": "651ed5560ddb",
       "status": "open",
       "foundAt": "2026-12-09T16:55:54.948Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3060,7 +3060,20 @@
       "id": "d79f52740c8b",
       "status": "open",
       "foundAt": "2026-12-09T17:28:15.067Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-import-fail",
+      "title": "Tool module fails to load: Minecraft Seed Analyzer",
+      "file": "tools/minecraft-seed-analyzer.js",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:156:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "fix": "Fix the syntax/runtime error so the module imports cleanly.",
+      "id": "6aabe32e4165",
+      "status": "open",
+      "foundAt": "2026-12-09T17:55:38.701Z",
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3073,7 +3086,7 @@
       "id": "6d8dbcd4294f",
       "status": "open",
       "foundAt": "2026-12-09T17:35:39.131Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3086,7 +3099,7 @@
       "id": "3efa69ccd8b7",
       "status": "open",
       "foundAt": "2026-12-09T17:09:04.287Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3099,7 +3112,7 @@
       "id": "77f66761228c",
       "status": "open",
       "foundAt": "2026-12-09T17:17:21.762Z",
-      "lastSeenAt": "2026-12-09T17:42:55.557Z"
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3142,6 +3155,45 @@
       "foundAt": "2026-12-08T16:07:45.519Z",
       "lastSeenAt": "2026-12-09T05:53:49.179Z",
       "fixedAt": "2026-12-09T05:58:20.360Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Minecraft Coordinate Distance",
+      "file": "tools/minecraft-coordinate-distance.js",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:127:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "0fe10f54cf51",
+      "status": "open",
+      "foundAt": "2026-12-09T17:55:38.701Z",
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Minecraft Enchantment Calculator",
+      "file": "tools/minecraft-enchantment-calculator.js",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:136:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "a8550a856a6a",
+      "status": "open",
+      "foundAt": "2026-12-09T17:55:38.701Z",
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Minecraft Server Status",
+      "file": "tools/minecraft-server-status.js",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:145:10)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "a53f0095cf22",
+      "status": "open",
+      "foundAt": "2026-12-09T17:55:38.701Z",
+      "lastSeenAt": "2026-12-09T17:55:38.701Z"
     },
     {
       "type": "tool",
@@ -3721,23 +3773,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T17:42:55.557Z",
+  "updatedAt": "2026-12-09T17:55:38.701Z",
   "summary": {
-    "open": 7,
+    "open": 11,
     "security": 0,
     "website": 0,
-    "tool": 7,
-    "critical": 7,
+    "tool": 11,
+    "critical": 11,
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 200,
-    "html": 362
+    "js": 204,
+    "html": 370
   },
   "lastFunctionalTests": {
-    "tested": 176,
-    "mounted": 169,
+    "tested": 180,
+    "mounted": 172,
     "interacted": 169,
-    "failures": 7
+    "failures": 11
   }
 }

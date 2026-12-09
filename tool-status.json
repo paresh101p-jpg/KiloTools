@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T17:43:04.575Z",
-  "count": 7,
+  "generatedAt": "2026-12-09T17:55:53.898Z",
+  "count": 11,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -70,6 +70,46 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool module fails to load: Minecraft Breeding Calculator"
+      ]
+    },
+    "minecraft-seed-analyzer": {
+      "name": "Minecraft Seed Analyzer",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool module fails to load: Minecraft Seed Analyzer"
+      ]
+    },
+    "minecraft-enchantment-calculator": {
+      "name": "Minecraft Enchantment Calculator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Minecraft Enchantment Calculator"
+      ]
+    },
+    "minecraft-coordinate-distance": {
+      "name": "Minecraft Coordinate Distance",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Minecraft Coordinate Distance"
+      ]
+    },
+    "minecraft-server-status": {
+      "name": "Minecraft Server Status",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Minecraft Server Status"
       ]
     }
   }
