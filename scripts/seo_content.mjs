@@ -3841,6 +3841,35 @@ export const TOOL_CONTENT = {
       ['Can I use it on my phone?', 'Yes, the solver is fully responsive and works smoothly on mobile and desktop browsers.'],
       ['Does it use dynamic code execution?', 'No, the local math parser uses a safe recursive-descent parser.']
     ]
+  },
+  'free-pdf-to-jpg-png-image-converter': {
+    tagline: 'Convert PDF pages to high-quality JPG or PNG images in your browser — free, private, and no upload.',
+    intro: [
+      'The Free PDF to JPG PNG Image Converter turns every page of a PDF into a crisp image you can share, edit, or post anywhere. It runs 100% locally in your browser using a bundled PDF engine, so your document never leaves your device.',
+      'Choose JPG for smaller files or PNG for lossless text clarity, pick a resolution from 1x to 3x, select specific page ranges, and download images one by one or as a single ZIP. There is no sign-up, no watermark, and no file-size limit imposed by a server.'
+    ],
+    features: [
+      'Convert PDF pages to JPG or PNG with selectable quality and resolution (1x–3x)',
+      'Export all pages or a custom range like 1-3,5,8-10',
+      'Download individual images or bundle everything as a ZIP',
+      'Fast local rendering with vendored pdf.js — works after page load',
+      '100% private: files never uploaded, no account, no watermark'
+    ],
+    steps: [
+      'Click "Choose a PDF" or drag and drop your PDF file into the tool.',
+      'Pick output format (JPG or PNG), quality, resolution scale, and optional page range.',
+      'Click "Convert to Images" to render the selected pages locally.',
+      'Preview the converted pages and download any single image you need.',
+      'Click "Download All as ZIP" to save every converted page in one file.'
+    ],
+    faqs: [
+      ['Is this PDF to JPG/PNG converter free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no daily limits.'],
+      ['Are my PDF files uploaded to a server?', 'No. Conversion happens 100% in your browser. Your PDF never leaves your device.'],
+      ['Can I convert only selected pages?', 'Yes. Enter a page range like 1-3,5 to convert only those pages, or leave it blank for all pages.'],
+      ['Should I choose JPG or PNG?', 'Choose JPG for smaller file sizes (photos/scans). Choose PNG for lossless quality and sharp text or diagrams.'],
+      ['Does it work on mobile phones?', 'Yes. The converter is mobile-friendly and works on modern Android, iPhone, and desktop browsers.'],
+      ['Can I download all pages at once?', 'Yes. After conversion, use the "Download All as ZIP" button to save every page in one ZIP file.']
+    ]
   }
 };
 
