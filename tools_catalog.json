@@ -3473,6 +3473,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 170,
+      "slug": "free-online-signature-generator-draw-download-png",
+      "name": "Free Online Signature Generator & Draw Signature PNG Tool",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 14 7 14 7 2\"/><polyline points=\"7 3 7 8\"/><path d=\"M18 17l1-1a1 1 0 0 1 0 1.4l-1 1z\"/><circle cx=\"13\" cy=\"16\" r=\"2\"/></svg>",
+      "description": "Create a digital signature by drawing or typing on canvas. Download as transparent PNG for documents, emails, and PDFs — 100% local, no upload, no sign-up, no watermark.",
+      "features": [
+        "Draw signature with mouse or finger on canvas",
+        "Type signature with handwritten-style fonts",
+        "Export as transparent PNG or white-background PNG",
+        "Undo and clear canvas controls",
+        "High-resolution export, mobile-friendly, 100% private local processing"
+      ],
+      "searchVolume": 1200000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

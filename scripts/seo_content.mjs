@@ -3899,6 +3899,34 @@ export const TOOL_CONTENT = {
       ['Does it support PNG and WebP?', 'Yes. You can export as JPG, PNG, or WebP and control quality for JPG/WebP.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on modern mobile and desktop browsers.']
     ]
+  },
+  'free-online-signature-generator-draw-download-png': {
+    tagline: 'Draw or type a signature and download it as a transparent PNG — free, private, and local.',
+    intro: [
+      'The Free Online Signature Generator lets you create a digital signature by drawing on a canvas or typing your name in a handwritten style. Everything happens in your browser, so your signature image never leaves your device.',
+      'Export as transparent PNG (or white background) at high resolution. Use it for documents, emails, invoices, PDFs, and digital forms. There is no sign-up, no watermark, no file upload, and no daily limit.'
+    ],
+    features: [
+      'Draw signature with mouse, stylus, or finger on canvas',
+      'Type signature in handwritten fonts with custom color',
+      'Download as transparent PNG or white-background PNG',
+      'Undo last stroke and clear canvas controls',
+      'High-resolution export; 100% local, no uploads, no sign-up, no watermark'
+    ],
+    steps: [
+      'Choose “Draw Signature” or “Type Signature” mode.',
+      'Draw your signature on the canvas, or type your name and pick a color.',
+      '(Draw mode) Use Undo to remove the last stroke or Clear to start over.',
+      'Choose transparent or white background for export.',
+      'Click “Download Signature PNG” to save the image locally.'
+    ],
+    faqs: [
+      ['Is this signature generator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Is my signature uploaded to a server?', 'No. The signature is created and exported 100% locally in your browser. Nothing is uploaded.'],
+      ['Can I download a transparent PNG?', 'Yes. Choose “Transparent PNG” as the export background for a signature with no background.'],
+      ['Can I type instead of drawing?', 'Yes. Use Type mode to generate a handwritten-style signature from text.'],
+      ['Does it work on mobile phones?', 'Yes. The canvas works with touch, and the layout is responsive on mobile and desktop.']
+    ]
   }
 };
 
