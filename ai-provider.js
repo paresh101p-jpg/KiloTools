@@ -161,8 +161,11 @@
     bar.className = "tm-ai-bar";
     bar.innerHTML = `
       <div class="tm-ai-inner">
+        <div class="tm-ai-top">
+          <strong class="tm-ai-title">✨ Unlock All AI Tools Free — 100% Private in Browser</strong>
+          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "1 Key = All AI Tools"}</span>
+        </div>
         <div class="tm-ai-row">
-          <span class="tm-ai-label">🤖 Free AI Key:</span>
           <select id="tm-ai-provider" class="tm-ai-select" aria-label="Select AI Provider">
             ${Object.entries(PROVIDERS)
               .map(([k, v]) => `<option value="${k}" ${cfg.provider === k ? "selected" : ""}>${v.name}</option>`)
@@ -172,8 +175,7 @@
           <button id="tm-ai-guide-toggle" class="tm-ai-btn tm-ai-guide-btn" type="button">Steps</button>
           <input id="tm-ai-key-input" class="tm-ai-input" type="password" value="${cfg.apiKey || ""}" placeholder="${PROVIDERS[cfg.provider]?.placeholder || ""}" />
           <button id="tm-ai-save-btn" class="tm-ai-btn tm-ai-save" type="button">Save</button>
-          <button id="tm-ai-clear-btn" class="tm-ai-btn tm-ai-clear" type="button" title="Clear saved API key">🗑️ Clear</button>
-          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "✨ Add once, use all AI tools free"}</span>
+          <button id="tm-ai-clear-btn" class="tm-ai-btn tm-ai-clear" type="button" title="Clear saved API key">Clear</button>
         </div>
         <div id="tm-ai-steps" class="tm-ai-steps hidden"></div>
       </div>
