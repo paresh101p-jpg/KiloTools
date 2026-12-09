@@ -3813,6 +3813,34 @@ export const TOOL_CONTENT = {
       ['Can I use Nutri Maya in Hindi or Gujarati?', 'Yes! Nutri Maya automatically replies in the language you use, including English, Hindi, Hinglish, and Gujarati.'],
       ['Does Nutri Maya work on mobile phones?', 'Yes, the interface, recipe cards, and voice controls are fully responsive on mobile and desktop browsers.']
     ]
+  },
+  'ai-math-solver-step-by-step-equation-explainer': {
+    tagline: 'Solve equations and math word problems with clear step-by-step explanations, 100% free and private.',
+    intro: [
+      'The AI Math Solver & Step-by-Step Equation Explainer gives students, parents, and teachers instant solutions without paywalls or mandatory sign-ups. Arithmetic expressions and linear equations are solved deterministically right in your browser with zero server calls.',
+      'For complex word problems, calculus, or multi-step algebra, you can optionally paste your own free Google Gemini API key (BYOK). Your key stays in your browser localStorage, and every explanation is generated directly between your device and Gemini.'
+    ],
+    features: [
+      'Deterministic local solver for arithmetic, exponents, and linear equations',
+      'Clear step-by-step breakdown instead of just a final number',
+      'Optional BYOK Gemini AI mode for word problems and advanced math',
+      'One-click sample presets and instant Copy Result button',
+      'Zero ads, zero paywalls, and 100% mobile-friendly layout'
+    ],
+    steps: [
+      'Type or paste your math expression, linear equation (e.g., 3x + 7 = 22), or word problem.',
+      'Click Solve Step-by-Step for instant local calculation and breakdown.',
+      'For word problems or calculus, paste your free Google Gemini API key once (saved locally).',
+      'Click Explain with Gemini AI (BYOK) to get a detailed step-by-step walkthrough.',
+      'Use Copy Result to save the solution to your clipboard.'
+    ],
+    faqs: [
+      ['Is the AI Math Solver free?', 'Yes, it is 100% free with no daily limits, subscriptions, or sign-up required.'],
+      ['Does it work without an API key?', 'Yes! Arithmetic and linear equations are solved 100% locally in your browser without any API key.'],
+      ['Is my Gemini API key safe?', 'Your API key is stored only in your browser localStorage and never sent to Tools Maya servers.'],
+      ['Can I use it on my phone?', 'Yes, the solver is fully responsive and works smoothly on mobile and desktop browsers.'],
+      ['Does it use dynamic code execution?', 'No, the local math parser uses a safe recursive-descent parser.']
+    ]
   }
 };
 

@@ -47,6 +47,34 @@
       "type": "security",
       "severity": "high",
       "rule": "eval-usage",
+      "title": "eval() used in scripts/seo_content.mjs",
+      "file": "scripts/seo_content.mjs",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "f9eb26ca9e24",
+      "status": "fixed",
+      "foundAt": "2026-12-09T15:08:58.869Z",
+      "lastSeenAt": "2026-12-09T15:08:58.869Z",
+      "fixedAt": "2026-12-09T15:10:59.369Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
+      "title": "eval() used in tools/ai-math-solver-step-by-step-equation-explainer.js",
+      "file": "tools/ai-math-solver-step-by-step-equation-explainer.js",
+      "evidence": "eval executes arbitrary strings.",
+      "fix": "Replace eval with explicit logic.",
+      "id": "2ac8b81aacb9",
+      "status": "fixed",
+      "foundAt": "2026-12-09T15:08:58.869Z",
+      "lastSeenAt": "2026-12-09T15:08:58.869Z",
+      "fixedAt": "2026-12-09T15:10:59.369Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
+      "rule": "eval-usage",
       "title": "eval() used in tools/ai-text-summarizer.js",
       "file": "tools/ai-text-summarizer.js",
       "evidence": "eval executes arbitrary strings.",
@@ -3602,7 +3630,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T15:04:46.492Z",
+  "updatedAt": "2026-12-09T15:10:59.369Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -3612,13 +3640,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 190,
-    "html": 342
+    "js": 191,
+    "html": 344
   },
   "lastFunctionalTests": {
-    "tested": 166,
-    "mounted": 166,
-    "interacted": 166,
+    "tested": 167,
+    "mounted": 167,
+    "interacted": 167,
     "failures": 0
   }
 }

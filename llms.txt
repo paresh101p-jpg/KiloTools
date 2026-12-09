@@ -172,10 +172,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Minifier](https://toolsmaya.com/?tool=css-minifier): Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type — 100% local, no sign-up.
 - [Placeholder Image Generator](https://toolsmaya.com/?tool=placeholder-image-generator): Generate custom placeholder images with your own size, text and colors. Download as PNG — live preview, 100% local, no sign-up.
 - [Nutri Maya — AI Smart Kitchen & Nutrition Assistant](https://toolsmaya.com/?tool=nutri-maya): Free AI smart kitchen and healthy food companion for women. Generate 5+5 recipes from your ingredients, explore nutrition modes, and chat via voice.
+- [AI Math Solver & Step-by-Step Equation Explainer](https://toolsmaya.com/?tool=ai-math-solver-step-by-step-equation-explainer): Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.
 
 ## Guides
 
 - [AI Image Prompt Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-image-prompt-generator): Guide: Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and.
+- [AI Math Solver & Step-by-Step Equation Explainer Guide |](https://toolsmaya.com/blog/ai-math-solver-step-by-step-equation-explainer): Guide: Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.
 - [AI Text Cleaner & Markdown Stripper Guide | Tools Maya](https://toolsmaya.com/blog/ai-text-cleaner): Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.
 - [AI Text Summarizer & Rewriter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-text-summarizer): Guide: Summarise and rewrite text with your own Gemini API key: four summary formats, tone presets, custom instructions, export and a live token estimate..
 - [Base64 Encoder & Decoder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/base64-encoder-decoder): Guide: Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type — 100% local, no API key, no sign-up.

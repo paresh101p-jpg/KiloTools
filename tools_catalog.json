@@ -3410,6 +3410,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 167,
+      "slug": "ai-math-solver-step-by-step-equation-explainer",
+      "name": "AI Math Solver & Step-by-Step Equation Explainer",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h6M7 4v6M14 7h6M4 17l6-6M4 11l6 6M14 15h6M14 19h6\"/></svg>",
+      "description": "Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.",
+      "features": [
+        "Instant local solver for arithmetic and linear equations",
+        "Clear step-by-step breakdown without paywalls",
+        "Optional BYOK Google Gemini AI for word problems & calculus",
+        "One-click copy result and sample problem presets",
+        "100% browser-based, zero sign-up, zero ads"
+      ],
+      "searchVolume": 110000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }
