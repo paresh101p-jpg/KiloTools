@@ -286,6 +286,18 @@
       menu.classList.toggle("hidden");
     });
 
+    // Also place a matching Share button right next to the Bookmark button if present
+    const bmBtn = document.getElementById("tool-bookmark-btn");
+    if (bmBtn && bmBtn.parentNode && !document.getElementById("tm-inline-share-btn")) {
+      const inlineShare = document.createElement("button");
+      inlineShare.id = "tm-inline-share-btn";
+      inlineShare.type = "button";
+      inlineShare.className = "tm-inline-share-btn";
+      inlineShare.textContent = "🚀 Share";
+      inlineShare.addEventListener("click", () => fab.click());
+      bmBtn.parentNode.insertBefore(inlineShare, bmBtn.nextSibling);
+    }
+
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(location.href);
