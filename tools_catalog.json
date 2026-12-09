@@ -3557,6 +3557,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 174,
+      "slug": "minecraft-name-generator",
+      "name": "Minecraft Name Generator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"8.5\" cy=\"7\" r=\"4\"></circle><line x1=\"18\" y1=\"8\" x2=\"23\" y2=\"13\"></line><line x1=\"18\" y1=\"13\" x2=\"23\" y2=\"8\"></line></svg>",
+      "description": "Generate cool, unique Minecraft usernames and gamertags. Pick a style, set length, and copy your favorite — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Generate 12 unique Minecraft usernames at once",
+        "Choose style: Mixed, Cool, Cute, OG, Fantasy, Pro",
+        "Set custom username length (3-16 characters)",
+        "Click to copy any name to clipboard",
+        "100% client-side generation; no server"
+      ],
+      "searchVolume": 400000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

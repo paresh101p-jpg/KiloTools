@@ -4011,6 +4011,34 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'minecraft-name-generator': {
+    tagline: 'Generate cool, unique Minecraft usernames and gamertags — pick style, set length, copy to clipboard.',
+    intro: [
+      'The Minecraft Name Generator helps you create cool, unique usernames for your Minecraft account. Whether you want something OG, cute, fantasy, or pro-style, this tool generates names you can use right away.',
+      'Pick a style, set the length (3-16 characters), and click Generate. Twelve names appear at once — click any name to copy it to your clipboard. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Generate 12 unique Minecraft usernames at once',
+      'Choose style: Mixed, Cool, Cute, OG, Fantasy, Pro',
+      'Set custom username length (3-16 characters)',
+      'Click to copy any name to clipboard',
+      '100% client-side generation; no server'
+    ],
+    steps: [
+      'Choose a username style from the dropdown.',
+      'Set the desired name length (3 to 16 characters).',
+      'Click Generate to see 12 name suggestions.',
+      'Click any name to copy it to your clipboard.',
+      'Use the copied name when creating your Minecraft account.'
+    ],
+    faqs: [
+      ['Is this Minecraft name generator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Are the names checked for availability?', 'No. The generator creates suggestions; you still need to check availability on Minecraft.'],
+      ['Can I generate OG (short) names?', 'Yes. Choose the OG style and set a short length like 3-4 characters.'],
+      ['Is my data sent to a server?', 'No. All names are generated 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
 
