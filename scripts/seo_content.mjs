@@ -280,6 +280,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'vat-calculator': {
+    tagline: 'Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries.',
+    intro: [
+      'Value Added Tax (VAT) is charged at different rates across the UK and EU, and whether your price already includes VAT changes the math entirely. This calculator handles both directions so you always know the exact pre-VAT amount, the VAT portion, and the final total.',
+      'Pick a country, choose VAT-inclusive or VAT-exclusive mode, enter an amount, and read the breakdown instantly. Use the currency selector for GBP, EUR, USD, CAD, or AUD, and set a custom VAT rate if you need one. Everything runs locally in your browser — no purchase details are ever uploaded.'
+    ],
+    features: [
+      ['UK and EU rates', 'Standard VAT rates for United Kingdom, Germany, France, Italy, Spain, Netherlands, Belgium, Austria, Sweden, Denmark, and Poland.'],
+      ['VAT-inclusive or exclusive', 'Add VAT on top of an amount, or work backward from a total that already includes VAT to reveal the tax portion.'],
+      ['Custom rate override', 'Enter any VAT rate instead of the country default for special or reduced-rate goods.'],
+      ['Currency selector', 'Format amounts in GBP, EUR, USD, CAD, or AUD with Intl.NumberFormat; your choice is remembered in your browser.'],
+      ['Copy, CSV, print', 'Copy the result, export it as CSV, or print a clean one-page breakdown in one click.'],
+      ['Nothing uploaded', 'All calculations run in your browser — no uploads, no account, no tracking.']
+    ],
+    steps: [
+      'Enter the amount and pick your currency.',
+      'Select the country (or enter a custom VAT rate).',
+      'Choose VAT-inclusive or VAT-exclusive mode.',
+      'Read the pre-VAT amount, VAT amount, and gross total.',
+      'Copy, export as CSV, or print the result.'
+    ],
+    faqs: [
+      ['Which countries are covered?', 'United Kingdom, Germany, France, Italy, Spain, Netherlands, Belgium, Austria, Sweden, Denmark, and Poland, each with its standard VAT rate, plus a custom-rate option.'],
+      ['What is VAT-inclusive vs exclusive?', 'VAT-exclusive means VAT is added to your price. VAT-inclusive means your price already contains VAT and the tool works backward to show the pre-VAT amount and the VAT portion.'],
+      ['Can I use a custom VAT rate?', 'Yes. Turn on "Use custom rate" and enter any percentage — useful for reduced-rate goods or rates not shown by default.'],
+      ['Are local or reduced rates included?', 'No. This uses standard VAT rates only. Some goods and services carry reduced or zero rates — check your local tax authority for exact rules.'],
+      ['Is my amount uploaded?', 'No. The calculation runs entirely in your browser. Nothing is sent to a server.']
+    ]
+  },
+
   'us-sales-tax-calculator': {
     tagline: 'Calculate state sales tax for any US state, tax-inclusive or exclusive.',
     intro: [

@@ -3193,6 +3193,29 @@
         "Adjustable output quality (10-100) for WebP and JPG",
         "100% client-side Canvas rendering with zero server uploads"
       ]
+    },
+    {
+      "id": 157,
+      "slug": "vat-calculator",
+      "name": "VAT Calculator (UK & EU)",
+      "category": "US Finance & Tax",
+      "description": "Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": 150000,
+      "features": [
+        "UK and EU standard VAT rates: United Kingdom 20%, Germany 19%, France 20%, Italy 22%, Spain 21%, Netherlands 21%, Belgium 21%, Austria 20%, Sweden 25%, Denmark 25%, Poland 23%.",
+        "VAT-inclusive or exclusive: add VAT on top, or find the pre-VAT price from a total that already includes VAT.",
+        "Custom rate override: enter any VAT rate instead of the country default.",
+        "Currency selector: GBP, EUR, USD, CAD, AUD with Intl.NumberFormat formatting, remembered in your browser.",
+        "Copy result, export CSV, or print the breakdown — one click each.",
+        "Standard VAT rate table by country for quick reference.",
+        "100% local: every calculation runs in your browser — no uploads, no account, no ads."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2'/><path d='M8 9h8M8 13h4M12 7v10M16 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'/></svg>"
     }
   ]
 }

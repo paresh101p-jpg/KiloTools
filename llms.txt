@@ -162,6 +162,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Open Graph & Social Card Previewer](https://toolsmaya.com/?tool=og-image-preview): Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags.
 - [Regex Tester & Debugger](https://toolsmaya.com/?tool=regex-tester): Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode.
 - [SVG to PNG, WebP & JPG Converter](https://toolsmaya.com/?tool=svg-to-png-converter): Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100% local.
+- [VAT Calculator (UK & EU)](https://toolsmaya.com/?tool=vat-calculator): Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.
 
 ## Guides
 
@@ -181,6 +182,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SVG to PNG, WebP & JPG Converter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/svg-to-png-converter): Guide: Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100%.
 - [Time Card Calculator — Weekly Hours, Overtime & Pay Guide |](https://toolsmaya.com/blog/time-card-calculator): Guide: Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks.
 - [Typing Speed Test: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/typing-speed-test): Guide: Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.
+- [VAT Calculator (UK & EU): Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/vat-calculator): Guide: Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print.
 - [Word Counter & Text Analyzer: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/word-counter): Guide: Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal..
 - [50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/budget-calculator): Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.
 - [AI Blog & Paragraph Writer: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-blog-writer): Guide: Generate SEO-optimized blog posts, outlines, introductions, and paragraphs with target keywords using your own Gemini API key. Free, private and.

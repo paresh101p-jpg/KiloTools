@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAT Calculator (UK &amp; EU) — Free &amp; Private | Tools Maya</title>
+  <meta name="description" content="Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results ." />
+  <link rel="canonical" href="https://toolsmaya.com/tools/vat-calculator" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:title" content="VAT Calculator (UK &amp; EU) — Free &amp; Private | Tools Maya" />
+  <meta property="og:description" content="Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results ." />
+  <meta property="og:url" content="https://toolsmaya.com/tools/vat-calculator" />
+  <meta property="og:image" content="https://toolsmaya.com/assets/og/tool-vat-calculator.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VAT Calculator (UK &amp; EU) — Free &amp; Private | Tools Maya" />
+  <meta name="twitter:description" content="Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results ." />
+  <meta name="twitter:image" content="https://toolsmaya.com/assets/og/tool-vat-calculator.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css?v=20261206e" />
+  <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VAT Calculator (UK & EU)","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.","url":"https://toolsmaya.com/tools/vat-calculator","image":"https://toolsmaya.com/assets/og/tool-vat-calculator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["UK and EU standard VAT rates: United Kingdom 20%, Germany 19%, France 20%, Italy 22%, Spain 21%, Netherlands 21%, Belgium 21%, Austria 20%, Sweden 25%, Denmark 25%, Poland 23%.","VAT-inclusive or exclusive: add VAT on top, or find the pre-VAT price from a total that already includes VAT.","Custom rate override: enter any VAT rate instead of the country default.","Currency selector: GBP, EUR, USD, CAD, AUD with Intl.NumberFormat formatting, remembered in your browser.","Copy result, export CSV, or print the breakdown — one click each.","Standard VAT rate table by country for quick reference.","100% local: every calculation runs in your browser — no uploads, no account, no ads."],"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolsmaya.com/tools/"},{"@type":"ListItem","position":3,"name":"VAT Calculator (UK & EU)","item":"https://toolsmaya.com/tools/vat-calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries are covered?","acceptedAnswer":{"@type":"Answer","text":"United Kingdom, Germany, France, Italy, Spain, Netherlands, Belgium, Austria, Sweden, Denmark, and Poland, each with its standard VAT rate, plus a custom-rate option."}},{"@type":"Question","name":"What is VAT-inclusive vs exclusive?","acceptedAnswer":{"@type":"Answer","text":"VAT-exclusive means VAT is added to your price. VAT-inclusive means your price already contains VAT and the tool works backward to show the pre-VAT amount and the VAT portion."}},{"@type":"Question","name":"Can I use a custom VAT rate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on \"Use custom rate\" and enter any percentage — useful for reduced-rate goods or rates not shown by default."}},{"@type":"Question","name":"Are local or reduced rates included?","acceptedAnswer":{"@type":"Answer","text":"No. This uses standard VAT rates only. Some goods and services carry reduced or zero rates — check your local tax authority for exact rules."}}]}</script>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
+      <div class="topbar-actions">
+        <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+        <a href="/about" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="/?tool=vat-calculator" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:26px 16px 40px;max-width:900px;">
+    <nav aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+      <a href="/" style="color:inherit;">Home</a> / <a href="/tools/" style="color:inherit;">Tools</a> / <span>VAT Calculator (UK &amp; EU)</span>
+    </nav>
+
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+      <span class="cat-tab active" style="--cat-color:#3b82f6;--cat-color-2:#06b6d4;display:inline-block;">US Finance &amp; Tax</span>
+      <span style="color:var(--muted);font-size:0.85rem;">Free · No sign-up · Runs in your browser</span>
+    </div>
+
+    <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">VAT Calculator (UK &amp; EU)</h1>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <a href="/?tool=vat-calculator" class="btn-primary" style="text-decoration:none;">Open VAT Calculator (UK &amp; EU) &rarr;</a>
+      <a href="/blog/vat-calculator" class="btn-ghost" style="text-decoration:none;">Read the full guide</a>
+    </div>
+
+    <figure style="margin:0 0 22px;">
+      <img src="https://toolsmaya.com/assets/og/tool-vat-calculator.png" alt="VAT Calculator (UK &amp; EU) — Tools Maya" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+    </figure>
+
+    <section>
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">What VAT Calculator (UK &amp; EU) does</h2>
+      <p style="margin:0 0 10px;">Value Added Tax (VAT) is charged at different rates across the UK and EU, and whether your price already includes VAT changes the math entirely. This calculator handles both directions so you always know the exact pre-VAT amount, the VAT portion, and the final total.</p>
+      <p style="margin:0 0 10px;">Pick a country, choose VAT-inclusive or VAT-exclusive mode, enter an amount, and read the breakdown instantly. Use the currency selector for GBP, EUR, USD, CAD, or AUD, and set a custom VAT rate if you need one. Everything runs locally in your browser — no purchase details are ever uploaded.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
+      <div style="display:grid;gap:10px;">
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">UK and EU rates</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Standard VAT rates for United Kingdom, Germany, France, Italy, Spain, Netherlands, Belgium, Austria, Sweden, Denmark, and Poland.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">VAT-inclusive or exclusive</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Add VAT on top of an amount, or work backward from a total that already includes VAT to reveal the tax portion.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Custom rate override</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Enter any VAT rate instead of the country default for special or reduced-rate goods.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Currency selector</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Format amounts in GBP, EUR, USD, CAD, or AUD with Intl.NumberFormat; your choice is remembered in your browser.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Copy, CSV, print</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Copy the result, export it as CSV, or print a clean one-page breakdown in one click.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Nothing uploaded</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">All calculations run in your browser — no uploads, no account, no tracking.</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
+      <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
+          <li><strong>Step 1</strong> — Enter the amount and pick your currency.</li>
+          <li><strong>Step 2</strong> — Select the country (or enter a custom VAT rate).</li>
+          <li><strong>Step 3</strong> — Choose VAT-inclusive or VAT-exclusive mode.</li>
+          <li><strong>Step 4</strong> — Read the pre-VAT amount, VAT amount, and gross total.</li>
+      </ol>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Example</h2>
+      <p style="margin:0 0 10px;">The quickest way to understand VAT Calculator (UK &amp; EU) is to run one realistic case and then change a single variable. Use figures from your own statement or offer letter; round numbers are fine for a first pass.</p>
+      <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What you do</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">A realistic input</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What the page shows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Start with your own case</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Enter the amounts from the document in front of you, not a generic example.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">VAT Calculator (UK &amp; EU) recalculates the monthly figure and totals immediately.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Stress-test the rate</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Raise the rate by half a point and re-read the totals.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You see how much of the payment is interest versus principal.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Test an extra payment</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Add a small extra principal amount.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">The schedule shortens and the total interest falls.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Export the comparison</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Copy or print the summary.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You have a one-page brief for a lender call or a family decision.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Figures are illustrative and rounded. Your lender, tax authority or adviser will use their own rounding, fees and effective dates, so use the output to ask better questions — not as a signed quote.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Real-life example</h2>
+      <p style="margin:0 0 10px;"><strong>Realistic example using VAT Calculator (UK &amp; EU)</strong></p>
+      <p style="margin:0 0 10px;">Imagine you need to use VAT Calculator (UK &amp; EU) for a real task today. Instead of searching through multiple websites or installing an app, you open Tools Maya, enter your values, and get the answer in seconds — all without uploading anything.</p>
+      <p style="margin:0 0 10px;"><strong>Result:</strong> The page shows you the result with a clear breakdown, so you can see exactly how the number was calculated and trust the output.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
+      <div style="display:grid;gap:12px;">
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Which countries are covered?</strong>
+            <p style="color:var(--muted);margin-top:4px;">United Kingdom, Germany, France, Italy, Spain, Netherlands, Belgium, Austria, Sweden, Denmark, and Poland, each with its standard VAT rate, plus a custom-rate option.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>What is VAT-inclusive vs exclusive?</strong>
+            <p style="color:var(--muted);margin-top:4px;">VAT-exclusive means VAT is added to your price. VAT-inclusive means your price already contains VAT and the tool works backward to show the pre-VAT amount and the VAT portion.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Can I use a custom VAT rate?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Yes. Turn on &quot;Use custom rate&quot; and enter any percentage — useful for reduced-rate goods or rates not shown by default.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Are local or reduced rates included?</strong>
+            <p style="color:var(--muted);margin-top:4px;">No. This uses standard VAT rates only. Some goods and services carry reduced or zero rates — check your local tax authority for exact rules.</p>
+          </div>
+      </div>
+      <p style="margin-top:12px;"><a href="/blog/vat-calculator">Read the complete VAT Calculator (UK &amp; EU) guide, with worked examples and tips &rarr;</a></p>
+    </section>
+
+    <section style="margin-top:30px;">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">Related tools</h2>
+      <div class="tools-grid">
+      <a href="/?tool=us-freelance-invoice-generator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#3b82f6;--cat-color-2:#06b6d4;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="8 13 12 17 16 13"/><line x1="12" y1="17" x2="12" y2="13"/></svg></span>
+            <span>US Finance &amp; Tax</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>US 1099 Freelance Invoice PDF Maker</h3>
+        <p>Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download — 100% local, no uploads, no sign-up.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=mortgage-hoa-simulator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#3b82f6;--cat-color-2:#06b6d4;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg></span>
+            <span>US Finance &amp; Tax</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Mortgage &amp; HOA Payment Simulator</h3>
+        <p>Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency, refinance break-even, DTI ratio check, interest vs principal chart, term comparison and CSV export — 100% local, no uploads.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=roth-ira-401k-visualizer" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#3b82f6;--cat-color-2:#06b6d4;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span>US Finance &amp; Tax</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>401(k) &amp; Roth IRA Retirement Visualizer</h3>
+        <p>Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=hourly-to-salary-overtime" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#3b82f6;--cat-color-2:#06b6d4;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="16" y1="8" x2="8" y2="16"/></svg></span>
+            <span>US Finance &amp; Tax</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>US Hourly to Salary &amp; Overtime Calculator</h3>
+        <p>Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
+      <nav class="footer-links">
+        <a href="/tools/">All tools</a>
+        <a href="/blog/">Guides</a>
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
