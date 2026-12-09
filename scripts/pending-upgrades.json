@@ -1,9 +1,24 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "fraction-to-decimal",
+      "name": "Fraction to Decimal & Inch to MM Converter",
+      "category": "US Converters",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Reverse converter decimal/mm to nearest fraction: ability to input a decimal or millimeter value and instantly find the closest standard fractional inch with error margin",
+        "Copy-to-clipboard quick action buttons: one-click copying for decimal, millimeter, and fraction values to speed up CAD and drafting workflows",
+        "Customizable fraction denominator limit: option to restrict fraction simplification to common building trades increments like 1/2, 1/4, 1/8, 1/16, or full 1/64 precision",
+        "Drill size cross-reference chart: integrated tap and clearance drill bit size recommendations matching the calculated decimal or fractional inch"
+      ],
+      "discoveredAt": "2026-12-09T20:49:24.604Z"
+    }
+  ],
   "checkedToday": {
     "percentage-calculator": "2026-12-09",
     "typing-speed-test": "2026-12-09",
     "hash-checksum-generator": "2026-12-09",
-    "strong-password-generator": "2026-12-09"
+    "strong-password-generator": "2026-12-09",
+    "fraction-to-decimal": "2026-12-09"
   }
 }
