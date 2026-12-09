@@ -391,7 +391,7 @@ const md5 = (message) => {
   padded[l] = 0x80;
   const bits = l * 8;
   for (let j = 0; j < 8; j++) padded[padded.length - 8 + j] = (bits >> (8 * j)) & 0xff;
-  const rot = (n, s) => (n << s) | (n >>> (32 - s));
+  const rot = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
   const k = [
     0xd76aa478,0xe8c7b756,0x242070db,0xc1bdceee,0xf57c0faf,0x4787c62a,0xa8304613,0xfd469501,
     0x698098d8,0x8b44f7af,0xffff5bb1,0x895cd7be,0x6b901122,0xfd987193,0xa679438e,0x49b40821,
@@ -454,7 +454,7 @@ const sha1 = (message) => {
   padded[l] = 0x80;
   const bits = l * 8;
   for (let j = 0; j < 8; j++) padded[padded.length - 8 + j] = (bits >> (8 * j)) & 0xff;
-  const rot = (n, s) => (n << s) | (n >>> (32 - s));
+  const rot = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
   let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
   for (let block = 0; block < padded.length; block += 64) {
     const W = new Int32Array(80);
