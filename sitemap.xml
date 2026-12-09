@@ -1191,6 +1191,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-base64-encoder-decoder.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/gitignore-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gitignore-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-image-prompt-generator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1231,6 +1238,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cron-expression-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/gitignore-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gitignore-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/hash-checksum-generator</loc>

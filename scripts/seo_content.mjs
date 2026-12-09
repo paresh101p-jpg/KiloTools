@@ -3669,6 +3669,35 @@ export const TOOL_CONTENT = {
       ['Is my data uploaded?', 'No. Everything runs in your own browser. The conversion is client-side and only leaves the page when you copy or download it yourself.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'gitignore-generator': {
+    tagline: 'Generate a .gitignore file by combining templates — Node, Python, Java, Android, Unity, Docker and more.',
+    intro: [
+      'A .gitignore file tells Git which files and folders to ignore — dependencies, build outputs, logs, environment files, IDE settings and OS clutter. Writing one from scratch is tedious and easy to get wrong. This generator lets you pick templates for your stack (language, OS, IDE, package manager, tools) and combines them into a ready-to-use .gitignore file with section headers, all in your browser.',
+      'Everything runs locally. There is no account to create, no API key to buy, and nothing is uploaded. The generated file stays on your device until you copy or download it.'
+    ],
+    features: [
+      ['50+ templates', 'Languages (Node, Python, Java, Go, Rust, C#, C++, PHP, Ruby, Swift, Kotlin, Dart, TypeScript…), OS (Windows, macOS, Linux), IDEs (VS Code, IntelliJ, Eclipse, Xcode, Vim, Emacs…), mobile (Android, iOS, Flutter, React Native) and tools (Docker, Kubernetes, Terraform, Unity, Unreal, Godot…).'],
+      ['Multi-template selection', 'Combine as many templates as your stack needs into one file with section headers.'],
+      ['Live preview', 'The combined .gitignore content updates as you select templates.'],
+      ['Copy and download', 'Copy the result to clipboard or download it as a .gitignore file.'],
+      ['Shareable link', 'Share your exact template selection through a link.'],
+      ['100% client-side', 'No sign-up, no API key, no upload — all generation happens in your own browser.']
+    ],
+    steps: [
+      'Pick templates for your stack (you can select several).',
+      'Review the combined .gitignore content in the live preview.',
+      'Copy the result or download it as a .gitignore file.',
+      'Save it in your repository root and share the setup link if needed.'
+    ],
+    faqs: [
+      ['Is the Gitignore Generator free?', 'Yes. All templates, multi-template selection, live preview, copy, download and the shareable link are free with no watermark or sign-up.'],
+      ['Do I need an account?', 'No. Just pick your templates, preview the .gitignore content and download it — no account, no API key, no upload.'],
+      ['Can I combine multiple templates?', 'Yes. Select as many templates as you need (for example Node, React, Docker and macOS together) and they are combined into one .gitignore file with section headers.'],
+      ['Are my selections uploaded?', 'No. Everything runs in your own browser. Templates are bundled in the page and combined locally — nothing is uploaded or stored on a server.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

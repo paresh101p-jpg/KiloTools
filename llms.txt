@@ -167,6 +167,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [YouTube Thumbnail Downloader](https://toolsmaya.com/?tool=youtube-thumbnail-downloader): Paste any YouTube video URL and download its thumbnail in every available quality — max resolution, high quality, medium, standard definition and default. 100% local, no API key, no sign-up.
 - [Text Case Converter](https://toolsmaya.com/?tool=text-case-converter): Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case. Live preview as you type — 100% local, no sign-up.
 - [Base64 Encoder & Decoder](https://toolsmaya.com/?tool=base64-encoder-decoder): Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type — 100% local, no API key, no sign-up.
+- [Gitignore Generator](https://toolsmaya.com/?tool=gitignore-generator): Generate a .gitignore file for your project by combining templates — Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and download — 100% local, no sign-up.
 
 ## Guides
 
@@ -176,6 +177,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Base64 Encoder & Decoder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/base64-encoder-decoder): Guide: Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type — 100% local, no API key, no sign-up.
 - [BMI Calculator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/bmi-calculator): Guide: Adult, child and pregnancy BMI with healthy ranges, waist risk context, alternative indices and a local trend chart. Metric or imperial, nothing.
 - [Cron Expression Generator & Explainer Guide | Tools Maya](https://toolsmaya.com/blog/cron-expression-generator): Guide: Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times. Free, private and instant.
+- [Gitignore Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/gitignore-generator): Guide: Generate a .gitignore file for your project by combining templates — Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and.
 - [Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/hash-checksum-generator): Guide: Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums — all in your browser.
 - [Open Graph & Social Card Previewer Guide | Tools Maya](https://toolsmaya.com/blog/og-image-preview): Guide: Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags. Free, private and.
 - [PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-merger): Guide: Combine PDFs in your browser with page ranges, per-file rotation, local password unlock and an optional table-of-contents page. No uploads, no sign-up.

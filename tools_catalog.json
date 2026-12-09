@@ -3300,6 +3300,28 @@
         "Copy result to clipboard, download as .txt, or share via link.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 162,
+      "slug": "gitignore-generator",
+      "name": "Gitignore Generator",
+      "category": "Developer & Security",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "description": "Generate a .gitignore file for your project by combining templates — Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and download — 100% local, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "135000",
+      "features": [
+        "Combine 50+ .gitignore templates for languages, OS, IDEs and tools.",
+        "Multi-template selection for mixed stacks.",
+        "Live preview of the combined .gitignore content.",
+        "Copy to clipboard or download as .gitignore.",
+        "Shareable link for your template selection.",
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }

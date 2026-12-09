@@ -123,6 +123,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/gitignore-generator",
+      "url": "https://toolsmaya.com/blog/gitignore-generator",
+      "title": "Gitignore Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate a .gitignore file for your project by combining templates — Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and.",
+      "image": "https://toolsmaya.com/assets/og/tool-gitignore-generator.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/hash-checksum-generator",
       "url": "https://toolsmaya.com/blog/hash-checksum-generator",
       "title": "Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ",
