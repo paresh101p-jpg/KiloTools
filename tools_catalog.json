@@ -3515,6 +3515,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 172,
+      "slug": "minecraft-sphere-generator",
+      "name": "Minecraft Sphere Generator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2a10 10 0 0 1 10 10\"></path><path d=\"M2 12a10 10 0 0 1 10-10\"></path></svg>",
+      "description": "Generate sphere and dome layer-by-layer block layouts for Minecraft. Each Y layer shows exact blocks to place — perfect for domes, towers, and round structures — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Generate full spheres or half domes layer by layer",
+        "Adjustable radius from 1 to 64 blocks",
+        "Each Y layer shown as a 2D block grid",
+        "Click any block for relative X/Y/Z coordinates",
+        "Export all layers as a PNG reference image"
+      ],
+      "searchVolume": 600000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

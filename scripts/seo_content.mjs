@@ -3955,6 +3955,34 @@ export const TOOL_CONTENT = {
       ['Can I download the circle as an image?', 'Yes. Click “Download PNG” to save the circle grid as a reference image.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'minecraft-sphere-generator': {
+    tagline: 'Generate Minecraft sphere and dome layer-by-layer block layouts — exact coordinates, PNG export, 100% local.',
+    intro: [
+      'The Minecraft Sphere Generator helps you build perfect spheres and domes in Minecraft. Instead of guessing block placement, this tool calculates every horizontal layer (Y level) and shows you exactly which blocks to place.',
+      'Choose full sphere or dome, set the radius in blocks, and click Generate. Each layer appears as a 2D grid — green cells are the blocks to place at that Y level. Click any block for its relative X, Y, Z coordinates. Export the full sphere as a PNG reference image. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Generate full spheres or half domes layer by layer',
+      'Adjustable radius from 1 to 64 blocks',
+      'Each Y layer shown as a 2D block grid',
+      'Click any block for relative X, Y, Z coordinates',
+      'Export all layers as a PNG reference image; 100% client-side'
+    ],
+    steps: [
+      'Enter the sphere radius in blocks (larger = bigger sphere).',
+      'Choose Full Sphere or Dome (half sphere) type.',
+      'Click “Generate Sphere” to see all Y layers.',
+      'Build each layer in Minecraft using the green blocks at the shown Y level.',
+      'Click any block for coordinates, or download the full sphere as PNG.'
+    ],
+    faqs: [
+      ['Is this Minecraft sphere generator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Can I make domes instead of full spheres?', 'Yes. Choose “Dome (half)” to generate only the top half of a sphere.'],
+      ['Do I need to upload my Minecraft world?', 'No. Nothing is uploaded. All sphere layers are calculated locally in your browser.'],
+      ['Can I download the sphere layout as an image?', 'Yes. Click “Download PNG” to save all layers as a reference image.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
 
