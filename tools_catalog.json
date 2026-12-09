@@ -3128,6 +3128,28 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 154,
+      "slug": "og-image-preview",
+      "name": "Open Graph & Social Card Previewer",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>",
+      "description": "Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags.",
+      "features": [
+        "Live social card preview for X/Twitter, Facebook, LinkedIn, and Discord",
+        "Preview local images offline or test remote 1200x630 OG image URLs",
+        "Character counter for OG title (60 chars) and description (155 chars)",
+        "Auto-generated Open Graph & Twitter Card HTML meta tags",
+        "1-click Copy HTML button",
+        "100% client-side — nothing uploaded to any server"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

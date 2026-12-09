@@ -3465,6 +3465,35 @@ export const TOOL_CONTENT = {
       ['Can I see when my cron job will run next?', 'Yes. The tool automatically calculates and displays the next 5 scheduled run times in your local timezone.'],
       ['Is any data sent to a server?', 'No. All parsing and next-run calculations happen 100% locally in your browser.']
     ]
+  },
+  'og-image-preview': {
+    tagline: 'Preview Open Graph and Twitter/X social link cards and generate ready-to-paste meta tags.',
+    intro: [
+      'When someone shares your website link on X/Twitter, Facebook, LinkedIn, or Discord, the platform renders a rich preview card using your Open Graph (og:*) and Twitter Card meta tags. A cropped image, truncated title, or missing description can hurt click-through rates immediately.',
+      'Tools Maya Open Graph & Social Card Previewer lets you test your title, description, URL, and 1200×630 image—including local image files before you even deploy—and generates clean, valid HTML meta tags you can copy in one click. Everything runs 100% locally in your browser with zero ads.'
+    ],
+    features: [
+      'Interactive social card preview for X/Twitter, Facebook, LinkedIn, and Discord',
+      'Upload a local image file to preview 100% offline before publishing, or paste an image URL',
+      'Live character count tracking for OG title (60 chars) and description (155 chars)',
+      'Auto-generated Open Graph and Twitter Card (summary_large_image) HTML tags',
+      'One-click Copy HTML button for instant integration',
+      '100% client-side — your unpublished assets and URLs stay private'
+    ],
+    steps: [
+      'Enter your page OG Title, OG Description, Canonical URL, and Site Name.',
+      'Paste your 1200×630 OG Image URL or upload a local image file to preview offline.',
+      'Switch between X / Twitter, Facebook, LinkedIn, and Discord tabs to inspect each card layout.',
+      'Adjust title and description lengths using the live character counter.',
+      'Click Copy HTML to copy the generated Open Graph and Twitter Card meta tags into your <head>.'
+    ],
+    faqs: [
+      ['What is the recommended Open Graph image size?', '1200 × 630 pixels (1.91:1 aspect ratio) is the universal standard for Facebook, LinkedIn, X/Twitter summary_large_image, and Discord.'],
+      ['Can I preview a local image before uploading it to my server?', 'Yes. Use the local image file picker to preview how your PNG, JPG, or WebP banner looks inside social cards 100% offline.'],
+      ['Does this tool send my unpublished URLs or images anywhere?', 'No. Everything runs locally in your browser tab; nothing is uploaded or logged.'],
+      ['What is the difference between og:title and twitter:title?', 'Twitter/X falls back to og:title if twitter:title is omitted, but including both ensures maximum compatibility across all crawlers.'],
+      ['Is this tool free?', 'Yes, 100% free with no sign-up, no watermarks, and no ads.']
+    ]
   }
 };
 

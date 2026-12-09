@@ -105,6 +105,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/og-image-preview",
+      "url": "https://toolsmaya.com/blog/og-image-preview",
+      "title": "Open Graph & Social Card Previewer Guide | Tools Maya",
+      "summary": "Guide: Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags. Free, private and.",
+      "image": "https://toolsmaya.com/assets/og/tool-og-image-preview.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/pdf-merger",
       "url": "https://toolsmaya.com/blog/pdf-merger",
       "title": "PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ",
