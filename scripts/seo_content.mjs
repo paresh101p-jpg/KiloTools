@@ -4039,6 +4039,34 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All names are generated 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'minecraft-sensitivity-converter': {
+    tagline: 'Convert mouse sensitivity between Minecraft and other games — CS:GO, Valorant, Fortnite, Apex, Overwatch.',
+    intro: [
+      'The Minecraft Sensitivity Converter helps you match your mouse sensitivity across games. Whether you are moving from CS:GO, Valorant, Fortnite, Apex Legends, or Overwatch 2 to Minecraft (or vice versa), this tool gives you the converted sensitivity instantly.',
+      'Pick the source game, enter your sensitivity, pick the target game, and click Convert. The result shows your equivalent sensitivity so your aim feels the same everywhere. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Convert sensitivity from any game to Minecraft',
+      'Convert Minecraft sensitivity to other games',
+      'Supports CS:GO/CS2, Valorant, Fortnite, Apex, Overwatch 2',
+      'Custom multiplier option for any game',
+      '100% client-side calculation; no server'
+    ],
+    steps: [
+      'Select the source game from the “From” dropdown.',
+      'Select the target game from the “To” dropdown.',
+      'Enter your sensitivity value.',
+      'Click Convert to see the converted sensitivity.',
+      'Use the result in your target game settings.'
+    ],
+    faqs: [
+      ['Is this Minecraft sensitivity converter free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Are the multipliers accurate?', 'They are approximate standard multipliers. Fine-tune in-game to match your muscle memory.'],
+      ['Can I convert from Minecraft to CS:GO?', 'Yes. Select Minecraft as “From” and CS:GO/CS2 as “To.”'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
 

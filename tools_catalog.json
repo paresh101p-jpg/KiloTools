@@ -3578,6 +3578,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 175,
+      "slug": "minecraft-sensitivity-converter",
+      "name": "Minecraft Sensitivity Converter",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><polyline points=\"18 6 23 11 18 16\"></polyline><polyline points=\"5 18 0 23 5 28\"></polyline></svg>",
+      "description": "Convert mouse sensitivity between Minecraft and other games like CS:GO, Valorant, Fortnite, Apex, Overwatch. Match your aim across titles — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Convert sensitivity from any game to Minecraft",
+        "Convert Minecraft sensitivity to other games",
+        "Supports CS:GO/CS2, Valorant, Fortnite, Apex, Overwatch 2",
+        "Custom multiplier option for any game",
+        "100% client-side calculation; no server"
+      ],
+      "searchVolume": 300000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }
