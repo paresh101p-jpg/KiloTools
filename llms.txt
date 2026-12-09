@@ -165,6 +165,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [VAT Calculator (UK & EU)](https://toolsmaya.com/?tool=vat-calculator): Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.
 - [AI Image Prompt Generator](https://toolsmaya.com/?tool=ai-image-prompt-generator): Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and aspect ratio controls — 100% local, no API key needed.
 - [YouTube Thumbnail Downloader](https://toolsmaya.com/?tool=youtube-thumbnail-downloader): Paste any YouTube video URL and download its thumbnail in every available quality — max resolution, high quality, medium, standard definition and default. 100% local, no API key, no sign-up.
+- [Text Case Converter](https://toolsmaya.com/?tool=text-case-converter): Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case. Live preview as you type — 100% local, no sign-up.
 
 ## Guides
 
@@ -183,6 +184,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SQL Formatter & Beautifier: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/sql-formatter): Guide: Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options. Free, private and instant.
 - [Strong Password, Passphrase & PIN Generator Guide | Tools](https://toolsmaya.com/blog/strong-password-generator): Guide: Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard.
 - [SVG to PNG, WebP & JPG Converter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/svg-to-png-converter): Guide: Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100%.
+- [Text Case Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/text-case-converter): Guide: Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case..
 - [Time Card Calculator — Weekly Hours, Overtime & Pay Guide |](https://toolsmaya.com/blog/time-card-calculator): Guide: Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks.
 - [Typing Speed Test: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/typing-speed-test): Guide: Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.
 - [VAT Calculator (UK & EU): Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/vat-calculator): Guide: Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print.

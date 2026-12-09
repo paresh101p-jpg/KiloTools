@@ -3612,6 +3612,34 @@ export const TOOL_CONTENT = {
       ['Are my links uploaded?', 'No. Everything runs in your own browser. The video ID is read from your input and thumbnails load directly from YouTube — nothing is uploaded or stored on a server.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'text-case-converter': {
+    tagline: 'Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case.',
+    intro: [
+      'Inconsistent casing slows down coding, writing and file naming. This converter lets you paste any text and instantly see it in ten common cases — useful for variable names (camelCase, PascalCase), database columns (snake_case), CSS classes and URLs (kebab-case), constants (CONSTANT_CASE), headlines (Title Case) and normal sentences.',
+      'Everything runs in your browser. There is no account to create, no API key to buy, and nothing is uploaded. The converted text stays on your device until you copy or download it yourself.'
+    ],
+    features: [
+      ['Ten case formats', 'UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case.'],
+      ['Live preview', 'The converted result updates as you type — no button clicks needed to see the output.'],
+      ['Character, word and line stats', 'See counts for your input text at a glance.'],
+      ['Copy, download and share', 'Copy the result to clipboard, download it as a .txt file, or share the exact setup through a link.'],
+      ['100% client-side', 'No sign-up, no API key, no upload — all conversion happens in your own browser.']
+    ],
+    steps: [
+      'Paste or type your text into the input box.',
+      'Pick a case format from the dropdown (conversion is live as you type).',
+      'Check the character, word and line count stats below the input.',
+      'Copy the result, download it as a .txt file, or share the setup link.'
+    ],
+    faqs: [
+      ['Is the Text Case Converter free?', 'Yes. All 10 case formats, live preview, copy, download and the shareable link are free with no watermark or sign-up.'],
+      ['Do I need an account?', 'No. Just open the page, paste or type your text and convert it instantly — no account, no API key, no upload.'],
+      ['Which text cases are supported?', 'UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case.'],
+      ['Is my text uploaded?', 'No. Everything runs in your own browser. The text is converted client-side and only leaves the page when you copy or download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 
