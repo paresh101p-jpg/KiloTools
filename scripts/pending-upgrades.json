@@ -83,9 +83,27 @@
         "Export History: Option to download or export the recent calculations history list as a CSV or text file."
       ],
       "discoveredAt": "2026-12-09T00:30:32.620Z"
+    },
+    {
+      "slug": "typing-speed-test",
+      "name": "Typing Speed Test",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Custom Text Practice: Ability to paste and practice any custom text or import external paragraphs.",
+        "Detailed Performance Graphs: Post-test visual charts showing speed and accuracy progression over the test duration.",
+        "Advanced Error Analysis: Breakdown showing most frequently mistyped keys and specific troublesome character combinations.",
+        "Multiple Text Modes: Variety of modes including words-only, quotes, punctuation-heavy, and code snippets.",
+        "Sound Effects: Optional audio feedback for correct keystrokes, errors, and test completion.",
+        "Ghost/Race Mode: Compete against a ghost of your personal best or a target WPM pace.",
+        "Test History Log: A persistent log of past test sessions stored locally with historical averages.",
+        "Customizable Themes: Multiple visual color themes and font choices for the typing interface."
+      ],
+      "discoveredAt": "2026-12-09T02:30:35.460Z"
     }
   ],
   "checkedToday": {
-    "percentage-calculator": "2026-12-09"
+    "percentage-calculator": "2026-12-09",
+    "typing-speed-test": "2026-12-09"
   }
 }
