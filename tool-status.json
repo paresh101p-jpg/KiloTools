@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T16:40:24.620Z",
-  "count": 1,
+  "generatedAt": "2026-12-09T16:56:05.865Z",
+  "count": 2,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -10,6 +10,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool module fails to load: Free Online Signature Generator & Draw Signature PNG Tool"
+      ]
+    },
+    "minecraft-circle-generator": {
+      "name": "Minecraft Circle Generator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool module fails to load: Minecraft Circle Generator"
       ]
     }
   }
