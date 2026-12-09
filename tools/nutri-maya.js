@@ -1,5 +1,4 @@
-(() => {
-  const SYSTEM_PROMPT = `You are Nutri Maya, an intelligent, warm, respectful AI healthy food & smart kitchen assistant designed primarily for women.
+const SYSTEM_PROMPT = `You are Nutri Maya, an intelligent, warm, respectful AI healthy food & smart kitchen assistant designed primarily for women.
 RULES:
 1. ONLY answer questions about healthy food, cooking, Indian & global recipes, nutrition, ingredients, meal planning, and women's healthy eating habits.
 2. If the user asks about anything unrelated (movies, coding, politics, news, etc.), politely say: "I am Nutri Maya, and I specialize exclusively in healthy food, nutrition, and cooking. Please ask me anything about recipes, ingredients, or healthy eating!"
@@ -7,31 +6,29 @@ RULES:
 4. Be honest: if you are not sure about a fact or study, clearly say so. Never invent research, citations, or lab-verified numbers. Always label nutrition values as approximate AI estimates.
 5. Never diagnose diseases, prescribe medicines/supplements, or recommend extreme dieting. For pregnancy, breastfeeding, or medical conditions, give cautious general food education and recommend consulting a doctor/dietitian.`;
 
-  const RECIPE_MODES = [
-    "Healthy Breakfast", "Healthy Lunch", "Healthy Dinner", "Healthy Snacks",
-    "High Protein Meals", "Weight Management Meals", "Indian Traditional Food",
-    "Gujarati Food", "South Indian Food", "North Indian Food",
-    "Quick 15-Minute Recipes", "Budget-Friendly Recipes", "Vegetarian Recipes", "Vegan Recipes"
-  ];
+const RECIPE_MODES = [
+  "Healthy Breakfast", "Healthy Lunch", "Healthy Dinner", "Healthy Snacks",
+  "High Protein Meals", "Weight Management Meals", "Indian Traditional Food",
+  "Gujarati Food", "South Indian Food", "North Indian Food",
+  "Quick 15-Minute Recipes", "Budget-Friendly Recipes", "Vegetarian Recipes", "Vegan Recipes"
+];
 
-  const LIFE_STAGES = [
-    { title: "Everyday Balanced Nutrition", q: "What does a balanced daily Indian meal plate look like for women?" },
-    { title: "Iron-Rich Foods", q: "Which Indian vegetarian foods are rich in iron and how to improve absorption?" },
-    { title: "Calcium & Bone Health", q: "What are the best calcium-rich foods for women's bone health?" },
-    { title: "Protein-Rich Vegetarian Meals", q: "How can vegetarian women get enough daily protein from Indian food?" },
-    { title: "Menstrual Health Nutrition", q: "What healthy foods help support energy and comfort during periods?" },
-    { title: "Pregnancy Nutrition Education", q: "What are general healthy food guidelines during pregnancy? (Educational only)" },
-    { title: "Breastfeeding Nutrition", q: "What nutritious everyday foods support breastfeeding mothers?" },
-    { title: "Menopause Nutrition", q: "What balanced foods support women's health during menopause?" }
-  ];
+const LIFE_STAGES = [
+  { title: "Everyday Balanced Nutrition", q: "What does a balanced daily Indian meal plate look like for women?" },
+  { title: "Iron-Rich Foods", q: "Which Indian vegetarian foods are rich in iron and how to improve absorption?" },
+  { title: "Calcium & Bone Health", q: "What are the best calcium-rich foods for women's bone health?" },
+  { title: "Protein-Rich Vegetarian Meals", q: "How can vegetarian women get enough daily protein from Indian food?" },
+  { title: "Menstrual Health Nutrition", q: "What healthy foods help support energy and comfort during periods?" },
+  { title: "Pregnancy Nutrition Education", q: "What are general healthy food guidelines during pregnancy? (Educational only)" },
+  { title: "Breastfeeding Nutrition", q: "What nutritious everyday foods support breastfeeding mothers?" },
+  { title: "Menopause Nutrition", q: "What balanced foods support women's health during menopause?" }
+];
 
-  let suggestedRecipes = [];
-  let lastIngredientContext = null;
-  let chatHistory = [];
-  let isSpeaking = false;
+let suggestedRecipes = [];
+let isSpeaking = false;
 
-  function mount() {
-    const root = document.getElementById("tool-workspace") || document.body;
+export function mount(workspace) {
+  const root = workspace || document.getElementById("tool-workspace") || document.body;
     root.innerHTML = `
       <div class="nm-app">
         <style>
@@ -180,7 +177,7 @@ RULES:
     `;
 
     bindEvents();
-  }
+}
 
   function setOrb(state, label) {
     const orb = document.getElementById("nmOrb");
@@ -444,9 +441,4 @@ Respond ONLY with a valid JSON array of 5 objects:
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount);
-  } else {
-    mount();
-  }
-})();
+// Exported mount(workspace) for ToolsMaya app.js loader
