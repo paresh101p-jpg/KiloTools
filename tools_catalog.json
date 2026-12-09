@@ -3040,7 +3040,29 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "id": 149
+    },
+    {
+      "id": 150,
+      "slug": "signature-maker",
+      "name": "Signature Maker — Draw, Type & Transparent PNG",
+      "category": "Image & Media",
+      "description": "Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "features": [
+        "Draw a signature with mouse or finger using smoothed quadratic strokes.",
+        "Type mode with five script fonts, slant control and instant preview.",
+        "Upload a photo of a signature and remove a white background with a threshold slider.",
+        "Export a transparent PNG at 600, 1200 or 2400 pixels wide.",
+        "Export a true vector SVG from draw and type modes that never blurs.",
+        "Copy the signature image straight to the clipboard — 100% local, no account."
+      ],
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17c3-1 4.5-4 6-7s2.5-4 4-4 1.5 2 .5 4.5S10 15 10 16.5 11 19 13 18s3-3.5 4.5-3.5c1 0 1.2.8 2.5.8 1 0 1.5-.4 1-1.3-.4-.7-1.2-1-1.5-2\"/><path d=\"M4 21h16\"/></svg>"
     }
   ]
 }

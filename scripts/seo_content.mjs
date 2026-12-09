@@ -3345,6 +3345,37 @@ export const TOOL_CONTENT = {
       ['Does it support code blocks and lists?', 'Yes, it supports fenced code blocks, inline code, ordered/unordered lists, blockquotes, links, and headings.'],
       ['Does it work offline?', 'Yes, once loaded, Tools Maya works offline as a PWA.']
     ]
+  },
+
+  'signature-maker': {
+    tagline: 'Signature maker — draw, type or clean up a signature and export a transparent PNG or SVG.',
+    intro: [
+      'A signature is still required on contracts, tax forms, lease agreements and job offers, but scanning a paper signature means printing, signing and photographing a page. This maker lets you create a clean signature in the browser instead: draw it with a mouse or finger, type your name in a script font and adjust the slant, or upload a photo of an existing signature and knock out the paper background with a threshold slider.',
+      'The drawing engine smooths pointer input into quadratic curves, so strokes from a phone screen do not look jagged. Export a transparent PNG at 600, 1200 or 2400 pixels wide for forms and documents, or a true vector SVG that stays sharp at any size. There is no sign-up, no watermark, and the signature never leaves your device — which matters more for a signature than almost anything else you type online.'
+    ],
+    features: [
+      ['Draw with finger or mouse', 'Smoothed stroke rendering with adjustable pen width and ink colour.'],
+      ['Type in a script font', 'Five cursive font stacks with a slant slider and live preview.'],
+      ['Clean up an uploaded photo', 'Load a picture of your signature and remove a white background with a threshold control.'],
+      ['Transparent PNG export', 'Download at 600, 1200 or 2400 pixels wide with a real transparent background.'],
+      ['Vector SVG export', 'Export a scalable SVG from draw and type modes that never blurs.'],
+      ['Nothing uploaded', 'The canvas stays in your browser tab — no account, no watermark, no server copy of your signature.']
+    ],
+    steps: [
+      'Choose Draw, Type or Upload at the top of the tool.',
+      'Draw inside the box, type your name and pick a script font, or upload a photo of your signature.',
+      'Adjust the ink colour, pen width or background threshold until the preview looks right.',
+      'Pick the export size you need for the document.',
+      'Download the transparent PNG or SVG, or copy the image straight to the clipboard.'
+    ],
+    faqs: [
+      ['Is the signature maker free?', 'Yes. There is no account, no watermark, no daily limit and no ads covering the canvas.'],
+      ['Is my signature uploaded anywhere?', 'No. Drawing, typing and background removal all happen in your browser tab. Nothing is sent to a server.'],
+      ['Does the PNG have a transparent background?', 'Yes. The exported PNG keeps only the ink, so it sits cleanly on top of a PDF or form.'],
+      ['Can I use it on a phone?', 'Yes. The canvas accepts touch input and the strokes are smoothed, so a finger signature still looks natural.'],
+      ['Can I fix a signature I already scanned?', 'Upload the photo and raise the background threshold until the paper disappears, then export a transparent PNG.'],
+      ['Is a signature made this way legally valid?', 'Electronic signatures are widely accepted for many contracts, but rules differ by country and document type. Check the requirements for anything legally binding.']
+    ]
   }
 };
 

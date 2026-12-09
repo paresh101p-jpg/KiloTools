@@ -1107,6 +1107,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/signature-maker</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-signature-maker.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-text-cleaner</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1154,6 +1161,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/signature-maker</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-signature-maker.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/strong-password-generator</loc>
