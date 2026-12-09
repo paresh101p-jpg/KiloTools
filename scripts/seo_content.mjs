@@ -3640,6 +3640,35 @@ export const TOOL_CONTENT = {
       ['Is my text uploaded?', 'No. Everything runs in your own browser. The text is converted client-side and only leaves the page when you copy or download it yourself.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'base64-encoder-decoder': {
+    tagline: 'Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support.',
+    intro: [
+      'Base64 turns binary data or text into an ASCII-safe string of letters, numbers, plus, slash and equals signs. It is used to embed images in HTML/CSS, encode email attachments, store credentials in config files and transport binary data through text-only channels. This tool encodes any text to Base64 and decodes any valid Base64 string back to readable text — including emoji and international characters, thanks to full UTF-8 support.',
+      'Everything runs in your browser using built-in browser functions. There is no API key to buy, no account to create, and nothing is uploaded. Your data stays on your device until you copy or download it.'
+    ],
+    features: [
+      ['Encode to Base64', 'Convert plain text into a Base64 string instantly.'],
+      ['Decode from Base64', 'Turn a Base64 string back into readable plain text.'],
+      ['UTF-8 support', 'Emoji and international characters encode and decode correctly.'],
+      ['Live preview', 'The result updates as you type — no extra clicks needed.'],
+      ['Copy, download and share', 'Copy the result to clipboard, download it as a .txt file, or share the setup via link.'],
+      ['100% client-side', 'No API key, no sign-up, no upload — all conversion happens in your own browser.']
+    ],
+    steps: [
+      'Pick Encode to Base64 or Decode from Base64 from the mode dropdown.',
+      'Paste or type your text or Base64 string into the input box.',
+      'Read the live result below, and check the input/output character counts.',
+      'Copy the result, download it as a .txt file, or share the setup link.'
+    ],
+    faqs: [
+      ['Is the Base64 Encoder/Decoder free?', 'Yes. Encoding, decoding, live preview, copy, download and the shareable link are free with no watermark or sign-up.'],
+      ['Do I need an API key?', 'No. Base64 encoding and decoding are done with your browser\'s built-in functions — no key, no account, no upload.'],
+      ['Does it support UTF-8 and emoji?', 'Yes. The converter uses TextEncoder/TextDecoder, so emoji and international characters encode and decode correctly.'],
+      ['Is my data uploaded?', 'No. Everything runs in your own browser. The conversion is client-side and only leaves the page when you copy or download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

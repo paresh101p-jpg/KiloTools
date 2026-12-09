@@ -69,6 +69,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/base64-encoder-decoder",
+      "url": "https://toolsmaya.com/blog/base64-encoder-decoder",
+      "title": "Base64 Encoder & Decoder: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type — 100% local, no API key, no sign-up.",
+      "image": "https://toolsmaya.com/assets/og/tool-base64-encoder-decoder.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/bmi-calculator",
       "url": "https://toolsmaya.com/blog/bmi-calculator",
       "title": "BMI Calculator Guide: Free Tool, Examples, Tips & FAQ",

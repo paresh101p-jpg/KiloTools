@@ -3279,6 +3279,27 @@
         "Copy result to clipboard, download as .txt, or share the exact setup via link.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 161,
+      "slug": "base64-encoder-decoder",
+      "name": "Base64 Encoder & Decoder",
+      "category": "Developer & Security",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "description": "Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type — 100% local, no API key, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "200000",
+      "features": [
+        "Encode text to Base64 and decode Base64 back to plain text.",
+        "Full UTF-8 support for emoji and international characters.",
+        "Live preview as you type with input/output character stats.",
+        "Copy result to clipboard, download as .txt, or share via link.",
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }
