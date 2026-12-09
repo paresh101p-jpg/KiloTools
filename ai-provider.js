@@ -48,7 +48,7 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
-    } catch (_) {}
+    } catch (_) { }
     return { provider: "gemini", apiKey: "" };
   }
 
@@ -168,8 +168,8 @@
         <div class="tm-ai-row">
           <select id="tm-ai-provider" class="tm-ai-select" aria-label="Select AI Provider">
             ${Object.entries(PROVIDERS)
-              .map(([k, v]) => `<option value="${k}" ${cfg.provider === k ? "selected" : ""}>${v.name}</option>`)
-              .join("")}
+        .map(([k, v]) => `<option value="${k}" ${cfg.provider === k ? "selected" : ""}>${v.name}</option>`)
+        .join("")}
           </select>
           <a id="tm-ai-get-btn" class="tm-ai-get-btn" href="${PROVIDERS[cfg.provider]?.url || PROVIDERS.gemini.url}" target="_blank" rel="noopener">Get Free Key ↗</a>
           <button id="tm-ai-guide-toggle" class="tm-ai-btn tm-ai-guide-btn" type="button">Steps</button>

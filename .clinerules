@@ -1,0 +1,10 @@
+# KiloTools Skill Rules (Compact)
+
+When working in `e:\Paresh\Auto Post\KiloTools`:
+1. **Full Skill Reference:** Read `C:\Users\Admin\.gemini\config\skills\kilotools-skill\kilotools-skill\SKILL.md` if you need detailed templates/steps.
+2. **NO `/tools/` Pages:** Never create `tools/<slug>/index.html` or any `/tools/` directory pages.
+3. **Blog Only (`blog/`):**
+   - When adding a new tool, add it to `tools_catalog.json`, create its guide/blog at `blog/<slug>.html`, and update `blog/index.html` (using the same 4-card home-page UI: 1200/630 thumbnail, colored `cat-tab active` pill, title, description, colored `Read Guide ->` button).
+   - When updating an existing tool, update its corresponding `blog/<slug>.html` and `blog/index.html`.
+   - Do NOT add an `All KiloTools utilities` section to `blog/index.html`.
+4. **Deploy:** After editing, run `git add`, `git commit`, `git push`, and `firebase deploy --only hosting` in `e:\Paresh\Auto Post\KiloTools`.
