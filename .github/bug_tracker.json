@@ -839,7 +839,7 @@
       "id": "e90bb10a43ab",
       "status": "open",
       "foundAt": "2026-12-07T13:10:56.073Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:56:57.270Z",
       "reopenedAt": "2026-12-09T09:49:05.673Z"
     },
     {
@@ -2880,7 +2880,7 @@
       "id": "f37bbef5e5f5",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -2893,7 +2893,7 @@
       "id": "2417c24c96ec",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -2906,7 +2906,7 @@
       "id": "a8d248a444d2",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -2919,7 +2919,7 @@
       "id": "df9c5e667779",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -2932,7 +2932,7 @@
       "id": "4f600c6bf0f7",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -2945,7 +2945,7 @@
       "id": "ef4287a37915",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3465,7 +3465,7 @@
       "id": "32cb0a5aa509",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3478,7 +3478,7 @@
       "id": "bb6c28d5e5ff",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3491,7 +3491,7 @@
       "id": "f22ec5535934",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3504,7 +3504,7 @@
       "id": "5deb884609d0",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3517,7 +3517,7 @@
       "id": "3d848ec8b766",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3530,7 +3530,7 @@
       "id": "7c852c6612bb",
       "status": "open",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T09:56:57.270Z"
     },
     {
       "type": "tool",
@@ -3547,7 +3547,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T09:49:05.673Z",
+  "updatedAt": "2026-12-09T09:56:57.270Z",
   "summary": {
     "open": 13,
     "security": 0,
@@ -3557,13 +3557,13 @@
     "high": 6
   },
   "lastAuditFiles": {
-    "js": 176,
-    "html": 326
+    "js": 177,
+    "html": 328
   },
   "lastFunctionalTests": {
-    "tested": 158,
-    "mounted": 152,
-    "interacted": 152,
+    "tested": 159,
+    "mounted": 153,
+    "interacted": 153,
     "failures": 6
   }
 }
