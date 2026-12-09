@@ -50,7 +50,7 @@ export function mount(container) {
     otThreshold: 40,
     otMultiplier: 1.5,
     hourlyRate: 0,
-    roundTo: 'none' // none | 5 | 10 | 15
+    roundTo: 'none'
   };
 
   try {
@@ -67,9 +67,8 @@ export function mount(container) {
 
   const head = el('div', 'display:flex;flex-direction:column;gap:6px;');
   head.appendChild(el('h3', 'margin:0;font-size:1.1rem;', 'Weekly time card'));
-  head.appendChild(el('p', 'margin:0;font-size:0.86rem;color:var(--muted);', 'Enter clock-in and clock-out times for each day. Overnight shifts are supported (clock-out earlier than clock-in counts as next day). Break minutes are deducted from the total.'));
+  head.appendChild(el('p', 'margin:0;font-size:0.86rem;color:var(--muted);', 'Enter clock-in and clock-out times for each day. Overnight shifts are supported (a clock-out earlier than clock-in counts as the next day). Break minutes are deducted from the total.'));
 
-  // Settings
   const settings = el('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0;');
   const labelStyle = 'display:block;font-size:0.76rem;font-weight:600;color:var(--muted);margin-bottom:4px;';
   const inputStyle = 'width:100%;padding:9px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.86rem;box-sizing:border-box;';
@@ -122,7 +121,6 @@ export function mount(container) {
   settings.appendChild(rate.group);
   settings.appendChild(roundGroup);
 
-  // Table
   const tableWrap = el('div', 'width:100%;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--bg);');
   const table = document.createElement('table');
   table.style.cssText = 'width:100%;min-width:640px;border-collapse:collapse;font-size:0.86rem;';
@@ -194,7 +192,6 @@ export function mount(container) {
     rowRefs.push({ row, hoursTd, noteTd, breakInp, inInp: inCell.inp, outInp: outCell.inp });
   });
 
-  // Summary
   const summary = el('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;');
   function makeStat(label) {
     const card = el('div', 'padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0;');
@@ -209,7 +206,6 @@ export function mount(container) {
   const overtimeVal = makeStat('Overtime hours');
   const grossVal = makeStat('Gross pay');
 
-  // Actions
   const actions = el('div', 'display:flex;flex-wrap:wrap;gap:8px;');
   const btnStyle = 'padding:9px 14px;border-radius:9px;border:1px solid var(--border-outer);background:var(--bg);color:var(--text);font-size:0.85rem;font-weight:600;cursor:pointer;';
 
@@ -224,6 +220,10 @@ export function mount(container) {
       lines.push([row.day, row.inTime || '', row.outTime || '', row.breakMin || '0', fmtHours(mins)].map(escapeCsv).join(','));
     });
     lines.push(['TOTAL', '', '', '', fmtHours(totalMin)].map(escapeCsv).join(','));
+    if (typeof URL.createObjectURL !== 'function') {
+      status.textContent = 'CSV download is not available in this browser.';
+      return;
+    }
     const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -239,22 +239,89 @@ export function mount(container) {
   const printBtn = el('button', btnStyle, 'Print');
   printBtn.type = 'button';
   printBtn.addEventListener('click', () => {
-    const w = window.open('', '_blank', 'width=900,height=700');
-    if (!w) { status.textContent = 'Pop-up blocked. Allow pop-ups to print.'; return; }
-    const rowsHtml = rowRefs.map(({ row }) => {
-      const mins = computeRowMinutes(row).minutes;
-      const safe = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return '<tr><td>' + safe(row.day) + '</td><td>' + safe(row.inTime || '-') + '</td><td>' + safe(row.outTime || '-') + '</td><td>' + safe(row.breakMin || '0') + '</td><td>' + safe(fmtHours(mins)) + '</td></tr>';
-    }).join('');
     const total = rowRefs.reduce((acc, { row }) => acc + computeRowMinutes(row).minutes, 0);
-    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Time Card</title>' +
-      '<style>body{font-family:system-ui,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f5f5f5}h1{font-size:20px}</style>' +
-      '</head><body><h1>Time Card</h1><table><thead><tr><th>Day</th><th>Clock In</th><th>Clock Out</th><th>Break (min)</th><th>Hours</th></tr></thead><tbody>' +
-      rowsHtml + '</tbody><tfoot><tr><th colspan="4">Total</th><th>' + fmtHours(total) + ' (' + fmtHM(total) + ')</th></tr></tfoot></table>' +
-      '<p style="margin-top:16px;font-size:12px;color:#555">Generated locally by Tools Maya.</p></body></html>');
-    w.document.close();
-    w.focus();
-    try { w.print(); } catch (_) {}
+
+    // Build the print view entirely from DOM nodes, so no raw HTML is ever written.
+    function fillPrintDoc(doc) {
+      if (!doc || !doc.body || !doc.head) return false;
+      doc.title = 'Time Card';
+      const style = doc.createElement('style');
+      style.textContent = 'body{font-family:system-ui,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f5f5f5}h1{font-size:20px}';
+      doc.head.appendChild(style);
+
+      const h1 = doc.createElement('h1');
+      h1.textContent = 'Time Card';
+      doc.body.appendChild(h1);
+
+      const tbl = doc.createElement('table');
+      const thead2 = doc.createElement('thead');
+      const headRow2 = doc.createElement('tr');
+      ['Day', 'Clock In', 'Clock Out', 'Break (min)', 'Hours'].forEach((label) => {
+        const th = doc.createElement('th');
+        th.textContent = label;
+        headRow2.appendChild(th);
+      });
+      thead2.appendChild(headRow2);
+      tbl.appendChild(thead2);
+
+      const tbody2 = doc.createElement('tbody');
+      rowRefs.forEach(({ row }) => {
+        const tr = doc.createElement('tr');
+        [row.day, row.inTime || '-', row.outTime || '-', row.breakMin || '0', fmtHours(computeRowMinutes(row).minutes)].forEach((val) => {
+          const td = doc.createElement('td');
+          td.textContent = String(val);
+          tr.appendChild(td);
+        });
+        tbody2.appendChild(tr);
+      });
+      tbl.appendChild(tbody2);
+
+      const tfoot = doc.createElement('tfoot');
+      const totalRow = doc.createElement('tr');
+      const totalLabel = doc.createElement('th');
+      totalLabel.colSpan = 4;
+      totalLabel.textContent = 'Total';
+      const totalVal = doc.createElement('th');
+      totalVal.textContent = fmtHours(total) + ' (' + fmtHM(total) + ')';
+      totalRow.appendChild(totalLabel);
+      totalRow.appendChild(totalVal);
+      tfoot.appendChild(totalRow);
+      tbl.appendChild(tfoot);
+      doc.body.appendChild(tbl);
+
+      const note = doc.createElement('p');
+      note.style.cssText = 'margin-top:16px;font-size:12px;color:#555';
+      note.textContent = 'Generated locally by Tools Maya.';
+      doc.body.appendChild(note);
+      return true;
+    }
+
+    try {
+      const w = window.open('', '_blank', 'width=900,height=700');
+      if (w && fillPrintDoc(w.document)) {
+        w.focus();
+        try { w.print(); } catch (_) { /* user can print from the new tab */ }
+        status.textContent = 'Print view opened in a new tab.';
+        return;
+      }
+    } catch (_) { /* fall through to the hidden iframe */ }
+
+    try {
+      const frame = document.createElement('iframe');
+      frame.setAttribute('title', 'Time card print view');
+      frame.style.cssText = 'position:fixed;width:0;height:0;border:0;left:-9999px;';
+      document.body.appendChild(frame);
+      const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (fillPrintDoc(doc)) {
+        try { if (frame.contentWindow) frame.contentWindow.print(); } catch (_) {}
+        status.textContent = 'Print dialog opened.';
+      } else {
+        status.textContent = 'Printing is not supported in this browser — download the CSV instead.';
+      }
+      setTimeout(() => { try { frame.remove(); } catch (_) {} }, 8000);
+    } catch (_) {
+      status.textContent = 'Printing is not supported in this browser — download the CSV instead.';
+    }
   });
 
   const clearBtn = el('button', btnStyle, 'Clear all');
@@ -356,14 +423,13 @@ export function mount(container) {
     overtimeVal.textContent = fmtHours(otMin);
     grossVal.textContent = rateVal > 0 ? ('$' + gross.toFixed(2)) : 'Set rate';
 
-    // expose for share
     state._totalHours = Number(fmtHours(totalMin));
     state._overtimeHours = Number(fmtHours(otMin));
     state._gross = rateVal > 0 ? Number(gross.toFixed(2)) : 0;
   }
 
-  if (window.MayaShare && typeof window.MayaShare.mountButtons === 'function') {
-    window.MayaShare.mountButtons(actions, () => ({
+  if (window.KiloShare && typeof window.KiloShare.mountButtons === 'function') {
+    window.KiloShare.mountButtons(actions, () => ({
       otThreshold: state.otThreshold,
       otMultiplier: state.otMultiplier,
       hourlyRate: state.hourlyRate,
