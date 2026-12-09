@@ -3172,6 +3172,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 156,
+      "slug": "svg-to-png-converter",
+      "name": "SVG to PNG, WebP & JPG Converter",
+      "category": "Image & Media",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>",
+      "description": "Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "90000",
+      "features": [
+        "Convert .svg files or pasted SVG markup to PNG, WebP, or JPG in-browser",
+        "1x, 2x Retina, 4x Ultra HD, and 8x Print scaling without blur",
+        "Preserve transparent backgrounds or apply solid white/black backgrounds",
+        "Adjustable output quality (10-100) for WebP and JPG",
+        "100% client-side Canvas rendering with zero server uploads"
+      ]
     }
   ]
 }

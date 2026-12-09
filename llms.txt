@@ -161,6 +161,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cron Expression Generator & Explainer](https://toolsmaya.com/?tool=cron-expression-generator): Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times.
 - [Open Graph & Social Card Previewer](https://toolsmaya.com/?tool=og-image-preview): Preview Open Graph and Twitter/X social link cards for X, Facebook, LinkedIn, and Discord, and generate ready-to-paste meta tags.
 - [Regex Tester & Debugger](https://toolsmaya.com/?tool=regex-tester): Test JavaScript regular expressions with live match highlighting, capture group inspection, flags, presets, and replace mode.
+- [SVG to PNG, WebP & JPG Converter](https://toolsmaya.com/?tool=svg-to-png-converter): Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100% local.
 
 ## Guides
 
@@ -177,6 +178,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Signature Maker — Draw, Type & Transparent PNG Guide |](https://toolsmaya.com/blog/signature-maker): Guide: Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.
 - [SQL Formatter & Beautifier: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/sql-formatter): Guide: Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options. Free, private and instant.
 - [Strong Password, Passphrase & PIN Generator Guide | Tools](https://toolsmaya.com/blog/strong-password-generator): Guide: Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard.
+- [SVG to PNG, WebP & JPG Converter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/svg-to-png-converter): Guide: Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100%.
 - [Time Card Calculator — Weekly Hours, Overtime & Pay Guide |](https://toolsmaya.com/blog/time-card-calculator): Guide: Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks.
 - [Typing Speed Test: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/typing-speed-test): Guide: Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.
 - [Word Counter & Text Analyzer: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/word-counter): Guide: Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal..

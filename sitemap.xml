@@ -1149,6 +1149,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/svg-to-png-converter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-text-cleaner</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1238,6 +1245,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-strong-password-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/svg-to-png-converter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/time-card-calculator</loc>
