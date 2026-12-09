@@ -49,7 +49,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
     } catch (_) {}
-    return { provider: "groq", apiKey: "" };
+    return { provider: "gemini", apiKey: "" };
   }
 
   function saveConfig(cfg) {
@@ -59,7 +59,7 @@
 
   function clearConfig() {
     localStorage.removeItem(STORAGE_KEY);
-    window.dispatchEvent(new CustomEvent("toolsmaya:ai-config-changed", { detail: { provider: "groq", apiKey: "" } }));
+    window.dispatchEvent(new CustomEvent("toolsmaya:ai-config-changed", { detail: { provider: "gemini", apiKey: "" } }));
   }
 
   async function generate(prompt, systemPrompt = "You are a helpful AI assistant.") {
@@ -171,7 +171,7 @@
               .map(([k, v]) => `<option value="${k}" ${cfg.provider === k ? "selected" : ""}>${v.name}</option>`)
               .join("")}
           </select>
-          <a id="tm-ai-get-btn" class="tm-ai-get-btn" href="${PROVIDERS[cfg.provider]?.url || PROVIDERS.groq.url}" target="_blank" rel="noopener">Get Free Key ↗</a>
+          <a id="tm-ai-get-btn" class="tm-ai-get-btn" href="${PROVIDERS[cfg.provider]?.url || PROVIDERS.gemini.url}" target="_blank" rel="noopener">Get Free Key ↗</a>
           <button id="tm-ai-guide-toggle" class="tm-ai-btn tm-ai-guide-btn" type="button">Steps</button>
           <input id="tm-ai-key-input" class="tm-ai-input" type="password" value="${cfg.apiKey || ""}" placeholder="${PROVIDERS[cfg.provider]?.placeholder || ""}" />
           <button id="tm-ai-save-btn" class="tm-ai-btn tm-ai-save" type="button">Save</button>
