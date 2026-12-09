@@ -877,8 +877,11 @@ body {
   border-color: #6366f1;
 }
 
-/* Polish Bookmark Button & Inline Share Button */
+/* Polish Bookmark & How to Work Buttons (Same Style) */
+#tool-guide-link,
 #tool-bookmark-btn {
+  display: inline-flex;
+  align-items: center;
   padding: 7px 14px;
   border-radius: 999px;
   border: 1.5px solid #cbd5e1;
@@ -886,13 +889,15 @@ body {
   color: #0f172a;
   font-weight: 600;
   font-size: 0.84rem;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
+#tool-guide-link:hover,
 #tool-bookmark-btn:hover {
-  border-color: #f59e0b;
-  background: #fffbeb;
-  color: #b45309;
+  border-color: #6366f1;
+  background: #eef2ff;
+  color: #4f46e5;
 }
 .tm-inline-share-btn {
   margin-left: 8px;
