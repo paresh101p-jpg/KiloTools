@@ -3983,6 +3983,34 @@ export const TOOL_CONTENT = {
       ['Can I download the sphere layout as an image?', 'Yes. Click “Download PNG” to save all layers as a reference image.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'minecraft-xp-level-calculator': {
+    tagline: 'Convert Minecraft XP to levels and back — exact XP needed, next-level progress, 100% local.',
+    intro: [
+      'The Minecraft XP / Level Calculator helps you quickly convert between experience points and player levels. Whether you are planning an enchantment setup or tracking your progress, this tool gives you exact numbers.',
+      'Enter your current XP to see your level, or enter a target level to see the total XP required. The tool also shows how much XP you need for the next level and a progress bar. Everything is calculated locally in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Convert XP to Minecraft level instantly',
+      'Convert level to total XP required',
+      'See XP needed for the next level',
+      'Visual progress bar to next level',
+      '100% client-side calculation; no server, no sign-up'
+    ],
+    steps: [
+      'Choose “XP → Level” or “Level → XP” mode.',
+      'Enter your XP value or target level.',
+      'Click “Calculate” to see the result.',
+      'Read the level, total XP, XP for next level, and progress percentage.',
+      'Use the progress bar to see how close you are to the next level.'
+    ],
+    faqs: [
+      ['Is this Minecraft XP calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Does it work for all Minecraft versions?', 'Yes. It uses the standard Minecraft XP formula used across most versions.'],
+      ['Can I calculate XP for level 100?', 'Yes. The calculator supports high levels using the standard XP formula.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
 

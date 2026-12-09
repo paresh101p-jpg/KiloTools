@@ -3536,6 +3536,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 173,
+      "slug": "minecraft-xp-level-calculator",
+      "name": "Minecraft XP Level Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M18 18h-8\"></path><path d=\"M18 18v-8\"></path></svg>",
+      "description": "Convert between Minecraft XP and levels. Calculate total XP for a target level, or find what level your current XP gives you — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Convert XP to Minecraft level",
+        "Convert level to total XP required",
+        "Show XP needed for next level",
+        "Progress bar to next level",
+        "100% client-side calculation, no server"
+      ],
+      "searchVolume": 500000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }
