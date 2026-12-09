@@ -162,8 +162,8 @@
     bar.innerHTML = `
       <div class="tm-ai-inner">
         <div class="tm-ai-top">
-          <strong class="tm-ai-title">✨ Unlock All AI Tools Free — 100% Private in Browser</strong>
-          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "1 Key = All AI Tools"}</span>
+          <strong class="tm-ai-title">✨ Unlock All AI Tools Free — 100% Private in Browser - 1 Key = All AI Tools</strong>
+          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "⚪ Not Set"}</span>
         </div>
         <div class="tm-ai-row">
           <select id="tm-ai-provider" class="tm-ai-select" aria-label="Select AI Provider">
