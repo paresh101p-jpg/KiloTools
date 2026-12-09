@@ -399,7 +399,8 @@ function renderCategories() {
 
   visibleCats.forEach((cat) => {
     const btn = document.createElement('button');
-    btn.className = `cat-tab ${cat === activeCategory ? 'active' : ''}`;
+    const isCatActive = cat === 'All' ? (activeCategory === 'All' && activeSort === 'popular') : (cat === activeCategory);
+    btn.className = `cat-tab ${isCatActive ? 'active' : ''}`;
     btn.textContent = cat;
     btn.style.setProperty('--cat-color', getCatColor(cat));
     btn.style.setProperty('--cat-color-2', getCatColor2(cat));
