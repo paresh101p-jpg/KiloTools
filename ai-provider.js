@@ -245,9 +245,64 @@
     generate
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderAIKeyBar);
-  } else {
+  function renderShareButton() {
+    if (document.getElementById("tm-share-fab")) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "tm-share-wrap";
+    wrap.innerHTML = `
+      <div id="tm-share-menu" class="tm-share-menu hidden">
+        <a id="tm-sh-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a id="tm-sh-tg" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a id="tm-sh-x" target="_blank" rel="noopener">𝕏 Twitter</a>
+        <a id="tm-sh-fb" target="_blank" rel="noopener">📘 Facebook</a>
+        <button id="tm-sh-copy" type="button">📋 Copy Link</button>
+      </div>
+      <button id="tm-share-fab" class="tm-share-fab" type="button" title="Share this tool">
+        <span>🚀 Share Tool</span>
+      </button>
+    `;
+    document.body.appendChild(wrap);
+
+    const fab = document.getElementById("tm-share-fab");
+    const menu = document.getElementById("tm-share-menu");
+    const copyBtn = document.getElementById("tm-sh-copy");
+
+    const url = encodeURIComponent(location.href);
+    const title = encodeURIComponent(document.title || "ToolsMaya - Free Online Tools");
+
+    document.getElementById("tm-sh-wa").href = `https://wa.me/?text=${title}%20${url}`;
+    document.getElementById("tm-sh-tg").href = `https://t.me/share/url?url=${url}&text=${title}`;
+    document.getElementById("tm-sh-x").href = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+    document.getElementById("tm-sh-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+
+    fab.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text: "Check out this free tool on ToolsMaya:", url: location.href });
+          return;
+        } catch (_) {}
+      }
+      menu.classList.toggle("hidden");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = "✅ Copied!";
+        setTimeout(() => { copyBtn.textContent = "📋 Copy Link"; menu.classList.add("hidden"); }, 1200);
+      } catch (_) {}
+    });
+  }
+
+  function initAll() {
     renderAIKeyBar();
+    renderShareButton();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
   }
 })();
