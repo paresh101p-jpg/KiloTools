@@ -69,19 +69,23 @@
         "Advanced export: export winner history and wheel data as CSV or JSON files"
       ],
       "discoveredAt": "2026-12-08T22:30:34.245Z"
+    },
+    {
+      "slug": "percentage-calculator",
+      "name": "Percentage Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-04",
+      "missingFeatures": [
+        "Fraction to Percentage Converter: Dedicated mode to quickly convert any fraction (like 3/4) into its percentage equivalent.",
+        "Percentage Difference Calculator: Calculate the absolute percentage difference between two numbers without a specific start or end point.",
+        "Tip & Split Calculator: Specialized layout to calculate restaurant tips and split the total bill evenly among multiple people.",
+        "Mark-up and Margin Calculator: Business-focused mode to calculate cost, revenue, gross margin, and mark-up percentages.",
+        "Export History: Option to download or export the recent calculations history list as a CSV or text file."
+      ],
+      "discoveredAt": "2026-12-09T00:30:32.620Z"
     }
   ],
   "checkedToday": {
-    "http-request-tester": "2026-12-08",
-    "us-student-loan-payoff-calculator": "2026-12-08",
-    "tdee-calorie-calculator": "2026-12-08",
-    "compound-interest-calculator": "2026-12-08",
-    "us-rmd-calculator": "2026-12-08",
-    "us-hsa-fsa-calculator": "2026-12-08",
-    "ai-text-summarizer": "2026-12-08",
-    "pdf-merger": "2026-12-08",
-    "bmi-calculator": "2026-12-08",
-    "word-counter": "2026-12-08",
-    "random-wheel-spinner": "2026-12-08"
+    "percentage-calculator": "2026-12-09"
   }
 }
