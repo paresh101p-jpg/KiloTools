@@ -705,15 +705,16 @@ body {
 /* ToolsMaya Shared Free AI Key Bar */
 .tm-ai-bar {
   max-width: 1180px;
-  margin: 12px auto 8px;
+  margin: 10px auto 6px;
   padding: 0 16px;
 }
 .tm-ai-inner {
-  background: var(--surface, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 12px;
-  padding: 10px 14px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: 14px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
 }
 .tm-ai-row {
   display: flex;
@@ -723,24 +724,29 @@ body {
 }
 .tm-ai-label {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text, #0f172a);
+  white-space: nowrap;
 }
 .tm-ai-select,
 .tm-ai-input {
-  padding: 7px 10px;
+  padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid var(--border, #cbd5e1);
-  background: var(--bg, #f8fafc);
+  background: #ffffff;
   color: var(--text, #0f172a);
-  font-size: 0.85rem;
+  font-size: 0.83rem;
+  height: 34px;
 }
 .tm-ai-input {
   flex: 1;
-  min-width: 180px;
+  min-width: 160px;
 }
 .tm-ai-get-btn {
-  padding: 7px 12px;
+  padding: 0 12px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 8px;
   background: linear-gradient(135deg, #6366f1, #ec4899);
   color: #fff !important;
@@ -750,14 +756,23 @@ body {
   white-space: nowrap;
 }
 .tm-ai-btn {
-  padding: 7px 11px;
+  padding: 0 12px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 8px;
   border: 1px solid var(--border, #cbd5e1);
-  background: var(--surface, #fff);
+  background: #ffffff;
   color: var(--text, #0f172a);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+}
+.tm-ai-guide-btn {
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.06);
 }
 .tm-ai-save {
   background: #10b981;
@@ -769,9 +784,13 @@ body {
   color: #ef4444;
 }
 .tm-ai-status {
-  font-size: 0.8rem;
-  color: var(--muted, #64748b);
-  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 .tm-ai-steps {
   margin-top: 8px;
