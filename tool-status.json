@@ -1,16 +1,5 @@
 {
-  "generatedAt": "2026-12-09T05:39:58.189Z",
-  "count": 1,
-  "tools": {
-    "favicon-generator": {
-      "name": "Favicon Generator",
-      "category": "Image & Media",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: Favicon Generator"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-09T05:59:53.878Z",
+  "count": 0,
+  "tools": {}
 }

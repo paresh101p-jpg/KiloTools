@@ -150,9 +150,10 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "636627725241",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-08T19:12:57.517Z",
-      "lastSeenAt": "2026-12-09T05:39:45.445Z"
+      "lastSeenAt": "2026-12-09T05:53:49.179Z",
+      "fixedAt": "2026-12-09T05:58:20.360Z"
     },
     {
       "type": "security",
@@ -2902,12 +2903,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Favicon Generator",
       "file": "tools/favicon-generator.js",
-      "evidence": "TypeError: ctx.quadraticCurveTo is not a function\n    at drawToCanvas (eval at testTool (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:633:12), <anonymous>:376:9)\n    at renderAll (eval at testTool (file:///home/runner/work/KiloTools/KiloTools/scripts/run_tool_tests.mjs:633",
+      "evidence": "TypeError: ctx.quadraticCurveTo is not a function\n    at drawToCanvas (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:633:12), <anonymous>:376:9)\n    at renderAll (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMay",
       "fix": "Fix mount() so it renders without errors.",
       "id": "c9572ef0f745",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-08T16:07:45.519Z",
-      "lastSeenAt": "2026-12-09T05:39:45.445Z"
+      "lastSeenAt": "2026-12-09T05:53:49.179Z",
+      "fixedAt": "2026-12-09T05:58:20.360Z"
     },
     {
       "type": "tool",
@@ -3361,14 +3363,14 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T05:39:45.445Z",
+  "updatedAt": "2026-12-09T05:58:20.360Z",
   "summary": {
-    "open": 2,
-    "security": 1,
+    "open": 0,
+    "security": 0,
     "website": 0,
-    "tool": 1,
-    "critical": 1,
-    "high": 1
+    "tool": 0,
+    "critical": 0,
+    "high": 0
   },
   "lastAuditFiles": {
     "js": 173,
@@ -3377,7 +3379,7 @@
   "lastFunctionalTests": {
     "tested": 149,
     "mounted": 149,
-    "interacted": 148,
-    "failures": 1
+    "interacted": 149,
+    "failures": 0
   }
 }
