@@ -3698,6 +3698,35 @@ export const TOOL_CONTENT = {
       ['Are my selections uploaded?', 'No. Everything runs in your own browser. Templates are bundled in the page and combined locally — nothing is uploaded or stored on a server.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+
+  'html-encoder-decoder': {
+    tagline: 'Encode plain text into HTML entities (&amp; &lt; &gt; &quot;) and decode HTML entities back to plain text.',
+    intro: [
+      'HTML reserves certain characters for markup — &amp; starts an entity, &lt; and &gt; create tags, and quotes delimit attributes. To show these characters as visible text instead of HTML, they must be encoded into entities: &amp;amp;, &amp;lt;, &amp;gt;, &amp;quot; and &#39;. This tool encodes any plain text into HTML entities and decodes any valid HTML entity string back to readable text — live as you type.',
+      'Everything runs in your browser using built-in browser functions. There is no API key to buy, no account to create, and nothing is uploaded. Your data stays on your device until you copy or download it.'
+    ],
+    features: [
+      ['Encode to HTML entities', 'Convert plain text into &amp;amp;, &amp;lt;, &amp;gt;, &amp;quot; and &#39; so it renders as visible text.'],
+      ['Decode HTML entities', 'Turn HTML entity strings back into readable plain text.'],
+      ['Live preview', 'The result updates as you type — no extra clicks needed.'],
+      ['Copy and download', 'Copy the result to clipboard or download it as a .txt file.'],
+      ['Shareable link', 'Share your exact input and mode through a link.'],
+      ['100% client-side', 'No API key, no sign-up, no upload — all conversion happens in your own browser.']
+    ],
+    steps: [
+      'Pick Encode to HTML entities or Decode HTML entities from the mode dropdown.',
+      'Paste or type your text or HTML entity string into the input box.',
+      'Read the live result below, and check the input/output character counts.',
+      'Copy the result, download it as a .txt file, or share the setup link.'
+    ],
+    faqs: [
+      ['Is the HTML Encoder/Decoder free?', 'Yes. Encoding, decoding, live preview, copy, download and the shareable link are free with no watermark or sign-up.'],
+      ['Do I need an API key?', 'No. HTML encoding and decoding are done with your browser\'s built-in functions — no key, no account, no upload.'],
+      ['Which characters are encoded?', '&amp; becomes &amp;amp;, &lt; becomes &amp;lt;, &gt; becomes &amp;gt;, &quot; becomes &amp;quot;, and &#39; becomes &#39;.'],
+      ['Is my data uploaded?', 'No. Everything runs in your own browser. The conversion is client-side and only leaves the page when you copy or download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
   }
 };
 

@@ -1198,6 +1198,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gitignore-generator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/html-encoder-decoder</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-html-encoder-decoder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-image-prompt-generator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1252,6 +1259,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/html-encoder-decoder</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-html-encoder-decoder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/og-image-preview</loc>

@@ -3322,6 +3322,27 @@
         "Shareable link for your template selection.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 163,
+      "slug": "html-encoder-decoder",
+      "name": "HTML Encoder & Decoder",
+      "category": "Developer & Security",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 12a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'/><path d='M12 6V4m0 2v12M4 9h16'/></svg>",
+      "description": "Encode plain text into HTML entities (&amp; &lt; &gt; &quot;) and decode HTML entities back to plain text. Live preview as you type — 100% local, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false,
+      "searchVolume": "90500",
+      "features": [
+        "Encode plain text into HTML entities (&amp;amp;, &amp;lt;, &amp;gt;, &amp;quot;, &#39;).",
+        "Decode HTML entities back to plain text.",
+        "Live preview as you type with input/output character stats.",
+        "Copy result to clipboard, download as .txt, or share via link.",
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
+      ]
     }
   ]
 }

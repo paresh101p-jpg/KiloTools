@@ -159,6 +159,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/html-encoder-decoder",
+      "url": "https://toolsmaya.com/blog/html-encoder-decoder",
+      "title": "HTML Encoder & Decoder: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Encode plain text into HTML entities (andamp; andlt; andgt; andquot;) and decode HTML entities back to plain text. Live preview as you type — 100%.",
+      "image": "https://toolsmaya.com/assets/og/tool-html-encoder-decoder.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/og-image-preview",
       "url": "https://toolsmaya.com/blog/og-image-preview",
       "title": "Open Graph & Social Card Previewer Guide | Tools Maya",
