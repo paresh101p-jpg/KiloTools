@@ -701,3 +701,86 @@ body {
   justify-content: flex-end;
   height: 100%;
 }
+
+/* ToolsMaya Shared Free AI Key Bar */
+.tm-ai-bar {
+  max-width: 1180px;
+  margin: 12px auto 8px;
+  padding: 0 16px;
+}
+.tm-ai-inner {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+.tm-ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tm-ai-label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text, #0f172a);
+}
+.tm-ai-select,
+.tm-ai-input {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--bg, #f8fafc);
+  color: var(--text, #0f172a);
+  font-size: 0.85rem;
+}
+.tm-ai-input {
+  flex: 1;
+  min-width: 180px;
+}
+.tm-ai-get-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.tm-ai-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #fff);
+  color: var(--text, #0f172a);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tm-ai-save {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+.tm-ai-clear:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+.tm-ai-status {
+  font-size: 0.8rem;
+  color: var(--muted, #64748b);
+  margin-left: auto;
+}
+.tm-ai-steps {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border, #e2e8f0);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted, #475569);
+}
+.tm-ai-steps.hidden {
+  display: none;
+}

@@ -745,3 +745,7 @@ init();
 if (typeof window !== 'undefined' && window.MayaShare && !window.KiloShare) {
   window.KiloShare = window.MayaShare;
 }
+
+// Load shared Free AI Key Bar across all pages
+if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"]')) { const s = document.createElement('script'); s.src = '/ai-provider.js'; s.defer = true; document.head.appendChild(s); }
+
