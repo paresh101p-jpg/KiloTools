@@ -1114,6 +1114,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-signature-maker.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/time-card-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-time-card-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ai-text-cleaner</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1175,6 +1182,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-strong-password-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/time-card-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-time-card-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/typing-speed-test</loc>

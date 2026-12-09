@@ -54,7 +54,7 @@ export function mount(container){
     return {b,up,total};
   }
   container.addEventListener('input',render); container.addEventListener('change',render);
-  container.querySelector('#vu-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 vehicle build: base ${money(r.b,cur.value)} + upgrades ${money(r.up,cur.value)} = ${money(r.total,cur.value)}. https://kilotools.com/?tool=gta-6-vehicle-upgrade-cost-calculator`,msg,'Copied.');});
-  container.querySelector('#vu-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-vehicle-upgrade-cost-calculator',msg,'Link copied.');});
+  container.querySelector('#vu-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 vehicle build: base ${money(r.b,cur.value)} + upgrades ${money(r.up,cur.value)} = ${money(r.total,cur.value)}. https://toolsmaya.com/?tool=gta-6-vehicle-upgrade-cost-calculator`,msg,'Copied.');});
+  container.querySelector('#vu-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-vehicle-upgrade-cost-calculator',msg,'Link copied.');});
   render();
 }

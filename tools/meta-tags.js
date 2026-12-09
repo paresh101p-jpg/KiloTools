@@ -436,11 +436,11 @@ export function mount(container) {
   container.querySelector('#mt-sample').onclick = () => {
     titleEl.value = 'Tools Maya — Free Browser Utilities';
     descEl.value = '100% local browser utilities for developers — JWT decoder, JSON formatter, URL encoder, Base64, color contrast and more.';
-    canonicalEl.value = 'https://kilotools.krishnavibez.in/';
+    canonicalEl.value = 'https://toolsmaya.com/';
     sitenameEl.value = 'Tools Maya';
     ogtitleEl.value = 'Tools Maya — Free Browser Utilities';
     ogdescEl.value = '100% local browser utilities for developers.';
-    ogimageEl.value = 'https://kilotools.krishnavibez.in/assets/og/logo.png';
+    ogimageEl.value = 'https://toolsmaya.com/assets/og/logo.png';
     twitterEl.value = 'summary_large_image';
     clampMsg(titleEl, titleCountEl, titlePxEl, TITLE_MAX, TITLE_PX_LIMIT, '600 20px system-ui,-apple-system,sans-serif');
     clampMsg(descEl, descCountEl, descPxEl, DESC_MAX, DESC_PX_LIMIT, '400 15px system-ui,-apple-system,sans-serif');

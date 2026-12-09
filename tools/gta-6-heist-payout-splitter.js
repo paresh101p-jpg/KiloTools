@@ -49,7 +49,7 @@ export function mount(container){
     return {net,leaderTotal,per,N};
   }
   [total,exp,n,lead,cur].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#hs-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 heist split (${r.N} players): leader ${money(r.leaderTotal,cur.value)}, crew ${money(r.per,cur.value)} each. https://kilotools.com/?tool=gta-6-heist-payout-splitter`,msg,'Copied.');});
-  container.querySelector('#hs-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-heist-payout-splitter',msg,'Link copied.');});
+  container.querySelector('#hs-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 heist split (${r.N} players): leader ${money(r.leaderTotal,cur.value)}, crew ${money(r.per,cur.value)} each. https://toolsmaya.com/?tool=gta-6-heist-payout-splitter`,msg,'Copied.');});
+  container.querySelector('#hs-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-heist-payout-splitter',msg,'Link copied.');});
   render();
 }

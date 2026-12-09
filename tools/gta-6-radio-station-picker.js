@@ -54,7 +54,7 @@ export function mount(container){
     card.innerHTML=`<div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Now tuning</div><div style="font-size:1.8rem;font-weight:800;margin:8px 0;color:#c084fc;">${current.name}</div><div style="font-size:0.9rem;color:var(--muted);">${current.genre.toUpperCase()} · ${current.era.toUpperCase()}</div><p style="margin:12px 0 0;font-size:0.95rem;">${current.vibe}</p><p style="margin:8px 0 0;font-size:0.82rem;color:#22c55e;">Use for: ${act.toUpperCase()} — ${tip}</p>`;
   }
   container.querySelector('#rd-spin').addEventListener('click',spin);
-  container.querySelector('#rd-copy').addEventListener('click',async()=>{ if(!current) spin(); await copyText(`GTA 6 radio vibe: ${current.name} (${current.genre}, ${current.era}) — ${current.vibe} https://kilotools.com/?tool=gta-6-radio-station-picker`,msg,'Copied.');});
-  container.querySelector('#rd-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-radio-station-picker',msg,'Link copied.');});
+  container.querySelector('#rd-copy').addEventListener('click',async()=>{ if(!current) spin(); await copyText(`GTA 6 radio vibe: ${current.name} (${current.genre}, ${current.era}) — ${current.vibe} https://toolsmaya.com/?tool=gta-6-radio-station-picker`,msg,'Copied.');});
+  container.querySelector('#rd-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-radio-station-picker',msg,'Link copied.');});
   spin();
 }

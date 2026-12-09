@@ -320,7 +320,7 @@ export function mount(container) {
           </div>
 
           <label style="font-size:0.82rem;">File name
-            <input id="itp-name" type="text" value="kilotools-images" maxlength="60" style="${inputStyle}" />
+            <input id="itp-name" type="text" value="toolsmaya-images" maxlength="60" style="${inputStyle}" />
           </label>
 
           <p style="margin:0;font-size:0.76rem;color:var(--muted);">Pages are flattened images inside the PDF — perfect for photos, scans and portfolios. Text stays non-selectable by design.</p>
@@ -627,8 +627,8 @@ export function mount(container) {
         }
       }
       const blob = buildPdf(pages);
-      const nameRaw = q('#itp-name').value.trim() || 'kilotools-images';
-      const safe = nameRaw.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 50) || 'kilotools-images';
+      const nameRaw = q('#itp-name').value.trim() || 'toolsmaya-images';
+      const safe = nameRaw.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 50) || 'toolsmaya-images';
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

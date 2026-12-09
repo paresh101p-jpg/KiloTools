@@ -1123,7 +1123,7 @@ export function mount(container) {
     const lines = [];
     lines.push('KILOTOOLS — LOCAL PDF REDACTOR AUDIT LOG');
     lines.push(`Generated: ${new Date().toISOString()}`);
-    lines.push('Tool: https://kilotools.krishnavibez.in/?tool=local-pdf-redactor');
+    lines.push('Tool: https://toolsmaya.com/?tool=local-pdf-redactor');
     lines.push('');
     files.forEach((file, index) => {
       lines.push(`FILE ${index + 1}: ${file.name}`);

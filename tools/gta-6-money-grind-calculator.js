@@ -46,7 +46,7 @@ export function mount(container){
     return {need,hours,days};
   }
   [goal,now,rate,hpd,cur].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#mg-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 grind: need ${money(+goal.value-(+now.value||0),cur.value)}, ~${r.hours.toFixed(1)} hours (~${r.days.toFixed(1)} days). https://kilotools.com/?tool=gta-6-money-grind-calculator`,msg,'Copied.');});
-  container.querySelector('#mg-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-money-grind-calculator',msg,'Link copied.');});
+  container.querySelector('#mg-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 grind: need ${money(+goal.value-(+now.value||0),cur.value)}, ~${r.hours.toFixed(1)} hours (~${r.days.toFixed(1)} days). https://toolsmaya.com/?tool=gta-6-money-grind-calculator`,msg,'Copied.');});
+  container.querySelector('#mg-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-money-grind-calculator',msg,'Link copied.');});
   render();
 }

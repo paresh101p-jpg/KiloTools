@@ -26,7 +26,7 @@ const QUOTES = [
 const CODE = [
   'const fetchData = async (url) => { try { const res = await fetch(url); return await res.json(); } catch (e) { console.error(e); } };',
   'function mapItems(items, cb) { return items.map((item, index) => cb(item, index)); }',
-  'const USER_AGENT = "Mozilla/5.0 (compatible; KiloTools/1.0)";',
+  'const USER_AGENT = "Mozilla/5.0 (compatible; Tools Maya/1.0)";',
   'if (process.env.NODE_ENV === "production") { enableLogging(); }',
   'const [state, setState] = useReducer(reducer, initialState);'
 ];
@@ -229,7 +229,7 @@ export function mount(container) {
   let bigrams = {};
 
   try {
-    const saved = JSON.parse(localStorage.getItem('kilotools_typing_best_v1') || '{}');
+    const saved = JSON.parse(localStorage.getItem('toolsmaya_typing_best_v1') || '{}');
     if (saved && typeof saved === 'object') bests = saved;
   } catch { /* ignore */ }
   try {
@@ -484,7 +484,7 @@ export function mount(container) {
     if (Math.round(wpm) > prevBest) {
       bests[String(duration)] = Math.round(wpm);
       try {
-        localStorage.setItem('kilotools_typing_best_v1', JSON.stringify(bests));
+        localStorage.setItem('toolsmaya_typing_best_v1', JSON.stringify(bests));
       } catch { /* ignore */ }
       note = `🎉 New personal best for ${duration}s! Previous best: ${prevBest || 0} WPM.`;
     } else {

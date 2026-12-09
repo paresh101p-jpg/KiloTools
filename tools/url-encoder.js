@@ -6,7 +6,7 @@
  * local history of recent conversions. Nothing leaves your browser.
  */
 
-const HISTORY_KEY = 'kilotools:url-encoder:history';
+const HISTORY_KEY = 'toolsmaya:url-encoder:history';
 const MAX_HISTORY = 25;
 
 function copyText(text, btn) {

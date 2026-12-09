@@ -1,12 +1,12 @@
-# KiloTools — free tools that never upload your files
+# Tools Maya — free tools that never upload your files
 
-**[kilotools.krishnavibez.in](https://kilotools.krishnavibez.in)** · [All tools](https://kilotools.krishnavibez.in/tools/) · [Guides](https://kilotools.krishnavibez.in/blog/)
+**[toolsmaya.com](https://toolsmaya.com)** · [All tools](https://toolsmaya.com/tools/) · [Guides](https://toolsmaya.com/blog/)
 
-KiloTools is a collection of free browser utilities for PDFs, images, US finance and tax, unit conversion, developer work and GTA 6 planning. Every tool runs entirely on your device with JavaScript, so files, numbers and text are never uploaded to a server. No account, no watermark, no daily limit.
+Tools Maya is a collection of free browser utilities for PDFs, images, US finance and tax, unit conversion, developer work and GTA 6 planning. Every tool runs entirely on your device with JavaScript, so files, numbers and text are never uploaded to a server. No account, no watermark, no daily limit.
 
 ## Why it exists
 
-Most "free online tools" upload your file, show an ad, and put the download behind a sign-up. KiloTools does the work in the browser tab:
+Most "free online tools" upload your file, show an ad, and put the download behind a sign-up. Tools Maya does the work in the browser tab:
 
 - **Private by default** — no upload endpoint, no stored files.
 - **Instant** — recalculation as you type, no queue.
@@ -44,7 +44,7 @@ npm run deploy
 
 ## Guides
 
-Every tool has a long-form guide with a worked example, comparison table, tips and FAQ: [kilotools.krishnavibez.in/blog](https://kilotools.krishnavibez.in/blog/).
+Every tool has a long-form guide with a worked example, comparison table, tips and FAQ: [toolsmaya.com/blog](https://toolsmaya.com/blog/).
 
 ## License
 

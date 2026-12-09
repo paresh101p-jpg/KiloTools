@@ -83,7 +83,7 @@ export function mount(container){
     return label;
   }
   container.querySelector('#pc-check').addEventListener('click',check);
-  container.querySelector('#pc-copy').addEventListener('click', async ()=>{ const v=check(); try{await navigator.clipboard.writeText('GTA 6 PC check: '+v+' https://kilotools.com/?tool=gta-6-pc-requirements-checker'); msg.textContent='Copied.';}catch(e){msg.textContent='Copy failed.';} });
-  container.querySelector('#pc-share').addEventListener('click', async ()=>{ try{await navigator.clipboard.writeText('https://kilotools.com/?tool=gta-6-pc-requirements-checker'); msg.textContent='Link copied.';}catch(e){msg.textContent='Copy failed.';} });
+  container.querySelector('#pc-copy').addEventListener('click', async ()=>{ const v=check(); try{await navigator.clipboard.writeText('GTA 6 PC check: '+v+' https://toolsmaya.com/?tool=gta-6-pc-requirements-checker'); msg.textContent='Copied.';}catch(e){msg.textContent='Copy failed.';} });
+  container.querySelector('#pc-share').addEventListener('click', async ()=>{ try{await navigator.clipboard.writeText('https://toolsmaya.com/?tool=gta-6-pc-requirements-checker'); msg.textContent='Link copied.';}catch(e){msg.textContent='Copy failed.';} });
   check();
 }

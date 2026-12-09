@@ -36,6 +36,6 @@ export function mount(container){
   container.querySelector('#sc-start').addEventListener('click',()=>{ if(running) return; running=true; start=Date.now()-elapsed; timer=setInterval(tick,30); msg.textContent='Running... hit Stop in the green window.'; });
   container.querySelector('#sc-stop').addEventListener('click',()=>{ if(!running) return; running=false; clearInterval(timer); elapsed=Date.now()-start; render(true); });
   container.querySelector('#sc-reset').addEventListener('click',()=>{ running=false; clearInterval(timer); elapsed=0; render(false); msg.textContent='Reset.'; });
-  container.querySelector('#sc-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-safe-cracking-timer',msg,'Link copied.');});
+  container.querySelector('#sc-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-safe-cracking-timer',msg,'Link copied.');});
   render(false);
 }

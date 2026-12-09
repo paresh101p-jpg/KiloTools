@@ -42,7 +42,7 @@ const THEMES = [
   { id: 'neon', name: 'Neon', colors: ['#a855f7', '#d946ef', '#ec4899', '#f472b6', '#c084fc'] }
 ];
 
-const STORAGE_KEY = 'kilotools_wheel_entries_v1';
+const STORAGE_KEY = 'toolsmaya_wheel_entries_v1';
 const THEME_STORAGE_KEY = 'kt-wheel-theme';
 const SOUND_STORAGE_KEY = 'kt-wheel-sound';
 

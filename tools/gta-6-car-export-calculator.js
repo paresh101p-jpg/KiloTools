@@ -34,7 +34,7 @@ export function mount(container){
     return {net,perHr};
   }
   [sell,cost,time,bonus].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#ce-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 car export: net $${Math.round(r.net).toLocaleString()} ($${Math.round(r.perHr).toLocaleString()}/hr). https://kilotools.com/?tool=gta-6-car-export-calculator`,msg,'Copied.');});
-  container.querySelector('#ce-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-car-export-calculator',msg,'Link copied.');});
+  container.querySelector('#ce-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 car export: net $${Math.round(r.net).toLocaleString()} ($${Math.round(r.perHr).toLocaleString()}/hr). https://toolsmaya.com/?tool=gta-6-car-export-calculator`,msg,'Copied.');});
+  container.querySelector('#ce-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-car-export-calculator',msg,'Link copied.');});
   render();
 }

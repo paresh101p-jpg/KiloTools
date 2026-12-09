@@ -286,7 +286,7 @@ export function mount(container) {
   const status = q('#inv-status');
 
   // ----- client history & auto-save (localStorage) -----
-  const STORAGE_KEY = 'kilotools-invoice-client';
+  const STORAGE_KEY = 'toolsmaya-invoice-client';
   const autoSaveFields = [
     'biz-name','biz-email','biz-phone','biz-ein','biz-addr',
     'client-name','client-email','client-addr',
@@ -436,7 +436,7 @@ export function mount(container) {
   q('#btn-gen-qr').addEventListener('click', genQR);
 
   // ----- expense & receipt reference -----
-  let expenses = JSON.parse(localStorage.getItem('kilotools-invoice-expenses') || '[]');
+  let expenses = JSON.parse(localStorage.getItem('toolsmaya-invoice-expenses') || '[]');
   function renderExpenses() {
     const list = q('#expense-list');
     const totalEl = q('#exp-total');
@@ -455,7 +455,7 @@ export function mount(container) {
       list.appendChild(row);
     });
     totalEl.textContent = 'Total deductible expenses: ' + money(total);
-    try { localStorage.setItem('kilotools-invoice-expenses', JSON.stringify(expenses)); } catch {}
+    try { localStorage.setItem('toolsmaya-invoice-expenses', JSON.stringify(expenses)); } catch {}
   }
   q('#btn-add-exp').addEventListener('click', () => {
     const desc = q('#exp-desc').value.trim();

@@ -36,7 +36,7 @@ export function mount(container){
   container.querySelector('#sl-add').addEventListener('click',()=>{items.push({name:(name.value||'Stash').slice(0,40),region:region.value,reward:+reward.value||0,found:false}); name.value=''; render();});
   list.addEventListener('change',(e)=>{const c=e.target.closest('.sl-found'); if(c){items[+c.dataset.i].found=c.checked; render();}});
   list.addEventListener('click',(e)=>{const d=e.target.closest('.sl-del'); if(d){items.splice(+d.dataset.i,1); render();}});
-  container.querySelector('#sl-copy').addEventListener('click',async()=>{const found=items.filter(x=>x.found).length; await copyText(`GTA 6 stash progress: ${found}/${items.length} found, $${items.filter(x=>x.found).reduce((a,b)=>a+b.reward,0).toLocaleString()} collected. https://kilotools.com/?tool=gta-6-stash-locator-map`,msg,'Copied.');});
-  container.querySelector('#sl-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-stash-locator-map',msg,'Link copied.');});
+  container.querySelector('#sl-copy').addEventListener('click',async()=>{const found=items.filter(x=>x.found).length; await copyText(`GTA 6 stash progress: ${found}/${items.length} found, $${items.filter(x=>x.found).reduce((a,b)=>a+b.reward,0).toLocaleString()} collected. https://toolsmaya.com/?tool=gta-6-stash-locator-map`,msg,'Copied.');});
+  container.querySelector('#sl-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-stash-locator-map',msg,'Link copied.');});
   render();
 }

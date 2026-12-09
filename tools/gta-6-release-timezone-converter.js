@@ -52,7 +52,7 @@ export function mount(container){
   }
   sel.addEventListener('change',render);
   container.querySelector('#tz-hours').addEventListener('input',render);
-  container.querySelector('#tz-copy').addEventListener('click',async()=>{const tz=sel.value==='local'?Intl.DateTimeFormat().resolvedOptions().timeZone:sel.value; await copyText(`GTA 6 unlocks at ${fmtTZ(tz)} (${tz}). https://kilotools.com/?tool=gta-6-release-timezone-converter`,msg,'Copied.');});
-  container.querySelector('#tz-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-release-timezone-converter',msg,'Link copied.');});
+  container.querySelector('#tz-copy').addEventListener('click',async()=>{const tz=sel.value==='local'?Intl.DateTimeFormat().resolvedOptions().timeZone:sel.value; await copyText(`GTA 6 unlocks at ${fmtTZ(tz)} (${tz}). https://toolsmaya.com/?tool=gta-6-release-timezone-converter`,msg,'Copied.');});
+  container.querySelector('#tz-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-release-timezone-converter',msg,'Link copied.');});
   render();
 }

@@ -215,7 +215,7 @@ Convert **clean Markdown** into *semantic HTML* 100% locally in your browser.
 console.log("Hello, Tools Maya!");
 \`\`\`
 
-Learn more at [Tools Maya](https://kilotools.krishnavibez.in).`;
+Learn more at [Tools Maya](https://toolsmaya.com).`;
 
 export function mount(root) {
   root.replaceChildren();

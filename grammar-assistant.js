@@ -1,5 +1,5 @@
 /**
- * KiloTools Pro Grammarly-style Writing Assistant
+ * Tools Maya Pro Grammarly-style Writing Assistant
  * - LanguageTool Free API (no key) + Local Fallback
  * - Individual clickable fix chips (e.g. "yourr -> your") + Fix All
  * - Live Word & Character counter

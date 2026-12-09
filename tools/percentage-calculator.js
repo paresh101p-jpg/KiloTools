@@ -20,7 +20,7 @@ const MODES = [
   { id: 'markup', label: 'Mark-up & margin', short: 'profit margin' }
 ];
 
-const HISTORY_KEY = 'kilotools_percent_history_v1';
+const HISTORY_KEY = 'toolsmaya_percent_history_v1';
 const CURRENCY_KEY = 'kt-pct-currency';
 const CURRENCY_SYMBOLS = { USD: '$', INR: '₹', EUR: '€', GBP: '£', CAD: '$', AUD: '$' };
 const CURRENCY_LOCALES = { USD: 'en-US', INR: 'en-IN', EUR: 'de-DE', GBP: 'en-GB', CAD: 'en-CA', AUD: 'en-AU' };
@@ -590,7 +590,7 @@ export function mount(container) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'kilotools-percentage-history.csv';
+    a.download = 'toolsmaya-percentage-history.csv';
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();

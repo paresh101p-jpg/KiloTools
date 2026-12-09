@@ -21,7 +21,7 @@ if (!saJson) {
 }
 
 // Write service account key to a temp file
-const tmpFile = '/tmp/gcp-sa-kilotools.json';
+const tmpFile = '/tmp/gcp-sa-toolsmaya.json';
 fs.writeFileSync(tmpFile, saJson, { mode: 0o600 });
 
 const auth = new google.auth.GoogleAuth({

@@ -50,7 +50,7 @@ export function mount(container){
     return {c,t,need,hours};
   }
   [cur,tgt,rate,hpd].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#rp-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 RP plan: Lv ${r.c} -> ${r.t} needs ${r.need.toLocaleString()} RP (~${r.hours.toFixed(1)} hrs). https://kilotools.com/?tool=gta-6-rp-level-calculator`,msg,'Copied.');});
-  container.querySelector('#rp-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-rp-level-calculator',msg,'Link copied.');});
+  container.querySelector('#rp-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 RP plan: Lv ${r.c} -> ${r.t} needs ${r.need.toLocaleString()} RP (~${r.hours.toFixed(1)} hrs). https://toolsmaya.com/?tool=gta-6-rp-level-calculator`,msg,'Copied.');});
+  container.querySelector('#rp-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-rp-level-calculator',msg,'Link copied.');});
   render();
 }

@@ -523,7 +523,7 @@ export function mount(container) {
 
   const cleanName = (file, extension) => {
     const base = (file.name || 'photo').replace(/\.[^/.]+$/, '').replace(/[^\w-]+/g, '-').slice(0, 60) || 'photo';
-    return `kilotools-clean-${base}.${extension}`;
+    return `toolsmaya-clean-${base}.${extension}`;
   };
 
   const processEntry = async (entry) => {
@@ -748,7 +748,7 @@ export function mount(container) {
     if (!entry.cleanUrl) return;
     const a = document.createElement('a');
     a.href = entry.cleanUrl;
-    a.download = entry.outputName || 'kilotools-clean.jpg';
+    a.download = entry.outputName || 'toolsmaya-clean.jpg';
     a.click();
   };
 
@@ -875,7 +875,7 @@ export function mount(container) {
     }
     showStatus('Packing ZIP…');
     Promise.all(ready.map(async (entry) => ({
-      name: entry.outputName || 'kilotools-clean.jpg',
+      name: entry.outputName || 'toolsmaya-clean.jpg',
       bytes: new Uint8Array(await entry.cleanBlob.arrayBuffer())
     }))).then((files) => {
       const zip = buildZip(files);
@@ -883,7 +883,7 @@ export function mount(container) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `kilotools-clean-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.download = `toolsmaya-clean-${new Date().toISOString().slice(0, 10)}.zip`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       showStatus(`ZIP with ${files.length} clean image${files.length === 1 ? '' : 's'} downloaded.`, 'var(--badge-text)');

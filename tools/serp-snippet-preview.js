@@ -9,7 +9,7 @@ export function mount(container) {
         <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:4px;">SEO Title (<span id="serp-title-len">0</span>/60 chars)</label>
         <input id="serp-title" type="text" value="Free Privacy-First Browser Tools | Tools Maya" style="width:100%;padding:8px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;margin-bottom:10px;"/>
         <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:4px;">URL / Slug</label>
-        <input id="serp-url" type="text" value="https://kilotools.krishnavibez.in/tools/serp-snippet-preview" style="width:100%;padding:8px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;margin-bottom:10px;"/>
+        <input id="serp-url" type="text" value="https://toolsmaya.com/tools/serp-snippet-preview" style="width:100%;padding:8px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;margin-bottom:10px;"/>
         <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:4px;">Meta Description (<span id="serp-desc-len">0</span>/160 chars)</label>
         <textarea id="serp-desc" rows="3" style="width:100%;padding:8px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;resize:vertical;">Preview how your title, URL, and meta description appear in Google Search results on desktop and mobile. 100% free and offline.</textarea>
       </section>

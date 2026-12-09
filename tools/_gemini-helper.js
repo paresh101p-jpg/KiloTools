@@ -3,8 +3,8 @@
  * Key is stored only in browser localStorage and never sent to Tools Maya.
  */
 
-const KEY_STORAGE = 'kilotools_gemini_key';
-const LEGACY_KEY_STORAGE = 'kilotools_ai_summarizer_key';
+const KEY_STORAGE = 'toolsmaya_gemini_key';
+const LEGACY_KEY_STORAGE = 'toolsmaya_ai_summarizer_key';
 const MODEL = 'gemini-2.0-flash';
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 

@@ -56,7 +56,7 @@ export function mount(container){
   [ed,cur,tax,qty].forEach(el=>el.addEventListener('input',render));
   container.querySelector('#po-save').addEventListener('input',render);
   container.querySelector('#po-weeks').addEventListener('input',render);
-  container.querySelector('#po-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 ${r.e.name} x${r.q} estimated total: ${money(r.total,r.c)}. https://kilotools.com/?tool=gta-6-preorder-price-calculator`,msg,'Copied.');});
-  container.querySelector('#po-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-preorder-price-calculator',msg,'Link copied.');});
+  container.querySelector('#po-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 ${r.e.name} x${r.q} estimated total: ${money(r.total,r.c)}. https://toolsmaya.com/?tool=gta-6-preorder-price-calculator`,msg,'Copied.');});
+  container.querySelector('#po-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-preorder-price-calculator',msg,'Link copied.');});
   render();
 }

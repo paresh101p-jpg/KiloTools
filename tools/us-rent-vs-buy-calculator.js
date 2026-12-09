@@ -419,7 +419,7 @@ export function mount(root) {
       const price = Math.max(50000, Number(els['rb-price'].value) || 0);
       els['rb-ins'].value = String(Math.round((s[2] / price) * 100 * 100) / 100);
     }
-    try { localStorage.setItem('kilotools_rb_state', code); } catch {}
+    try { localStorage.setItem('toolsmaya_rb_state', code); } catch {}
   }
 
   function fmtPct(n) {
@@ -630,7 +630,7 @@ export function mount(root) {
     const b = BENCHMARKS[els['rb-bench'].value];
     if (b && b.rate !== null) {
       els['rb-inv'].value = String(b.rate);
-      try { localStorage.setItem('kilotools_rb_bench', els['rb-bench'].value); } catch {}
+      try { localStorage.setItem('toolsmaya_rb_bench', els['rb-bench'].value); } catch {}
     }
     update();
   });
@@ -724,8 +724,8 @@ export function mount(root) {
   let savedState = 'CA';
   let savedBench = 'total';
   try {
-    savedState = localStorage.getItem('kilotools_rb_state') || 'CA';
-    savedBench = localStorage.getItem('kilotools_rb_bench') || 'total';
+    savedState = localStorage.getItem('toolsmaya_rb_state') || 'CA';
+    savedBench = localStorage.getItem('toolsmaya_rb_bench') || 'total';
   } catch {}
   if (!STATE_DATA[savedState]) savedState = 'CA';
   if (!BENCHMARKS[savedBench]) savedBench = 'total';

@@ -20,7 +20,7 @@ const CURRENCIES = [
 
 function loadCurrency() {
   try {
-    const saved = localStorage.getItem('kilotools_sip_currency');
+    const saved = localStorage.getItem('toolsmaya_sip_currency');
     if (saved) return saved;
   } catch {}
   return 'INR';
@@ -186,7 +186,7 @@ export function mount(container) {
 
   elCurrency.addEventListener('change', () => {
     currencySel = CURRENCIES.find((c) => c.code === elCurrency.value) || CURRENCIES[0];
-    try { localStorage.setItem('kilotools_sip_currency', currencySel.code); } catch {}
+    try { localStorage.setItem('toolsmaya_sip_currency', currencySel.code); } catch {}
     calculate();
   });
 

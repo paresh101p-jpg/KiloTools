@@ -61,6 +61,6 @@ export function mount(container){
     img.src=url;
   });
   container.querySelector('#lp-copy').addEventListener('click',async()=>{await copyText((text.value||'GTA6').toUpperCase(),msg,'Plate text copied.');});
-  container.querySelector('#lp-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-license-plate-maker',msg,'Link copied.');});
+  container.querySelector('#lp-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-license-plate-maker',msg,'Link copied.');});
   render();
 }

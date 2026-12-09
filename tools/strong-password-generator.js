@@ -1260,7 +1260,7 @@ export function mount(container) {
     current.forEach((value) => {
       rows.push(`"${value.replace(/"/g, '""')}",${value.length},${bits}`);
     });
-    downloadBlob(rows.join('\r\n') + '\r\n', `kilotools-${mode}-${current.length}-passwords.csv`, 'text/csv');
+    downloadBlob(rows.join('\r\n') + '\r\n', `toolsmaya-${mode}-${current.length}-passwords.csv`, 'text/csv');
   };
 
   const generate = () => {
@@ -1350,7 +1350,7 @@ export function mount(container) {
     if (!current.length) return;
     const a = document.createElement('a');
     a.href = qrCanvas.toDataURL('image/png');
-    a.download = `kilotools-${mode}-qr.png`;
+    a.download = `toolsmaya-${mode}-qr.png`;
     a.click();
   });
   q('#pw-copy-all').addEventListener('click', () => {
@@ -1358,7 +1358,7 @@ export function mount(container) {
   });
   q('#pw-download').addEventListener('click', () => {
     if (!current.length) return;
-    downloadBlob(current.join('\n') + '\n', `kilotools-${mode}-${current.length}-passwords.txt`, 'text/plain');
+    downloadBlob(current.join('\n') + '\n', `toolsmaya-${mode}-${current.length}-passwords.txt`, 'text/plain');
   });
   q('#pw-download-csv').addEventListener('click', exportCSV);
 

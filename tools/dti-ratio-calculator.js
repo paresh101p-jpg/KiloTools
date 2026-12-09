@@ -327,8 +327,8 @@ export function mount(container) {
   });
   actionsRow.appendChild(resetBtn);
 
-  if (window.KiloShare && typeof window.KiloShare.mountButtons === 'function') {
-    window.KiloShare.mountButtons(actionsRow, () => ({
+  if (window.MayaShare && typeof window.MayaShare.mountButtons === 'function') {
+    window.MayaShare.mountButtons(actionsRow, () => ({
       incomeMode: state.incomeMode,
       income: state.income,
       housing: state.housing,

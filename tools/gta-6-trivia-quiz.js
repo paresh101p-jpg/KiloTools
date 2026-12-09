@@ -73,6 +73,6 @@ export function mount(container){
   });
   container.querySelector('#qz-next').addEventListener('click',()=>{ if(idx<qs.length){ idx++; render(); } });
   container.querySelector('#qz-restart').addEventListener('click',start);
-  container.querySelector('#qz-share').addEventListener('click',async()=>{ await copyText(`I scored ${score}/${qs.length} (${rank(score)}) on the GTA 6 Trivia Quiz! Try it: https://kilotools.com/?tool=gta-6-trivia-quiz`,msg,'Result link/text copied.'); });
+  container.querySelector('#qz-share').addEventListener('click',async()=>{ await copyText(`I scored ${score}/${qs.length} (${rank(score)}) on the GTA 6 Trivia Quiz! Try it: https://toolsmaya.com/?tool=gta-6-trivia-quiz`,msg,'Result link/text copied.'); });
   start();
 }

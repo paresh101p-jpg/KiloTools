@@ -721,7 +721,7 @@ export function mount(container) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'kilotools-hash-results.txt';
+    a.download = 'toolsmaya-hash-results.txt';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   };
@@ -739,7 +739,7 @@ export function mount(container) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'kilotools-batch-hash-results.csv';
+    a.download = 'toolsmaya-batch-hash-results.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   };

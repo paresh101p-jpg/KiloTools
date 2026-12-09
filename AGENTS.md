@@ -1,6 +1,6 @@
-# KiloTools — New Tool Addition Workflow (SEO + Blog + Sitemap Auto)
+# Tools Maya — New Tool Addition Workflow (SEO + Blog + Sitemap Auto)
 
-जब भी KiloTools में कोई **नया tool add** किया जाए, या कोई **पुराना tool update** किया जाए, तो ये workflow follow करना ज़रूरी है। हर नए tool को automatic rich SEO content, case study, blog, sitemap entry मिलेगा।
+जब भी Tools Maya में कोई **नया tool add** किया जाए, या कोई **पुराना tool update** किया जाए, तो ये workflow follow करना ज़रूरी है। हर नए tool को automatic rich SEO content, case study, blog, sitemap entry मिलेगा।
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## 🧠 Step 0.6: अपना ओरिजिनल कोड लिखें (नया)
 
-REA से समझने के बाद, **अपना खुद का कोड लिखें** — कॉपी-पेस्ट नहीं। फीचर्स वही या बेहतर होंगे, लेकिन कोड 100%オリジナル होगा। KiloTools के लिए नया कोड लिखना अनिवार्य है।
+REA से समझने के बाद, **अपना खुद का कोड लिखें** — कॉपी-पेस्ट नहीं। फीचर्स वही या बेहतर होंगे, लेकिन कोड 100%オリジナル होगा। Tools Maya के लिए नया कोड लिखना अनिवार्य है।
 
 ---
 
@@ -37,10 +37,10 @@ REA से समझने के बाद, **अपना खुद का क
 
 अगर कोई टूल AI या किसी external API की ज़रूरत रखता है (जैसे Google Gemini, OpenAI, या दूसरा AI मॉडल):
 
-1. टूल को **KiloTools के backend/server पर नहीं बनाया जाएगा** — KiloTools 100% client-side और privacy-first है।
+1. टूल को **Tools Maya के backend/server पर नहीं बनाया जाएगा** — Tools Maya 100% client-side और privacy-first है।
 2. **User को अपनी खुद की API key add करने को बोलें** (जैसे Google Gemini API key) ताकि वो टूल use कर सके।
 3. फ्रंटएंड में API key input field होगा, और सारा AI processing user के अपने ब्राउज़र/क्लाइंट साइड से उनकी API key के ज़रिए होगा।
-4. कुछ भी KiloTools के server पर नहीं जाएगा — privacy rule बना रहेगा।
+4. कुछ भी Tools Maya के server पर नहीं जाएगा — privacy rule बना रहेगा।
 
 ---
 
@@ -111,9 +111,9 @@ git push origin master
 
 ### Step 8: Firebase Deploy
 ```bash
-firebase deploy --only hosting:kilotools-web
+firebase deploy --only hosting:toolsmaya-web
 ```
-लाइव हो जाएगा: `https://kilotools.krishnavibez.in`
+लाइव हो जाएगा: `https://toolsmaya.com`
 
 ---
 
@@ -135,9 +135,9 @@ firebase deploy --only hosting:kilotools-web
 
 | सेक्शन | डिटेल |
 |--------|-------|
-| **Unique Title** | `<tool name> — Free & Private \| KiloTools` (50-60 कैरेक्टर) |
+| **Unique Title** | `<tool name> — Free & Private \| Tools Maya` (50-60 कैरेक्टर) |
 | **Meta Description** | 140-160 कैरेक्टर, unique |
-| **Canonical URL** | `https://kilotools.krishnavibez.in/tools/<slug>` |
+| **Canonical URL** | `https://toolsmaya.com/tools/<slug>` |
 | **OG Tags** | og:title, og:description, og:url, og:image (tool-specific image) |
 | **Twitter Card** | summary_large_image |
 | **JSON-LD Schema** | SoftwareApplication, FAQPage, BreadcrumbList, Article |
@@ -145,7 +145,7 @@ firebase deploy --only hosting:kilotools-web
 | **Steps** | 5-step how-to-use guide |
 | **Features** | Catalog features + 100% local, No sign-up, Mobile-friendly, Instant results, No ads |
 | **FAQs** | 5-7 सवाल: फ्री है?, डेटा अपलोड नहीं, फोन पर काम करता है, कैसे खोलें, ऑफलाइन काम करता है |
-| **Comparison Table** | KiloTools vs ad-funded tools vs spreadsheets |
+| **Comparison Table** | Tools Maya vs ad-funded tools vs spreadsheets |
 | **Tips** | Common mistakes and best practices |
 | **Privacy** | Everything runs in browser, nothing uploaded |
 
@@ -171,7 +171,7 @@ firebase deploy --only hosting:kilotools-web
 | Rebuild one blog only | `node scripts/generate_blogs.mjs --slug=<slug> --force` |
 | Verify SEO | `node scripts/verify_seo.mjs` |
 | Check duplicates | `node scripts/check_dup.mjs` |
-| Deploy to Firebase | `firebase deploy --only hosting:kilotools-web` |
+| Deploy to Firebase | `firebase deploy --only hosting:toolsmaya-web` |
 | Submit to IndexNow | `node scripts/ping_indexnow.mjs` |
 
 ---

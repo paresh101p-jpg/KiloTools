@@ -34,7 +34,7 @@ export function mount(container){
     return {net,roiDays};
   }
   [price,daily,cost,cur].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#pi-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 property ROI: ${money(r.net,cur.value)}/day net, ROI ~${r.roiDays.toFixed(1)} days. https://kilotools.com/?tool=gta-6-property-investment-calculator`,msg,'Copied.');});
-  container.querySelector('#pi-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-property-investment-calculator',msg,'Link copied.');});
+  container.querySelector('#pi-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 property ROI: ${money(r.net,cur.value)}/day net, ROI ~${r.roiDays.toFixed(1)} days. https://toolsmaya.com/?tool=gta-6-property-investment-calculator`,msg,'Copied.');});
+  container.querySelector('#pi-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-property-investment-calculator',msg,'Link copied.');});
   render();
 }

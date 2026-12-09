@@ -1,5 +1,5 @@
 /*
- * KiloTools Service Worker — offline-first PWA shell.
+ * Tools Maya Service Worker — offline-first PWA shell.
  *
  * Precaches the app shell (index.html, CSS, JS, manifest, icons) so the app
  * installs and loads without a network. Tool modules and the catalog are
@@ -8,8 +8,8 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'kilotools-v13';
-const TOOLS_CACHE = 'kilotools-tools-v13';
+const CACHE_NAME = 'toolsmaya-v13';
+const TOOLS_CACHE = 'toolsmaya-tools-v13';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [

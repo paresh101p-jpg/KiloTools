@@ -5,8 +5,8 @@
  * textContent — no dynamic code execution and no unsanitized innerHTML with user input.
  */
 
-const STORAGE_KEY = 'kilotools_gemini_key';
-const LEGACY_KEY = 'kilotools_ai_summarizer_key';
+const STORAGE_KEY = 'toolsmaya_gemini_key';
+const LEGACY_KEY = 'toolsmaya_ai_summarizer_key';
 const MODEL = 'gemini-2.0-flash';
 const API_BASE = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 

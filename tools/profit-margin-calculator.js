@@ -244,8 +244,8 @@ export function mount(container) {
   });
   actionsRow.appendChild(resetBtn);
 
-  if (window.KiloShare && typeof window.KiloShare.mountButtons === 'function') {
-    window.KiloShare.mountButtons(actionsRow, () => ({ ...state, currency: currentCur.code }));
+  if (window.MayaShare && typeof window.MayaShare.mountButtons === 'function') {
+    window.MayaShare.mountButtons(actionsRow, () => ({ ...state, currency: currentCur.code }));
   }
 
   resultsCard.appendChild(el('span', { textContent: 'Gross Profit Margin', style: { fontSize: '0.95rem', fontWeight: '700' } }));

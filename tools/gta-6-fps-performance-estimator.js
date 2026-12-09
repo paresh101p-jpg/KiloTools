@@ -58,7 +58,7 @@ export function mount(container){
     return {fps,low,high,verdict};
   }
   [gpu,cpu,res,pre,ram].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#fps-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 FPS estimate: ~${r.fps} FPS (${r.low}-${r.high}) on ${res.value} ${pre.value}. https://kilotools.com/?tool=gta-6-fps-performance-estimator`,msg,'Copied.');});
-  container.querySelector('#fps-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-fps-performance-estimator',msg,'Link copied.');});
+  container.querySelector('#fps-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 FPS estimate: ~${r.fps} FPS (${r.low}-${r.high}) on ${res.value} ${pre.value}. https://toolsmaya.com/?tool=gta-6-fps-performance-estimator`,msg,'Copied.');});
+  container.querySelector('#fps-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-fps-performance-estimator',msg,'Link copied.');});
   render();
 }

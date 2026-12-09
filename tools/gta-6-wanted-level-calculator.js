@@ -55,7 +55,7 @@ export function mount(container){
   }
   container.addEventListener('change',(e)=>{if(e.target.classList.contains('wl-cb')) render();});
   container.querySelector('#wl-reset').addEventListener('click',()=>{container.querySelectorAll('.wl-cb').forEach(cb=>cb.checked=false); render();});
-  container.querySelector('#wl-copy').addEventListener('click',async()=>{const r=render(); await copyText(`My GTA 6 wanted level: ${r.stars}/6 stars. https://kilotools.com/?tool=gta-6-wanted-level-calculator`,msg,'Copied.');});
-  container.querySelector('#wl-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-wanted-level-calculator',msg,'Link copied.');});
+  container.querySelector('#wl-copy').addEventListener('click',async()=>{const r=render(); await copyText(`My GTA 6 wanted level: ${r.stars}/6 stars. https://toolsmaya.com/?tool=gta-6-wanted-level-calculator`,msg,'Copied.');});
+  container.querySelector('#wl-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-wanted-level-calculator',msg,'Link copied.');});
   render();
 }

@@ -50,7 +50,7 @@ export function mount(container){
   }
   sliders.addEventListener('input',render);
   container.querySelectorAll('.sb-preset').forEach(btn=>btn.addEventListener('click',()=>{const p=PRESETS[btn.dataset.p]; p.forEach((x,i)=>{container.querySelector('#sb-i-'+i).value=x;}); render();}));
-  container.querySelector('#sb-copy').addEventListener('click',async()=>{const v=vals(); const t=STATS.map((s,i)=>`${s}: ${v[i]}`).join(', '); await copyText(`GTA 6 build — ${t}. https://kilotools.com/?tool=gta-6-stat-build-planner`,msg,'Build copied.');});
-  container.querySelector('#sb-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-stat-build-planner',msg,'Link copied.');});
+  container.querySelector('#sb-copy').addEventListener('click',async()=>{const v=vals(); const t=STATS.map((s,i)=>`${s}: ${v[i]}`).join(', '); await copyText(`GTA 6 build — ${t}. https://toolsmaya.com/?tool=gta-6-stat-build-planner`,msg,'Build copied.');});
+  container.querySelector('#sb-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-stat-build-planner',msg,'Link copied.');});
   render();
 }

@@ -42,7 +42,7 @@ export function mount(container){
     steps.innerHTML=st.map(x=>`<li>${x}</li>`).join(''); return {s,sec,st};
   }
   container.querySelector('#pe-go').addEventListener('click',render);
-  container.querySelector('#pe-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 evade plan: ${r.s} stars, ~${r.sec}s. Tips: ${r.st.join(' ')} https://kilotools.com/?tool=gta-6-police-evade-planner`,msg,'Copied.');});
-  container.querySelector('#pe-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-police-evade-planner',msg,'Link copied.');});
+  container.querySelector('#pe-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 evade plan: ${r.s} stars, ~${r.sec}s. Tips: ${r.st.join(' ')} https://toolsmaya.com/?tool=gta-6-police-evade-planner`,msg,'Copied.');});
+  container.querySelector('#pe-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-police-evade-planner',msg,'Link copied.');});
   render();
 }

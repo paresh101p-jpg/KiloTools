@@ -3,7 +3,7 @@
  * Hourly GitHub Actions script:
  * Picks the oldest-updated tool from tools_catalog.json, uses Gemini API with
  * Google Search grounding to find ALL missing high-value competitor features,
- * and saves them to scripts/pending-upgrades.json so /kilotools shows them
+ * and saves them to scripts/pending-upgrades.json so /toolsmaya shows them
  * in the startup popup (and never duplicates already-pending tools).
  */
 import fs from 'fs';

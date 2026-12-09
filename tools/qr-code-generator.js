@@ -17,8 +17,8 @@ const PRESETS = [
 ];
 
 const FRAME_PRESETS = ['Scan Me', 'Visit Website', 'Free Wi-Fi', 'View Menu', 'Book Now', 'Contact Us'];
-const LIB_KEY = 'kilotools.qr.library.v1';
-const OPT_KEY = 'kilotools.qr.options.v1';
+const LIB_KEY = 'toolsmaya.qr.library.v1';
+const OPT_KEY = 'toolsmaya.qr.options.v1';
 
 const inputStyle =
   'width:100%;padding:9px;margin-top:4px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.9rem;';
@@ -436,7 +436,7 @@ export function mount(container) {
           <div id="qr-fields" style="display:grid;gap:10px;min-width:0;max-width:100%;">
             <div data-group="url" style="min-width:0;max-width:100%;">
               <label style="font-size:0.82rem;">Website URL or plain text
-                <textarea id="qr-url" rows="4" style="${inputStyle}resize:vertical;">https://kilotools.krishnavibez.in</textarea>
+                <textarea id="qr-url" rows="4" style="${inputStyle}resize:vertical;">https://toolsmaya.com</textarea>
               </label>
             </div>
 
@@ -956,7 +956,7 @@ export function mount(container) {
       const qr = encode(payload, { ecc: activeEcc(), border: 0 });
       const canvas = document.createElement('canvas');
       renderCode(canvas, size, qr, opts, currentFrame());
-      downloadCanvasPNG(canvas, `kilotools-${qrTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${size}px.png`);
+      downloadCanvasPNG(canvas, `toolsmaya-${qrTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${size}px.png`);
     } catch (err) {
       q('#qr-status').textContent = 'Could not export this QR code. Try shorter content.';
     }
@@ -976,7 +976,7 @@ export function mount(container) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'kilotools-qr-code.svg';
+      a.download = 'toolsmaya-qr-code.svg';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch (err) {
@@ -1080,7 +1080,7 @@ export function mount(container) {
           const qr = encode(item.text, { ecc: activeEcc(), border: 0 });
           const canvas = document.createElement('canvas');
           renderCode(canvas, size, qr, opts, { enabled: false });
-          downloadCanvasPNG(canvas, `kilotools-qr-${String(index + 1).padStart(2, '0')}.png`);
+          downloadCanvasPNG(canvas, `toolsmaya-qr-${String(index + 1).padStart(2, '0')}.png`);
         } catch {
           q('#qr-bulk-status').textContent = `Skipped code ${index + 1}: content is too long.`;
         }
@@ -1116,7 +1116,7 @@ export function mount(container) {
       ctx.textAlign = 'center';
       ctx.fillText(item.label.length > 30 ? `${item.label.slice(0, 29)}…` : item.label, x + cell / 2, y + cell + 22);
     });
-    downloadCanvasPNG(sheet, `kilotools-qr-sheet-${bulkItems.length}.png`);
+    downloadCanvasPNG(sheet, `toolsmaya-qr-sheet-${bulkItems.length}.png`);
     q('#qr-bulk-status').textContent = 'Sheet downloaded.';
   });
 

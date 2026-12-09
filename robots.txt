@@ -1,4 +1,4 @@
-# KiloTools robots.txt
+# Tools Maya robots.txt
 # Every page is public and safe to crawl. No cloaking, no paywall.
 
 User-agent: *

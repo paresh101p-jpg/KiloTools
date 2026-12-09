@@ -21,7 +21,7 @@ let activeToolSlug = null;
 let bootComplete = false;
 let toolHistoryDepth = 0;
 let deferredPrompt = null;
-const THEME_KEY = 'kilotools_theme';
+const THEME_KEY = 'toolsmaya_theme';
 
 function applyTheme(theme) {
   if (theme === 'dark') {
@@ -38,7 +38,7 @@ let betaInfo = new Map();
 const LOCAL_ISSUE_TTL_MS = 24 * 60 * 60 * 1000;
 const localIssueSlugs = () => {
   const now = Date.now();
-  const fresh = JSON.parse(localStorage.getItem('kilotools_issues') || '[]').filter((i) => {
+  const fresh = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]').filter((i) => {
     const at = Date.parse(i.at || 0);
     return Number.isFinite(at) && now - at < LOCAL_ISSUE_TTL_MS;
   });
@@ -91,7 +91,7 @@ const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
 
 const el = (id) => document.getElementById(id);
 
-const SITE_URL = 'https://kilotools.krishnavibez.in/';
+const SITE_URL = 'https://toolsmaya.com/';
 const DEFAULT_TITLE = 'Free PDF, Image & Finance Tools — No Uploads | Tools Maya';
 const DEFAULT_DESC = 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.';
 
@@ -362,36 +362,36 @@ function markActiveToolBeta(reason) {
 }
 
 function logIssue(slug, message) {
-  const issues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
+  const issues = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]');
   issues.push({
     slug,
     message,
     viewport: `${window.innerWidth}x${window.innerHeight}`,
     at: new Date().toISOString()
   });
-  localStorage.setItem('kilotools_issues', JSON.stringify(issues));
+  localStorage.setItem('toolsmaya_issues', JSON.stringify(issues));
 }
 
 let showAllCategories = false;
 
 function bumpCatUsage(cat) {
   if (!cat || cat === 'All') return;
-  const counts = JSON.parse(localStorage.getItem('kilotools_cat_clicks') || '{}');
+  const counts = JSON.parse(localStorage.getItem('toolsmaya_cat_clicks') || '{}');
   counts[cat] = (counts[cat] || 0) + 1;
-  localStorage.setItem('kilotools_cat_clicks', JSON.stringify(counts));
+  localStorage.setItem('toolsmaya_cat_clicks', JSON.stringify(counts));
 }
 
 function bumpToolUsage(slug) {
   if (!slug) return;
-  const counts = JSON.parse(localStorage.getItem('kilotools_tool_clicks') || '{}');
+  const counts = JSON.parse(localStorage.getItem('toolsmaya_tool_clicks') || '{}');
   counts[slug] = (counts[slug] || 0) + 1;
-  localStorage.setItem('kilotools_tool_clicks', JSON.stringify(counts));
+  localStorage.setItem('toolsmaya_tool_clicks', JSON.stringify(counts));
 }
 
 function renderCategories() {
   const wrap = el('category-tabs');
   wrap.innerHTML = '';
-  const counts = JSON.parse(localStorage.getItem('kilotools_cat_clicks') || '{}');
+  const counts = JSON.parse(localStorage.getItem('toolsmaya_cat_clicks') || '{}');
   const uniqueCats = [...new Set(catalog.tools.filter((t) => isToolVisible(t)).map((t) => t.category))];
   uniqueCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
   const liveCats = ['All', ...uniqueCats];
@@ -469,7 +469,7 @@ function getFilteredTools() {
     return matchCat && matchSearch;
   });
 
-  const clicks = JSON.parse(localStorage.getItem('kilotools_tool_clicks') || '{}');
+  const clicks = JSON.parse(localStorage.getItem('toolsmaya_tool_clicks') || '{}');
 
   if (activeSort === 'latest') {
     const indexMap = new Map(catalog.tools.map((t, i) => [t.slug, i]));
@@ -556,7 +556,7 @@ function renderGrid() {
   const grid = el('tools-grid');
   grid.innerHTML = '';
 
-  const loggedIssues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
+  const loggedIssues = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]');
   const issueSlugs = new Set(loggedIssues.map((i) => i.slug));
 
   pageItems.forEach((tool) => {
@@ -617,7 +617,7 @@ async function openTool(tool, push = true) {
   }
   const bmBtn = el('tool-bookmark-btn');
   if (bmBtn) {
-    const BM_KEY = 'kilotools_bookmarks';
+    const BM_KEY = 'toolsmaya_bookmarks';
     const getBm = () => { try { return JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch { return []; } };
     const syncBm = () => {
       const saved = getBm().includes(tool.slug);
@@ -675,7 +675,7 @@ function attachShareAndEmbed(tool, workspace) {
   }
 
   const bar = document.createElement('div');
-  bar.className = 'kilo-share-bar';
+  bar.className = 'maya-share-bar';
   bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border,rgba(128,128,128,.2));align-items:center;';
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';
@@ -715,7 +715,7 @@ function renderRelatedTools(current) {
 
   const grid = el('related-tools-grid');
   grid.innerHTML = '';
-  const loggedIssues = JSON.parse(localStorage.getItem('kilotools_issues') || '[]');
+  const loggedIssues = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]');
   const issueSlugs = new Set(loggedIssues.map((i) => i.slug));
   picks.forEach((t) => {
     grid.appendChild(createToolCard(t, issueSlugs));
@@ -740,3 +740,8 @@ function showDirectory(push = true) {
 }
 
 init();
+
+// Backward-compatible alias for older tools referencing KiloShare
+if (typeof window !== 'undefined' && window.MayaShare && !window.KiloShare) {
+  window.KiloShare = window.MayaShare;
+}

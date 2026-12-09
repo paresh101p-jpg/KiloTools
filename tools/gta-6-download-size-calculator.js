@@ -55,7 +55,7 @@ export function mount(container){
   }
   [base,patch,speed,unit,free].forEach(el=>el.addEventListener('input',render));
   container.querySelector('#dl-hours').addEventListener('input',render);
-  container.querySelector('#dl-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 download: ~${r.total.toFixed(0)} GB, ~${fmtTime(r.sec)} on ${r.mbps} Mbps. https://kilotools.com/?tool=gta-6-download-size-calculator`,msg,'Copied.');});
-  container.querySelector('#dl-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-download-size-calculator',msg,'Link copied.');});
+  container.querySelector('#dl-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 download: ~${r.total.toFixed(0)} GB, ~${fmtTime(r.sec)} on ${r.mbps} Mbps. https://toolsmaya.com/?tool=gta-6-download-size-calculator`,msg,'Copied.');});
+  container.querySelector('#dl-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-download-size-calculator',msg,'Link copied.');});
   render();
 }

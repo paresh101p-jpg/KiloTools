@@ -48,7 +48,7 @@ export function mount(container){
     return {b,netPerHr,roiDays};
   }
   [type,hrs,cur].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#bz-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 ${r.b.name}: ${money(r.netPerHr,cur.value)}/hr net, ROI ~${r.roiDays.toFixed(1)} days. https://kilotools.com/?tool=gta-6-business-profit-calculator`,msg,'Copied.');});
-  container.querySelector('#bz-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-business-profit-calculator',msg,'Link copied.');});
+  container.querySelector('#bz-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 ${r.b.name}: ${money(r.netPerHr,cur.value)}/hr net, ROI ~${r.roiDays.toFixed(1)} days. https://toolsmaya.com/?tool=gta-6-business-profit-calculator`,msg,'Copied.');});
+  container.querySelector('#bz-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-business-profit-calculator',msg,'Link copied.');});
   render();
 }

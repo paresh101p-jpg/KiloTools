@@ -39,7 +39,7 @@ export function mount(container){
     return {p,s,a,weight,ok};
   }
   [prim,sec,arm,max].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#wl-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 loadout: ${r.p.name} + ${r.s.name}, ${r.a.name}, weight ${r.weight}. https://kilotools.com/?tool=gta-6-weapon-loadout-builder`,msg,'Copied.');});
-  container.querySelector('#wl-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-weapon-loadout-builder',msg,'Link copied.');});
+  container.querySelector('#wl-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 loadout: ${r.p.name} + ${r.s.name}, ${r.a.name}, weight ${r.weight}. https://toolsmaya.com/?tool=gta-6-weapon-loadout-builder`,msg,'Copied.');});
+  container.querySelector('#wl-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-weapon-loadout-builder',msg,'Link copied.');});
   render();
 }

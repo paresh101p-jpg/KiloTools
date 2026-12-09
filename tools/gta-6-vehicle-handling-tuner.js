@@ -28,7 +28,7 @@ export function mount(container){
     const avg=(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1); const race=(v[0]*0.3+v[1]*0.25+v[3]*0.25+v[2]*0.2).toFixed(0);
     cards.innerHTML=[['Balance score',avg],['Race score',race+'/100'],['Best for', +race>75?'Street races':'Cruising']].map(([l,vv])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${vv}</div></div>`).join(''); return {v,avg,race}; }
   sliders.addEventListener('input',render);
-  container.querySelector('#vt-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 tune: Speed ${r.v[0]} Acc ${r.v[1]} Brake ${r.v[2]} Grip ${r.v[3]} Susp ${r.v[4]} | Race ${r.race}/100. https://kilotools.com/?tool=gta-6-vehicle-handling-tuner`,msg,'Copied.');});
-  container.querySelector('#vt-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-vehicle-handling-tuner',msg,'Link copied.');});
+  container.querySelector('#vt-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 tune: Speed ${r.v[0]} Acc ${r.v[1]} Brake ${r.v[2]} Grip ${r.v[3]} Susp ${r.v[4]} | Race ${r.race}/100. https://toolsmaya.com/?tool=gta-6-vehicle-handling-tuner`,msg,'Copied.');});
+  container.querySelector('#vt-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-vehicle-handling-tuner',msg,'Link copied.');});
   render();
 }

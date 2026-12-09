@@ -3376,6 +3376,37 @@ export const TOOL_CONTENT = {
       ['Can I fix a signature I already scanned?', 'Upload the photo and raise the background threshold until the paper disappears, then export a transparent PNG.'],
       ['Is a signature made this way legally valid?', 'Electronic signatures are widely accepted for many contracts, but rules differ by country and document type. Check the requirements for anything legally binding.']
     ]
+  },
+
+  'time-card-calculator': {
+    tagline: 'Weekly time card calculator — clock-in and clock-out to hours, overtime split and gross pay.',
+    intro: [
+      'Adding up a week of shifts by hand is where payroll mistakes start: an unpaid lunch forgotten, a shift that ran past midnight counted as negative, overtime split at the wrong hour. This calculator takes the raw numbers from a time card — clock-in, clock-out and break minutes for each day — and returns the weekly total, the regular and overtime split, and an estimated gross pay if you enter an hourly rate.',
+      'Overnight shifts are handled properly: if the clock-out time is earlier than the clock-in time, the tool treats it as the next day. Breaks are deducted per day, totals can be optionally rounded to the nearest 5, 10 or 15 minutes to match a payroll policy, and the finished week exports as a CSV or prints as a clean one-page time card. Everything runs in your browser, so nobody else sees your hours.'
+    ],
+    features: [
+      ['Seven-day timesheet', 'Clock-in and clock-out inputs for each day of the week with automatic hour totals.'],
+      ['Overnight shift support', 'A clock-out earlier than clock-in is correctly counted as the next day instead of a negative shift.'],
+      ['Break deduction and rounding', 'Deduct unpaid break minutes per day and optionally round totals to 5, 10 or 15 minutes.'],
+      ['Regular and overtime split', 'Set the weekly overtime threshold and multiplier to separate regular hours from overtime.'],
+      ['Optional gross pay estimate', 'Enter an hourly rate to see estimated pay including the overtime premium.'],
+      ['CSV export and printable time card', 'Download the week as CSV or print a clean one-page time card — 100% local, no sign-up.']
+    ],
+    steps: [
+      'Enter the clock-in and clock-out time for each day you worked.',
+      'Add any unpaid break minutes for that day.',
+      'Set the weekly overtime threshold (40 is the US FLSA default) and the overtime multiplier.',
+      'Optionally enter an hourly rate to estimate gross pay for the week.',
+      'Download the CSV for payroll, or print the one-page time card.'
+    ],
+    faqs: [
+      ['Is this time card calculator free?', 'Yes. There is no account, no limit on how many weeks you calculate, and no ads inside the timesheet.'],
+      ['Does it handle overnight shifts?', 'Yes. If the clock-out time is earlier than the clock-in time, the tool treats the shift as ending the next day and counts the full hours.'],
+      ['How does the overtime split work?', 'Hours above the weekly threshold are counted as overtime and paid at the multiplier you set — 1.5x by default, the US FLSA standard.'],
+      ['Can I deduct lunch breaks?', 'Yes. Enter the unpaid break minutes for each day and they are subtracted from that day’s hours before totals are calculated.'],
+      ['Is my timesheet uploaded?', 'No. Every calculation happens in your browser tab and nothing is sent to a server.'],
+      ['Can I use it for bi-weekly payroll?', 'Yes. Add two weeks of days using the same form twice, or download each week as CSV and combine them in your payroll sheet.']
+    ]
   }
 };
 

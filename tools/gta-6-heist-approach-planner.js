@@ -34,7 +34,7 @@ export function mount(container){
     return `GTA 6 heist plan: ${a}, crew ${c}, entry ${e}, getaway ${g}, risk ${risk}.`;
   }
   container.querySelector('#ha-go').addEventListener('click',render);
-  container.querySelector('#ha-copy').addEventListener('click',async()=>{await copyText(render()+' https://kilotools.com/?tool=gta-6-heist-approach-planner',msg,'Copied.');});
-  container.querySelector('#ha-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-heist-approach-planner',msg,'Link copied.');});
+  container.querySelector('#ha-copy').addEventListener('click',async()=>{await copyText(render()+' https://toolsmaya.com/?tool=gta-6-heist-approach-planner',msg,'Copied.');});
+  container.querySelector('#ha-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-heist-approach-planner',msg,'Link copied.');});
   render();
 }

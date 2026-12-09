@@ -1,5 +1,5 @@
 {
-  "name": "kilotools",
+  "name": "toolsmaya",
   "version": "1.0.0",
   "private": true,
   "description": "Tools Maya \u2014 local-first browser tools with automated functional tests",
@@ -8,7 +8,7 @@
     "seo": "node scripts/verify_seo.mjs",
     "test": "node scripts/run_tool_tests.mjs",
     "build": "node scripts/update_home_seo.mjs && node scripts/generate_blogs.mjs --force",
-    "deploy": "node scripts/update_home_seo.mjs && node scripts/generate_blogs.mjs --force && firebase deploy --only hosting:kilotools-web --project krishna-vibez && node scripts/ping_indexnow.mjs",
+    "deploy": "node scripts/update_home_seo.mjs && node scripts/generate_blogs.mjs --force && firebase deploy --only hosting:toolsmaya-web --project krishna-vibez && node scripts/ping_indexnow.mjs",
     "indexnow": "node scripts/ping_indexnow.mjs"
   },
   "devDependencies": {

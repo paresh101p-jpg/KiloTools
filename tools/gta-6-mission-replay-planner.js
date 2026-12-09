@@ -34,7 +34,7 @@ export function mount(container){
     cards.innerHTML=[['Money needed',Math.round(need).toLocaleString()],['Replays needed',runs+' runs'],['Time needed',hrs.toFixed(1)+' hrs'],['Per replay',p.toLocaleString()]].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join('');
   }
   [goal,now,pay,mins].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#mr-copy').addEventListener('click',async()=>{const g=+goal.value||0,n=+now.value||0,p=+pay.value||1,m=Math.max(1,+mins.value||1);const need=Math.max(0,g-n);const runs=Math.ceil(need/p);await copyText(`GTA 6 mission replay: need ${Math.round(need).toLocaleString()}, ${runs} runs (~${(runs*m/60).toFixed(1)} hrs). https://kilotools.com/?tool=gta-6-mission-replay-planner`,msg,'Copied.');});
-  container.querySelector('#mr-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-mission-replay-planner',msg,'Link copied.');});
+  container.querySelector('#mr-copy').addEventListener('click',async()=>{const g=+goal.value||0,n=+now.value||0,p=+pay.value||1,m=Math.max(1,+mins.value||1);const need=Math.max(0,g-n);const runs=Math.ceil(need/p);await copyText(`GTA 6 mission replay: need ${Math.round(need).toLocaleString()}, ${runs} runs (~${(runs*m/60).toFixed(1)} hrs). https://toolsmaya.com/?tool=gta-6-mission-replay-planner`,msg,'Copied.');});
+  container.querySelector('#mr-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-mission-replay-planner',msg,'Link copied.');});
   render();
 }

@@ -287,8 +287,8 @@ export function mount(container) {
   resultsGrid.appendChild(avalBox.card);
 
   const actionsRow = el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '10px' } });
-  if (window.KiloShare && typeof window.KiloShare.mountButtons === 'function') {
-    window.KiloShare.mountButtons(actionsRow, () => ({ ...state, currency: currentCur.code }));
+  if (window.MayaShare && typeof window.MayaShare.mountButtons === 'function') {
+    window.MayaShare.mountButtons(actionsRow, () => ({ ...state, currency: currentCur.code }));
   }
 
   wrap.appendChild(topBar);

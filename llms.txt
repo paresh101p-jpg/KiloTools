@@ -156,6 +156,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Markdown to HTML Converter](https://toolsmaya.com/?tool=markdown-to-html-converter): Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download.
 - [AI Text Cleaner & Markdown Stripper](https://toolsmaya.com/?tool=ai-text-cleaner): Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.
 - [Signature Maker — Draw, Type & Transparent PNG](https://toolsmaya.com/?tool=signature-maker): Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.
+- [Time Card Calculator — Weekly Hours, Overtime & Pay](https://toolsmaya.com/?tool=time-card-calculator): Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks, CSV export and print.
 
 ## Guides
 
@@ -168,6 +169,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Random Wheel Spinner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/random-wheel-spinner): Guide: Spin a wheel to pick a winner: presets, colour themes, sound options, share links, embeds and winner export. No ads over the wheel, no login.
 - [Signature Maker — Draw, Type & Transparent PNG Guide |](https://toolsmaya.com/blog/signature-maker): Guide: Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.
 - [Strong Password, Passphrase & PIN Generator Guide | Tools](https://toolsmaya.com/blog/strong-password-generator): Guide: Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard.
+- [Time Card Calculator — Weekly Hours, Overtime & Pay Guide |](https://toolsmaya.com/blog/time-card-calculator): Guide: Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks.
 - [Typing Speed Test: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/typing-speed-test): Guide: Measure typing speed with live WPM, accuracy graphs, error analysis, custom text, themes and a local score history. No account needed.
 - [Word Counter & Text Analyzer: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/word-counter): Guide: Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal..
 - [50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/budget-calculator): Guide: Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings and Debt with live actual-vs-target tracking and multi-currency support — 100%.

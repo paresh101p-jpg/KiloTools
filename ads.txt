@@ -1,4 +1,4 @@
-# KiloTools ads.txt
+# Tools Maya ads.txt
 # AdSense publisher verification file
 # Replace with your actual AdSense publisher ID when ads are enabled
 # google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

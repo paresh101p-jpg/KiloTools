@@ -52,7 +52,7 @@ export function mount(container){
   cur.addEventListener('change',render);
   container.querySelector('#mp-goal').addEventListener('input',render);
   container.querySelector('#mp-clear').addEventListener('click',()=>{items=[]; render();});
-  container.querySelector('#mp-copy').addEventListener('click',async()=>{ const total=items.reduce((a,b)=>a+b.pay,0); const mins=items.reduce((a,b)=>a+b.min,0); const perHr=mins>0?total/(mins/60):0; await copyText(`GTA 6 mission plan: ${items.length} missions, ${money(total,cur.value)} total, ${money(perHr,cur.value)}/hr. https://kilotools.com/?tool=gta-6-mission-payout-planner`,msg,'Copied.');});
-  container.querySelector('#mp-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-mission-payout-planner',msg,'Link copied.');});
+  container.querySelector('#mp-copy').addEventListener('click',async()=>{ const total=items.reduce((a,b)=>a+b.pay,0); const mins=items.reduce((a,b)=>a+b.min,0); const perHr=mins>0?total/(mins/60):0; await copyText(`GTA 6 mission plan: ${items.length} missions, ${money(total,cur.value)} total, ${money(perHr,cur.value)}/hr. https://toolsmaya.com/?tool=gta-6-mission-payout-planner`,msg,'Copied.');});
+  container.querySelector('#mp-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-mission-payout-planner',msg,'Link copied.');});
   render();
 }

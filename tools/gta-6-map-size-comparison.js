@@ -88,11 +88,11 @@ export function mount(container){
   container.querySelector('#gm-dist').addEventListener('input',render); container.querySelector('#gm-speed').addEventListener('input',render);
   container.querySelector('#gm-copy').addEventListener('click', async ()=>{
     const g6=Number(custom.value)||200; const gta5=75.8;
-    const text=`GTA 6 map is estimated ~${g6} km² (${(g6/gta5).toFixed(2)}x GTA 5). Compare: https://kilotools.com/?tool=gta-6-map-size-comparison`;
+    const text=`GTA 6 map is estimated ~${g6} km² (${(g6/gta5).toFixed(2)}x GTA 5). Compare: https://toolsmaya.com/?tool=gta-6-map-size-comparison`;
     try{await navigator.clipboard.writeText(text); msg.textContent='Copied.';}catch(e){msg.textContent='Copy failed.';}
   });
   container.querySelector('#gm-share').addEventListener('click', async ()=>{
-    try{await navigator.clipboard.writeText('https://kilotools.com/?tool=gta-6-map-size-comparison'); msg.textContent='Link copied.';}catch(e){msg.textContent='Copy failed.';}
+    try{await navigator.clipboard.writeText('https://toolsmaya.com/?tool=gta-6-map-size-comparison'); msg.textContent='Link copied.';}catch(e){msg.textContent='Copy failed.';}
   });
   render();
 }

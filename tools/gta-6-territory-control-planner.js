@@ -27,7 +27,7 @@ export function mount(container){
   const z=container.querySelector('#tc-z'); const inc=container.querySelector('#tc-inc'); const def=container.querySelector('#tc-def'); const cards=container.querySelector('#tc-cards'); const msg=container.querySelector('#tc-msg');
   function render(){ const zones=+z.value||0; const net=(+inc.value- +def.value)*zones; const day=net*24; cards.innerHTML=[['Net / hour','$'+net.toLocaleString()],['Net / day','$'+day.toLocaleString()],['Zones',zones]].map(([l,v])=>`<div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;text-align:center;min-width:0;"><div style="font-size:0.78rem;color:var(--muted);">${l}</div><div style="font-size:1.1rem;font-weight:700;margin-top:4px;">${v}</div></div>`).join(''); return {zones,net,day}; }
   [z,inc,def].forEach(el=>el.addEventListener('input',render));
-  container.querySelector('#tc-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 territory: ${r.zones} zones, $${r.net.toLocaleString()}/hr net. https://kilotools.com/?tool=gta-6-territory-control-planner`,msg,'Copied.');});
-  container.querySelector('#tc-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-territory-control-planner',msg,'Link copied.');});
+  container.querySelector('#tc-copy').addEventListener('click',async()=>{const r=render(); await copyText(`GTA 6 territory: ${r.zones} zones, $${r.net.toLocaleString()}/hr net. https://toolsmaya.com/?tool=gta-6-territory-control-planner`,msg,'Copied.');});
+  container.querySelector('#tc-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-territory-control-planner',msg,'Link copied.');});
   render();
 }

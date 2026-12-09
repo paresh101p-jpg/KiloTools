@@ -48,6 +48,6 @@ export function mount(container){
   container.querySelector('#ng-go').addEventListener('click',gen);
   out.addEventListener('click',async(e)=>{const b=e.target.closest('.ng-item'); if(!b) return; await copyText(b.dataset.name,msg,'Copied: '+b.dataset.name);});
   container.querySelector('#ng-copy').addEventListener('click',async()=>{await copyText(last.join('\n')||'Generate names first',msg,'All names copied.');});
-  container.querySelector('#ng-share').addEventListener('click',async()=>{await copyText('https://kilotools.com/?tool=gta-6-name-generator',msg,'Link copied.');});
+  container.querySelector('#ng-share').addEventListener('click',async()=>{await copyText('https://toolsmaya.com/?tool=gta-6-name-generator',msg,'Link copied.');});
   gen();
 }

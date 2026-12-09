@@ -129,11 +129,11 @@ export function mount(container){
 
   tzSel.addEventListener('change', renderLocal);
   container.querySelector('#g6c-copy').addEventListener('click', async ()=>{
-    const text = `GTA 6 releases in ${dEl.textContent}d ${hEl.textContent}h ${mEl.textContent}m ${sEl.textContent}s (Nov 19, 2026). Track it: https://kilotools.com/?tool=gta-6-release-countdown`;
+    const text = `GTA 6 releases in ${dEl.textContent}d ${hEl.textContent}h ${mEl.textContent}m ${sEl.textContent}s (Nov 19, 2026). Track it: https://toolsmaya.com/?tool=gta-6-release-countdown`;
     try{ await navigator.clipboard.writeText(text); msg.textContent='Countdown copied.'; }catch(e){ msg.textContent='Copy failed.'; }
   });
   container.querySelector('#g6c-share').addEventListener('click', async ()=>{
-    const url='https://kilotools.com/?tool=gta-6-release-countdown';
+    const url='https://toolsmaya.com/?tool=gta-6-release-countdown';
     try{ await navigator.clipboard.writeText(url); msg.textContent='Share link copied.'; }catch(e){ msg.textContent='Copy failed.'; }
   });
   container.querySelector('#g6c-cal').addEventListener('click', async ()=>{
