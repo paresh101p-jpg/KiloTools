@@ -26,6 +26,7 @@ const LIFE_STAGES = [
 
 let suggestedRecipes = [];
 let isSpeaking = false;
+let voiceEnabled = true;
 
 export function mount(workspace) {
   const root = workspace || document.getElementById("tool-workspace") || document.body;
@@ -118,7 +119,7 @@ export function mount(workspace) {
             <button id="nmMicBtn" class="nm-btn-sec" type="button" title="Speak">🎤</button>
             <input id="nmChatInput" class="nm-input" style="flex:1;" placeholder="Ask about recipes, nutrition, or healthy food..." />
             <button id="nmSendBtn" class="nm-btn" type="button">Send</button>
-            <button id="nmSpeakToggle" class="nm-btn-sec" type="button" title="Stop/Pause Voice">🔇 Voice</button>
+            <button id="nmSpeakToggle" class="nm-btn-sec" type="button" title="Toggle Auto Voice">🔊 Voice On</button>
             <button id="nmClearChat" class="nm-btn-sec" type="button">Clear</button>
           </div>
         </div>
@@ -367,6 +368,7 @@ Respond ONLY with a valid JSON array of 5 objects:
       try {
         const ans = await askAI(q);
         appendChatMsg("bot", ans);
+        if (voiceEnabled) speakText(ans);
       } catch (err) {
         appendChatMsg("bot", "❌ " + err.message);
       }
@@ -384,9 +386,14 @@ Respond ONLY with a valid JSON array of 5 objects:
     document.getElementById("nmClearChat").addEventListener("click", () => {
       chatLog.innerHTML = `<div class="nm-msg bot">Chat cleared! Ask me anything about healthy food or cooking.</div>`;
     });
-    document.getElementById("nmSpeakToggle").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      setOrb("", "IDLE • Ready");
+    const speakToggleBtn = document.getElementById("nmSpeakToggle");
+    speakToggleBtn.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      speakToggleBtn.textContent = voiceEnabled ? "🔊 Voice On" : "🔇 Voice Off";
+      if (!voiceEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        setOrb("", "IDLE • Ready");
+      }
     });
 
     // Mic Speech-to-Text
