@@ -685,7 +685,7 @@ export function mount(container) {
   });
 
   const sample = {
-    name: 'KiloTools',
+    name: 'Tools Maya',
     version: 1,
     live: true,
     categories: ['Developer & Security', 'US Finance & Tax'],

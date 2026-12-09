@@ -17,7 +17,7 @@ const LENGTH_OPTIONS = [
 ];
 const TONE_OPTIONS = ['Neutral', 'Professional', 'Casual', 'Simple & clear'];
 
-const SAMPLE = `The KiloTools suite is a collection of free, privacy-first browser utilities that run entirely on the user's device. Nothing is uploaded to a server, so files and personal data never leave the browser. Tools include US finance calculators, PDF redactors, image converters, password generators, and more. Each tool is built for speed and accuracy, with a focus on everyday workflows for students, freelancers, and small-business owners. Because everything is local, tools work offline after the first visit and impose no sign-up, watermarks, or usage limits.`;
+const SAMPLE = `The Tools Maya suite is a collection of free, privacy-first browser utilities that run entirely on the user's device. Nothing is uploaded to a server, so files and personal data never leave the browser. Tools include US finance calculators, PDF redactors, image converters, password generators, and more. Each tool is built for speed and accuracy, with a focus on everyday workflows for students, freelancers, and small-business owners. Because everything is local, tools work offline after the first visit and impose no sign-up, watermarks, or usage limits.`;
 
 function savedKey() {
   try { return localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY) || ''; } catch { return ''; }
@@ -47,7 +47,7 @@ export function mount(container) {
         </div>
         <p style="margin:0 0 10px;color:var(--muted);font-size:0.88rem;line-height:1.5;">
           Enter your Google Gemini API key. It is saved only in this browser's
-          localStorage and never sent to KiloTools. Get one at
+          localStorage and never sent to Tools Maya. Get one at
           <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:var(--cat-color,#6366f1);text-decoration:underline;">Google AI Studio</a>.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;min-width:0;">
@@ -104,7 +104,7 @@ export function mount(container) {
       <section style="background:var(--bg);border:1px solid var(--border-outer);border-radius:12px;padding:14px;min-width:0;">
         <p style="margin:0;color:var(--muted);font-size:0.82rem;line-height:1.5;">
           <strong>Privacy:</strong> This tool is 100% client-side. Your text and API key are sent
-          directly to Google's Gemini API from your browser — not to KiloTools. Nothing is stored on
+          directly to Google's Gemini API from your browser — not to Tools Maya. Nothing is stored on
           our servers and nothing leaves your device except the API request to Google.
         </p>
       </section>

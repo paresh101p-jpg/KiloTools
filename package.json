@@ -2,7 +2,7 @@
   "name": "kilotools",
   "version": "1.0.0",
   "private": true,
-  "description": "KiloTools \u2014 local-first browser tools with automated functional tests",
+  "description": "Tools Maya \u2014 local-first browser tools with automated functional tests",
   "scripts": {
     "audit": "node scripts/audit_site.mjs",
     "seo": "node scripts/verify_seo.mjs",

@@ -266,8 +266,8 @@ export function mount(container) {
           <div style="margin-top:12px;min-width:0;">
             <div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;">Quick examples</div>
             <div class="b6-row">
-              <button class="b6-chip" data-sample="Hello KiloTools — 100% local &amp; private">Hello KiloTools</button>
-              <button class="b6-chip" data-sample="{"name":"KiloTools","live":true}">JSON object</button>
+              <button class="b6-chip" data-sample="Hello Tools Maya — 100% local &amp; private">Hello Tools Maya</button>
+              <button class="b6-chip" data-sample="{"name":"Tools Maya","live":true}">JSON object</button>
               <button class="b6-chip" data-sample="data:image/png;base64,already-encoded">Data URI payload</button>
             </div>
           </div>
@@ -318,7 +318,7 @@ export function mount(container) {
           <div style="margin-top:12px;min-width:0;">
             <div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;">Quick examples</div>
             <div class="b6-row">
-              <button class="b6-chip" data-decode="SGVsbG8gS2lsbFRvb2xzIC0gMTAwJSBsb2NhbCAmIHByaXZhdGU=">Hello KiloTools…</button>
+              <button class="b6-chip" data-decode="SGVsbG8gS2lsbFRvb2xzIC0gMTAwJSBsb2NhbCAmIHByaXZhdGU=">Hello Tools Maya…</button>
               <button class="b6-chip" data-decode="eyJuYW1lIjoiS2lsbFRvb2xzIiwibGl2ZSI6dHJ1ZX0=">JSON object</button>
               <button class="b6-chip" data-decode="SGVsbG8tV29ybGQ-_urlsafe">URL-safe sample</button>
             </div>
@@ -495,7 +495,7 @@ export function mount(container) {
   q('#b64-copy').onclick = () => { if (lastEncoded) copyText(lastEncoded, q('#b64-copy')); };
   q('#b64-download').onclick = () => { if (lastEncoded) downloadText(lastEncoded, 'encoded.b64.txt', 'text/plain'); };
 
-  const sample = 'Hello KiloTools — 100% local & private';
+  const sample = 'Hello Tools Maya — 100% local & private';
   q('#b64-sample').onclick = () => { encInput.value = sample; encUrlSafe.checked = false; computeEncode(true); };
   container.querySelectorAll('.b6-chip[data-sample]').forEach((chip) => {
     chip.onclick = () => { encInput.value = chip.dataset.sample || ''; encUrlSafe.checked = false; computeEncode(true); activate('encode'); };

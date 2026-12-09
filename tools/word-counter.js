@@ -157,7 +157,7 @@ export function mount(container) {
     });
   });
   $('wc-sample').addEventListener('click', () => {
-    $('wc-text').value = 'KiloTools builds 100% local, client-side browser utilities that never upload your data. ' +
+    $('wc-text').value = 'Tools Maya builds 100% local, client-side browser utilities that never upload your data. ' +
       'From BMI and tax calculators to PDF and image tools, everything runs instantly on your device. ' +
       'Privacy-first, ad-free, no sign-up, no usage limits — fast and reliable on mobile and desktop.';
     render();

@@ -1,6 +1,6 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
-  "title": "KiloTools Blog — Free Browser Tool Guides",
+  "title": "Tools Maya Blog — Free Browser Tool Guides",
   "home_page_url": "https://toolsmaya.com/blog/",
   "feed_url": "https://toolsmaya.com/feed.json",
   "description": "Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.",
@@ -9,7 +9,7 @@
   "favicon": "https://toolsmaya.com/icon-192.png",
   "authors": [
     {
-      "name": "KiloTools",
+      "name": "Tools Maya",
       "url": "https://toolsmaya.com/"
     }
   ],
@@ -17,7 +17,7 @@
     {
       "id": "https://toolsmaya.com/blog/ai-text-cleaner",
       "url": "https://toolsmaya.com/blog/ai-text-cleaner",
-      "title": "AI Text Cleaner & Markdown Stripper Guide | KiloTools",
+      "title": "AI Text Cleaner & Markdown Stripper Guide | Tools Maya",
       "summary": "Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.",
       "image": "https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png",
       "date_published": "2026-12-09T09:00:00Z",
@@ -27,7 +27,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -45,7 +45,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -63,7 +63,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -81,7 +81,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -99,7 +99,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -117,7 +117,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -135,7 +135,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -153,7 +153,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -171,7 +171,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -189,7 +189,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -207,7 +207,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -215,7 +215,7 @@
     {
       "id": "https://toolsmaya.com/blog/cap-rate-calculator",
       "url": "https://toolsmaya.com/blog/cap-rate-calculator",
-      "title": "Cap Rate & Rental Property Calculator Guide | KiloTools",
+      "title": "Cap Rate & Rental Property Calculator Guide | Tools Maya",
       "summary": "Guide: Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-cap-rate-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -225,7 +225,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -243,7 +243,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -261,7 +261,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -279,7 +279,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -287,7 +287,7 @@
     {
       "id": "https://toolsmaya.com/blog/debt-snowball-calculator",
       "url": "https://toolsmaya.com/blog/debt-snowball-calculator",
-      "title": "Debt Snowball vs. Avalanche Calculator Guide | KiloTools",
+      "title": "Debt Snowball vs. Avalanche Calculator Guide | Tools Maya",
       "summary": "Guide: Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-debt-snowball-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -297,7 +297,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -315,7 +315,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -323,7 +323,7 @@
     {
       "id": "https://toolsmaya.com/blog/dividend-calculator",
       "url": "https://toolsmaya.com/blog/dividend-calculator",
-      "title": "Dividend Yield & Income Calculator Guide | KiloTools",
+      "title": "Dividend Yield & Income Calculator Guide | Tools Maya",
       "summary": "Guide: Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share.",
       "image": "https://toolsmaya.com/assets/og/tool-dividend-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -333,7 +333,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -351,7 +351,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -369,7 +369,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -387,7 +387,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -405,7 +405,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -423,7 +423,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -441,7 +441,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -449,7 +449,7 @@
     {
       "id": "https://toolsmaya.com/blog/inflation-calculator",
       "url": "https://toolsmaya.com/blog/inflation-calculator",
-      "title": "Inflation & Purchasing Power Calculator Guide | KiloTools",
+      "title": "Inflation & Purchasing Power Calculator Guide | Tools Maya",
       "summary": "Guide: Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-inflation-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -459,7 +459,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -467,7 +467,7 @@
     {
       "id": "https://toolsmaya.com/blog/keyword-density-checker",
       "url": "https://toolsmaya.com/blog/keyword-density-checker",
-      "title": "Keyword Density & Readability Analyzer Guide | KiloTools",
+      "title": "Keyword Density & Readability Analyzer Guide | Tools Maya",
       "summary": "Guide: Analyze keyword density, word count, sentence count, and estimated reading time for any article or web page — 100% offline. Free, private and instant.",
       "image": "https://toolsmaya.com/assets/og/tool-keyword-density-checker.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -477,7 +477,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -495,7 +495,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -513,7 +513,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -521,7 +521,7 @@
     {
       "id": "https://toolsmaya.com/blog/mortgage-payoff-calculator",
       "url": "https://toolsmaya.com/blog/mortgage-payoff-calculator",
-      "title": "Mortgage Payoff & Extra Payment Calculator Guide | KiloTools",
+      "title": "Mortgage Payoff & Extra Payment Calculator Guide | Tools",
       "summary": "Guide: Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-mortgage-payoff-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -531,7 +531,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -549,7 +549,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -567,7 +567,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -585,7 +585,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -593,7 +593,7 @@
     {
       "id": "https://toolsmaya.com/blog/roi-calculator",
       "url": "https://toolsmaya.com/blog/roi-calculator",
-      "title": "ROI & Annualized Return Calculator Guide | KiloTools",
+      "title": "ROI & Annualized Return Calculator Guide | Tools Maya",
       "summary": "Guide: Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-roi-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -603,7 +603,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -611,7 +611,7 @@
     {
       "id": "https://toolsmaya.com/blog/rule-of-72-calculator",
       "url": "https://toolsmaya.com/blog/rule-of-72-calculator",
-      "title": "Rule of 72 & Doubling Time Calculator Guide | KiloTools",
+      "title": "Rule of 72 & Doubling Time Calculator Guide | Tools Maya",
       "summary": "Guide: Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-rule-of-72-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -621,7 +621,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -639,7 +639,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -657,7 +657,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -675,7 +675,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -693,7 +693,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -701,7 +701,7 @@
     {
       "id": "https://toolsmaya.com/blog/us-capital-gains-tax-calculator",
       "url": "https://toolsmaya.com/blog/us-capital-gains-tax-calculator",
-      "title": "US Capital Gains Tax Calculator 2026-27 Guide | KiloTools",
+      "title": "US Capital Gains Tax Calculator 2026-27 Guide | Tools Maya",
       "summary": "Guide: Calculate capital gains tax on stock, crypto and real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no.",
       "image": "https://toolsmaya.com/assets/og/tool-us-capital-gains-tax-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -711,7 +711,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -729,7 +729,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -747,7 +747,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -765,7 +765,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -773,7 +773,7 @@
     {
       "id": "https://toolsmaya.com/blog/us-self-employment-tax-calculator",
       "url": "https://toolsmaya.com/blog/us-self-employment-tax-calculator",
-      "title": "US Self-Employment Tax Calculator 2026 Guide | KiloTools",
+      "title": "US Self-Employment Tax Calculator 2026 Guide | Tools Maya",
       "summary": "Guide: Calculate 2026 Schedule SE (15.3% Social Security and Medicare), 50% SE deduction, 20% QBI deduction, federal income tax, state income tax plus state.",
       "image": "https://toolsmaya.com/assets/og/tool-us-self-employment-tax-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -783,7 +783,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -801,7 +801,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -809,7 +809,7 @@
     {
       "id": "https://toolsmaya.com/blog/youtube-seo-generator",
       "url": "https://toolsmaya.com/blog/youtube-seo-generator",
-      "title": "YouTube Title, Tags & Script Generator Guide | KiloTools",
+      "title": "YouTube Title, Tags & Script Generator Guide | Tools Maya",
       "summary": "Guide: Create viral YouTube titles, SEO descriptions, 15+ tags, and 30-second opening hooks locally with your own Gemini API key. Free, private and instant.",
       "image": "https://toolsmaya.com/assets/og/tool-youtube-seo-generator.png",
       "date_published": "2026-12-08T09:00:00Z",
@@ -819,7 +819,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -837,7 +837,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -855,7 +855,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -873,7 +873,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -891,7 +891,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -899,7 +899,7 @@
     {
       "id": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
       "url": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
-      "title": "Credit Card Utilization Calculator Guide | KiloTools",
+      "title": "Credit Card Utilization Calculator Guide | Tools Maya",
       "summary": "Guide: Enter each credit card's balance and limit to compute per-card and overall credit utilization (balance ÷ limit). Shows a color-coded gauge and.",
       "image": "https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png",
       "date_published": "2026-12-07T09:00:00Z",
@@ -909,7 +909,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -927,7 +927,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -945,7 +945,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -963,7 +963,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -981,7 +981,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -999,7 +999,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1017,7 +1017,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1035,7 +1035,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1053,7 +1053,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1071,7 +1071,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1089,7 +1089,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1107,7 +1107,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1115,7 +1115,7 @@
     {
       "id": "https://toolsmaya.com/blog/roth-ira-401k-visualizer",
       "url": "https://toolsmaya.com/blog/roth-ira-401k-visualizer",
-      "title": "401 & Roth IRA Retirement Visualizer Guide | KiloTools",
+      "title": "401 & Roth IRA Retirement Visualizer Guide | Tools Maya",
       "summary": "Guide: Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.",
       "image": "https://toolsmaya.com/assets/og/tool-roth-ira-401k-visualizer.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -1125,7 +1125,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1143,7 +1143,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1161,7 +1161,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1169,7 +1169,7 @@
     {
       "id": "https://toolsmaya.com/blog/bulk-webp-avif-converter",
       "url": "https://toolsmaya.com/blog/bulk-webp-avif-converter",
-      "title": "Bulk Image Compressor & WebP/AVIF Converter Guide |",
+      "title": "Bulk Image Compressor & WebP/AVIF Converter Guide | Tools",
       "summary": "Guide: Compress and convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. Free, private and instant.",
       "image": "https://toolsmaya.com/assets/og/tool-bulk-webp-avif-converter.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -1179,7 +1179,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1197,7 +1197,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1215,7 +1215,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1233,7 +1233,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1251,7 +1251,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1269,7 +1269,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1287,7 +1287,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1305,7 +1305,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1323,7 +1323,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1341,7 +1341,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1359,7 +1359,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1377,7 +1377,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1395,7 +1395,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1413,7 +1413,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1431,7 +1431,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1449,7 +1449,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1467,7 +1467,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1485,7 +1485,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1503,7 +1503,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1521,7 +1521,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1539,7 +1539,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1557,7 +1557,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1575,7 +1575,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1593,7 +1593,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1611,7 +1611,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1629,7 +1629,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1637,7 +1637,7 @@
     {
       "id": "https://toolsmaya.com/blog/gta-6-property-investment-calculator",
       "url": "https://toolsmaya.com/blog/gta-6-property-investment-calculator",
-      "title": "GTA 6 Property Investment Calculator Guide | KiloTools",
+      "title": "GTA 6 Property Investment Calculator Guide | Tools Maya",
       "summary": "Guide: Compare GTA 6 property investments by ROI. See net income, payback days, and best buy for your playstyle. Free, private and instant. No sign-up, no.",
       "image": "https://toolsmaya.com/assets/og/tool-gta-6-property-investment-calculator.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -1647,7 +1647,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1665,7 +1665,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1683,7 +1683,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1701,7 +1701,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1719,7 +1719,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1737,7 +1737,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1755,7 +1755,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1773,7 +1773,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1791,7 +1791,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1809,7 +1809,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1827,7 +1827,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1835,7 +1835,7 @@
     {
       "id": "https://toolsmaya.com/blog/gta-6-vehicle-upgrade-cost-calculator",
       "url": "https://toolsmaya.com/blog/gta-6-vehicle-upgrade-cost-calculator",
-      "title": "GTA 6 Vehicle Upgrade Cost Calculator Guide | KiloTools",
+      "title": "GTA 6 Vehicle Upgrade Cost Calculator Guide | Tools Maya",
       "summary": "Guide: Calculate GTA 6 vehicle upgrade costs and get a smart buy order for best value. Free, private and instant. No sign-up, no uploads. Runs 100% in your.",
       "image": "https://toolsmaya.com/assets/og/tool-gta-6-vehicle-upgrade-cost-calculator.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -1845,7 +1845,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1863,7 +1863,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1881,7 +1881,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1899,7 +1899,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1917,7 +1917,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1935,7 +1935,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1953,7 +1953,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1971,7 +1971,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -1989,7 +1989,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2007,7 +2007,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2015,7 +2015,7 @@
     {
       "id": "https://toolsmaya.com/blog/us-freelance-invoice-generator",
       "url": "https://toolsmaya.com/blog/us-freelance-invoice-generator",
-      "title": "US 1099 Freelance Invoice PDF Maker Guide | KiloTools",
+      "title": "US 1099 Freelance Invoice PDF Maker Guide | Tools Maya",
       "summary": "Guide: Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax.",
       "image": "https://toolsmaya.com/assets/og/tool-us-freelance-invoice-generator.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -2025,7 +2025,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2043,7 +2043,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2051,7 +2051,7 @@
     {
       "id": "https://toolsmaya.com/blog/us-federal-income-tax-calculator",
       "url": "https://toolsmaya.com/blog/us-federal-income-tax-calculator",
-      "title": "US Federal Income Tax Calculator 2026-27 Guide | KiloTools",
+      "title": "US Federal Income Tax Calculator 2026-27 Guide | Tools Maya",
       "summary": "Guide: Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax.",
       "image": "https://toolsmaya.com/assets/og/tool-us-federal-income-tax-calculator.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -2061,7 +2061,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2069,7 +2069,7 @@
     {
       "id": "https://toolsmaya.com/blog/hourly-to-salary-overtime",
       "url": "https://toolsmaya.com/blog/hourly-to-salary-overtime",
-      "title": "US Hourly to Salary & Overtime Calculator Guide | KiloTools",
+      "title": "US Hourly to Salary & Overtime Calculator Guide | Tools Maya",
       "summary": "Guide: Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
       "image": "https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png",
       "date_published": "2026-12-06T09:00:00Z",
@@ -2079,7 +2079,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2097,7 +2097,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2115,7 +2115,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2133,7 +2133,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2151,7 +2151,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2169,7 +2169,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2187,7 +2187,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2205,7 +2205,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2223,7 +2223,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2241,7 +2241,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2249,7 +2249,7 @@
     {
       "id": "https://toolsmaya.com/blog/fraction-to-decimal",
       "url": "https://toolsmaya.com/blog/fraction-to-decimal",
-      "title": "Fraction to Decimal & Inch to MM Converter Guide | KiloTools",
+      "title": "Fraction to Decimal & Inch to MM Converter Guide | Tools",
       "summary": "Guide: Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100%.",
       "image": "https://toolsmaya.com/assets/og/tool-fraction-to-decimal.png",
       "date_published": "2026-12-05T09:00:00Z",
@@ -2259,7 +2259,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2277,7 +2277,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2295,7 +2295,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2303,7 +2303,7 @@
     {
       "id": "https://toolsmaya.com/blog/exif-metadata-remover",
       "url": "https://toolsmaya.com/blog/exif-metadata-remover",
-      "title": "Image EXIF & GPS Metadata Stripper Guide | KiloTools",
+      "title": "Image EXIF & GPS Metadata Stripper Guide | Tools Maya",
       "summary": "Guide: Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.",
       "image": "https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png",
       "date_published": "2026-12-05T09:00:00Z",
@@ -2313,7 +2313,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2331,7 +2331,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2349,7 +2349,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2367,7 +2367,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2385,7 +2385,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2403,7 +2403,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2411,7 +2411,7 @@
     {
       "id": "https://toolsmaya.com/blog/paycheck-calculator",
       "url": "https://toolsmaya.com/blog/paycheck-calculator",
-      "title": "Paycheck & Take-Home Pay Calculator Guide | KiloTools",
+      "title": "Paycheck & Take-Home Pay Calculator Guide | Tools Maya",
       "summary": "Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
       "image": "https://toolsmaya.com/assets/og/tool-paycheck-calculator.png",
       "date_published": "2026-12-05T09:00:00Z",
@@ -2421,7 +2421,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2439,7 +2439,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2457,7 +2457,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2475,7 +2475,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2493,7 +2493,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2501,7 +2501,7 @@
     {
       "id": "https://toolsmaya.com/blog/strong-password-generator",
       "url": "https://toolsmaya.com/blog/strong-password-generator",
-      "title": "Strong Password, Passphrase & PIN Generator Guide |",
+      "title": "Strong Password, Passphrase & PIN Generator Guide | Tools",
       "summary": "Guide: Generate crypto-random passwords, pronounceable words, passphrases and PINs with live entropy, crack-time estimates, QR transfer and bulk CSV export.",
       "image": "https://toolsmaya.com/assets/og/tool-strong-password-generator.png",
       "date_published": "2026-12-05T09:00:00Z",
@@ -2511,7 +2511,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2529,7 +2529,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2547,7 +2547,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2565,7 +2565,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2583,7 +2583,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2601,7 +2601,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2619,7 +2619,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2637,7 +2637,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2655,7 +2655,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2673,7 +2673,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]
@@ -2691,7 +2691,7 @@
       ],
       "authors": [
         {
-          "name": "KiloTools",
+          "name": "Tools Maya",
           "url": "https://toolsmaya.com/"
         }
       ]

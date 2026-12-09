@@ -1,5 +1,5 @@
 /*
- * GitHub Feature Monitor for KiloTools
+ * GitHub Feature Monitor for Tools Maya
  * - Checks GitHub commits hourly for new features per tool
  * - FIFO order: oldest tool checked first
  * - Feature fingerprint: skips already-known features (no duplicate builds)

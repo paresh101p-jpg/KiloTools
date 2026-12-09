@@ -683,9 +683,9 @@ export function mount(container) {
     if (!current.length) return;
     const s = settings();
     const html = `
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print - KiloTools Password</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print - Tools Maya Password</title>
 <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;color:#111;}h2{margin:0 0 8px;font-size:1.1rem;}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:block;padding:14px;border:1px solid #e5e7eb;border-radius:8px;background:#f8fafc;word-break:break-all;white-space:pre-wrap;font-size:1rem;}p{font-size:0.85rem;color:#475569;margin:6px 0;}@media print{body{padding:0;}code{border:none;background:transparent;font-size:11pt;}}</style></head>
-<body><h2>KiloTools — ${s.mode === 'password' ? 'Password' : s.mode === 'passphrase' ? 'Passphrase' : 'PIN'}</h2><code>${current.join('\n')}</code><p>Generated locally in your browser — nothing is saved or shared.</p><script>window.print();setTimeout(()=>window.close(),500);</script></body></html>`;
+<body><h2>Tools Maya — ${s.mode === 'password' ? 'Password' : s.mode === 'passphrase' ? 'Passphrase' : 'PIN'}</h2><code>${current.join('\n')}</code><p>Generated locally in your browser — nothing is saved or shared.</p><script>window.print();setTimeout(()=>window.close(),500);</script></body></html>`;
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const win = window.open(url, '', 'width=600,height=400');
@@ -698,7 +698,7 @@ export function mount(container) {
     const text = current.join('\n');
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'KiloTools Generated Password', text });
+        await navigator.share({ title: 'Tools Maya Generated Password', text });
         status.style.color = 'var(--badge-text, #065f46)';
         status.textContent = 'Shared.';
         return;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * One command builds the whole discoverability layer for KiloTools:
+ * One command builds the whole discoverability layer for Tools Maya:
  *
  *   sitemap.xml        every indexable URL + image + lastmod
  *   feed.xml           RSS 2.0 with media images
@@ -92,7 +92,7 @@ function readBlogs() {
       const title = decode(pick(/<title>([\s\S]*?)<\/title>/));
       const h1 = strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || title);
       const desc = decode(pick(/<meta name="description" content="([^"]*)"/));
-      const category = strip((html.match(/class="badge-local">([\s\S]*?)<\/span>/) || [])[1] || 'KiloTools');
+      const category = strip((html.match(/class="badge-local">([\s\S]*?)<\/span>/) || [])[1] || 'Tools Maya');
       const date =
         (html.match(/Last updated:\s*(\d{4}-\d{2}-\d{2})/) || [])[1] ||
         (catalog.tools.find((t) => t.slug === slug) || {}).updatedAt ||
@@ -108,7 +108,7 @@ const headBlock = ({ title, desc, url, image, type = 'website' }) => {
   return `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <script src="/assets/analytics.js" defer></script>
   <meta property="og:type" content="${type}" />
-  <meta property="og:site_name" content="KiloTools" />
+  <meta property="og:site_name" content="Tools Maya" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${url}" />
@@ -120,8 +120,8 @@ const headBlock = ({ title, desc, url, image, type = 'website' }) => {
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(desc)}" />
   <meta name="twitter:image" content="${img}" />
-  <link rel="alternate" type="application/rss+xml" title="KiloTools Blog RSS" href="${SITE}/feed.xml" />
-  <link rel="alternate" type="application/feed+json" title="KiloTools Blog JSON Feed" href="${SITE}/feed.json" />`;
+  <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="${SITE}/feed.xml" />
+  <link rel="alternate" type="application/feed+json" title="Tools Maya Blog JSON Feed" href="${SITE}/feed.json" />`;
 };
 
 
@@ -157,13 +157,13 @@ function writeBlogIndex(blogs) {
     .join('\n      ');
 
   const desc =
-    'In-depth guides and tutorials for every KiloTools browser utility, from PDF redaction and image conversion to mortgage maths and passport photos.';
+    'In-depth guides and tutorials for every Tools Maya browser utility, from PDF redaction and image conversion to mortgage maths and passport photos.';
   const html = `<!DOCTYPE html>
 <html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KiloTools Blog — Guides for Every Free Browser Tool</title>
+  <title>Tools Maya Blog — Guides for Every Free Browser Tool</title>
   <meta name="description" content="${esc(desc)}" />
   <link rel="canonical" href="${SITE}/blog/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -172,13 +172,13 @@ function writeBlogIndex(blogs) {
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'KiloTools Blog',
+    name: 'Tools Maya Blog',
     url: `${SITE}/blog/`,
     description: desc,
-    isPartOf: { '@type': 'WebSite', name: 'KiloTools', url: `${SITE}/` },
+    isPartOf: { '@type': 'WebSite', name: 'Tools Maya', url: `${SITE}/` },
     publisher: {
       '@type': 'Organization',
-      name: 'KiloTools',
+      name: 'Tools Maya',
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
     },
@@ -204,7 +204,7 @@ function writeBlogIndex(blogs) {
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="../" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <a href="../" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="./" class="btn-ghost" style="text-decoration:none;">Blog</a>
@@ -215,9 +215,9 @@ function writeBlogIndex(blogs) {
     </div>
   </header>
   <main class="container" style="padding:32px 16px;">
-    <h1>KiloTools Guides &amp; Blog</h1>
-    <p style="color:var(--muted);margin:8px 0 24px;max-width:720px;">Step-by-step guides, real examples and FAQs for every KiloTools utility. Updated ${blogs[0] ? blogs[0].date : TODAY}.</p>
-    <h2 style="font-size:1.25rem;margin:0 0 14px;">Browse KiloTools guides by category</h2>
+    <h1>Tools Maya Guides &amp; Blog</h1>
+    <p style="color:var(--muted);margin:8px 0 24px;max-width:720px;">Step-by-step guides, real examples and FAQs for every Tools Maya utility. Updated ${blogs[0] ? blogs[0].date : TODAY}.</p>
+    <h2 style="font-size:1.25rem;margin:0 0 14px;">Browse Tools Maya guides by category</h2>
     <div class="tools-grid">
       ${cards}
     </div>
@@ -226,7 +226,7 @@ function writeBlogIndex(blogs) {
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 KiloTools. 100% Local-First Browser Utilities.</span>
+      <span>&copy; 2026 Tools Maya. 100% Local-First Browser Utilities.</span>
       <nav class="footer-links">
         <a href="../about.html">About</a>
         <a href="../privacy-policy.html">Privacy Policy</a>
@@ -308,17 +308,17 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
         data.inLanguage = 'en-US';
         data.author = {
           '@type': 'Organization',
-          name: 'KiloTools',
+          name: 'Tools Maya',
           url: `${SITE}/`
         };
         data.publisher = {
           '@type': 'Organization',
-          name: 'KiloTools',
+          name: 'Tools Maya',
           url: `${SITE}/`,
           logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
         };
         data.mainEntityOfPage = { '@type': 'WebPage', '@id': url };
-        data.isPartOf = { '@type': 'WebSite', name: 'KiloTools', url: `${SITE}/` };
+        data.isPartOf = { '@type': 'WebSite', name: 'Tools Maya', url: `${SITE}/` };
       }
 
       if (types.includes('SoftwareApplication')) {
@@ -327,7 +327,7 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
         data.isAccessibleForFree = true;
         data.publisher = {
           '@type': 'Organization',
-          name: 'KiloTools',
+          name: 'Tools Maya',
           url: `${SITE}/`,
           logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
         };
@@ -336,7 +336,7 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
       if (types.includes('WebSite') || types.includes('CollectionPage')) {
         data.publisher = {
           '@type': 'Organization',
-          name: 'KiloTools',
+          name: 'Tools Maya',
           url: `${SITE}/`,
           logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
         };
@@ -392,10 +392,10 @@ function ensureCoreJsonLd(page) {
     url: page.url,
     description: page.desc,
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'KiloTools', url: `${SITE}/` },
+    isPartOf: { '@type': 'WebSite', name: 'Tools Maya', url: `${SITE}/` },
     publisher: {
       '@type': 'Organization',
-      name: 'KiloTools',
+      name: 'Tools Maya',
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: LOGO, width: 600, height: 600 }
     }
@@ -496,17 +496,17 @@ function writeFeeds(blogs) {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
-  <title>KiloTools Blog — Free Browser Tool Guides</title>
+  <title>Tools Maya Blog — Free Browser Tool Guides</title>
   <link>${SITE}/blog/</link>
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
-  <copyright>© 2026 KiloTools</copyright>
+  <copyright>© 2026 Tools Maya</copyright>
   <lastBuildDate>${fmtDate(blogs[0] ? blogs[0].date : TODAY)}</lastBuildDate>
-  <generator>KiloTools build_seo.mjs</generator>
+  <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
   <image>
     <url>${SITE}/${OG_DIR}/blog.png</url>
-    <title>KiloTools Blog</title>
+    <title>Tools Maya Blog</title>
     <link>${SITE}/blog/</link>
   </image>
 ${items
@@ -516,7 +516,7 @@ ${items
     <link>${b.url}</link>
     <guid isPermaLink="true">${b.url}</guid>
     <pubDate>${fmtDate(b.date)}</pubDate>
-    <dc:creator>KiloTools</dc:creator>
+    <dc:creator>Tools Maya</dc:creator>
     <category>${esc(b.category)}</category>
     <description>${esc(b.desc)}</description>
     <media:content url="${b.image}" medium="image" type="image/png" width="1200" height="630" />
@@ -531,7 +531,7 @@ ${items
 
   const jsonFeed = {
     version: 'https://jsonfeed.org/version/1.1',
-    title: 'KiloTools Blog — Free Browser Tool Guides',
+    title: 'Tools Maya Blog — Free Browser Tool Guides',
     home_page_url: `${SITE}/blog/`,
     feed_url: `${SITE}/feed.json`,
     description:
@@ -539,7 +539,7 @@ ${items
     language: 'en-US',
     icon: `${SITE}/assets/og/logo.png`,
     favicon: `${SITE}/icon-192.png`,
-    authors: [{ name: 'KiloTools', url: `${SITE}/` }],
+    authors: [{ name: 'Tools Maya', url: `${SITE}/` }],
     items: items.map((b) => ({
       id: b.url,
       url: b.url,
@@ -549,7 +549,7 @@ ${items
       date_published: `${b.date}T09:00:00Z`,
       date_modified: `${b.date}T09:00:00Z`,
       tags: [b.category],
-      authors: [{ name: 'KiloTools', url: `${SITE}/` }]
+      authors: [{ name: 'Tools Maya', url: `${SITE}/` }]
     }))
   };
   fs.writeFileSync('feed.json', `${JSON.stringify(jsonFeed, null, 2)}\n`);
@@ -583,11 +583,11 @@ function writeLlms(blogs) {
     .map((b) => `- [${b.title}](${SITE}/blog/${b.slug}): ${b.desc}`)
     .join('\n');
 
-  const llms = `# KiloTools
+  const llms = `# Tools Maya
 
-> KiloTools is a collection of free, privacy-first browser utilities. Every tool runs 100% on the visitor's device with JavaScript, so files and inputs are never uploaded. No accounts, no watermarks, no daily limits.
+> Tools Maya is a collection of free, privacy-first browser utilities. Every tool runs 100% on the visitor's device with JavaScript, so files and inputs are never uploaded. No accounts, no watermarks, no daily limits.
 
-KiloTools is built for exact, verifiable results: pixel-accurate image export, real PDF flattening, deterministic arithmetic and published government photo sizes. The site is static HTML with no server-side processing.
+Tools Maya is built for exact, verifiable results: pixel-accurate image export, real PDF flattening, deterministic arithmetic and published government photo sizes. The site is static HTML with no server-side processing.
 
 ## Tools
 
@@ -602,7 +602,7 @@ ${guideLines}
 - [Home](${SITE}/): full tool directory
 - [All tools](${SITE}/tools/): one page per tool with features, examples and FAQ
 - [Blog](${SITE}/blog/): all guides
-- [About](${SITE}/about): who builds KiloTools and why it is local-first
+- [About](${SITE}/about): who builds Tools Maya and why it is local-first
 - [Privacy policy](${SITE}/privacy-policy): no file uploads, minimal analytics
 - [Terms](${SITE}/terms)
 - [Contact](${SITE}/contact)
@@ -634,9 +634,9 @@ ${guideLines}
 
 function writeHtmlSitemap(blogs) {
   const SITE_URL = SITE;
-  const title = 'KiloTools Sitemap — Every Free Tool & Guide';
+  const title = 'Tools Maya Sitemap — Every Free Tool & Guide';
   const desc =
-    'Every free KiloTools tool and guide on one page: PDF and image utilities, US finance and tax calculators, converters, developer tools and GTA 6 planners.';
+    'Every free Tools Maya tool and guide on one page: PDF and image utilities, US finance and tax calculators, converters, developer tools and GTA 6 planners.';
   const byCategory = new Map();
   for (const t of liveTools) {
     if (!byCategory.has(t.category)) byCategory.set(t.category, []);
@@ -663,7 +663,7 @@ ${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> �
   <link rel="canonical" href="${SITE_URL}/sitemap" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="KiloTools" />
+  <meta property="og:site_name" content="Tools Maya" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${SITE_URL}/sitemap" />
@@ -675,7 +675,7 @@ ${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> �
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
@@ -683,7 +683,7 @@ ${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> �
     </div>
   </header>
   <main class="container" style="padding:28px 16px 40px;max-width:960px;">
-    <h1 style="font-size:1.8rem;margin:0 0 8px;">KiloTools sitemap</h1>
+    <h1 style="font-size:1.8rem;margin:0 0 8px;">Tools Maya sitemap</h1>
     <p style="color:var(--muted);">Every tool, guide and page on the site. There are ${liveTools.length} tools and ${blogs.length} in-depth guides, all free and browser-based.</p>
 ${sections}
     <section>
@@ -702,7 +702,7 @@ ${sections}
     </section>
   </main>
   <footer class="site-footer">
-    <div class="container footer-inner"><span>&copy; 2026 KiloTools.</span><nav class="footer-links"><a href="/">Home</a><a href="/tools/">All tools</a></nav></div>
+    <div class="container footer-inner"><span>&copy; 2026 Tools Maya.</span><nav class="footer-links"><a href="/">Home</a><a href="/tools/">All tools</a></nav></div>
   </footer>
 </body>
 </html>
@@ -747,13 +747,13 @@ function patchHomeNoJs(blogs) {
     .join('\n');
   const block = `${NOJS_START}
     <noscript>
-      <section aria-label="All KiloTools tools">
+      <section aria-label="All Tools Maya tools">
         <h2>All Tools</h2>
         <ul>
 ${toolItems}
         </ul>
       </section>
-      <section aria-label="All KiloTools tool guides">
+      <section aria-label="All Tools Maya tool guides">
         <h2>All Guides</h2>
         <ul>
 ${items}

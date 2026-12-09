@@ -92,7 +92,7 @@ const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
 const el = (id) => document.getElementById(id);
 
 const SITE_URL = 'https://kilotools.krishnavibez.in/';
-const DEFAULT_TITLE = 'Free PDF, Image & Finance Tools — No Uploads | KiloTools';
+const DEFAULT_TITLE = 'Free PDF, Image & Finance Tools — No Uploads | Tools Maya';
 const DEFAULT_DESC = 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.';
 
 function setMetaTag(selector, attr, value) {
@@ -117,7 +117,7 @@ function trackPageView(title, path) {
 
 function applyToolMeta(tool) {
   const toolUrl = `${SITE_URL}tools/${tool.slug}`;
-  document.title = `${tool.name} — Free Local Tool | KiloTools`;
+  document.title = `${tool.name} — Free Local Tool | Tools Maya`;
   setMetaTag('meta[name="description"]', 'name', `${tool.description} Runs 100% in your browser with zero uploads.`);
   const canonical = document.head.querySelector('link[rel="canonical"]');
   if (canonical) canonical.href = toolUrl;
@@ -158,7 +158,7 @@ function injectToolJsonLd(tool, url) {
     'description': tool.description,
     'url': url,
     'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock' },
-    'author': { '@type': 'Organization', 'name': 'KiloTools' },
+    'author': { '@type': 'Organization', 'name': 'Tools Maya' },
     'keywords': (tool.name + ' ' + tool.category + ' free online tool').toLowerCase()
   };
   const faq = {
@@ -325,7 +325,7 @@ function bindEvents() {
 
   el('install-btn')?.addEventListener('click', async () => {
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-      alert('KiloTools is already installed.');
+      alert('Tools Maya is already installed.');
       return;
     }
     if (deferredPrompt) {
@@ -591,7 +591,7 @@ async function openTool(tool, push = true) {
   bumpToolUsage(tool.slug);
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
-  trackPageView(`${tool.name} — KiloTools tool`, `/?tool=${tool.slug}`);
+  trackPageView(`${tool.name} — Tools Maya tool`, `/?tool=${tool.slug}`);
   el('directory-view').classList.add('hidden');
   const toolView = el('tool-view');
   toolView.classList.remove('hidden');

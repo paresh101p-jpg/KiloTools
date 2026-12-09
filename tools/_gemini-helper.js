@@ -1,6 +1,6 @@
 /*
- * Shared BYOK Gemini API helper for KiloTools AI utilities — 100% client-side.
- * Key is stored only in browser localStorage and never sent to KiloTools.
+ * Shared BYOK Gemini API helper for Tools Maya AI utilities — 100% client-side.
+ * Key is stored only in browser localStorage and never sent to Tools Maya.
  */
 
 const KEY_STORAGE = 'kilotools_gemini_key';

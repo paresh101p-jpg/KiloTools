@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * KiloTools automated functional tests — runs for every tool, every time.
+ * Tools Maya automated functional tests — runs for every tool, every time.
  *
  * What it checks (per tool, status != 'pending'):
  *   1. Module imports + mounts without throwing (jsdom browser simulation).
@@ -774,7 +774,7 @@ export async function runToolTests(opts = {}) {
   if (opts.json) {
     console.log(JSON.stringify({ summary, findings: allFindings }, null, 2));
   } else if (!opts.quiet) {
-    console.log(`KiloTools functional tests — ${summary.tested} tool(s)`);
+    console.log(`Tools Maya functional tests — ${summary.tested} tool(s)`);
     console.log(`Mounted: ${summary.mounted} | Interacted: ${summary.interacted} | Failures: ${summary.failures}`);
     for (const f of allFindings) {
       const icon = f.severity === 'critical' ? '🔴' : f.severity === 'high' ? '🟠' : '🟡';

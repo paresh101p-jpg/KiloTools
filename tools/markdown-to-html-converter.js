@@ -212,10 +212,10 @@ Convert **clean Markdown** into *semantic HTML* 100% locally in your browser.
 > Privacy first: your text never leaves your device.
 
 \`\`\`js
-console.log("Hello, KiloTools!");
+console.log("Hello, Tools Maya!");
 \`\`\`
 
-Learn more at [KiloTools](https://kilotools.krishnavibez.in).`;
+Learn more at [Tools Maya](https://kilotools.krishnavibez.in).`;
 
 export function mount(root) {
   root.replaceChildren();

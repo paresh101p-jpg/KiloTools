@@ -90,7 +90,7 @@ function pageHtml(tool) {
       featureList: (tool.features || []).slice(0, 8),
       publisher: {
         '@type': 'Organization',
-        name: 'KiloTools',
+        name: 'Tools Maya',
         url: `${SITE}/`,
         logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.png`, width: 600, height: 600 }
       }
@@ -154,7 +154,7 @@ function pageHtml(tool) {
   <link rel="canonical" href="${url}" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="KiloTools" />
+  <meta property="og:site_name" content="Tools Maya" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${url}" />
@@ -170,14 +170,14 @@ function pageHtml(tool) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
-  <link rel="alternate" type="application/rss+xml" title="KiloTools Blog RSS" href="${SITE}/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="${SITE}/feed.xml" />
   ${schema}
   <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
@@ -206,7 +206,7 @@ function pageHtml(tool) {
     </div>
 
     <figure style="margin:0 0 22px;">
-      <img src="${image}" alt="${esc(tool.name)} — KiloTools" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+      <img src="${image}" alt="${esc(tool.name)} — Tools Maya" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
     </figure>
 
     <section>
@@ -273,7 +273,7 @@ ${relatedCards(tool, related)}
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 KiloTools. 100% local-first browser utilities.</span>
+      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
       <nav class="footer-links">
         <a href="/tools/">All tools</a>
         <a href="/blog/">Guides</a>
@@ -310,20 +310,20 @@ ${tools
     .join('\n');
 
   const desc =
-    'Every free KiloTools utility: PDF and image tools, US finance and tax calculators, converters, developer utilities and GTA 6 planners. No uploads, no sign-up.';
+    'Every free Tools Maya utility: PDF and image tools, US finance and tax calculators, converters, developer utilities and GTA 6 planners. No uploads, no sign-up.';
 
   return `<!DOCTYPE html>
 <html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Free Tools — PDF, Image, Finance &amp; Dev | KiloTools</title>
+  <title>All Free Tools — PDF, Image, Finance &amp; Dev | Tools Maya</title>
   <meta name="description" content="${desc}" />
   <link rel="canonical" href="${SITE}/tools/" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="KiloTools" />
-  <meta property="og:title" content="All Free Tools — PDF, Image, Finance &amp; Dev | KiloTools" />
+  <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:title" content="All Free Tools — PDF, Image, Finance &amp; Dev | Tools Maya" />
   <meta property="og:description" content="${desc}" />
   <meta property="og:url" content="${SITE}/tools/" />
   <meta property="og:image" content="${SITE}/assets/og/home.png" />
@@ -333,16 +333,16 @@ ${tools
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'All KiloTools tools',
+    name: 'All Tools Maya tools',
     url: `${SITE}/tools/`,
     description: desc,
-    isPartOf: { '@type': 'WebSite', name: 'KiloTools', url: `${SITE}/` }
+    isPartOf: { '@type': 'WebSite', name: 'Tools Maya', url: `${SITE}/` }
   })}</script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
@@ -351,13 +351,13 @@ ${tools
     </div>
   </header>
   <main class="container" style="padding:28px 16px 40px;max-width:960px;">
-    <h1 style="font-size:1.9rem;margin:0 0 8px;">Every KiloTools tool, in one place</h1>
+    <h1 style="font-size:1.9rem;margin:0 0 8px;">Every Tools Maya tool, in one place</h1>
     <p style="color:var(--muted);max-width:70ch;">Free browser utilities for PDFs, images, US finance and tax, unit conversion, developer work and GTA 6 planning. Every tool runs on your own device, with no uploads and no account.</p>
 ${sections}
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 KiloTools.</span>
+      <span>&copy; 2026 Tools Maya.</span>
       <nav class="footer-links"><a href="/">Home</a><a href="/blog/">Guides</a><a href="/about">About</a></nav>
     </div>
   </footer>

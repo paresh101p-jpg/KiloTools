@@ -221,7 +221,7 @@ export function mount(container) {
 
         <div id="tab-headers" class="rtab-panel" style="display:none;">
           <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">Request headers (one per line: <code>Name: value</code>).</div>
-          <textarea id="req-headers" rows="5" placeholder="Accept: application/json\nX-Client: KiloTools" style="width:100%;padding:10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-family:monospace;resize:vertical;box-sizing:border-box;"></textarea>
+          <textarea id="req-headers" rows="5" placeholder="Accept: application/json\nX-Client: Tools Maya" style="width:100%;padding:10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-family:monospace;resize:vertical;box-sizing:border-box;"></textarea>
         </div>
 
         <div id="tab-body" class="rtab-panel" style="display:none;">

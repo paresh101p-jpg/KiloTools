@@ -1,5 +1,5 @@
 /*
- * Long-form, tool-specific copy for KiloTools.
+ * Long-form, tool-specific copy for Tools Maya.
  *
  * Two generators read this module:
  *   generate_tool_pages.mjs  → /tools/<slug> product-style landing pages
@@ -71,13 +71,13 @@ const KITS = {
     exampleIntro: (name) =>
       `These planners are only useful if the inputs match how you actually play. Run one honest session through ${name}, then adjust a single value and compare the two plans.`,
     exampleNote:
-      'GTA 6 is unreleased and Rockstar has not published final in-game values. Every planner on KiloTools is a fan-made estimate for planning and fun; it is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.',
+      'GTA 6 is unreleased and Rockstar has not published final in-game values. Every planner on Tools Maya is a fan-made estimate for planning and fun; it is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.',
     steps: (name) => [
       ['Open the planner', `Launch ${name}. There is no account, no install and nothing to connect to your game.`],
       ['Describe your session', 'Enter crew size, hours, targets or values that match how you play.'],
       ['Try two or three plans', 'Change one input at a time to see which plan finishes faster or pays more.'],
       ['Read the plan, not just the total', 'Check the step order, the warnings and the buffer for failed runs.'],
-      ['Keep it beside you', 'Install KiloTools as an app or copy the plan into your group chat.']
+      ['Keep it beside you', 'Install Tools Maya as an app or copy the plan into your group chat.']
     ],
     sessionRows: (name) => [
       ['Set a realistic session', 'Enter the hours you can actually play, not a best-case marathon.', `${name} sizes the plan to that window.`],
@@ -93,7 +93,7 @@ const KITS = {
       'Remember these are estimates for an unreleased game; treat them as planning fun, not leaked data.'
     ],
     faqs: [
-      ['Is this affiliated with Rockstar Games?', 'No. Every GTA 6 planner on KiloTools is an unofficial fan project built for planning and entertainment.'],
+      ['Is this affiliated with Rockstar Games?', 'No. Every GTA 6 planner on Tools Maya is an unofficial fan project built for planning and entertainment.'],
       ['Do I need to connect my game account?', 'No. Nothing is linked to your console, PC or Rockstar account, and no login is required.'],
       ['Where do the values come from?', 'From publicly discussed mechanics and reasonable assumptions. The page labels estimates as estimates.']
     ],
@@ -118,7 +118,7 @@ const KITS = {
     exampleIntro: (name) =>
       `${name} is easiest to judge on a real value from your own project. Try a value you already know the expected answer for, then try the awkward edge case that usually breaks online tools.`,
     exampleNote:
-      'Never paste production credentials, private keys or customer data into a website you do not control. KiloTools runs locally in your browser, but anything you have already exposed should still be rotated.',
+      'Never paste production credentials, private keys or customer data into a website you do not control. Tools Maya runs locally in your browser, but anything you have already exposed should still be rotated.',
     steps: (name) => [
       ['Paste your input', `Open ${name} and drop in the text, token or value you are working with.`],
       ['Choose the options you need', 'Select the format, alphabet, algorithm or output style that matches your target system.'],
@@ -280,7 +280,7 @@ const KITS = {
       'Share only the pages the recipient actually needs.'
     ],
     faqs: [
-      ['Is my PDF uploaded?', 'No. The file is read and written in your browser. KiloTools has no server-side document processing.'],
+      ['Is my PDF uploaded?', 'No. The file is read and written in your browser. Tools Maya has no server-side document processing.'],
       ['Is redaction permanent?', 'A true redaction removes the underlying text or pixels. Always verify the export by selecting and copying the area you redacted.'],
       ['Can I process several documents?', 'That depends on the tool. Batch support is stated on the page.']
     ],
@@ -311,7 +311,7 @@ const KITS = {
       ['Enter your values', 'Type the numbers, dates or text from your own case.'],
       ['Adjust the options', 'Change units, precision or mode until the output matches what you need.'],
       ['Read the result and the explanation', 'Check the breakdown so you can explain the answer to someone else.'],
-      ['Copy or share', 'Copy the result, print it, or install KiloTools for one-tap access next time.']
+      ['Copy or share', 'Copy the result, print it, or install Tools Maya for one-tap access next time.']
     ],
     sessionRows: (name) => [
       ['Enter a real case', 'Use values from your own document, recipe or plan.', `${name} returns the answer immediately.`],
@@ -324,7 +324,7 @@ const KITS = {
       'Change one input at a time so you can see what caused the change.',
       'Check the units before trusting a number.',
       'Copy or save the result before you leave the page.',
-      'Install KiloTools as an app if you use the same tool regularly.'
+      'Install Tools Maya as an app if you use the same tool regularly.'
     ],
     faqs: [
       ['Is it really free?', 'Yes. There is no account, no watermark and no daily limit.'],
@@ -478,9 +478,9 @@ const SAMPLES = {
 
 const COMMON_FAQS = (tool) => [
   [`Is ${tool.name} free?`, 'Yes. There is no account, no watermark and no daily limit.'],
-  [`Does ${tool.name} upload my data?`, 'No. The tool runs in your browser and does not send your inputs to a KiloTools server.'],
-  [`Does ${tool.name} work on a phone?`, 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
-  [`How do I open ${tool.name}?`, `Use the Open tool button on this page, or find it in the ${tool.category} section of the KiloTools directory.`]
+  [`Does ${tool.name} upload my data?`, 'No. The tool runs in your browser and does not send your inputs to a Tools Maya server.'],
+  [`Does ${tool.name} work on a phone?`, 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
+  [`How do I open ${tool.name}?`, `Use the Open tool button on this page, or find it in the ${tool.category} section of the Tools Maya directory.`]
 ];
 
 const escapeText = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -510,7 +510,7 @@ export function buildContent(tool) {
     ? curated.intro.map(escapeText)
     : [
         escapeText(tool.description),
-        escapeText(`${name} runs entirely in your browser. Nothing you enter is uploaded to a server, and no account is required. It works on mobile and desktop, and KiloTools can be installed as a web app for one-tap access.`),
+        escapeText(`${name} runs entirely in your browser. Nothing you enter is uploaded to a server, and no account is required. It works on mobile and desktop, and Tools Maya can be installed as a web app for one-tap access.`),
         escapeText(`Use ${name} for quick, private ${category.toLowerCase()} tasks without leaving your tab. Change any input and the result updates instantly.`),
         escapeText(`Built for ${category.toLowerCase()}, ${name} gives you a clear breakdown so you can understand and trust the result.`),
         escapeText(`Whether you are a student, professional, or everyday user, ${name} saves time and keeps your data private.`),
@@ -528,7 +528,7 @@ export function buildContent(tool) {
     [`Enter your values`, 'Type the numbers, dates or text from your own case. Every field recalculates as you type.'],
     [`Adjust the options`, 'Change units, precision or mode until the output matches what you need.'],
     [`Read the result and breakdown`, 'Check the calculation notes, not only the headline figure, so you can explain or double-check the answer.'],
-    [`Copy or save`, 'Copy the result, print it, or install KiloTools for one-tap access next time.'],
+    [`Copy or save`, 'Copy the result, print it, or install Tools Maya for one-tap access next time.'],
   ];
 
   const steps = curatedSteps.length ? curatedSteps : autoSteps;
@@ -554,17 +554,17 @@ export function buildContent(tool) {
   // --- Case study / realistic example ---
   const caseStudy = curated?.caseStudy || {
     title: `Realistic example using ${name}`,
-    scenario: `Imagine you need to use ${name} for a real task today. Instead of searching through multiple websites or installing an app, you open KiloTools, enter your values, and get the answer in seconds — all without uploading anything.`,
+    scenario: `Imagine you need to use ${name} for a real task today. Instead of searching through multiple websites or installing an app, you open Tools Maya, enter your values, and get the answer in seconds — all without uploading anything.`,
     result: `The page shows you the result with a clear breakdown, so you can see exactly how the number was calculated and trust the output.`,
   };
 
   const faqs = [
     ...(curated?.faqs || []).map(([q, a]) => [escapeText(q), escapeText(a)]),
     [`Is ${name} really free?`, 'Yes. There is no account, no watermark and no daily limit.'],
-    [`Does ${name} upload my data?`, 'No. The tool runs in your browser and does not send your inputs to a KiloTools server.'],
-    [`Does ${name} work on a phone?`, 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
-    [`How do I open ${name}?`, `Use the Open tool button on this page, or find it in the ${category} section of the KiloTools directory.`],
-    [`Can I use ${name} offline?`, 'Yes. Once the page has loaded, it works offline because KiloTools is a PWA (Progressive Web App).'],
+    [`Does ${name} upload my data?`, 'No. The tool runs in your browser and does not send your inputs to a Tools Maya server.'],
+    [`Does ${name} work on a phone?`, 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
+    [`How do I open ${name}?`, `Use the Open tool button on this page, or find it in the ${category} section of the Tools Maya directory.`],
+    [`Can I use ${name} offline?`, 'Yes. Once the page has loaded, it works offline because Tools Maya is a PWA (Progressive Web App).'],
   ].slice(0, 7);
 
   const sample = SAMPLES[tool.slug] || {
@@ -587,7 +587,7 @@ export function buildContent(tool) {
     exampleNote: escapeText(kit.exampleNote),
     tips: kit.tips,
     comparison: kit.comparison,
-    privacy: `Everything you type into ${name} is processed by JavaScript in this tab. No file, number or text is uploaded to a KiloTools server, and nothing is stored in an account. Close the tab and the inputs are gone from memory; if the tool offers a saved preference, it lives in your browser's local storage on your own device.`,
+    privacy: `Everything you type into ${name} is processed by JavaScript in this tab. No file, number or text is uploaded to a Tools Maya server, and nothing is stored in an account. Close the tab and the inputs are gone from memory; if the tool offers a saved preference, it lives in your browser's local storage on your own device.`,
     updated: tool.updatedAt || new Date().toISOString().slice(0, 10)
   };
 }
@@ -597,13 +597,13 @@ export function landingTitle(tool) {
   const name = tool.name.replace(/\s+/g, ' ').trim();
   const short = name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   const candidates = [
-    `${name} — Free & Private | KiloTools`,
+    `${name} — Free & Private | Tools Maya`,
     `${name} — Free, No Upload`,
     `Free ${name} — No Upload`,
     `${short} — Free & Private`,
     `${short} — Free Online Tool`,
-    `${short} | KiloTools`,
-    `${name} | KiloTools`
+    `${short} | Tools Maya`,
+    `${name} | Tools Maya`
   ];
   for (const t of candidates) if (t.length >= 30 && t.length <= 60) return t;
   let cut = candidates[candidates.length - 1].slice(0, 60);

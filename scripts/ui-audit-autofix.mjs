@@ -185,7 +185,7 @@ async function askGeminiForCssFix(issues) {
   }
 
   const prompt = `You are a senior frontend CSS/UI engineer.
-The following UI audit issues were detected on KiloTools:
+The following UI audit issues were detected on Tools Maya:
 ${JSON.stringify(issues.slice(0, 15), null, 2)}
 
 Return ONLY a valid JSON object with a single key "css" containing safe, minimal, global CSS rules (e.g. fixing overflow-x, min font-size, card/box grid alignment, button/card spacing) that can be appended to a stylesheet without breaking existing layouts. Do not include markdown fences.`;

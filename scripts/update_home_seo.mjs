@@ -12,7 +12,7 @@ const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 const toolsList = Array.isArray(catalog) ? catalog : (catalog.tools || []);
 const liveCount = toolsList.filter((t) => !t.status || t.status === 'live').length;
 
-const titleText = `${liveCount}+ Free Online Tools — PDF, Image, Tax &amp; Dev | KiloTools`;
+const titleText = `${liveCount}+ Free Online Tools — PDF, Image, Tax &amp; Dev | Tools Maya`;
 const descText = `Free online tool website with ${liveCount}+ browser utilities: PDF redactor, image converter, US tax &amp; loan calculators, JSON &amp; code tools. 100% local, no uploads.`;
 
 let html = fs.readFileSync(indexPath, 'utf8');

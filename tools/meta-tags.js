@@ -50,7 +50,7 @@ export function mount(container) {
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div style="min-width:0;">
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Page title <span id="mt-title-count" style="font-weight:normal;font-size:0.75rem;color:var(--muted);">(0/60)</span></label>
-            <input id="mt-title" type="text" placeholder="KiloTools — Free Browser Utilities" style="width:100%;min-width:0;padding:8px 10px;margin-top:4px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;" />
+            <input id="mt-title" type="text" placeholder="Tools Maya — Free Browser Utilities" style="width:100%;min-width:0;padding:8px 10px;margin-top:4px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;" />
             <div id="mt-title-px" style="font-size:0.72rem;color:var(--muted);margin-top:2px;min-width:0;"></div>
           </div>
           <div style="min-width:0;">
@@ -66,7 +66,7 @@ export function mount(container) {
           </div>
           <div style="min-width:0;">
             <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Site name</label>
-            <input id="mt-sitename" type="text" placeholder="KiloTools" style="width:100%;min-width:0;padding:8px 10px;margin-top:4px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;" />
+            <input id="mt-sitename" type="text" placeholder="Tools Maya" style="width:100%;min-width:0;padding:8px 10px;margin-top:4px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;" />
           </div>
         </div>
         <p id="mt-error" style="margin:8px 0 0;color:#ef4444;font-size:0.85rem;display:none;"></p>
@@ -434,11 +434,11 @@ export function mount(container) {
   };
 
   container.querySelector('#mt-sample').onclick = () => {
-    titleEl.value = 'KiloTools — Free Browser Utilities';
+    titleEl.value = 'Tools Maya — Free Browser Utilities';
     descEl.value = '100% local browser utilities for developers — JWT decoder, JSON formatter, URL encoder, Base64, color contrast and more.';
     canonicalEl.value = 'https://kilotools.krishnavibez.in/';
-    sitenameEl.value = 'KiloTools';
-    ogtitleEl.value = 'KiloTools — Free Browser Utilities';
+    sitenameEl.value = 'Tools Maya';
+    ogtitleEl.value = 'Tools Maya — Free Browser Utilities';
     ogdescEl.value = '100% local browser utilities for developers.';
     ogimageEl.value = 'https://kilotools.krishnavibez.in/assets/og/logo.png';
     twitterEl.value = 'summary_large_image';

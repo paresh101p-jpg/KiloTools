@@ -140,7 +140,7 @@ if (jsonFeed.items.some((i) => !i.image || !i.date_published)) errors.push('feed
 
 /* --------------------------------- llms --------------------------------- */
 const llms = read('llms.txt');
-if (!/^# KiloTools/m.test(llms)) errors.push('llms.txt: missing H1');
+if (!/^# Tools Maya/m.test(llms)) errors.push('llms.txt: missing H1');
 if (!/^> /m.test(llms)) errors.push('llms.txt: missing summary blockquote');
 for (const section of ['## Tools', '## Guides', '## Site', '## Feeds']) {
   if (!llms.includes(section)) errors.push(`llms.txt: missing ${section}`);

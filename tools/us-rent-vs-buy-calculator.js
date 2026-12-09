@@ -669,7 +669,7 @@ export function mount(root) {
       msgEl.textContent = 'Print preview is blocked in this browser.';
       return;
     }
-    doc.title = 'KiloTools — Rent vs Buy Schedule';
+    doc.title = 'Tools Maya — Rent vs Buy Schedule';
     doc.body.style.cssText = 'font-family:system-ui,sans-serif;padding:24px;color:#111;';
     doc.body.innerHTML = `<h1 style="font-size:18px;margin:0 0 6px;">US Rent vs Buy — Year-by-Year Schedule</h1>
       <p style="font-size:12px;color:#444;margin:0 0 14px;">${lastSummary.replace(/\n/g, ' · ')}</p>
@@ -685,7 +685,7 @@ export function mount(root) {
         </tr></thead>
         <tbody>${rowsHtml}</tbody>
       </table>
-      <p style="font-size:11px;color:#666;margin-top:14px;">Generated locally in your browser by KiloTools. Estimates only — not financial advice.</p>`;
+      <p style="font-size:11px;color:#666;margin-top:14px;">Generated locally in your browser by Tools Maya. Estimates only — not financial advice.</p>`;
     w.focus();
     w.print();
   });

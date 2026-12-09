@@ -6,7 +6,7 @@
  *   - its tools_catalog.json status is not "live", or
  *   - .github/bug_tracker.json still has an open bug for its file/slug.
  *
- * The website reads this file to show the Beta badge, and the KiloTools skill
+ * The website reads this file to show the Beta badge, and the Tools Maya skill
  * reads it so suggestion popups can label the same tools as BETA.
  *
  * Usage: node scripts/build_tool_status.mjs

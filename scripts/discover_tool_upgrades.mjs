@@ -97,7 +97,7 @@ const existingFeatures = Array.isArray(target.features) && target.features.lengt
   ? target.features.join(', ')
   : (target.description || target.name);
 
-const prompt = `You are a product & SEO analyst for KiloTools (100% client-side web utilities).
+const prompt = `You are a product & SEO analyst for Tools Maya (100% client-side web utilities).
 Tool: "${target.name}" (slug: ${target.slug}, category: ${target.category})
 Current description/features: ${existingFeatures}
 

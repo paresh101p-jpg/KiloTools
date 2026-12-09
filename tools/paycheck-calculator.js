@@ -653,9 +653,9 @@ export function mount(container) {
     if (!lastResult) return;
     const { result, country } = lastResult;
     const rows = result.lines.map((line) => `${line.label}: ${money(line.amount, country)}`).join('\n');
-    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print — KiloTools Paycheck Calculator</title>
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print — Tools Maya Paycheck Calculator</title>
 <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;color:#111;}h2{margin:0 0 10px;font-size:1.1rem;}pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;border:1px solid #e5e7eb;border-radius:8px;padding:14px;background:#f8fafc;font-size:0.92rem;}p{font-size:0.82rem;color:#475569;}@media print{body{padding:0;}pre{border:none;background:transparent;}}</style></head>
-<body><h2>KiloTools — Paycheck &amp; Take-Home Pay</h2><pre>${rows}
+<body><h2>Tools Maya — Paycheck &amp; Take-Home Pay</h2><pre>${rows}
 Take-home pay: ${money(result.net, country)}
 Effective tax rate: ${pct(result.effective)}</pre><p>Calculated locally in the browser — nothing is saved or shared.</p><script>window.print();setTimeout(()=>window.close(),500);</script></body></html>`;
     const blob = new Blob([html], { type: 'text/html' });

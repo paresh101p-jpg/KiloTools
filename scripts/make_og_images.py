@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate 1200x630 social/Discover cards for every KiloTools page.
+Generate 1200x630 social/Discover cards for every Tools Maya page.
 
 Google Discover wants a large image (>=1200px wide) on every article, and
 Open Graph / Twitter previews look broken without one. This script renders
@@ -33,7 +33,7 @@ ACCENTS = {
     "Image & Media": "#c084fc",
     "Privacy & PDF": "#fbbf24",
     "US Finance & Tax": "#2dd4bf",
-    "KiloTools": "#818cf8",
+    "Tools Maya": "#818cf8",
 }
 
 BASE_TOP = (10, 16, 30)
@@ -118,7 +118,7 @@ def wrap(draw, text, fnt, max_width, max_lines):
 
 
 def render(path, title, category, kicker):
-    accent = ACCENTS.get(category, ACCENTS["KiloTools"])
+    accent = ACCENTS.get(category, ACCENTS["Tools Maya"])
     rgb = hex_to_rgb(accent)
     img = background(accent)
     draw = ImageDraw.Draw(img)
@@ -132,7 +132,7 @@ def render(path, title, category, kicker):
     kw = draw.textlength("K", font=kfont)
     draw.text((pad + (tile - kw) / 2, pad + 2), "K", font=kfont, fill="#0a1020")
     brand_font = font(SEMI, 27)
-    draw.text((pad + tile + 14, pad + 8), "KiloTools", font=brand_font, fill="#e2e8f5")
+    draw.text((pad + tile + 14, pad + 8), "Tools Maya", font=brand_font, fill="#e2e8f5")
 
     # kicker chip
     chip_font = font(SEMI, 22)
@@ -219,14 +219,14 @@ def main():
     render(
         OUT / "home.png",
         "1000+ free tools that never upload your files",
-        "KiloTools",
+        "Tools Maya",
         "100% local utilities",
     )
     render(
         OUT / "blog.png",
-        "Guides for every KiloTools utility",
-        "KiloTools",
-        "KiloTools blog",
+        "Guides for every Tools Maya utility",
+        "Tools Maya",
+        "Tools Maya blog",
     )
 
     for slug, tool in tools.items():
@@ -250,7 +250,7 @@ def main():
         render(
             OUT / f"{blog.stem}.png",
             title,
-            clean(cat_match.group(1)) if cat_match else "KiloTools",
+            clean(cat_match.group(1)) if cat_match else "Tools Maya",
             "Free guide",
         )
 

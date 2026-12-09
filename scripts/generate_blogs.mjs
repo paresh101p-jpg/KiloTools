@@ -50,8 +50,8 @@ function makeTitle(name) {
     `${short} Guide: Free Tool, Examples, Tips & FAQ`,
     `${short}: Free Tool, Examples & FAQ`,
     `${short} Guide — Free, Private, No Sign-Up`,
-    `${short} Guide | KiloTools`,
-    `${name} Guide | KiloTools`
+    `${short} Guide | Tools Maya`,
+    `${name} Guide | Tools Maya`
   ];
   for (const t of candidates) if (t.length >= 50 && t.length <= 60) return t;
   for (const t of candidates) if (t.length <= 60) return t;
@@ -172,10 +172,10 @@ for (const tool of targetTools) {
     datePublished: tool.updatedAt || today,
     dateModified: today,
     inLanguage: 'en-US',
-    author: { '@type': 'Organization', name: 'KiloTools', url: `${SITE}/` },
+    author: { '@type': 'Organization', name: 'Tools Maya', url: `${SITE}/` },
     publisher: {
       '@type': 'Organization',
-      name: 'KiloTools',
+      name: 'Tools Maya',
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.png`, width: 600, height: 600 }
     },
@@ -259,7 +259,7 @@ for (const tool of targetTools) {
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="../" class="brand"><span class="brand-mark">K</span><span class="brand-name">KiloTools</span></a>
+      <a href="../" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="./" class="btn-ghost" style="text-decoration:none;">Guides</a>
@@ -379,7 +379,7 @@ for (const tool of targetTools) {
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 KiloTools. 100% local-first browser utilities.</span>
+      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
       <nav class="footer-links">
         <a href="../tools/">All tools</a>
         <a href="./">Guides</a>

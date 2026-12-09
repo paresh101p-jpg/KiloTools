@@ -50,7 +50,7 @@ function kitFor(category) {
       faqs: [
         ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
         ['Is my financial data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
-        ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+        ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
         ['Can I use it offline?', 'Yes. Once loaded, the page works offline as a PWA.'],
         ['Who is this tool for?', 'Anyone who wants quick, private finance calculations without sharing personal numbers online.'],
       ],
@@ -76,8 +76,8 @@ function kitFor(category) {
         ['Is this tool really free?', 'Yes. There is no account, no watermark, and no daily limit.'],
         ['Does it store my inputs?', 'No. Values are processed in the page and are not sent to a server.'],
         ['Does it work on a phone?', 'Yes. The layout is responsive and the site can be installed as a web app.'],
-        ['Can I use it offline?', 'Yes. Once the page has loaded, it works offline because KiloTools is a PWA.'],
-        ['How do I open this tool?', 'Use the Open tool button on the blog page, or find it in the KiloTools directory.'],
+        ['Can I use it offline?', 'Yes. Once the page has loaded, it works offline because Tools Maya is a PWA.'],
+        ['How do I open this tool?', 'Use the Open tool button on the blog page, or find it in the Tools Maya directory.'],
       ],
     },
     'Developer & Security': {
@@ -101,7 +101,7 @@ function kitFor(category) {
         ['Is my input sent to a server?', 'No. The processing runs in your browser with JavaScript. There is no upload endpoint and no account.'],
         ['Does it work offline?', 'Once the page has loaded it keeps working without a connection.'],
         ['Can I use the output in production?', 'Yes, but verify it against a second implementation for anything security-critical.'],
-        ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+        ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
         ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
       ],
     },
@@ -125,7 +125,7 @@ function kitFor(category) {
       faqs: [
         ['Are my photos uploaded?', 'No. The image is read and re-encoded in your browser. Only the file you download leaves the tool.'],
         ['Will the quality drop?', 'Any lossy format or lower quality setting reduces detail. The preview shows the result before you download.'],
-        ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+        ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
         ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
         ['Can I process several files?', 'That depends on the tool; the page states whether batch mode is available.'],
       ],
@@ -148,7 +148,7 @@ function kitFor(category) {
         () => 'Verify by reopening the export and trying to select the removed content.',
       ],
       faqs: [
-        ['Is my PDF uploaded?', 'No. The file is read and written in your browser. KiloTools has no server-side document processing.'],
+        ['Is my PDF uploaded?', 'No. The file is read and written in your browser. Tools Maya has no server-side document processing.'],
         ['Is redaction permanent?', 'A true redaction removes the underlying text or pixels. Always verify the export by selecting and copying the redacted area.'],
         ['Does it work on a phone?', 'Yes. The layout is responsive and works in a mobile browser.'],
         ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
@@ -175,7 +175,7 @@ function kitFor(category) {
       faqs: [
         ['Which inch is used?', 'The international inch of exactly 25.4 millimetres, the standard used in the US and most technical documentation.'],
         ['Is it accurate enough for machining?', 'The arithmetic is exact for the value you type. Always confirm the tolerance your drawing or supplier requires.'],
-        ['Does it work on a phone?', 'Yes. The layout is responsive and KiloTools can be installed as a web app.'],
+        ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
         ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
         ['Why is some fraction not in the chart?', 'Some values cannot be written exactly with a power-of-two denominator, so they appear as a decimal plus the nearest standard fraction.'],
       ],
@@ -198,7 +198,7 @@ function kitFor(category) {
         () => 'Copy the plan or install the app to keep it beside you while you play.',
       ],
       faqs: [
-        ['Is this affiliated with the game publisher?', 'No. Every planner on KiloTools is an unofficial fan project for planning and entertainment.'],
+        ['Is this affiliated with the game publisher?', 'No. Every planner on Tools Maya is an unofficial fan project for planning and entertainment.'],
         ['Do I need to connect my game account?', 'No. Nothing is linked to your console, PC, or game account, and no login is required.'],
         ['Does it work on a phone?', 'Yes. The layout is responsive and works on mobile.'],
         ['Is this tool free?', 'Yes. There is no account, no watermark, and no daily limit.'],
@@ -213,7 +213,7 @@ function buildEntry(tool) {
   const kit = kitFor(tool.category);
   const name = esc(tool.name);
 
-  const tagline = `${name} — free, private, and instant browser tool by KiloTools.`;
+  const tagline = `${name} — free, private, and instant browser tool by Tools Maya.`;
 
   const intro = [
     kit.introA(name),
