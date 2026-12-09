@@ -159,6 +159,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/sql-formatter",
+      "url": "https://toolsmaya.com/blog/sql-formatter",
+      "title": "SQL Formatter & Beautifier: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-sql-formatter.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/strong-password-generator",
       "url": "https://toolsmaya.com/blog/strong-password-generator",
       "title": "Strong Password, Passphrase & PIN Generator Guide | Tools",

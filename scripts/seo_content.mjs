@@ -3407,6 +3407,35 @@ export const TOOL_CONTENT = {
       ['Is my timesheet uploaded?', 'No. Every calculation happens in your browser tab and nothing is sent to a server.'],
       ['Can I use it for bi-weekly payroll?', 'Yes. Add two weeks of days using the same form twice, or download each week as CSV and combine them in your payroll sheet.']
     ]
+  },
+  'sql-formatter': {
+    tagline: 'Format, beautify, and minify SQL queries 100% client-side with zero server uploads.',
+    intro: [
+      'Unformatted SQL queries crammed onto a single line are hard to debug, review, and maintain. Whether you are inspecting a complex multi-join report, cleaning up ORM-generated queries, or preparing a migration script for code review, clean indentation and consistent keyword casing make every clause immediately readable.',
+      'Tools Maya SQL Formatter & Beautifier runs 100% locally in your browser. Unlike ad-heavy online formatters that send your proprietary table names, column schemas, and business logic to remote servers, nothing ever leaves your device. Switch between Standard SQL, PostgreSQL, MySQL, and SQLite, customize indentation (2 spaces, 4 spaces, or tabs), toggle UPPERCASE/lowercase keywords, minify queries for production logs, or download the result as a .sql file.'
+    ],
+    features: [
+      'Instant SQL beautification with clean line breaks before SELECT, FROM, WHERE, JOIN, GROUP BY, and ORDER BY',
+      'Dialect selector supporting Standard SQL, PostgreSQL, MySQL, and SQLite',
+      'Custom indentation (2 spaces, 4 spaces, or Tab) and keyword casing (UPPERCASE, lowercase, Preserve)',
+      'One-click SQL minifier to compress queries into compact single-line strings',
+      'Live line, character, and statement counter plus one-click Copy and .sql file download',
+      '100% client-side execution — your database schemas and queries never leave your browser'
+    ],
+    steps: [
+      'Paste your raw or minified SQL query into the Input SQL editor (or click Load Sample to test).',
+      'Choose your preferred SQL dialect, indentation style (2 spaces, 4 spaces, or Tab), and keyword casing.',
+      'Click Format SQL to beautify the query with clean clause alignment, or click Minify to compress it.',
+      'Review the formatted output and live line/character/statement stats.',
+      'Click Copy to copy the formatted SQL to your clipboard or Download .sql to save it locally.'
+    ],
+    faqs: [
+      ['Is my SQL query sent to a server?', 'No. All tokenization and formatting happen 100% locally in your browser. Your table names, queries, and schemas never leave your device.'],
+      ['Which SQL dialects are supported?', 'You can format Standard SQL, PostgreSQL, MySQL, and SQLite queries including JOINs, CTEs (WITH), subqueries, and comments.'],
+      ['Can I minify SQL queries as well?', 'Yes. Click the Minify button to strip comments and extra whitespace into a compact single-line query.'],
+      ['Can I change keyword casing to lowercase?', 'Yes. Use the Keywords dropdown to switch between UPPERCASE, lowercase, or Preserve original casing.'],
+      ['Does it work offline?', 'Yes. Once loaded, the tool works completely offline in your browser with no sign-up or ads.']
+    ]
   }
 };
 
