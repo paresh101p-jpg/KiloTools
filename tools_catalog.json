@@ -3388,6 +3388,28 @@
         "Shareable link for your configuration.",
         "100% local: images are drawn on canvas in your browser — no uploads, no account, no ads."
       ]
+    },
+    {
+      "id": 166,
+      "slug": "nutri-maya",
+      "name": "Nutri Maya — AI Smart Kitchen & Nutrition Assistant",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a7 7 0 0 1 7 7c0 3.5-2.5 6.5-6 7v4h-2v-4c-3.5-.5-6-3.5-6-7a7 7 0 0 1 7-7z\"/><path d=\"M8 21h8\"/></svg>",
+      "description": "Free AI smart kitchen and healthy food companion for women. Generate 5+5 recipes from your ingredients, explore nutrition modes, and chat via voice.",
+      "features": [
+        "AI Chat & Voice assistant (supports English, Hindi, Hinglish, Gujarati)",
+        "Smart Kitchen 5+5 recipe generator from your available ingredients",
+        "14 curated healthy recipe modes (High Protein, Quick 15-Min, Vegan, Indian)",
+        "Women's life-stage nutrition advisor (Iron, Calcium, Pregnancy, Menopause)",
+        "Text-to-Speech recipe reader and Speech-to-Text voice input",
+        "100% client-side privacy with your own AI key"
+      ],
+      "searchVolume": 18500,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

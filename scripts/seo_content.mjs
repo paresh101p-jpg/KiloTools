@@ -3785,6 +3785,34 @@ export const TOOL_CONTENT = {
       ['Is my configuration uploaded?', 'No. Everything runs in your own browser. The image is drawn client-side and only leaves the page when you download it yourself.'],
       ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
     ]
+  },
+  'nutri-maya': {
+    tagline: 'AI smart kitchen, 5+5 recipe generator, and women\'s healthy food companion.',
+    intro: [
+      'Nutri Maya is a free, privacy-first AI smart kitchen and healthy food assistant designed for everyday home cooking and women\'s nutrition education. Enter whatever ingredients you already have in your kitchen—along with servings, dietary preference, cooking time, and allergies—and Nutri Maya generates 5 tailored recipes with approximate calorie and protein estimates, plus 5 more on demand.',
+      'Beyond ingredient-based cooking, Nutri Maya includes an interactive AI Chat & Voice assistant (with speech-to-text mic input and text-to-speech recipe reading), 14 curated healthy recipe modes (from High Protein and Quick 15-Minute meals to Indian, Gujarati, South Indian, and Vegan dishes), and a dedicated Women\'s Health stage advisor covering iron-rich foods, calcium, menstrual comfort, pregnancy, breastfeeding, and menopause nutrition.'
+    ],
+    features: [
+      ['Smart Kitchen 5+5 Generator', 'Turn leftover or available kitchen ingredients into 5 custom recipes instantly, with a one-click option to generate 5 more.'],
+      ['AI Chat & Voice Companion', 'Ask cooking or nutrition questions by typing or speaking with the built-in microphone, and listen to answers read aloud.'],
+      ['14 Curated Recipe Modes', 'Explore Healthy Breakfast, High Protein, Weight Management, Quick 15-Minute, Budget-Friendly, Vegan, and regional Indian meals.'],
+      ['Women\'s Life-Stage Nutrition', 'Educational food guides for everyday balance, iron absorption, bone health, menstrual comfort, pregnancy, and menopause.'],
+      ['100% Client-Side Privacy', 'Runs directly in your browser using your own AI provider key—your kitchen queries and preferences are never stored on our servers.']
+    ],
+    steps: [
+      'Open Nutri Maya and choose between AI Chat & Voice, Smart Kitchen (5+5), Recipe Modes, or Women\'s Health.',
+      'In Smart Kitchen, type the ingredients you have on hand (e.g. spinach, paneer, tomatoes, rice).',
+      'Select your servings, dietary preference (Vegetarian, Vegan, Eggetarian, Non-Vegetarian), and max cooking time.',
+      'Click "Generate 5 Recipes" to view step-by-step instructions, approximate calories, and protein, or click "Show Me 5 More Recipes".',
+      'Use the mic button for hands-free voice questions or click "Read" on any recipe card to hear the steps aloud.'
+    ],
+    faqs: [
+      ['Is Nutri Maya free to use?', 'Yes, Nutri Maya is completely free on Tools Maya with no sign-up or subscription required.'],
+      ['Are my ingredients or health questions uploaded to a server?', 'No. Nutri Maya runs 100% client-side in your browser using your configured AI key.'],
+      ['Are the calorie and protein numbers exact?', 'No, all nutrition values are approximate AI estimates for educational and meal-planning purposes, not lab-verified medical advice.'],
+      ['Can I use Nutri Maya in Hindi or Gujarati?', 'Yes! Nutri Maya automatically replies in the language you use, including English, Hindi, Hinglish, and Gujarati.'],
+      ['Does Nutri Maya work on mobile phones?', 'Yes, the interface, recipe cards, and voice controls are fully responsive on mobile and desktop browsers.']
+    ]
   }
 };
 
