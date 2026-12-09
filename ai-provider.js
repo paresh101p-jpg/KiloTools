@@ -5,9 +5,9 @@
       url: "https://console.groq.com/keys",
       placeholder: "Paste Groq key (gsk_...)",
       steps: [
-        "1. 'Get Free Key' button par click karke Groq Console kholein.",
-        "2. Google/GitHub se free login karein aur 'Create API Key' dabayein.",
-        "3. Key (gsk_...) copy karke yahan paste karein aur Save dabayein."
+        "1. Click 'Get Free Key' to open Groq Console.",
+        "2. Sign in free with Google/GitHub and click 'Create API Key'.",
+        "3. Paste the key (gsk_...) here and click Save — unlocks all AI tools free!"
       ]
     },
     gemini: {
@@ -15,9 +15,9 @@
       url: "https://aistudio.google.com/apikey",
       placeholder: "Paste Gemini key (AIza... or AQ...)",
       steps: [
-        "1. 'Get Free Key' button par click karke Google AI Studio kholein.",
-        "2. Apne Gmail se login karein aur 'Create API Key' par click karein.",
-        "3. Key copy karke yahan paste karein aur Save dabayein."
+        "1. Click 'Get Free Key' to open Google AI Studio.",
+        "2. Sign in with Gmail and click 'Create API Key'.",
+        "3. Paste the key here and click Save — unlocks all AI tools free!"
       ]
     },
     openrouter: {
@@ -25,9 +25,9 @@
       url: "https://openrouter.ai/keys",
       placeholder: "Paste OpenRouter key (sk-or-...)",
       steps: [
-        "1. 'Get Free Key' button par click karke OpenRouter kholein.",
-        "2. Free account banayein aur 'Create Key' par click karein.",
-        "3. Key (sk-or-...) copy karke yahan paste karein aur Save dabayein."
+        "1. Click 'Get Free Key' to open OpenRouter.",
+        "2. Create a free account and click 'Create Key'.",
+        "3. Paste the key (sk-or-...) here and click Save — unlocks all AI tools free!"
       ]
     },
     huggingface: {
@@ -35,9 +35,9 @@
       url: "https://huggingface.co/settings/tokens",
       placeholder: "Paste Hugging Face token (hf_...)",
       steps: [
-        "1. 'Get Free Key' button par click karke Hugging Face kholein.",
-        "2. 'Create new token' (Read access) par click karein.",
-        "3. Token (hf_...) copy karke yahan paste karein aur Save dabayein."
+        "1. Click 'Get Free Key' to open Hugging Face.",
+        "2. Click 'Create new token' (Read access).",
+        "3. Paste the token (hf_...) here and click Save — unlocks all AI tools free!"
       ]
     }
   };
@@ -173,7 +173,7 @@
           <input id="tm-ai-key-input" class="tm-ai-input" type="password" value="${cfg.apiKey || ""}" placeholder="${PROVIDERS[cfg.provider]?.placeholder || ""}" />
           <button id="tm-ai-save-btn" class="tm-ai-btn tm-ai-save" type="button">Save</button>
           <button id="tm-ai-clear-btn" class="tm-ai-btn tm-ai-clear" type="button" title="Clear saved API key">🗑️ Clear</button>
-          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Key Active (All AI Tools)" : "⚪ Not Set"}</span>
+          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "✨ Add once, use all AI tools free"}</span>
         </div>
         <div id="tm-ai-steps" class="tm-ai-steps hidden"></div>
       </div>
