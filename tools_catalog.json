@@ -3494,6 +3494,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 171,
+      "slug": "minecraft-circle-generator",
+      "name": "Minecraft Circle Generator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
+      "description": "Generate perfect circles and ovals for Minecraft builds with block coordinates. Place green blocks in-game to create towers, domes, and pixel art — 100% local, no sign-up, no watermark.",
+      "features": [
+        "Generate circles and ovals by width/height in blocks",
+        "Adjustable outline thickness (1-10 blocks)",
+        "Outline or filled circle modes",
+        "Block coordinates on click for in-game placement",
+        "Export circle grid as PNG, 100% client-side processing"
+      ],
+      "searchVolume": 800000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

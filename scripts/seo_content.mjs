@@ -3927,6 +3927,34 @@ export const TOOL_CONTENT = {
       ['Can I type instead of drawing?', 'Yes. Use Type mode to generate a handwritten-style signature from text.'],
       ['Does it work on mobile phones?', 'Yes. The canvas works with touch, and the layout is responsive on mobile and desktop.']
     ]
+  },
+  'minecraft-circle-generator': {
+    tagline: 'Generate perfect circles and ovals for your Minecraft builds — block coordinates, PNG export, 100% local.',
+    intro: [
+      'The Minecraft Circle Generator helps you create perfect circles and ovals for Minecraft builds. Whether you are building a tower, dome, pixel art, or a circular base, this tool gives you the exact block layout to follow in-game.',
+      'Enter the width and height in blocks, choose outline or filled mode, adjust thickness, and click Generate. The green cells show which blocks to place. Click any block to see its coordinates. Export the grid as a PNG reference image. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Generate circles and ovals by width and height in blocks',
+      'Adjustable outline thickness from 1 to 10 blocks',
+      'Outline only or filled circle mode',
+      'Click any block to see its X, Y, Z coordinates for in-game placement',
+      'Export the circle grid as a PNG image; 100% client-side, no server'
+    ],
+    steps: [
+      'Enter the circle width and height in blocks (for a perfect circle, keep them equal).',
+      'Choose outline or filled mode and set the thickness.',
+      'Click “Generate Circle” to see the block grid.',
+      'Place blocks in Minecraft matching the green cells.',
+      'Click any block for its coordinates, or download the grid as PNG.'
+    ],
+    faqs: [
+      ['Is this Minecraft circle generator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Do I need to upload my Minecraft world?', 'No. Nothing is uploaded. The circle grid is generated locally in your browser.'],
+      ['Can I make ovals too?', 'Yes. Enter different width and height values to create an oval.'],
+      ['Can I download the circle as an image?', 'Yes. Click “Download PNG” to save the circle grid as a reference image.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
 
