@@ -837,10 +837,11 @@
       "evidence": "Target not found: logo.png",
       "fix": "Fix or remove the link.",
       "id": "e90bb10a43ab",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-07T13:10:56.073Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z",
-      "reopenedAt": "2026-12-09T09:49:05.673Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "reopenedAt": "2026-12-09T09:49:05.673Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "website",
@@ -2878,9 +2879,10 @@
       "evidence": "Catalog says live but the file is missing.",
       "fix": "Create the tool module or set status to pending.",
       "id": "f37bbef5e5f5",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -2891,9 +2893,10 @@
       "evidence": "Catalog says live but the file is missing.",
       "fix": "Create the tool module or set status to pending.",
       "id": "2417c24c96ec",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -2904,9 +2907,10 @@
       "evidence": "Catalog says live but the file is missing.",
       "fix": "Create the tool module or set status to pending.",
       "id": "a8d248a444d2",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -2917,9 +2921,10 @@
       "evidence": "Catalog says live but the file is missing.",
       "fix": "Create the tool module or set status to pending.",
       "id": "df9c5e667779",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -2930,9 +2935,10 @@
       "evidence": "Catalog says live but the file is missing.",
       "fix": "Create the tool module or set status to pending.",
       "id": "4f600c6bf0f7",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -2943,9 +2949,10 @@
       "evidence": "Catalog says live but the file is missing.",
       "fix": "Create the tool module or set status to pending.",
       "id": "ef4287a37915",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -2995,12 +3002,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Base64 Encoder & Decoder",
       "file": "tools/base64-encoder-decoder.js",
-      "evidence": "ReferenceError: TextEncoder is not defined\n    at b64Encode (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:22:17)\n    at render (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonym",
+      "evidence": "ReferenceError: TextEncoder is not defined\n    at b64Encode (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:22:17)\n    at render (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run",
       "fix": "Fix mount() so it renders without errors.",
       "id": "76964784e7b0",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T10:16:01.604Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3020,14 +3028,29 @@
       "type": "tool",
       "severity": "critical",
       "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Nutri Maya — AI Smart Kitchen & Nutrition Assistant",
+      "file": "tools/nutri-maya.js",
+      "evidence": "TypeError: Cannot read properties of null (reading 'appendChild')\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:431:17)\n    at Array.forEach (<anonymous>)\n    at bindEvents (eval at testTool (file:///data/u",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "fb5c5d2eb616",
+      "status": "fixed",
+      "foundAt": "2026-12-09T14:54:48.299Z",
+      "lastSeenAt": "2026-12-09T14:59:52.719Z",
+      "fixedAt": "2026-12-09T15:02:11.125Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
       "title": "Tool mount threw: Placeholder Image Generator",
       "file": "tools/placeholder-image-generator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'length')\n    at draw (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:204:78)\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640",
+      "evidence": "TypeError: Cannot read properties of null (reading 'length')\n    at draw (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:204:78)\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMay",
       "fix": "Fix mount() so it renders without errors.",
       "id": "e25012e80e21",
-      "status": "open",
-      "foundAt": "2026-12-09T10:52:16.317Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "status": "fixed",
+      "foundAt": "2026-12-09T14:54:48.299Z",
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3489,9 +3512,10 @@
       "evidence": "Module exports no mount(container) function.",
       "fix": "Export mount(container) that renders the tool UI.",
       "id": "32cb0a5aa509",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3502,9 +3526,10 @@
       "evidence": "Module exports no mount(container) function.",
       "fix": "Export mount(container) that renders the tool UI.",
       "id": "bb6c28d5e5ff",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3515,9 +3540,10 @@
       "evidence": "Module exports no mount(container) function.",
       "fix": "Export mount(container) that renders the tool UI.",
       "id": "f22ec5535934",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3528,9 +3554,10 @@
       "evidence": "Module exports no mount(container) function.",
       "fix": "Export mount(container) that renders the tool UI.",
       "id": "5deb884609d0",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3541,9 +3568,10 @@
       "evidence": "Module exports no mount(container) function.",
       "fix": "Export mount(container) that renders the tool UI.",
       "id": "3d848ec8b766",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3554,9 +3582,10 @@
       "evidence": "Module exports no mount(container) function.",
       "fix": "Export mount(container) that renders the tool UI.",
       "id": "7c852c6612bb",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T09:49:05.673Z",
-      "lastSeenAt": "2026-12-09T14:17:24.396Z"
+      "lastSeenAt": "2026-12-09T14:54:48.299Z",
+      "fixedAt": "2026-12-09T14:57:44.962Z"
     },
     {
       "type": "tool",
@@ -3573,23 +3602,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T14:17:24.396Z",
+  "updatedAt": "2026-12-09T15:02:11.125Z",
   "summary": {
-    "open": 15,
+    "open": 0,
     "security": 0,
-    "website": 1,
-    "tool": 14,
-    "critical": 8,
-    "high": 6
+    "website": 0,
+    "tool": 0,
+    "critical": 0,
+    "high": 0
   },
   "lastAuditFiles": {
-    "js": 183,
-    "html": 340
+    "js": 190,
+    "html": 342
   },
   "lastFunctionalTests": {
-    "tested": 165,
-    "mounted": 159,
-    "interacted": 157,
-    "failures": 8
+    "tested": 166,
+    "mounted": 166,
+    "interacted": 166,
+    "failures": 0
   }
 }

@@ -381,13 +381,13 @@ Respond ONLY with a valid JSON array of 5 objects:
       modalBd.addEventListener("click", (e) => { if (e.target === modalBd) modalBd.classList.remove("open"); });
     }
 
-    document.getElementById("nmSendBtn").addEventListener("click", sendChat);
-    chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
-    document.getElementById("nmClearChat").addEventListener("click", () => {
-      chatLog.innerHTML = `<div class="nm-msg bot">Chat cleared! Ask me anything about healthy food or cooking.</div>`;
+    document.getElementById("nmSendBtn")?.addEventListener("click", sendChat);
+    chatInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+    document.getElementById("nmClearChat")?.addEventListener("click", () => {
+      if (chatLog) chatLog.innerHTML = `<div class="nm-msg bot">Chat cleared! Ask me anything about healthy food or cooking.</div>`;
     });
     const speakToggleBtn = document.getElementById("nmSpeakToggle");
-    speakToggleBtn.addEventListener("click", () => {
+    speakToggleBtn?.addEventListener("click", () => {
       voiceEnabled = !voiceEnabled;
       speakToggleBtn.textContent = voiceEnabled ? "🔊 Voice On" : "🔇 Voice Off";
       if (!voiceEnabled && "speechSynthesis" in window) {
@@ -399,24 +399,24 @@ Respond ONLY with a valid JSON array of 5 objects:
     // Mic Speech-to-Text
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const micBtn = document.getElementById("nmMicBtn");
-    if (SR) {
+    if (SR && micBtn) {
       const rec = new SR();
       rec.lang = "en-IN";
       rec.onstart = () => setOrb("listening", "LISTENING • Speak now...");
       rec.onend = () => setOrb("", "IDLE • Ready");
-      rec.onresult = (e) => { chatInput.value = e.results[0][0].transcript; sendChat(); };
+      rec.onresult = (e) => { if (chatInput) chatInput.value = e.results[0][0].transcript; sendChat(); };
       micBtn.addEventListener("click", () => { try { rec.start(); } catch (_) { rec.stop(); } });
-    } else {
+    } else if (micBtn) {
       micBtn.disabled = true;
     }
 
-    document.getElementById("nmGenRecipesBtn").addEventListener("click", () => generate5Recipes(false));
-    document.getElementById("nmMoreBtn").addEventListener("click", () => generate5Recipes(true));
+    document.getElementById("nmGenRecipesBtn")?.addEventListener("click", () => generate5Recipes(false));
+    document.getElementById("nmMoreBtn")?.addEventListener("click", () => generate5Recipes(true));
 
     // Recipe Modes
     const modesList = document.getElementById("nmModesList");
     const modeOut = document.getElementById("nmModeOutput");
-    RECIPE_MODES.forEach((m) => {
+    if (modesList) RECIPE_MODES.forEach((m) => {
       const b = document.createElement("button");
       b.className = "nm-btn-sec";
       b.textContent = m;
@@ -433,7 +433,7 @@ Respond ONLY with a valid JSON array of 5 objects:
     // Women's Health Stages
     const stagesList = document.getElementById("nmStagesList");
     const stageOut = document.getElementById("nmStageOutput");
-    LIFE_STAGES.forEach((s) => {
+    if (stagesList) LIFE_STAGES.forEach((s) => {
       const b = document.createElement("button");
       b.className = "nm-btn-sec";
       b.textContent = s.title;

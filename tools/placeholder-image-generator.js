@@ -200,7 +200,7 @@ export function mount(container) {
 
     saveState();
 
-    statsOut.textContent = `${w} × ${h} px · ${(canvas.toDataURL('image/png').length / 1024).toFixed(1)} KB`;
+    statsOut.textContent = `${w} × ${h} px · ${((canvas.toDataURL('image/png') || '').length / 1024).toFixed(1)} KB`;
 
     const hash = '#w=' + w + '&h=' + h + '&text=' + encodeURIComponent(text) + '&bg=' + encodeURIComponent(bg) + '&fg=' + encodeURIComponent(fg);
     linkOut.textContent = location.origin + location.pathname + hash;

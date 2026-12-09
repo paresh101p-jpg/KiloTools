@@ -18,7 +18,9 @@ function escHtml(text) {
 }
 
 function b64Encode(text) {
-  const bytes = new TextEncoder().encode(text);
+  const bytes = typeof TextEncoder !== 'undefined'
+    ? new TextEncoder().encode(text)
+    : Uint8Array.from(unescape(encodeURIComponent(text)), (c) => c.charCodeAt(0));
   let binary = '';
   for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
   return btoa(binary);
