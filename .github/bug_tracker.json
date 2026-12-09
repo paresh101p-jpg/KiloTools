@@ -832,6 +832,20 @@
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
+      "title": "Broken link \"/logo.png\"",
+      "file": "index.html",
+      "evidence": "Target not found: logo.png",
+      "fix": "Fix or remove the link.",
+      "id": "e90bb10a43ab",
+      "status": "open",
+      "foundAt": "2026-12-07T13:10:56.073Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z",
+      "reopenedAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "broken-link",
       "title": "Broken link \"/tools/credit-card-utilization-calculator\"",
       "file": "sitemap.html",
       "evidence": "Target not found: tools/credit-card-utilization-calculator",
@@ -1812,20 +1826,6 @@
       "foundAt": "2026-12-03T08:24:26.283Z",
       "lastSeenAt": "2026-12-03T08:24:26.283Z",
       "fixedAt": "2026-12-03T08:25:03.232Z"
-    },
-    {
-      "type": "website",
-      "severity": "medium",
-      "rule": "broken-link",
-      "title": "Broken link \"tools/credit-card-utilization-calculator\"",
-      "file": "index.html",
-      "evidence": "Target not found: tools/credit-card-utilization-calculator",
-      "fix": "Fix or remove the link.",
-      "id": "e90bb10a43ab",
-      "status": "fixed",
-      "foundAt": "2026-12-07T13:10:56.073Z",
-      "lastSeenAt": "2026-12-07T13:14:37.087Z",
-      "fixedAt": "2026-12-07T13:25:27.398Z"
     },
     {
       "type": "website",
@@ -2872,6 +2872,84 @@
     {
       "type": "tool",
       "severity": "critical",
+      "rule": "tool-missing-file",
+      "title": "Live tool \"GTA 6 Drug Deal Tracker\" has no module",
+      "file": "tools/gta-6-drug-deal-tracker.js",
+      "evidence": "Catalog says live but the file is missing.",
+      "fix": "Create the tool module or set status to pending.",
+      "id": "f37bbef5e5f5",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-missing-file",
+      "title": "Live tool \"GTA 6 Police Evade Planner\" has no module",
+      "file": "tools/gta-6-police-evade-planner.js",
+      "evidence": "Catalog says live but the file is missing.",
+      "fix": "Create the tool module or set status to pending.",
+      "id": "2417c24c96ec",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-missing-file",
+      "title": "Live tool \"GTA 6 Safe Code Cracker Helper\" has no module",
+      "file": "tools/gta-6-safe-code-cracker.js",
+      "evidence": "Catalog says live but the file is missing.",
+      "fix": "Create the tool module or set status to pending.",
+      "id": "a8d248a444d2",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-missing-file",
+      "title": "Live tool \"GTA 6 Safe Cracking Timer\" has no module",
+      "file": "tools/gta-6-safe-cracking-timer.js",
+      "evidence": "Catalog says live but the file is missing.",
+      "fix": "Create the tool module or set status to pending.",
+      "id": "df9c5e667779",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-missing-file",
+      "title": "Live tool \"GTA 6 Weapon DPS vs Armor\" has no module",
+      "file": "tools/gta-6-weapon-dps-vs-armor.js",
+      "evidence": "Catalog says live but the file is missing.",
+      "fix": "Create the tool module or set status to pending.",
+      "id": "4f600c6bf0f7",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-missing-file",
+      "title": "Live tool \"GTA 6 Weapon Loadout Builder\" has no module",
+      "file": "tools/gta-6-weapon-loadout-builder.js",
+      "evidence": "Catalog says live but the file is missing.",
+      "fix": "Create the tool module or set status to pending.",
+      "id": "ef4287a37915",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Hash & Checksum Generator",
       "file": "tools/hash-checksum-generator.js",
@@ -3378,6 +3456,84 @@
     },
     {
       "type": "tool",
+      "severity": "high",
+      "rule": "tool-missing-mount",
+      "title": "Tool has no mount(): GTA 6 Drug Deal Tracker",
+      "file": "tools/gta-6-drug-deal-tracker.js",
+      "evidence": "Module exports no mount(container) function.",
+      "fix": "Export mount(container) that renders the tool UI.",
+      "id": "32cb0a5aa509",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-missing-mount",
+      "title": "Tool has no mount(): GTA 6 Police Evade Planner",
+      "file": "tools/gta-6-police-evade-planner.js",
+      "evidence": "Module exports no mount(container) function.",
+      "fix": "Export mount(container) that renders the tool UI.",
+      "id": "bb6c28d5e5ff",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-missing-mount",
+      "title": "Tool has no mount(): GTA 6 Safe Code Cracker Helper",
+      "file": "tools/gta-6-safe-code-cracker.js",
+      "evidence": "Module exports no mount(container) function.",
+      "fix": "Export mount(container) that renders the tool UI.",
+      "id": "f22ec5535934",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-missing-mount",
+      "title": "Tool has no mount(): GTA 6 Safe Cracking Timer",
+      "file": "tools/gta-6-safe-cracking-timer.js",
+      "evidence": "Module exports no mount(container) function.",
+      "fix": "Export mount(container) that renders the tool UI.",
+      "id": "5deb884609d0",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-missing-mount",
+      "title": "Tool has no mount(): GTA 6 Weapon DPS vs Armor",
+      "file": "tools/gta-6-weapon-dps-vs-armor.js",
+      "evidence": "Module exports no mount(container) function.",
+      "fix": "Export mount(container) that renders the tool UI.",
+      "id": "3d848ec8b766",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-missing-mount",
+      "title": "Tool has no mount(): GTA 6 Weapon Loadout Builder",
+      "file": "tools/gta-6-weapon-loadout-builder.js",
+      "evidence": "Module exports no mount(container) function.",
+      "fix": "Export mount(container) that renders the tool UI.",
+      "id": "7c852c6612bb",
+      "status": "open",
+      "foundAt": "2026-12-09T09:49:05.673Z",
+      "lastSeenAt": "2026-12-09T09:49:05.673Z"
+    },
+    {
+      "type": "tool",
       "severity": "low",
       "rule": "fixed-width",
       "title": "Fixed 1200px width in tools/fraction-to-decimal.js",
@@ -3391,23 +3547,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-09T09:36:13.077Z",
+  "updatedAt": "2026-12-09T09:49:05.673Z",
   "summary": {
-    "open": 0,
+    "open": 13,
     "security": 0,
-    "website": 0,
-    "tool": 0,
-    "critical": 0,
-    "high": 0
+    "website": 1,
+    "tool": 12,
+    "critical": 6,
+    "high": 6
   },
   "lastAuditFiles": {
-    "js": 181,
-    "html": 324
+    "js": 176,
+    "html": 326
   },
   "lastFunctionalTests": {
-    "tested": 157,
-    "mounted": 157,
-    "interacted": 157,
-    "failures": 0
+    "tested": 158,
+    "mounted": 152,
+    "interacted": 152,
+    "failures": 6
   }
 }
