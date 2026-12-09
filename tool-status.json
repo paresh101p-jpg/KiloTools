@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T17:28:25.873Z",
-  "count": 5,
+  "generatedAt": "2026-12-09T17:35:54.288Z",
+  "count": 6,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -50,6 +50,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool module fails to load: Minecraft Name Generator"
+      ]
+    },
+    "minecraft-sensitivity-converter": {
+      "name": "Minecraft Sensitivity Converter",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool module fails to load: Minecraft Sensitivity Converter"
       ]
     }
   }
