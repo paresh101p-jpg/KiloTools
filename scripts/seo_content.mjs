@@ -3870,6 +3870,35 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile phones?', 'Yes. The converter is mobile-friendly and works on modern Android, iPhone, and desktop browsers.'],
       ['Can I download all pages at once?', 'Yes. After conversion, use the "Download All as ZIP" button to save every page in one ZIP file.']
     ]
+  },
+  'free-image-cropper-resizer-rotate-aspect-ratio-tool': {
+    tagline: 'Crop, resize, rotate, and export images in your browser — free, private, and no watermark.',
+    intro: [
+      'The Free Image Cropper Resizer & Aspect Ratio Tool helps you quickly prepare images for social posts, websites, documents, and profile photos. Everything runs locally in your browser, so your photos never get uploaded to a server.',
+      'Drag to select the exact crop area, lock to popular aspect ratios like 1:1, 16:9, 4:5, or 9:16, rotate/flip, resize the output, and export as JPG, PNG, or WebP. It is fast, mobile-friendly, and free with no sign-up or watermark.'
+    ],
+    features: [
+      'Drag-to-crop with freeform and preset aspect ratios (1:1, 4:5, 16:9, 9:16, 4:3, 3:2, custom)',
+      'Resize final output by width/height with automatic proportions',
+      'Rotate left/right and flip horizontally or vertically',
+      'Export as JPG, PNG, or WebP with adjustable quality',
+      'Optional circle crop export (PNG transparent corners) and 100% local processing'
+    ],
+    steps: [
+      'Upload an image by clicking the chooser or dragging and dropping a file.',
+      'Select an aspect ratio preset or choose Free/Custom, then drag on the image to set the crop area.',
+      'Adjust output width/height, rotation, flip, format, and quality as needed.',
+      'Click "Apply Crop / Resize" to generate the preview.',
+      'Click "Download Image" to save the final image locally.'
+    ],
+    faqs: [
+      ['Is this image cropper and resizer free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Are my images uploaded anywhere?', 'No. All cropping and resizing happens 100% in your browser. Your image never leaves your device.'],
+      ['Can I crop to Instagram or YouTube sizes?', 'Yes. Use presets like 1:1, 4:5, 9:16, and 16:9, or enter a custom ratio.'],
+      ['Can I resize without cropping?', 'Yes. You can keep the full image crop and set a target width or height for the exported file.'],
+      ['Does it support PNG and WebP?', 'Yes. You can export as JPG, PNG, or WebP and control quality for JPG/WebP.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on modern mobile and desktop browsers.']
+    ]
   }
 };
 

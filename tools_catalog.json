@@ -3452,6 +3452,27 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 169,
+      "slug": "free-image-cropper-resizer-rotate-aspect-ratio-tool",
+      "name": "Free Image Cropper Resizer & Aspect Ratio Tool",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2v14a2 2 0 0 0 2 2h14\"/><path d=\"M18 22V8a2 2 0 0 0-2-2H2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>",
+      "description": "Crop, resize, rotate, flip, and export images in your browser. Use freeform or preset aspect ratios (1:1, 16:9, 4:5) with no upload, no watermark, no sign-up.",
+      "features": [
+        "Drag-to-crop with freeform and social aspect ratio presets",
+        "Resize output by width/height with auto aspect lock",
+        "Rotate and flip images before export",
+        "Export as JPG, PNG, or WebP with quality control",
+        "100% local browser processing — no uploads, no watermark"
+      ],
+      "searchVolume": 1200000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }
