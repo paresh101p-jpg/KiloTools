@@ -86,6 +86,13 @@ body {
   font-size: 1.05rem;
 }
 
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
 .brand-mark {
   width: 30px;
   height: 30px;
