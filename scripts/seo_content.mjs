@@ -3436,6 +3436,35 @@ export const TOOL_CONTENT = {
       ['Can I change keyword casing to lowercase?', 'Yes. Use the Keywords dropdown to switch between UPPERCASE, lowercase, or Preserve original casing.'],
       ['Does it work offline?', 'Yes. Once loaded, the tool works completely offline in your browser with no sign-up or ads.']
     ]
+  },
+  'cron-expression-generator': {
+    tagline: 'Build, validate, and explain 5-field cron expressions with next 5 scheduled run times.',
+    intro: [
+      'Cron expressions are the standard way to schedule recurring jobs in Linux crontab, GitHub Actions, Kubernetes CronJobs, and cloud schedulers. Yet a single misplaced asterisk or comma can run a backup script every minute instead of once a day.',
+      'Tools Maya Cron Expression Generator & Explainer makes scheduling effortless. Edit any of the 5 cron fields (Minute, Hour, Day, Month, Weekday) or pick a 1-click preset to see a plain-English explanation, instant syntax validation, and the exact next 5 run times in your local timezone—100% client-side with zero ads.'
+    ],
+    features: [
+      'Interactive 5-field cron editor for Minute, Hour, Day of Month, Month, and Weekday',
+      'Instant plain-English translation of any cron expression',
+      'Live preview of the next 5 scheduled execution times in your local timezone',
+      '1-click presets for common schedules (Every 5 min, Hourly, Daily, Weekdays, Monthly)',
+      'Real-time syntax validation with helpful range hints',
+      '100% client-side — works offline with zero ads or sign-up'
+    ],
+    steps: [
+      'Type or paste a 5-field cron expression into the top input, or click a Preset button.',
+      'Fine-tune individual fields (Minute, Hour, Day, Month, Weekday) using the 5-field grid.',
+      'Read the plain-English summary to confirm the schedule matches your intent.',
+      'Check the Next 5 Scheduled Runs list to verify exact execution timestamps.',
+      'Click Copy Expression to copy the validated cron string to your clipboard.'
+    ],
+    faqs: [
+      ['What are the 5 fields in a cron expression?', 'The 5 fields represent Minute (0-59), Hour (0-23), Day of Month (1-31), Month (1-12), and Day of Week (0-6, where 0 is Sunday).'],
+      ['Does this work for GitHub Actions and Kubernetes?', 'Yes. Both GitHub Actions schedule triggers and Kubernetes CronJobs use standard 5-field POSIX cron syntax.'],
+      ['What does */5 mean in cron?', '*/5 in the minute field means every 5 minutes (at minute 0, 5, 10, 15, and so on).'],
+      ['Can I see when my cron job will run next?', 'Yes. The tool automatically calculates and displays the next 5 scheduled run times in your local timezone.'],
+      ['Is any data sent to a server?', 'No. All parsing and next-run calculations happen 100% locally in your browser.']
+    ]
   }
 };
 

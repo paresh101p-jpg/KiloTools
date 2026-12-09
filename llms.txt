@@ -158,12 +158,14 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Signature Maker — Draw, Type & Transparent PNG](https://toolsmaya.com/?tool=signature-maker): Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.
 - [Time Card Calculator — Weekly Hours, Overtime & Pay](https://toolsmaya.com/?tool=time-card-calculator): Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks, CSV export and print.
 - [SQL Formatter & Beautifier](https://toolsmaya.com/?tool=sql-formatter): Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options.
+- [Cron Expression Generator & Explainer](https://toolsmaya.com/?tool=cron-expression-generator): Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times.
 
 ## Guides
 
 - [AI Text Cleaner & Markdown Stripper Guide | Tools Maya](https://toolsmaya.com/blog/ai-text-cleaner): Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.
 - [AI Text Summarizer & Rewriter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-text-summarizer): Guide: Summarise and rewrite text with your own Gemini API key: four summary formats, tone presets, custom instructions, export and a live token estimate..
 - [BMI Calculator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/bmi-calculator): Guide: Adult, child and pregnancy BMI with healthy ranges, waist risk context, alternative indices and a local trend chart. Metric or imperial, nothing.
+- [Cron Expression Generator & Explainer Guide | Tools Maya](https://toolsmaya.com/blog/cron-expression-generator): Guide: Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times. Free, private and instant.
 - [Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/hash-checksum-generator): Guide: Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums — all in your browser.
 - [PDF Merger (Local, Zero Upload): Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-merger): Guide: Combine PDFs in your browser with page ranges, per-file rotation, local password unlock and an optional table-of-contents page. No uploads, no sign-up.
 - [Percentage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/percentage-calculator): Guide: Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin — in six currencies with CSV history export.

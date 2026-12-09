@@ -3106,6 +3106,28 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false
+    },
+    {
+      "id": 153,
+      "slug": "cron-expression-generator",
+      "name": "Cron Expression Generator & Explainer",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "description": "Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times.",
+      "features": [
+        "Interactive 5-field cron builder (Minute, Hour, Day, Month, Weekday)",
+        "Human-readable English schedule explanation",
+        "Next 5 scheduled run times in local timezone",
+        "1-click common presets (Every 5 min, Hourly, Daily, Weekdays, Monthly)",
+        "Syntax validation with clear error messages",
+        "100% client-side — instant, ad-free, no sign-up"
+      ],
+      "searchVolume": 100000,
+      "status": "live",
+      "updatedAt": "2026-12-09",
+      "createdAt": "2026-12-09",
+      "rankDate": "2026-12-09",
+      "needsFix": false
     }
   ]
 }

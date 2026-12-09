@@ -69,6 +69,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/cron-expression-generator",
+      "url": "https://toolsmaya.com/blog/cron-expression-generator",
+      "title": "Cron Expression Generator & Explainer Guide | Tools Maya",
+      "summary": "Guide: Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-cron-expression-generator.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/hash-checksum-generator",
       "url": "https://toolsmaya.com/blog/hash-checksum-generator",
       "title": "Hash & Checksum Generator: Free Tool, Examples, Tips & FAQ",
