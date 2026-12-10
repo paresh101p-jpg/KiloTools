@@ -346,6 +346,24 @@ const DEFAULT_KIT = KITS['General Utilities'];
 /* Hand-checked numeric examples. Only used where the arithmetic is stable and
  * published, so the page never invents a result it cannot defend. */
 const SAMPLES = {
+  'flipkart-shipping-label-crop-tool': {
+    headers: ['What you give it', 'A realistic case', 'What comes out'],
+    rows: [
+      ['One label per page, no invoice', 'A 25-page Flipkart label PDF printed for an A4 sheet', '25 cropped labels, one per PDF page, barcode and address untouched'],
+      ['Label plus tax invoice', 'A page with the label above a "TAX INVOICE" block', 'The label is cut just above the invoice heading and export alone'],
+      ['Wrong template or scan', 'A page where the "Customer Address" heading is missing', 'The page is flagged "check this crop" and Adjust crop lets you place the box by hand'],
+      ['Thermal vs A4', 'Same label file, printed on a 4x6 roll or an A4 sheet', 'Choose cropped PDF for the roll, or 2 / 4 / 6 / 8 labels per A4 sheet']
+    ]
+  },
+  'meesho-shipping-label-crop-tool': {
+    headers: ['What you give it', 'A realistic case', 'What comes out'],
+    rows: [
+      ['Label above the tax invoice', 'A 40-page Meesho PDF of 40 orders', '40 label crops with the invoice block removed, plus a separate invoice PDF if you want it'],
+      ['Mixed couriers', 'Delhivery, Valmo and Shadowfax labels in one file', 'Courier names are detected so you can sort the printout by partner'],
+      ['Packing-table order', '100 labels with different SKUs', 'Sort by SKU and each label prints in the same order as the packing list'],
+      ['No usable heading', 'A scanned or heavily redesigned page', 'The page is listed with a warning and stays editable in Adjust crop']
+    ]
+  },
   'mortgage-calculator': {
     headers: ['Scenario', 'What you enter', 'What the calculator shows'],
     rows: [

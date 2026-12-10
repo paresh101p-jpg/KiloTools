@@ -4249,6 +4249,50 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 209,
+      "slug": "flipkart-shipping-label-crop-tool",
+      "name": "Flipkart Shipping Label Crop Tool",
+      "category": "Privacy & PDF",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2v14a2 2 0 0 0 2 2h14\"/><path d=\"M18 22V8a2 2 0 0 0-2-2H2\"/><path d=\"M9 9h6v6H9z\"/></svg>",
+      "description": "Crop Flipkart shipping label PDFs into clean, print-ready labels without cutting the barcode, address or order details. Free, 100% in your browser, no upload.",
+      "features": [
+        "Crops exactly on the white gap between the label and the tax invoice",
+        "Keeps barcodes, AWB, addresses and order details complete",
+        "Manual adjust handles for any new Flipkart template",
+        "Exports a sharp cropped PDF, an A4 sheet PDF or PNG images in a ZIP",
+        "Sorts labels by AWB, SKU or page order before printing",
+        "No upload, no login, no watermark and no page limit"
+      ],
+      "searchVolume": 74000,
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
+    },
+    {
+      "id": 210,
+      "slug": "meesho-shipping-label-crop-tool",
+      "name": "Meesho Shipping Label Crop Tool",
+      "category": "Privacy & PDF",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7l9-4 9 4v10l-9 4-9-4z\"/><path d=\"M3 7l9 4 9-4M12 11v10\"/><path d=\"M7 15h4\"/></svg>",
+      "description": "Crop Meesho shipping label PDFs and cut the bundled tax invoice away without losing any label content. Sort by SKU or courier, download in seconds, no upload.",
+      "features": [
+        "Separates the Meesho label from the tax invoice on every page",
+        "Keeps the barcode, AWB, customer address and order details intact",
+        "Detects Delhivery, Shadowfax, Valmo, Xpressbees, Ekart and more",
+        "Manual crop editor when Meesho changes its template",
+        "Exports cropped PDF, A4 sheet PDF or PNG images in a ZIP",
+        "Runs fully offline in your browser with no upload or sign-up"
+      ],
+      "searchVolume": 62000,
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

@@ -4963,7 +4963,81 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All validation happens 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+
+  'flipkart-shipping-label-crop-tool': {
+    tagline: 'Crop Flipkart label PDFs down to clean shipping labels without clipping a barcode.',
+    intro: [
+      'A Flipkart label PDF is built for a printer, not for a 4x6 thermal roll. Each page usually carries the shipping label plus a tax-invoice block, wide white margins, and sometimes a second label on the same sheet. Printing that page as-is wastes label paper, and cutting it by eye with scissors is how barcodes and pin codes get sliced in half.',
+      'This tool reads the PDF in your browser, finds the "Shipping/Customer Address" anchor on every page, and snaps each crop to a real empty band of white space instead of a guessed pixel height. The tax-invoice section is detected from its own heading and left out of your label file, while the barcode, AWB number, address and order details stay complete. Nothing is uploaded: the file is read by JavaScript on your device, so it works even with mobile data switched off.'
+    ],
+    features: [
+      ['Anchors plus white-space detection', 'The label count comes from Flipkart\'s own address heading, and every crop edge lands on an empty band of the page, so text and barcodes are never cut.'],
+      ['Automatic invoice separation', 'When a page also holds a tax invoice, the tool cuts the label just above the invoice heading and only then trims the margins.'],
+      ['Adjustable crop boxes', 'Every preview opens a drag-and-resize editor with a reset button, so a new Flipkart template can still be cropped exactly by hand.'],
+      ['Sharp, vector PDF output', 'The export sets a real crop box on the original PDF page instead of taking a screenshot, so small text and barcodes stay crisp at any print size.'],
+      ['A4 sheets or PNG images', 'Print 2, 4, 6 or 8 labels per A4 sheet, or download every label as a high-resolution PNG inside one ZIP.'],
+      ['No upload, no login, no limit', 'The PDF never leaves your device. There is no account, no watermark, no daily cap and no login popup after the download.']
+    ],
+    steps: [
+      'Download the label PDF from Flipkart Seller Hub and drop it into the tool, or tap the file picker on your phone.',
+      'Wait for the page previews: each detected label is listed with its page number and, when printed, the AWB or SKU it contains.',
+      'Open Adjust crop on any preview that looks wrong and drag the box; the shaded area shows exactly what will be exported.',
+      'Choose what to keep (labels only, or labels plus invoices) and sort by page order, SKU or AWB if your packing table needs it.',
+      'Pick an output — cropped PDF, A4 sheet PDF or PNG ZIP — and tap Build my file. The download starts on your device.'
+    ],
+    faqs: [
+      ['Is this Flipkart label crop tool free?', 'Yes. Every feature is free, with no sign-up, no watermark and no limit on the number of PDFs you process.'],
+      ['Do you upload my Flipkart label PDF?', 'No. The PDF is opened with a bundled copy of pdf.js inside this browser tab. There is no API call and no server copy, so customer names, phone numbers and addresses stay on your device.'],
+      ['Will the crop cut the barcode or address?', 'The automatic crop keeps all printed content of the label and only removes white space outside it, plus the invoice block below it. If a new template confuses the detection, the Adjust crop editor lets you place the box yourself.'],
+      ['Does it only work with 4x6 thermal labels?', 'No. The tool crops to the actual label content, so the same file prints on a 4x6 thermal printer, an A4 sheet at 2, 4, 6 or 8 labels per page, or as PNG images for any label app.'],
+      ['Does it work on an Android phone?', 'Yes. The layout is mobile-first, file picking works from the browser, and the finished file is offered as a normal download link if your in-app browser blocks the automatic download.'],
+      ['Can I keep the invoices as well?', 'Yes. Choose Labels + invoices to append the invoice blocks to the same PDF, or use the separate invoice button to download only the invoice pages.'],
+      ['Why does one page show a warning?', 'That page did not contain the expected Flipkart address heading, for example a scanned copy or a different template. Open Adjust crop to confirm the box before exporting.']
+    ],
+    caseStudy: {
+      title: 'A seller printing 60 Flipkart labels a day',
+      scenario: 'A seller downloads one 60-page Flipkart label PDF every morning. Printing full A4 pages on a thermal label printer wastes half a roll, and cutting each page with scissors takes about 25 seconds per order.',
+      result: 'The tool detects all 60 labels in a few seconds, strips the invoice blocks and blank margins, and exports a 60-page PDF with one label per page. The whole packing run is cut on screen once, so no barcode is damaged and the label roll lasts roughly twice as long.'
+    }
+  },
+  'meesho-shipping-label-crop-tool': {
+    tagline: 'Separate the Meesho shipping label from the tax invoice — cleanly, in your browser.',
+    intro: [
+      'Meesho order PDFs normally put two things on one page: the shipping label with the customer address and courier barcode, and the GST tax invoice below it. A thermal label printer cannot use that page, and a pair of scissors cannot reliably find the line between the two blocks. Cut too high and the address or barcode is damaged; cut too low and you print the invoice on expensive label stock.',
+      'This tool reads the PDF locally, finds the "Customer Address" heading that starts each label, and uses the "TAX INVOICE" heading as the end of the label block. The cut itself is placed in the empty white band above that heading, never on a guessed height, so every line of the label survives. It also reads the courier name and SKU so you can sort the stack to match your packing list, and it never uploads the file.'
+    ],
+    features: [
+      ['Label and invoice split correctly', 'The "Customer Address" heading marks the label and the "TAX INVOICE" heading marks the invoice; the cut is placed in the white gap between them.'],
+      ['Courier and SKU detection', 'Delhivery, Shadowfax, Valmo, Xpressbees, Ekart, DTDC, Ecom Express and Blue Dart labels are recognised, along with the SKU printed in the order table.'],
+      ['Sort before you print', 'Reorder the labels by SKU, by delivery partner or by the original PDF order so the printout matches the way you pack.'],
+      ['Drag-to-fix crop editor', 'If Meesho changes the template, open a preview and move or resize the box by hand; reset returns to the automatic crop.'],
+      ['Three output formats', 'Export a cropped PDF (one label per page), an A4 sheet with 2, 4, 6 or 8 labels per page, or PNG images inside a ZIP.'],
+      ['Private and unlimited', 'No upload, no account, no watermark and no page limit. Once the page has loaded it works offline as an installed web app.']
+    ],
+    steps: [
+      'Download the Meesho label PDF from the panel and drop it into the tool — or pick it from your phone storage.',
+      'Check the detected label previews. Each card shows the page, the SKU and the courier the tool recognised.',
+      'Use Adjust crop on anything that looks off, then decide whether to keep labels only or labels plus invoices.',
+      'Sort by SKU or courier if you want the printout in packing order.',
+      'Choose the output format and tap Build my file; the download is created on your device, not on a server.'
+    ],
+    faqs: [
+      ['Is this Meesho label crop tool free?', 'Yes, completely free. No account, no watermark, no limit and no upsell popup after the download.'],
+      ['Is my Meesho PDF uploaded anywhere?', 'No. The file is parsed and rendered inside this browser tab. Customer names, phone numbers and addresses never reach a server.'],
+      ['Does it remove the tax invoice?', 'It removes the invoice block from the label file by cutting in the white space above the "TAX INVOICE" heading. The invoice content is not lost: you can download it separately or append it to the same PDF.'],
+      ['What if my Meesho template has no TAX INVOICE heading?', 'The tool falls back to the label anchor and the page ink bounds, marks the page as needing a check, and you can fine-tune the box with Adjust crop.'],
+      ['Can I print the labels on an A4 sheet instead of thermal?', 'Yes. Choose the A4 sheet output and select 2, 4, 6 or 8 labels per page. Each label is scaled to fit without stretching.'],
+      ['Does it work with Shadowfax, Valmo or Xpressbees labels?', 'Yes. Courier names are read from the page text for sorting; the crop itself depends on the Meesho label layout, not on the courier.'],
+      ['Does it work on a phone?', 'Yes. The interface is mobile-first and the finished file is also offered as a visible download link for browsers that block automatic downloads.']
+    ],
+    caseStudy: {
+      title: 'A Meesho reseller with 120 orders in one PDF',
+      scenario: 'A reseller downloads a 120-page Meesho PDF where every page is half label and half tax invoice. Printing the full pages on a 4x6 thermal printer uses three rolls a week, and manually folding each page to guess the cut line damages a few barcodes every batch.',
+      result: 'The tool finds all 120 labels, cuts each one above the invoice heading, and sorts them by SKU so the printout matches the packing table. Two rolls a week are saved, no barcode is clipped, and the invoices can be exported as a separate PDF for the accountant.'
+    }
   }
+
 };
 
 
