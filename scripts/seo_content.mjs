@@ -4571,8 +4571,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-storm-timer': {
+    tagline: 'Countdown timer for Fortnite storm circle phases.',
+    intro: [
+      'Losing track of the storm? The Fortnite Storm Circle Timer lets you set a countdown for any storm circle phase, with a reference table of typical phase durations and storm damage per second.',
+      'Pick a phase preset or enter your own minutes and seconds, start the countdown, and get notified when time is up. Timings vary by match, so this is a reference tool — always check in-game. Everything runs in your browser — no uploads, no sign-up, no watermark.',
+    ],
+    features: [
+      'Countdown timer for any storm phase',
+      'Preset storm circle 1-7 timings',
+      'Shows storm damage per phase',
+      'Start, stop, reset controls',
+      '100% local; no server, no live game data'
+    ],
+    steps: [
+      'Choose a storm circle preset or enter your own minutes and seconds.',
+      'Click Start to begin the countdown.',
+      'Watch the timer count down to zero.',
+      'Click Stop or Reset as needed.',
+      'Use the reference table to compare phase durations.'
+    ],
+    faqs: [
+      ['Is this Fortnite storm timer free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Does it read live storm data from Fortnite?', 'No. Fortnite storm timings are not exposed publicly, and they vary by match and mode. Set your own countdown manually.'],
+      ['Are the preset timings accurate?', 'They are typical reference values. Actual storm timing differs between Battle Royale, Zero Build, Ranked, and updates. Verify in-game.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
