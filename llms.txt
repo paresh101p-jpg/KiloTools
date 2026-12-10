@@ -204,6 +204,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fortnite Ping / Latency Estimator](https://toolsmaya.com/?tool=fortnite-ping-estimator): Estimate latency to Fortnite server regions by connection type. 100% client-side, no sign-up.
 - [Fortnite Island Code Validator](https://toolsmaya.com/?tool=fortnite-island-code-validator): Validate and format Fortnite Creative island codes (XXXX-XXXX-XXXX). 100% client-side, no sign-up.
 - [Minecraft Nether Portal Calculator](https://toolsmaya.com/?tool=minecraft-nether-portal-calculator): Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100% private, runs in your browser.
+- [Minecraft Stack Calculator](https://toolsmaya.com/?tool=minecraft-stack-calculator): Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage estimates. 100% private.
 
 ## Guides
 
@@ -216,6 +217,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fortnite V-Bucks Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-vbucks-calculator): Guide: Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up. Free, private and instant.
 - [Fortnite XP / Level Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fortnite-xp-calculator): Guide: Convert Fortnite total XP to level, or target level to total XP needed. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.
 - [Minecraft Nether Portal Calculator Guide | Tools Maya](https://toolsmaya.com/blog/minecraft-nether-portal-calculator): Guide: Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100%.
+- [Minecraft Stack Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/minecraft-stack-calculator): Guide: Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage.
 - [Roblox Avatar Outfit Cost Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-outfit-cost-calculator): Guide: Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox DevEx Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-devex-calculator): Guide: Estimate USD payout from Robux via Roblox Developer Exchange (DevEx). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.
 - [Roblox FPS Performance Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/roblox-fps-estimator): Guide: Estimate Roblox FPS based on GPU, CPU, RAM, and graphics quality settings. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.

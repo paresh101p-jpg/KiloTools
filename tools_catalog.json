@@ -4081,6 +4081,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 200,
+      "slug": "minecraft-stack-calculator",
+      "name": "Minecraft Stack Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3 7l9 5 9-5-9-5Z\"></path><path d=\"m3 7 9 5 9-5\"></path><path d=\"m3 12 9 5 9-5\"></path><path d=\"m3 17 9 5 9-5\"></path></svg>",
+      "description": "Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage estimates. 100% private.",
+      "features": [
+        "Items to stacks + leftover conversion",
+        "Stacks to total items conversion",
+        "Supports 64/16/1 stack sizes",
+        "Inventory, chest, double chest, shulker estimates",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

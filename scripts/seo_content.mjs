@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'minecraft-stack-calculator': {
+    tagline: 'Convert Minecraft items to stacks (and back) instantly — with chest and shulker storage estimates.',
+    intro: [
+      'The Minecraft Stack Calculator converts any item count into full stacks plus leftover items, or turns stacks back into a total item count. It supports the common Minecraft stack sizes: 64 for most blocks/items, 16 for items like ender pearls and eggs, and 1 for unstackable tools and armor.',
+      'It also estimates how many inventory slots, single chests, double chests, or shulker boxes you need to store the items. Everything runs locally in your browser — no uploads, no sign-up, and no data leaves your device.'
+    ],
+    features: [
+      'Convert total items into stacks + leftover items instantly',
+      'Convert stacks + leftover back into total items',
+      'Supports stack sizes 64, 16, and 1 (unstackable)',
+      'Storage estimate for inventory, chests, double chests, shulkers',
+      '100% client-side calculation; no signup, no uploads'
+    ],
+    steps: [
+      'Choose Items → Stacks or Stacks → Items mode.',
+      'Select the stack size (64, 16, or 1).',
+      'Enter your item count (or stacks + leftover).',
+      'Click Calculate to see stacks, leftover, and total items.',
+      'Check the storage estimate to plan chests or shulkers.'
+    ],
+    faqs: [
+      ['Is this Minecraft stack calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['How many items are in a Minecraft stack?', 'Most blocks and items stack to 64. Some items like ender pearls, eggs, snowballs, and signs stack to 16. Tools, armor, and potions do not stack (1).'],
+      ['How many stacks fit in a chest?', 'A single chest has 27 slots and a double chest has 54 slots. With 64-stackable items, a double chest holds 3,456 items.'],
+      ['Does this work for Java and Bedrock?', 'Yes. Stack sizes and inventory/chest slot counts are the same for Minecraft Java and Bedrock.'],
+      ['Is any data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'minecraft-nether-portal-calculator': {
     tagline: 'Convert Overworld and Nether coordinates instantly (8:1) and build perfectly linked Minecraft portals.',
     intro: [
