@@ -166,6 +166,67 @@ async function autoInteractTool(page) {
   }
 }
 
+async function runExactTests(page, baseUrl) {
+  const failures = [];
+  const cases = [
+    {
+      slug: 'minecraft-nether-portal-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=minecraft-nether-portal-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#mnpX', '800');
+        await page.fill('#mnpY', '64');
+        await page.fill('#mnpZ', '-400');
+        await page.selectOption('#mnpMode', 'ow');
+        await page.click('#mnpCalc');
+        const nx = (await page.textContent('#mnpNeX')||'').trim();
+        const nz = (await page.textContent('#mnpNeZ')||'').trim();
+        if (nx !== '100' || nz !== '-50') failures.push(`minecraft-nether-portal-calculator: expected Nether 100,-50 got ${nx},${nz}`);
+      }
+    },
+    {
+      slug: 'minecraft-stack-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=minecraft-stack-calculator`, { waitUntil: 'networkidle' });
+        await page.selectOption('#mstMode', 'items2stacks');
+        await page.selectOption('#mstStackSize', '64');
+        await page.fill('#mstItems', '1000');
+        await page.click('#mstCalc');
+        const stacks = (await page.textContent('#mstOutStacks')||'').trim();
+        const left = (await page.textContent('#mstOutLeft')||'').trim();
+        if (stacks !== '15' || left !== '40') failures.push(`minecraft-stack-calculator: expected 15 stacks + 40 left got ${stacks}+${left}`);
+      }
+    },
+    {
+      slug: 'valorant-edpi-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=valorant-edpi-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#vedDpi', '800');
+        await page.fill('#vedSens', '0.35');
+        await page.click('#vedCalc');
+        const edpi = (await page.textContent('#vedOutEdpi')||'').trim();
+        if (edpi !== '280') failures.push(`valorant-edpi-calculator: expected eDPI 280 got ${edpi}`);
+      }
+    },
+    {
+      slug: 'league-of-legends-ability-haste-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=league-of-legends-ability-haste-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#lahHaste', '50');
+        await page.fill('#lahBase', '10');
+        await page.click('#lahCalc');
+        const cdr = (await page.textContent('#lahOutCdr')||'').trim();
+        const fin = (await page.textContent('#lahOutFinal')||'').trim();
+        if (!cdr.startsWith('33.33')) failures.push(`league-of-legends-ability-haste-calculator: expected CDR 33.33% got ${cdr}`);
+        if (!fin.startsWith('6.67')) failures.push(`league-of-legends-ability-haste-calculator: expected final 6.67s got ${fin}`);
+      }
+    }
+  ];
+  for (const c of cases) {
+    try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }
+  }
+  return failures;
+}
+
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools_catalog.json'), 'utf8'));
   const tools = Array.isArray(catalog) ? catalog : catalog.tools || [];
@@ -197,6 +258,9 @@ async function main() {
 
     const pdfFailures = await testPdfTools(page, baseUrl);
     errors.push(...pdfFailures);
+
+    const exactFailures = await runExactTests(page, baseUrl);
+    errors.push(...exactFailures);
   } finally {
     await browser.close();
     server.close();
