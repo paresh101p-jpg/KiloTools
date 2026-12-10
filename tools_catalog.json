@@ -4123,6 +4123,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 202,
+      "slug": "fortnite-storm-damage-calculator",
+      "name": "Fortnite Storm Damage Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2 3 14h9l-1 8 10-12h-9l1-8z\"></path></svg>",
+      "description": "Check Fortnite storm damage per second by circle phase and estimate total HP lost over time in storm. Fast, private, browser-based estimates.",
+      "features": [
+        "Storm damage per second by circle phase",
+        "Total damage estimate for time in storm",
+        "Quick phase table (Circle 1 to final)",
+        "Mobile-friendly calculator",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "medium-high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

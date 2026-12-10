@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'fortnite-storm-damage-calculator': {
+    tagline: 'Estimate Fortnite storm damage per second by circle phase and see total HP lost over time.',
+    intro: [
+      'The Fortnite Storm Damage Calculator shows how much damage the storm deals per second in each circle phase and estimates your total HP loss based on how long you stay in it. It is a quick planning tool for rotations, heal management, and clutch endgames.',
+      'Select the storm phase and enter seconds in storm to see damage per second and total damage. The tool also includes a quick phase table for reference. Everything runs locally in your browser — no uploads, no sign-up. Values are estimates and can vary by Fortnite mode or updates.'
+    ],
+    features: [
+      'Storm damage per second by Fortnite circle phase',
+      'Total storm damage estimate for seconds spent in storm',
+      'Quick reference table from Circle 1 to final circle',
+      'Mobile-friendly, fast calculator',
+      '100% client-side; no signup, no uploads'
+    ],
+    steps: [
+      'Choose the current storm circle phase.',
+      'Enter how many seconds you expect to stay in the storm.',
+      'Click Calculate to see DPS and total damage.',
+      'Use the phase table to compare early vs late storm damage.',
+      'Plan heals/rotations in-game (values are estimates; verify in-game).'
+    ],
+    faqs: [
+      ['Is this Fortnite storm damage calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Is Fortnite storm damage the same in every mode?', 'Not always. Storm damage can vary by mode (Battle Royale, Zero Build, Ranked) and can change with updates. Use this as an estimate and verify in-game.'],
+      ['Which storm circle does the most damage?', 'Later circles deal much more damage per second than early circles. The final circles can quickly eliminate you if you stay in the storm.'],
+      ['Does this tool connect to my Fortnite account?', 'No. It is a simple browser calculator. No login, no uploads, and no game connection.'],
+      ['Is my data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'valorant-edpi-calculator': {
     tagline: 'Calculate your Valorant eDPI, cm/360, and in/360 instantly — see how your sensitivity compares to pro ranges.',
     intro: [
