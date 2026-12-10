@@ -4655,8 +4655,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-ping-estimator': {
+    tagline: 'Estimate Fortnite ping by server region and connection type.',
+    intro: [
+      'Lag can cost you a build fight. The Fortnite Ping / Latency Estimator helps you estimate how much latency to expect when connecting to Fortnite servers in different regions, based on your internet connection type.',
+      'Pick your server region and connection type, click Estimate, and see your approximate ping in milliseconds plus a quality verdict. Everything runs in your browser — no uploads, no sign-up, no watermark. Note: browsers cannot ping game ports directly, so this is an estimate, not a live measurement.',
+    ],
+    features: [
+      'Estimate ping to Fortnite server regions',
+      'Adjusts for connection type (fiber, cable, DSL, mobile, Wi-Fi)',
+      'Shows excellent / good / fair / poor / very poor verdict',
+      'Instant estimate with one click',
+      '100% local estimate; no server, no live ping'
+    ],
+    steps: [
+      'Select your Fortnite server region from the dropdown.',
+      'Select your internet connection type.',
+      'Click Estimate to see the estimated ping.',
+      'Review the ping in ms and quality verdict.',
+      'Switch region or connection to compare results.'
+    ],
+    faqs: [
+      ['Is this Fortnite ping estimator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Is this a live ping test?', 'No. Browsers cannot ping game ports directly, so this is an estimate based on typical latency. For real-time ping, enable net debug stats in Fortnite settings.'],
+      ['Which Fortnite regions are supported?', 'North America East, North America West, Europe, Brazil, Asia, Oceania, Middle East, and South America.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
