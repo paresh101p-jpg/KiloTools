@@ -4291,8 +4291,36 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-fps-estimator': {
+    tagline: 'Estimate Roblox FPS from GPU, CPU, RAM, and graphics settings.',
+    intro: [
+      'Wondering what FPS you will get in Roblox? The Roblox FPS Performance Estimator gives you a quick estimate based on your GPU tier, CPU tier, RAM, and graphics quality settings. Since Roblox is mostly single-threaded and CPU-bound, the estimator weighs CPU heavily while still factoring in GPU and RAM.',
+      'Pick your hardware tier and graphics setting, then click Estimate to see your approximate FPS and a smooth / good / playable / low verdict. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Estimate FPS from GPU, CPU, RAM, and graphics tier',
+      'Shows smooth / good / playable / low verdict',
+      'Accounts for Roblox being CPU-bound',
+      'Instant estimate with one click',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Select your GPU tier (Low, Mid, High, Ultra).',
+      'Select your CPU tier (Low, Mid, High).',
+      'Select your RAM amount (4, 8, 16, 32 GB).',
+      'Select graphics quality (Low, Medium, High).',
+      'Click Estimate to see your FPS and verdict.'
+    ],
+    faqs: [
+      ['Is this Roblox FPS estimator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Is the FPS estimate accurate?', 'It is an approximation based on typical hardware performance. Actual FPS varies by game, server, resolution, and background apps.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.']
+    ]
   }
 };
+
 
 
 

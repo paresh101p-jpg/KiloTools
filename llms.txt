@@ -189,9 +189,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Roblox Robux Calculator](https://toolsmaya.com/?tool=roblox-robux-calculator): Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark.
 - [Roblox Username Generator](https://toolsmaya.com/?tool=roblox-username-generator): Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up.
 - [Roblox Game Pass Profit Calculator](https://toolsmaya.com/?tool=roblox-game-pass-profit-calculator): Calculate Robux profit after Roblox's 30% marketplace fee on game pass sales. 100% client-side, no sign-up.
+- [Roblox FPS Performance Estimator](https://toolsmaya.com/?tool=roblox-fps-estimator): Estimate Roblox FPS based on GPU, CPU, RAM, and graphics quality settings. 100% client-side, no sign-up.
 
 ## Guides
 
+- [Roblox FPS Performance Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/roblox-fps-estimator): Guide: Estimate Roblox FPS based on GPU, CPU, RAM, and graphics quality settings. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.
 - [Roblox Game Pass Profit Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-game-pass-profit-calculator): Guide: Calculate Robux profit after Roblox's 30% marketplace fee on game pass sales. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-robux-calculator): Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.
 - [Roblox Username Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-username-generator): Guide: Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up. Free, private and.
