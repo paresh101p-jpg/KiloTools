@@ -4514,8 +4514,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-name-generator': {
+    tagline: 'Generate random Fortnite-style gamertags and usernames.',
+    intro: [
+      'Need a fresh Fortnite display name? The Fortnite Name Generator creates random Fortnite-style gamertags and usernames in several styles — classic, compound, short, mythic, and stylized.',
+      'Pick how many names you want, click Generate, and copy your favorite with one click. Everything runs in your browser — no uploads, no sign-up, no watermark.',
+    ],
+    features: [
+      'Generate random Fortnite-style gamertags',
+      'Multiple styles: classic, compound, short, mythic, stylized',
+      'Choose how many names to generate',
+      'One-click copy to clipboard',
+      '100% local; no server'
+    ],
+    steps: [
+      'Choose how many names to generate (5, 10, 20, or 50).',
+      'Click Generate to see the names.',
+      'Browse the generated Fortnite-style gamertags.',
+      'Click Copy next to any name you like.',
+      'Check availability in Fortnite before claiming.'
+    ],
+    faqs: [
+      ['Is this Fortnite name generator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Are the names available in Fortnite?', 'Availability is not guaranteed. Check the name in Fortnite before trying to claim it.'],
+      ['How long can a Fortnite name be?', 'Fortnite display names can be up to 16 characters. Some longer generated names may need to be shortened.'],
+      ['Is my data sent to a server?', 'No. All generation happens 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 

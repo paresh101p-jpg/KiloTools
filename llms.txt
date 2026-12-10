@@ -197,9 +197,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Roblox Trade Calculator](https://toolsmaya.com/?tool=roblox-trade-calculator): Check if a Roblox limited item trade is fair by comparing values you give vs. receive. 100% client-side, no sign-up.
 - [Roblox Avatar Outfit Cost Calculator](https://toolsmaya.com/?tool=roblox-outfit-cost-calculator): Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up.
 - [Fortnite V-Bucks Calculator](https://toolsmaya.com/?tool=fortnite-vbucks-calculator): Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up.
+- [Fortnite Name Generator](https://toolsmaya.com/?tool=fortnite-name-generator): Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up.
 
 ## Guides
 
+- [Fortnite Name Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-name-generator): Guide: Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.
 - [Fortnite V-Bucks Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-vbucks-calculator): Guide: Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox Avatar Outfit Cost Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-outfit-cost-calculator): Guide: Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox DevEx Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-devex-calculator): Guide: Estimate USD payout from Robux via Roblox Developer Exchange (DevEx). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.

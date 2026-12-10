@@ -3935,6 +3935,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 192,
+      "slug": "fortnite-name-generator",
+      "name": "Fortnite Name Generator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
+      "description": "Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up.",
+      "features": [
+        "Generate random Fortnite-style gamertags",
+        "Multiple styles: classic, compound, short, mythic, stylized",
+        "Choose how many names to generate",
+        "One-click copy to clipboard",
+        "100% local; no server"
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }
