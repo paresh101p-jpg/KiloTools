@@ -123,8 +123,8 @@ function triggerDownload(blob, name, statusEl) {
     const link = document.createElement('a');
     link.href = url;
     link.download = name;
-    link.textContent = `Save ${name}`;
-    link.style.cssText = 'margin-left:8px;font-weight:700;text-decoration:underline;color:var(--accent,#2563eb);';
+    link.textContent = `⬇ Save ${name}`;
+    link.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:6px 14px;border-radius:8px;background:var(--accent,#2563eb);color:#fff;font-weight:700;font-size:0.85rem;text-decoration:none;box-shadow:0 2px 6px rgba(37,99,235,0.28);';
     statusEl.appendChild(link);
   }
   setTimeout(() => {
