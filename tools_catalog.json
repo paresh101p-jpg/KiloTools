@@ -4207,6 +4207,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 206,
+      "slug": "pokemon-go-cp-calculator",
+      "name": "Pokemon GO CP Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+      "description": "Calculate Pokemon GO CP and HP from base stats, IVs, and level using the official formula. Fast, private, browser-based Pokemon GO calculator.",
+      "features": [
+        "CP and HP calculator using official formula",
+        "Supports levels 1-51 with CPM table",
+        "IV (0-15) inputs for Attack/Defense/Stamina",
+        "IV % and stat breakdown",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "very high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

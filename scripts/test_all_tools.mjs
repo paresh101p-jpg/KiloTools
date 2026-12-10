@@ -260,6 +260,24 @@ async function runExactTests(page, baseUrl) {
         if (avg !== '84') failures.push(`ea-fc-squad-rating-calculator: expected avg 84 got ${avg}`);
         if (need !== '11') failures.push(`ea-fc-squad-rating-calculator: expected 11 points needed got ${need}`);
       }
+    },
+    {
+      slug: 'pokemon-go-cp-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=pokemon-go-cp-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#pgcBaseAtk', '250');
+        await page.fill('#pgcBaseDef', '200');
+        await page.fill('#pgcBaseSta', '200');
+        await page.fill('#pgcIvAtk', '15');
+        await page.fill('#pgcIvDef', '15');
+        await page.fill('#pgcIvSta', '15');
+        await page.fill('#pgcLevel', '40');
+        await page.click('#pgcCalc');
+        const cp = (await page.textContent('#pgcOutCp')||'').trim();
+        const hp = (await page.textContent('#pgcOutHp')||'').trim();
+        if (cp !== '3558') failures.push(`pokemon-go-cp-calculator: expected CP 3558 got ${cp}`);
+        if (hp !== '169') failures.push(`pokemon-go-cp-calculator: expected HP 169 got ${hp}`);
+      }
     }
   ];
   for (const c of cases) {

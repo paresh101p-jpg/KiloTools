@@ -210,6 +210,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [League of Legends Ability Haste Calculator](https://toolsmaya.com/?tool=league-of-legends-ability-haste-calculator): Convert League of Legends ability haste to cooldown reduction (CDR %) and calculate final ability cooldowns instantly. 100% private, browser-based.
 - [Call of Duty KD Ratio Calculator](https://toolsmaya.com/?tool=call-of-duty-kd-ratio-calculator): Calculate your Call of Duty K/D ratio, KDA, and kills needed to reach a target KD. Works for Warzone and Modern Warfare stats. 100% private.
 - [EA FC / FIFA Ultimate Team Squad Rating Calculator](https://toolsmaya.com/?tool=ea-fc-squad-rating-calculator): Calculate EA FC / FIFA Ultimate Team squad rating from 11 player ratings. See total rating points and how much you need for a target squad rating. 100% private.
+- [Pokemon GO CP Calculator](https://toolsmaya.com/?tool=pokemon-go-cp-calculator): Calculate Pokemon GO CP and HP from base stats, IVs, and level using the official formula. Fast, private, browser-based Pokemon GO calculator.
 
 ## Guides
 
@@ -227,6 +228,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [League of Legends Ability Haste Calculator Guide | Tools](https://toolsmaya.com/blog/league-of-legends-ability-haste-calculator): Guide: Convert League of Legends ability haste to cooldown reduction (CDR %) and calculate final ability cooldowns instantly. 100% private, browser-based.
 - [Minecraft Nether Portal Calculator Guide | Tools Maya](https://toolsmaya.com/blog/minecraft-nether-portal-calculator): Guide: Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100%.
 - [Minecraft Stack Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/minecraft-stack-calculator): Guide: Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage.
+- [Pokemon GO CP Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/pokemon-go-cp-calculator): Guide: Calculate Pokemon GO CP and HP from base stats, IVs, and level using the official formula. Fast, private, browser-based Pokemon GO calculator.
 - [Roblox Avatar Outfit Cost Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-outfit-cost-calculator): Guide: Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox DevEx Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-devex-calculator): Guide: Estimate USD payout from Robux via Roblox Developer Exchange (DevEx). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.
 - [Roblox FPS Performance Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/roblox-fps-estimator): Guide: Estimate Roblox FPS based on GPU, CPU, RAM, and graphics quality settings. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.

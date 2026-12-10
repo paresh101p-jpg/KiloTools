@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'pokemon-go-cp-calculator': {
+    tagline: 'Calculate Pokemon GO CP and HP from base stats, IVs, and level using the official formula.',
+    intro: [
+      'The Pokemon GO CP Calculator calculates Combat Power (CP) and HP using Pokemon GO’s official formula. Enter base stats, individual values (IVs), and the Pokemon level to see the exact CP and HP instantly.',
+      'This is useful for checking power-up results, comparing IVs, and planning evolutions. Everything runs locally in your browser — no login, no uploads, and no data leaves your device.'
+    ],
+    features: [
+      'Calculate Pokemon GO CP and HP with the official formula',
+      'Supports Pokemon levels 1 to 51 (including half levels)',
+      'Attack/Defense/Stamina IV inputs (0-15)',
+      'Shows IV total, IV %, and final stats',
+      '100% client-side; no signup, no uploads'
+    ],
+    steps: [
+      'Enter the Pokemon base Attack, Defense, and Stamina.',
+      'Enter IVs (0-15) and the Pokemon level (1-51).',
+      'Click “Calculate CP”.',
+      'Read CP, HP, IV %, and stat breakdown.',
+      'Change level/IVs to compare power-ups or perfect IVs.'
+    ],
+    faqs: [
+      ['Is this Pokemon GO CP calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['Does this use the official Pokemon GO CP formula?', 'Yes. It uses the standard CP formula with the level CPM multiplier: CP = floor((Atk)×sqrt(Def)×sqrt(Sta)×CPM²/10), minimum 10.'],
+      ['What IV range does Pokemon GO use?', 'Pokemon GO IVs range from 0 to 15 for Attack, Defense, and Stamina (total 45).'],
+      ['Can I use this for power-up planning?', 'Yes. Change the level to see how CP and HP increase as you power up.'],
+      ['Is any data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'ea-fc-squad-rating-calculator': {
     tagline: 'Calculate EA FC / FIFA Ultimate Team squad rating from 11 players and plan upgrades to hit your target.',
     intro: [
