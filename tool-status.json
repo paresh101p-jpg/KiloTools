@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:24:05.167Z",
-  "count": 22,
+  "generatedAt": "2026-12-10T03:26:36.685Z",
+  "count": 23,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -220,6 +220,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Fortnite V-Bucks Calculator"
+      ]
+    },
+    "fortnite-name-generator": {
+      "name": "Fortnite Name Generator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Fortnite Name Generator"
       ]
     }
   }
