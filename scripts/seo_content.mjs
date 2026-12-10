@@ -4374,8 +4374,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-limited-item-value-calculator': {
+    tagline: 'Estimate Roblox limited item value from RAP and demand.',
+    intro: [
+      'Trading Roblox limited items? The Roblox Limited Item Value Calculator helps you estimate an item’s value from its RAP (Recent Average Price) and current demand level. Whether you are buying, selling, or trading, you get a quick sense of what a limited item is worth.',
+      'Enter the RAP and pick a demand level to see the estimated value and a low–high range. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Estimate limited item value from RAP',
+      'Adjusts for demand (Low, Medium, High, Extreme)',
+      'Shows estimated value and range',
+      'Instant estimate with one click',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter the item’s RAP (Recent Average Price) in Robux.',
+      'Pick the demand level (Low, Medium, High, Extreme).',
+      'Click Estimate to see the result.',
+      'Review the estimated value and value range.',
+      'Use the range as a rough guide for trading.'
+    ],
+    faqs: [
+      ['Is this Roblox limited item value calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What is RAP?', 'RAP stands for Recent Average Price — Roblox’s average price for a limited item over time.'],
+      ['Is the estimated value accurate?', 'No. Actual trading value depends on buyer demand, stock, and recent sales. Use this as a rough guide only.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
