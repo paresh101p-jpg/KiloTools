@@ -290,6 +290,7 @@ export function mount(container) {
       return;
     }
     meta.textContent = `Selected: ${file.name} (${fmtBytes(file.size)}) — loading…`;
+    convertBtn.disabled = true;
     try {
       const pdfjsLib = await loadPdfJs();
       pdfBytes = new Uint8Array(await file.arrayBuffer());
@@ -303,6 +304,8 @@ export function mount(container) {
       pdfDoc = null;
       meta.textContent = `Selected: ${file.name} (${fmtBytes(file.size)}) — could not read PDF.`;
       setStatus('Could not read this PDF. It may be corrupted or password-protected.', 'err');
+    } finally {
+      convertBtn.disabled = false;
     }
   }
 
