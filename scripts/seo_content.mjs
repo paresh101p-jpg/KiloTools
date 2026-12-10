@@ -4542,8 +4542,38 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All generation happens 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-sensitivity-converter': {
+    tagline: 'Convert Fortnite sensitivity to eDPI, cm/360, and other-game equivalents.',
+    intro: [
+      'Want to know your Fortnite eDPI or cm/360? The Fortnite Sensitivity Converter turns your sensitivity X/Y and DPI into eDPI, cm per 360°, inches per 360°, and a speed rating. It also shows approximate equivalents in CS2, Valorant, Apex Legends, Overwatch 2, and Rainbow Six Siege.',
+      'Enter your sens and DPI, click Convert, and see your mouse speed at a glance. Cross-game numbers are estimates — always verify in-game. Everything runs in your browser — no uploads, no sign-up, no watermark.',
+    ],
+    features: [
+      'Convert Fortnite sens X/Y to eDPI',
+      'Shows cm/360° and inches/360°',
+      'Speed category (very fast to very slow)',
+      'Approximate cross-game equivalents',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter your Fortnite sensitivity X and Y.',
+      'Enter your mouse DPI.',
+      'Click Convert to see eDPI, cm/360°, and speed.',
+      'Review approximate equivalents in other games.',
+      'Adjust values and recalculate as needed.'
+    ],
+    faqs: [
+      ['Is this Fortnite sensitivity converter free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What is eDPI?', 'eDPI = in-game sensitivity × mouse DPI. It is a single number that represents your effective sensitivity.'],
+      ['What is cm/360°?', 'cm/360° is how many centimeters you move your mouse to turn 360 degrees in-game. Lower means faster turning.'],
+      ['Are cross-game conversions accurate?', 'No. They are approximate because each game handles mouse input differently. Always verify in-game.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
