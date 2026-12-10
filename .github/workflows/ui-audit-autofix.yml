@@ -26,6 +26,9 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
+      - name: Run Functional E2E Tool Tests
+        run: node scripts/test_all_tools.mjs
+
       - name: Run UI Audit & Auto-Fix
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

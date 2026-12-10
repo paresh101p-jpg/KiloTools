@@ -633,10 +633,13 @@ export function mount(container) {
       const a = document.createElement('a');
       a.href = url;
       a.download = `${safe}.pdf`;
+      a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 6000);
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 15000);
       status.style.color = '#059669';
       status.textContent = `Done — ${pages.length} page${pages.length === 1 ? '' : 's'} · ${fmtBytes(blob.size)} · saved as ${safe}.pdf`;
     } catch (err) {
