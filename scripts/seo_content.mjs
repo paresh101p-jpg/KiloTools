@@ -4599,8 +4599,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-xp-calculator': {
+    tagline: 'Convert Fortnite total XP to level and target level to XP needed.',
+    intro: [
+      'Trying to hit level 100 in Fortnite? The Fortnite XP / Level Calculator converts your total XP into your current level, shows how much XP you have into the current level, how much is needed for the next level, and draws a progress bar.',
+      'You can also enter a target level to see the total XP needed and how much XP remains. Using 80,000 XP per level as the baseline. Everything runs in your browser — no uploads, no sign-up, no watermark.',
+    ],
+    features: [
+      'Convert total XP to Fortnite level',
+      'Shows XP into current level and XP for next level',
+      'Progress bar to next level',
+      'Target level: total XP needed and XP remaining',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter your total Fortnite XP earned.',
+      'Click Calculate to see your current level and progress.',
+      'Review XP into current level and XP needed for next level.',
+      'Enter a target level to see total XP needed and XP remaining.',
+      'Adjust values and recalculate as needed.'
+    ],
+    faqs: [
+      ['Is this Fortnite XP calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['How much XP is one Fortnite level?', 'The baseline used is 80,000 XP per level. Exact XP per level can vary by season, chapter, and mode.'],
+      ['Does it read my real Fortnite XP?', 'No. Enter your XP manually — this tool does not connect to your Epic account or read live data.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
