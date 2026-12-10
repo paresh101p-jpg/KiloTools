@@ -43,21 +43,19 @@ function startServer() {
 
 // Minimal valid 1-page PDF buffer
 function createSamplePdfBuffer() {
-  const pdf = `%PDF-1.4
-1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >> endobj
-xref
-0 4
-0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-trailer << /Size 4 /Root 1 0 R >>
-startxref
-185
-%%EOF`;
-  return Buffer.from(pdf, 'utf8');
+  const header = '%PDF-1.4\n';
+  const obj1 = '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n';
+  const obj2 = '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n';
+  const obj3 = '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> >>\nendobj\n';
+  const body = header + obj1 + obj2 + obj3;
+  const off1 = header.length;
+  const off2 = off1 + obj1.length;
+  const off3 = off2 + obj2.length;
+  const xrefOff = body.length;
+  const pad = (n) => String(n).padStart(10, '0');
+  const xref = `xref\n0 4\n0000000000 65535 f \n${pad(off1)} 00000 n \n${pad(off2)} 00000 n \n${pad(off3)} 00000 n \n`;
+  const trailer = `trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n${xrefOff}\n%%EOF\n`;
+  return Buffer.from(body + xref + trailer, 'utf8');
 }
 
 // Minimal 1x1 PNG buffer
@@ -106,7 +104,8 @@ async function testPdfTools(page, baseUrl) {
       failures.push('pdf-merger: downloaded file is not .pdf');
     }
   } catch (e) {
-    failures.push(`pdf-merger: ${e.message}`);
+    const st = await page.locator('#pdf-status').innerText().catch(() => '');
+    failures.push(`pdf-merger: ${e.message}${st ? ` (status: ${st})` : ''}`);
   }
 
   // 3. free-pdf-to-jpg-png-image-converter
@@ -127,7 +126,8 @@ async function testPdfTools(page, baseUrl) {
       failures.push('free-pdf-to-jpg-png-image-converter: no download filename');
     }
   } catch (e) {
-    failures.push(`free-pdf-to-jpg-png-image-converter: ${e.message}`);
+    const st = await page.locator('#p2iStatus').innerText().catch(() => '');
+    failures.push(`free-pdf-to-jpg-png-image-converter: ${e.message}${st ? ` (status: ${st})` : ''}`);
   }
 
   return failures;
