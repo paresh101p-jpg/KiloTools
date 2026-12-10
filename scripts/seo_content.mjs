@@ -4458,8 +4458,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-outfit-cost-calculator': {
+    tagline: 'Calculate total Robux cost of a Roblox avatar outfit.',
+    intro: [
+      'Building a Roblox avatar outfit? The Roblox Avatar Outfit Cost Calculator helps you add up the cost of shirt, pants, t-shirt, and accessories in Robux. See the total cost at a glance before you buy.',
+      'Enter the price of each item (or 0 if you already own it) and get the total instantly. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Add shirt, pants, t-shirt, and accessories prices',
+      'Shows total outfit cost in Robux',
+      'Per-item cost breakdown',
+      'Instant total with one click',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter the shirt price in Robux (or 0).',
+      'Enter the pants price in Robux (or 0).',
+      'Enter the t-shirt price in Robux (or 0).',
+      'Enter the accessories price in Robux (or 0).',
+      'Click Total Cost to see the outfit total.'
+    ],
+    faqs: [
+      ['Is this Roblox outfit cost calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Does it include Roblox Premium discount?', 'No. It shows the raw sum of entered prices. Premium discounts may apply in the catalog.'],
+      ['Can I calculate for multiple outfits?', 'Yes. Just change the values and recalculate for a new outfit.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
