@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:47:03.332Z",
-  "count": 26,
+  "generatedAt": "2026-12-10T04:14:34.266Z",
+  "count": 27,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -260,6 +260,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Fortnite XP / Level Calculator"
+      ]
+    },
+    "fortnite-materials-calculator": {
+      "name": "Fortnite Build Materials Calculator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Fortnite Build Materials Calculator"
       ]
     }
   }
