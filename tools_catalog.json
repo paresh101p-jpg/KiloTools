@@ -4165,6 +4165,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 204,
+      "slug": "call-of-duty-kd-ratio-calculator",
+      "name": "Call of Duty KD Ratio Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"></path><path d=\"m7 16 4-6 3 4 5-9\"></path></svg>",
+      "description": "Calculate your Call of Duty K/D ratio, KDA, and kills needed to reach a target KD. Works for Warzone and Modern Warfare stats. 100% private.",
+      "features": [
+        "K/D and KDA calculator",
+        "Kills needed to reach target KD",
+        "Works for Warzone/MW/COD stats",
+        "Instant local calculation",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

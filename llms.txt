@@ -208,9 +208,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Valorant eDPI Calculator](https://toolsmaya.com/?tool=valorant-edpi-calculator): Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your browser.
 - [Fortnite Storm Damage Calculator](https://toolsmaya.com/?tool=fortnite-storm-damage-calculator): Check Fortnite storm damage per second by circle phase and estimate total HP lost over time in storm. Fast, private, browser-based estimates.
 - [League of Legends Ability Haste Calculator](https://toolsmaya.com/?tool=league-of-legends-ability-haste-calculator): Convert League of Legends ability haste to cooldown reduction (CDR %) and calculate final ability cooldowns instantly. 100% private, browser-based.
+- [Call of Duty KD Ratio Calculator](https://toolsmaya.com/?tool=call-of-duty-kd-ratio-calculator): Calculate your Call of Duty K/D ratio, KDA, and kills needed to reach a target KD. Works for Warzone and Modern Warfare stats. 100% private.
 
 ## Guides
 
+- [Call of Duty KD Ratio Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/call-of-duty-kd-ratio-calculator): Guide: Calculate your Call of Duty K/D ratio, KDA, and kills needed to reach a target KD. Works for Warzone and Modern Warfare stats. 100% private.
 - [Fortnite Build Materials Calculator Guide | Tools Maya](https://toolsmaya.com/blog/fortnite-materials-calculator): Guide: Calculate total wood, brick, and metal needed for Fortnite walls, ramps, floors, and roofs. 100% client-side, no sign-up. Free, private and instant.
 - [Fortnite Island Code Validator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fortnite-island-code-validator): Guide: Validate and format Fortnite Creative island codes (XXXX-XXXX-XXXX). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.
 - [Fortnite Name Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-name-generator): Guide: Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.

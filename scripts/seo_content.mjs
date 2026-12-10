@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'call-of-duty-kd-ratio-calculator': {
+    tagline: 'Calculate your Call of Duty K/D, KDA, and the kills needed to reach your target KD.',
+    intro: [
+      'The Call of Duty KD Ratio Calculator helps you track your performance by calculating your K/D ratio, KDA, and how many more kills you need to reach a target KD. It works for Warzone, Modern Warfare, and any Call of Duty mode where you know your kills, deaths, and assists.',
+      'Enter your stats and target KD to get instant results. The tool also shows whether you are above or below your goal. Everything runs locally in your browser — no account login, no uploads, and no data leaves your device.'
+    ],
+    features: [
+      'Calculate K/D ratio instantly from kills and deaths',
+      'Calculate KDA using kills + assists over deaths',
+      'See kills needed to reach a target K/D',
+      'Works for Warzone, Modern Warfare, and other COD modes',
+      '100% client-side; no signup, no uploads'
+    ],
+    steps: [
+      'Enter your total kills and deaths.',
+      'Optionally enter assists and a target K/D.',
+      'Click “Calculate KD”.',
+      'Check your K/D, KDA, and total eliminations.',
+      'See how many kills you need (with no deaths) to hit your target KD.'
+    ],
+    faqs: [
+      ['Is this Call of Duty KD calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['How is K/D calculated in COD?', 'K/D is kills divided by deaths (K/D = Kills ÷ Deaths). If deaths are zero, your ratio is shown as your kill count.'],
+      ['What is the difference between KD and KDA?', 'KD uses only kills and deaths. KDA usually includes assists: (Kills + Assists) ÷ Deaths.'],
+      ['Does this work for Warzone and Modern Warfare?', 'Yes. Enter your stats manually and it works for Warzone, Modern Warfare, and other Call of Duty modes.'],
+      ['Is any data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'league-of-legends-ability-haste-calculator': {
     tagline: 'Convert LoL ability haste to CDR% and calculate your real ability cooldown in seconds.',
     intro: [

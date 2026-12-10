@@ -219,6 +219,34 @@ async function runExactTests(page, baseUrl) {
         if (!cdr.startsWith('33.33')) failures.push(`league-of-legends-ability-haste-calculator: expected CDR 33.33% got ${cdr}`);
         if (!fin.startsWith('6.67')) failures.push(`league-of-legends-ability-haste-calculator: expected final 6.67s got ${fin}`);
       }
+    },
+    {
+      slug: 'fortnite-storm-damage-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=fortnite-storm-damage-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#fsdSeconds', '10');
+        await page.selectOption('#fsdPhase', { index: 0 });
+        await page.click('#fsdCalc');
+        const dps = (await page.textContent('#fsdOutDps')||'').trim();
+        const total = (await page.textContent('#fsdOutTotal')||'').trim();
+        if (!dps.startsWith('1')) failures.push(`fortnite-storm-damage-calculator: expected 1 HP/sec got ${dps}`);
+        if (!total.startsWith('10')) failures.push(`fortnite-storm-damage-calculator: expected 10 HP total got ${total}`);
+      }
+    },
+    {
+      slug: 'call-of-duty-kd-ratio-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=call-of-duty-kd-ratio-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#ckdKills', '2500');
+        await page.fill('#ckdDeaths', '2000');
+        await page.fill('#ckdAssists', '0');
+        await page.fill('#ckdTarget', '1.5');
+        await page.click('#ckdCalc');
+        const kd = (await page.textContent('#ckdOutKd')||'').trim();
+        const need = (await page.textContent('#ckdOutNeed')||'').trim();
+        if (!kd.startsWith('1.25')) failures.push(`call-of-duty-kd-ratio-calculator: expected KD 1.25 got ${kd}`);
+        if (need !== '500') failures.push(`call-of-duty-kd-ratio-calculator: expected 500 kills needed got ${need}`);
+      }
     }
   ];
   for (const c of cases) {
