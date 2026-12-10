@@ -29,6 +29,11 @@ jobs:
       - name: Run Functional E2E Tool Tests
         run: node scripts/test_all_tools.mjs
 
+      - name: Run Daily Top-5 AI Deep Check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/daily_top5_ai_check.mjs
+
       - name: Run UI Audit & Auto-Fix
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
