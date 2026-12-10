@@ -4627,8 +4627,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-materials-calculator': {
+    tagline: 'Calculate wood, brick, and metal needed for Fortnite builds.',
+    intro: [
+      'Running low on materials mid-build? The Fortnite Build Materials Calculator helps you plan ahead. Enter how many walls, ramps, floors, and roofs you want to build, and see the total wood, brick, and metal needed.',
+      'Each structure piece costs 10 of its material. Get a per-piece breakdown and a grand total so you know exactly what to farm. Everything runs in your browser — no uploads, no sign-up, no watermark.',
+    ],
+    features: [
+      'Calculate wood, brick, and metal for builds',
+      'Inputs for walls, ramps, floors, roofs',
+      'Per-piece cost breakdown',
+      'Total pieces and total materials',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter the number of walls you plan to build.',
+      'Enter the number of ramps, floors, and roofs.',
+      'Click Calculate to see the totals.',
+      'Review the per-piece breakdown and grand total.',
+      'Adjust the counts and recalculate as needed.'
+    ],
+    faqs: [
+      ['Is this Fortnite materials calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['How much material is one build piece?', 'Each structure piece (wall, ramp, floor, roof) costs 10 wood, 10 brick, or 10 metal depending on the material you choose.'],
+      ['Does it track my real materials?', 'No. Enter the piece counts manually — this tool does not connect to your Fortnite account or read live data.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 

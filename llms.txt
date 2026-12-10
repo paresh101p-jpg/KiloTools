@@ -201,9 +201,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fortnite Sensitivity Converter](https://toolsmaya.com/?tool=fortnite-sensitivity-converter): Convert Fortnite sensitivity to eDPI, cm/360, and approximate equivalents in other games. 100% client-side, no sign-up.
 - [Fortnite Storm Circle Timer](https://toolsmaya.com/?tool=fortnite-storm-timer): Countdown timer for Fortnite storm circle phases with typical phase reference. 100% client-side, no sign-up.
 - [Fortnite XP / Level Calculator](https://toolsmaya.com/?tool=fortnite-xp-calculator): Convert Fortnite total XP to level, or target level to total XP needed. 100% client-side, no sign-up.
+- [Fortnite Build Materials Calculator](https://toolsmaya.com/?tool=fortnite-materials-calculator): Calculate total wood, brick, and metal needed for Fortnite walls, ramps, floors, and roofs. 100% client-side, no sign-up.
 
 ## Guides
 
+- [Fortnite Build Materials Calculator Guide | Tools Maya](https://toolsmaya.com/blog/fortnite-materials-calculator): Guide: Calculate total wood, brick, and metal needed for Fortnite walls, ramps, floors, and roofs. 100% client-side, no sign-up. Free, private and instant.
 - [Fortnite Name Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-name-generator): Guide: Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.
 - [Fortnite Sensitivity Converter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fortnite-sensitivity-converter): Guide: Convert Fortnite sensitivity to eDPI, cm/360, and approximate equivalents in other games. 100% client-side, no sign-up. Free, private and instant.
 - [Fortnite Storm Circle Timer: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-storm-timer): Guide: Countdown timer for Fortnite storm circle phases with typical phase reference. 100% client-side, no sign-up. Free, private and instant.
