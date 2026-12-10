@@ -133,6 +133,39 @@ async function testPdfTools(page, baseUrl) {
   return failures;
 }
 
+async function autoInteractTool(page) {
+  const root = page.locator('#tool-container, #tool-mount, main, .tool-wrap').first();
+  const scope = (await root.count()) ? root : page.locator('body');
+
+  const inputs = scope.locator('input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([disabled]), textarea:not([disabled])');
+  const inputCount = Math.min(await inputs.count(), 6);
+  for (let i = 0; i < inputCount; i++) {
+    const el = inputs.nth(i);
+    if (!(await el.isVisible().catch(() => false))) continue;
+    const type = (await el.getAttribute('type')) || 'text';
+    await el.fill(type === 'number' ? '100' : 'Hello ToolsMaya').catch(() => {});
+  }
+
+  const selects = scope.locator('select:not([disabled])');
+  const selectCount = Math.min(await selects.count(), 4);
+  for (let i = 0; i < selectCount; i++) {
+    const el = selects.nth(i);
+    if (!(await el.isVisible().catch(() => false))) continue;
+    const optCount = await el.locator('option').count();
+    if (optCount > 1) {
+      await el.selectOption({ index: 1 }).catch(() => {});
+    }
+  }
+
+  const buttons = scope.locator('button:not([disabled])');
+  const btnCount = Math.min(await buttons.count(), 5);
+  for (let i = 0; i < btnCount; i++) {
+    const btn = buttons.nth(i);
+    if (!(await btn.isVisible().catch(() => false))) continue;
+    await btn.click({ timeout: 2000 }).catch(() => {});
+  }
+}
+
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools_catalog.json'), 'utf8'));
   const tools = Array.isArray(catalog) ? catalog : catalog.tools || [];
@@ -153,6 +186,8 @@ async function main() {
       const hasContent = await page.evaluate(() => document.body.innerText.trim().length > 50);
       if (!hasContent) {
         errors.push(`${tool.slug}: empty page content`);
+      } else {
+        await autoInteractTool(page);
       }
       if (pageErrors.length > 0) {
         errors.push(`${tool.slug}: pageerror -> ${pageErrors.join('; ')}`);
