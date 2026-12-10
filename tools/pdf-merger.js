@@ -111,7 +111,7 @@ function canvasToJpeg(canvas) {
   });
 }
 
-function triggerDownload(blob, name) {
+function triggerDownload(blob, name, statusEl) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -119,10 +119,18 @@ function triggerDownload(blob, name) {
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
+  if (statusEl) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.textContent = `Save ${name}`;
+    link.style.cssText = 'margin-left:8px;font-weight:700;text-decoration:underline;color:var(--accent,#2563eb);';
+    statusEl.appendChild(link);
+  }
   setTimeout(() => {
     a.remove();
     URL.revokeObjectURL(url);
-  }, 15000);
+  }, 60000);
 }
 
 // Builds a flattened PDF from rendered page images. Output has no text layer,
@@ -636,8 +644,8 @@ export function mount(container) {
         try { doc.destroy(); } catch (_) {}
       }
       status('Building merged PDF…');
-      triggerDownload(buildMergedPdf(jpegs), 'merged.pdf');
-      status(`Merged ${items.length} file(s) into merged.pdf — downloaded to your device.`);
+      status(`Merged ${items.length} file(s) into merged.pdf — `);
+      triggerDownload(buildMergedPdf(jpegs), 'merged.pdf', q('#pdf-status'));
     } catch (err) {
       status(`Merge failed: ${err.message}`);
     } finally {
