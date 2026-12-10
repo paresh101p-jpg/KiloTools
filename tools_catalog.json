@@ -4186,6 +4186,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 205,
+      "slug": "ea-fc-squad-rating-calculator",
+      "name": "EA FC / FIFA Ultimate Team Squad Rating Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 21h8\"></path><path d=\"M12 17v4\"></path><path d=\"M7 4h10v4a5 5 0 0 1-10 0V4Z\"></path><path d=\"M5 7H4a2 2 0 0 0 0 4h2\"></path><path d=\"M19 7h1a2 2 0 0 1 0 4h-2\"></path></svg>",
+      "description": "Calculate EA FC / FIFA Ultimate Team squad rating from 11 player ratings. See total rating points and how much you need for a target squad rating. 100% private.",
+      "features": [
+        "Base squad rating from 11 players",
+        "Total rating points and exact average",
+        "Target squad rating planner",
+        "Highest/lowest player summary",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

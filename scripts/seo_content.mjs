@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'ea-fc-squad-rating-calculator': {
+    tagline: 'Calculate EA FC / FIFA Ultimate Team squad rating from 11 players and plan upgrades to hit your target.',
+    intro: [
+      'The EA FC / FIFA Ultimate Team Squad Rating Calculator helps you calculate your base squad rating from 11 player ratings. It shows the exact average, total rating points, and how many points you need to reach a target squad rating for SBCs or squad building.',
+      'Enter each player rating, set your target rating, and get instant results. Everything runs locally in your browser — no login, no uploads, and no data leaves your device. Use it as a fast planning estimate before buying players in Ultimate Team.'
+    ],
+    features: [
+      'Calculate base squad rating from 11 player ratings',
+      'See exact average and total rating points',
+      'Target squad rating planner with points needed',
+      'Highest/lowest player rating summary',
+      '100% client-side; no signup, no uploads'
+    ],
+    steps: [
+      'Enter the overall rating for all 11 players.',
+      'Set your target squad rating (for example 85).',
+      'Click “Calculate Squad Rating”.',
+      'Check base rating, exact average, and total points.',
+      'Use the points-needed result to plan cheap upgrades.'
+    ],
+    faqs: [
+      ['Is this EA FC squad rating calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['How is EA FC/FIFA squad rating calculated?', 'The base squad rating is the average of the 11 player overall ratings (commonly rounded down). In-game rating can also depend on rating distribution, so use this as a fast estimate.'],
+      ['Can I use this for SBC squad rating requirements?', 'Yes. It is useful for planning SBC squads by estimating the total rating points needed to reach a target squad rating.'],
+      ['Does this work for EA FC 24/25 and FIFA Ultimate Team?', 'Yes. The 11-player average method is useful across EA FC and FIFA Ultimate Team squad planning.'],
+      ['Is any data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'call-of-duty-kd-ratio-calculator': {
     tagline: 'Calculate your Call of Duty K/D, KDA, and the kills needed to reach your target KD.',
     intro: [

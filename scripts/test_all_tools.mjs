@@ -247,6 +247,19 @@ async function runExactTests(page, baseUrl) {
         if (!kd.startsWith('1.25')) failures.push(`call-of-duty-kd-ratio-calculator: expected KD 1.25 got ${kd}`);
         if (need !== '500') failures.push(`call-of-duty-kd-ratio-calculator: expected 500 kills needed got ${need}`);
       }
+    },
+    {
+      slug: 'ea-fc-squad-rating-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=ea-fc-squad-rating-calculator`, { waitUntil: 'networkidle' });
+        for (let i=1;i<=11;i++) await page.fill(`#fcsP${i}`, '84');
+        await page.fill('#fcsTarget', '85');
+        await page.click('#fcsCalc');
+        const avg = (await page.textContent('#fcsOutAvg')||'').trim();
+        const need = (await page.textContent('#fcsOutNeed')||'').trim();
+        if (avg !== '84') failures.push(`ea-fc-squad-rating-calculator: expected avg 84 got ${avg}`);
+        if (need !== '11') failures.push(`ea-fc-squad-rating-calculator: expected 11 points needed got ${need}`);
+      }
     }
   ];
   for (const c of cases) {
