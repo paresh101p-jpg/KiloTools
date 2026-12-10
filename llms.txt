@@ -188,9 +188,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Minecraft Server Status](https://toolsmaya.com/?tool=minecraft-server-status): Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly — status is recorded by you, stored locally — 100% local, no sign-up, no watermark.
 - [Roblox Robux Calculator](https://toolsmaya.com/?tool=roblox-robux-calculator): Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark.
 - [Roblox Username Generator](https://toolsmaya.com/?tool=roblox-username-generator): Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up.
+- [Roblox Game Pass Profit Calculator](https://toolsmaya.com/?tool=roblox-game-pass-profit-calculator): Calculate Robux profit after Roblox's 30% marketplace fee on game pass sales. 100% client-side, no sign-up.
 
 ## Guides
 
+- [Roblox Game Pass Profit Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-game-pass-profit-calculator): Guide: Calculate Robux profit after Roblox's 30% marketplace fee on game pass sales. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-robux-calculator): Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.
 - [Roblox Username Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-username-generator): Guide: Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up. Free, private and.
 - [AI Image Prompt Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-image-prompt-generator): Guide: Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and.

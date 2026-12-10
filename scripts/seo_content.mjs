@@ -4263,8 +4263,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All generation happens 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-game-pass-profit-calculator': {
+    tagline: 'Calculate Robux profit after Roblox 30% marketplace fee.',
+    intro: [
+      'Selling game passes on Roblox? Roblox takes a 30% marketplace fee on every sale. The Roblox Game Pass Profit Calculator helps you figure out exactly how much Robux you keep after the fee, so you can price your passes and predict your earnings accurately.',
+      'Enter your game pass price and expected number of sales, and get instant results: gross revenue, Roblox fee, and your net profit. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Calculate gross revenue from game pass sales',
+      'Shows Roblox 30% marketplace fee',
+      'Shows your net profit (70% you keep)',
+      'Profit per sale breakdown',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter your game pass price in Robux.',
+      'Enter the expected number of sales.',
+      'Click Calculate to see the results.',
+      'Review gross revenue, Roblox fee, and net profit.',
+      'Check profit per sale to set your pricing.'
+    ],
+    faqs: [
+      ['Is this Roblox game pass profit calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What fee does Roblox charge?', 'Roblox takes a 30% marketplace fee on game pass and clothing sales. You keep 70%.'],
+      ['Does it include Roblox Premium payout?', 'No. This calculates the standard 70/30 split. Premium payouts may differ.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
