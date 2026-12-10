@@ -4346,8 +4346,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-ping-estimator': {
+    tagline: 'Estimate Roblox ping by server region and connection type.',
+    intro: [
+      'Lag can ruin a Roblox game. The Roblox Ping / Latency Estimator helps you estimate how much latency to expect when connecting to Roblox servers in different regions, based on your internet connection type.',
+      'Pick your server region and connection type, then click Estimate to see your approximate ping in milliseconds and an experience verdict. Everything runs in your browser — no uploads, no sign-up, no watermark. Note: browsers cannot ping game ports directly, so this is an estimate, not a live measurement.'
+    ],
+    features: [
+      'Estimate ping to Roblox server regions',
+      'Adjusts for connection type (fiber, cable, DSL, mobile, Wi-Fi)',
+      'Shows excellent / good / fair / poor / very poor verdict',
+      'Instant estimate with one click',
+      '100% local; no server, no live ping'
+    ],
+    steps: [
+      'Select your Roblox server region from the dropdown.',
+      'Select your internet connection type.',
+      'Click Estimate to see the estimated ping.',
+      'Review the ping in ms and experience verdict.',
+      'Switch region or connection to compare results.'
+    ],
+    faqs: [
+      ['Is this Roblox ping estimator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Is this a live ping test?', 'No. Browsers cannot ping game ports directly, so this is an estimate based on typical latency. For real-time ping, press Shift+F3 in Roblox.'],
+      ['Which Roblox regions are supported?', 'US East, US West, Europe (London/Frankfurt), Asia Pacific (Singapore/Tokyo), and South America (São Paulo).'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
