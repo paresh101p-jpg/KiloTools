@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:14:03.630Z",
-  "count": 18,
+  "generatedAt": "2026-12-10T03:16:22.845Z",
+  "count": 19,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -180,6 +180,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Roblox Limited Item Value Calculator"
+      ]
+    },
+    "roblox-group-funds-splitter": {
+      "name": "Roblox Group Funds Splitter",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Roblox Group Funds Splitter"
       ]
     }
   }
