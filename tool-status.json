@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:04:15.631Z",
-  "count": 14,
+  "generatedAt": "2026-12-10T03:07:07.545Z",
+  "count": 15,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -140,6 +140,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Roblox Game Pass Profit Calculator"
+      ]
+    },
+    "roblox-fps-estimator": {
+      "name": "Roblox FPS Performance Estimator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Roblox FPS Performance Estimator"
       ]
     }
   }
