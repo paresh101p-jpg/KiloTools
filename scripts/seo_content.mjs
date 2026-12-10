@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'valorant-edpi-calculator': {
+    tagline: 'Calculate your Valorant eDPI, cm/360, and in/360 instantly — see how your sensitivity compares to pro ranges.',
+    intro: [
+      'The Valorant eDPI Calculator helps you find your true Valorant sensitivity by multiplying your mouse DPI by your in-game sensitivity. It also converts that into cm/360 and inches/360 so you know exactly how far you need to move your mouse for a full turn.',
+      'Enter your DPI and Valorant sens to get instant results, plus a suggested sensitivity for a target eDPI and a simple pro-range indicator. Everything runs locally in your browser — no uploads, no sign-up, and no data leaves your device.'
+    ],
+    features: [
+      'Calculate Valorant eDPI (DPI × in-game sensitivity)',
+      'See cm/360 and inches/360 for a full 360° turn',
+      'Suggested sensitivity for a target eDPI',
+      'Visual indicator vs common Valorant pro eDPI range',
+      '100% client-side calculation; no signup, no uploads'
+    ],
+    steps: [
+      'Enter your mouse DPI (for example 800).',
+      'Enter your Valorant in-game sensitivity (for example 0.35).',
+      'Optionally enter a target eDPI to get a suggested sensitivity.',
+      'Click “Calculate eDPI” to see your eDPI, cm/360, and inches/360.',
+      'Use the pro-range indicator and fine-tune in Valorant’s Range/Deathmatch.'
+    ],
+    faqs: [
+      ['Is this Valorant eDPI calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['What is eDPI in Valorant?', 'eDPI means effective DPI. In Valorant it is calculated as mouse DPI multiplied by your in-game sensitivity (eDPI = DPI × sens).'],
+      ['What eDPI do Valorant pros use?', 'Many Valorant pros fall around roughly 200–350 eDPI, but the best setting is the one you can aim with consistently. Use this as a reference, not a rule.'],
+      ['How is cm/360 calculated for Valorant?', 'The calculator uses Valorant’s yaw value (0.07) to estimate how many centimeters you move for a 360° turn: cm/360 = 13062.86 / eDPI.'],
+      ['Is my data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'minecraft-stack-calculator': {
     tagline: 'Convert Minecraft items to stacks (and back) instantly — with chest and shulker storage estimates.',
     intro: [

@@ -4102,6 +4102,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 201,
+      "slug": "valorant-edpi-calculator",
+      "name": "Valorant eDPI Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"></circle><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 2v3\"></path><path d=\"M12 19v3\"></path><path d=\"M2 12h3\"></path><path d=\"M19 12h3\"></path></svg>",
+      "description": "Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your browser.",
+      "features": [
+        "eDPI = DPI × in-game sensitivity",
+        "cm/360 and inches/360 estimate",
+        "Suggested sensitivity for target eDPI",
+        "Pro-range visual indicator",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "very high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

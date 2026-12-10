@@ -205,6 +205,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fortnite Island Code Validator](https://toolsmaya.com/?tool=fortnite-island-code-validator): Validate and format Fortnite Creative island codes (XXXX-XXXX-XXXX). 100% client-side, no sign-up.
 - [Minecraft Nether Portal Calculator](https://toolsmaya.com/?tool=minecraft-nether-portal-calculator): Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100% private, runs in your browser.
 - [Minecraft Stack Calculator](https://toolsmaya.com/?tool=minecraft-stack-calculator): Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage estimates. 100% private.
+- [Valorant eDPI Calculator](https://toolsmaya.com/?tool=valorant-edpi-calculator): Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your browser.
 
 ## Guides
 
@@ -228,6 +229,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-robux-calculator): Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.
 - [Roblox Trade Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-trade-calculator): Guide: Check if a Roblox limited item trade is fair by comparing values you give vs. receive. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox Username Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-username-generator): Guide: Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up. Free, private and.
+- [Valorant eDPI Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/valorant-edpi-calculator): Guide: Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your.
 - [AI Image Prompt Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-image-prompt-generator): Guide: Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and.
 - [AI Math Solver & Step-by-Step Equation Explainer Guide |](https://toolsmaya.com/blog/ai-math-solver-step-by-step-equation-explainer): Guide: Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.
 - [AI Text Cleaner & Markdown Stripper Guide | Tools Maya](https://toolsmaya.com/blog/ai-text-cleaner): Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.
