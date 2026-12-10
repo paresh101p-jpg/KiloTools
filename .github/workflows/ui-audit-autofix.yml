@@ -64,4 +64,4 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KRISHNA_VIBEZ }}
           channelId: live
-          projectId: krishna-vibez
+          projectId: toolsmaya-web-46cb8
