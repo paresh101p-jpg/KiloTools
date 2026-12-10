@@ -4683,8 +4683,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-island-code-validator': {
+    tagline: 'Validate and format Fortnite Creative island codes.',
+    intro: [
+      'Found a Fortnite Creative island code and want to check if it is formatted correctly? The Fortnite Island Code Validator validates and formats island codes into the standard XXXX-XXXX-XXXX pattern.',
+      'Paste your code, click Validate, and get an instant valid / invalid verdict plus a copy-ready formatted code. Everything runs in your browser — no uploads, no sign-up, no watermark.',
+    ],
+    features: [
+      'Validate Fortnite island code format',
+      'Auto-format 12 digits into XXXX-XXXX-XXXX',
+      'Shows valid / invalid verdict',
+      'One-click copy to clipboard',
+      '100% local; no server'
+    ],
+    steps: [
+      'Paste or type the island code into the input box.',
+      'Click Validate to check the format.',
+      'Review the valid / invalid verdict.',
+      'Copy the formatted code with one click.',
+      'Use the code in Fortnite Creative to join the island.'
+    ],
+    faqs: [
+      ['Is this Fortnite island code validator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What is a Fortnite island code?', 'An island code is a 12-digit code (XXXX-XXXX-XXXX) used in Fortnite Creative to join a published player-made island.'],
+      ['Does it check if the island exists?', 'No. It only validates the code format. It does not verify whether the island is published or exists in Fortnite.'],
+      ['Is my data sent to a server?', 'No. All validation happens 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
