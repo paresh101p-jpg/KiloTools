@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'league-of-legends-ability-haste-calculator': {
+    tagline: 'Convert LoL ability haste to CDR% and calculate your real ability cooldown in seconds.',
+    intro: [
+      'The League of Legends Ability Haste Calculator converts ability haste into cooldown reduction percentage and shows your final cooldown for any base ability cooldown. Since Riot switched from old CDR to ability haste, this tool makes the math instant and clear.',
+      'Enter your ability haste and base cooldown to see CDR%, final cooldown, seconds saved, and casts per 60 seconds. A quick reference table is included. Everything runs locally in your browser — no uploads, no sign-up, no data leaves your device.'
+    ],
+    features: [
+      'Convert ability haste to cooldown reduction (CDR %)',
+      'Calculate final cooldown from any base cooldown',
+      'See seconds saved per cast and casts per 60 seconds',
+      'Quick reference table for common haste values',
+      '100% client-side; no signup, no uploads'
+    ],
+    steps: [
+      'Enter your total ability haste.',
+      'Enter the ability base cooldown in seconds.',
+      'Click “Calculate Cooldown”.',
+      'Read CDR%, final cooldown, and seconds saved.',
+      'Use the reference table to compare common haste breakpoints.'
+    ],
+    faqs: [
+      ['Is this LoL ability haste calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['How do you convert ability haste to CDR?', 'Use the formula: CDR% = Ability Haste / (100 + Ability Haste) × 100. For example, 50 haste gives 33.33% CDR.'],
+      ['Is ability haste the same as old CDR?', 'No. Old CDR was capped and linear. Ability haste has no hard cap and gives diminishing returns, which is why the formula uses 100 + haste.'],
+      ['Does this work for ultimates and basic abilities?', 'Yes. Enter any base cooldown in seconds and the tool calculates the final cooldown from your ability haste.'],
+      ['Is any data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'fortnite-storm-damage-calculator': {
     tagline: 'Estimate Fortnite storm damage per second by circle phase and see total HP lost over time.',
     intro: [

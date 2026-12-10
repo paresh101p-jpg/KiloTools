@@ -4144,6 +4144,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 203,
+      "slug": "league-of-legends-ability-haste-calculator",
+      "name": "League of Legends Ability Haste Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 3\"></path><path d=\"m16 8 2-2\"></path></svg>",
+      "description": "Convert League of Legends ability haste to cooldown reduction (CDR %) and calculate final ability cooldowns instantly. 100% private, browser-based.",
+      "features": [
+        "Ability haste to CDR % conversion",
+        "Final cooldown calculator from base cooldown",
+        "Seconds saved and casts-per-minute estimate",
+        "Quick reference table",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

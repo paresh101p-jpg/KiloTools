@@ -207,6 +207,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Minecraft Stack Calculator](https://toolsmaya.com/?tool=minecraft-stack-calculator): Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage estimates. 100% private.
 - [Valorant eDPI Calculator](https://toolsmaya.com/?tool=valorant-edpi-calculator): Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your browser.
 - [Fortnite Storm Damage Calculator](https://toolsmaya.com/?tool=fortnite-storm-damage-calculator): Check Fortnite storm damage per second by circle phase and estimate total HP lost over time in storm. Fast, private, browser-based estimates.
+- [League of Legends Ability Haste Calculator](https://toolsmaya.com/?tool=league-of-legends-ability-haste-calculator): Convert League of Legends ability haste to cooldown reduction (CDR %) and calculate final ability cooldowns instantly. 100% private, browser-based.
 
 ## Guides
 
@@ -219,6 +220,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fortnite Storm Damage Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fortnite-storm-damage-calculator): Guide: Check Fortnite storm damage per second by circle phase and estimate total HP lost over time in storm. Fast, private, browser-based estimates.
 - [Fortnite V-Bucks Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/fortnite-vbucks-calculator): Guide: Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up. Free, private and instant.
 - [Fortnite XP / Level Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fortnite-xp-calculator): Guide: Convert Fortnite total XP to level, or target level to total XP needed. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.
+- [League of Legends Ability Haste Calculator Guide | Tools](https://toolsmaya.com/blog/league-of-legends-ability-haste-calculator): Guide: Convert League of Legends ability haste to cooldown reduction (CDR %) and calculate final ability cooldowns instantly. 100% private, browser-based.
 - [Minecraft Nether Portal Calculator Guide | Tools Maya](https://toolsmaya.com/blog/minecraft-nether-portal-calculator): Guide: Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100%.
 - [Minecraft Stack Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/minecraft-stack-calculator): Guide: Convert Minecraft item counts to stacks and leftover items (or stacks back to items). Supports 64, 16, and 1 stack sizes with chest/shulker storage.
 - [Roblox Avatar Outfit Cost Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-outfit-cost-calculator): Guide: Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up. Free, private and instant.
