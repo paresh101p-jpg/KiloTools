@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>Tools Maya Blog</title>
     <link>https://toolsmaya.com/blog/</link>
   </image>
+  <item>
+    <title>Roblox Robux Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://toolsmaya.com/blog/roblox-robux-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/roblox-robux-calculator</guid>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Gaming &amp; Fun</category>
+    <description>Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png" width="1200" height="630" />
+  </item>
   <item>
     <title>AI Image Prompt Generator: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://toolsmaya.com/blog/ai-image-prompt-generator</link>

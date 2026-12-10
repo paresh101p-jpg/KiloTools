@@ -186,9 +186,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Minecraft Enchantment Calculator](https://toolsmaya.com/?tool=minecraft-enchantment-calculator): Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed for your enchantment table — 100% local, no sign-up, no watermark.
 - [Minecraft Coordinate Distance](https://toolsmaya.com/?tool=minecraft-coordinate-distance): Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether conversion — 100% local, no sign-up, no watermark.
 - [Minecraft Server Status](https://toolsmaya.com/?tool=minecraft-server-status): Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly — status is recorded by you, stored locally — 100% local, no sign-up, no watermark.
+- [Roblox Robux Calculator](https://toolsmaya.com/?tool=roblox-robux-calculator): Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark.
 
 ## Guides
 
+- [Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-robux-calculator): Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.
 - [AI Image Prompt Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-image-prompt-generator): Guide: Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and.
 - [AI Math Solver & Step-by-Step Equation Explainer Guide |](https://toolsmaya.com/blog/ai-math-solver-step-by-step-equation-explainer): Guide: Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.
 - [AI Text Cleaner & Markdown Stripper Guide | Tools Maya](https://toolsmaya.com/blog/ai-text-cleaner): Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.

@@ -4207,8 +4207,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. Nothing is uploaded or contacted.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-robux-calculator': {
+    tagline: 'Convert Robux to USD and USD to Robux with Premium payout estimates.',
+    intro: [
+      'The Roblox Robux Calculator helps you convert Robux to US dollars and back. Whether you want to know how much your Robux balance is worth in USD, or how many Robux you get for a dollar amount, this tool gives you the answer instantly.',
+      'It uses the standard rate of 80 Robux = $1 USD and also shows an estimated Roblox Premium payout (about 30% more). Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Convert Robux to USD (80 Robux = $1)',
+      'Convert USD to Robux',
+      'Shows Roblox Premium payout estimate (~30% more)',
+      'Works both directions instantly',
+      '100% client-side calculation; no server'
+    ],
+    steps: [
+      'Choose Robux → USD or USD → Robux using the tabs.',
+      'Enter the amount you want to convert.',
+      'Click Calculate to see the converted value.',
+      'Check the Premium payout estimate if you have Roblox Premium.',
+      'Use the result to plan your Robux purchases or sales.'
+    ],
+    faqs: [
+      ['Is this Roblox robux calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['What is the conversion rate?', 'The standard rate used is 80 Robux = $1 USD. Actual purchase rates may vary by region and method.'],
+      ['Does it include Roblox Premium?', 'Yes. It shows an estimated Premium payout of about 30% more than the standard rate.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
