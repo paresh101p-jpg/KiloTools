@@ -4486,8 +4486,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'fortnite-vbucks-calculator': {
+    tagline: 'Convert V-Bucks to USD and USD to V-Bucks with pack estimates.',
+    intro: [
+      'Wondering how much your Fortnite V-Bucks are worth in dollars? The Fortnite V-Bucks Calculator converts V-Bucks to USD and back, using the standard rate of 1,000 V-Bucks ≈ $7.99. It also shows which V-Bucks packs you can afford with your amount.',
+      'Pick a direction, enter your amount, and click Calculate to see the converted value and pack estimates. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Convert V-Bucks to USD (1,000 V-Bucks ≈ $7.99)',
+      'Convert USD to V-Bucks',
+      'Shows affordable pack estimates',
+      'Works both directions instantly',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Choose V-Bucks → USD or USD → V-Bucks using the tabs.',
+      'Enter the amount you want to convert.',
+      'Click Calculate to see the converted value.',
+      'Check the pack estimates to see what you can afford.',
+      'Use the result to plan your V-Bucks purchase.'
+    ],
+    faqs: [
+      ['Is this Fortnite V-Bucks calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What is the conversion rate?', 'The standard rate used is 1,000 V-Bucks ≈ $7.99 USD. Actual pack prices vary by region and platform.'],
+      ['Does it show pack prices?', 'Yes. It shows standard pack prices and whether each pack is affordable with your amount.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
