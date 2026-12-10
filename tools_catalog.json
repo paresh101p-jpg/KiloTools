@@ -3390,28 +3390,6 @@
       ]
     },
     {
-      "id": 166,
-      "slug": "nutri-maya",
-      "name": "Nutri Maya — AI Smart Kitchen & Nutrition Assistant",
-      "category": "General Utilities",
-      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a7 7 0 0 1 7 7c0 3.5-2.5 6.5-6 7v4h-2v-4c-3.5-.5-6-3.5-6-7a7 7 0 0 1 7-7z\"/><path d=\"M8 21h8\"/></svg>",
-      "description": "Free AI smart kitchen and healthy food companion for women. Generate 5+5 recipes from your ingredients, explore nutrition modes, and chat via voice.",
-      "features": [
-        "AI Chat & Voice assistant (supports English, Hindi, Hinglish, Gujarati)",
-        "Smart Kitchen 5+5 recipe generator from your available ingredients",
-        "14 curated healthy recipe modes (High Protein, Quick 15-Min, Vegan, Indian)",
-        "Women's life-stage nutrition advisor (Iron, Calcium, Pregnancy, Menopause)",
-        "Text-to-Speech recipe reader and Speech-to-Text voice input",
-        "100% client-side privacy with your own AI key"
-      ],
-      "searchVolume": 18500,
-      "status": "live",
-      "updatedAt": "2026-12-09",
-      "createdAt": "2026-12-09",
-      "rankDate": "2026-12-09",
-      "needsFix": false
-    },
-    {
       "id": 167,
       "slug": "ai-math-solver-step-by-step-equation-explainer",
       "name": "AI Math Solver & Step-by-Step Equation Explainer",
@@ -4035,6 +4013,27 @@
         "100% local calculation; no server"
       ],
       "searchVolume": 15000,
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
+    },
+    {
+      "id": 197,
+      "slug": "fortnite-ping-estimator",
+      "name": "Fortnite Ping / Latency Estimator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
+      "description": "Estimate latency to Fortnite server regions by connection type. 100% client-side, no sign-up.",
+      "features": [
+        "Estimate ping to Fortnite server regions",
+        "Adjusts for connection type (fiber, cable, DSL, mobile, Wi-Fi)",
+        "Shows excellent / good / fair / poor / very poor verdict",
+        "Instant estimate with one click",
+        "100% local estimate; no server, no live ping"
+      ],
+      "searchVolume": 25000,
       "status": "live",
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
