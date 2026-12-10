@@ -116,7 +116,7 @@ async function testPdfTools(page, baseUrl) {
     const convertBtn = page.locator('#p2iConvert');
     await convertBtn.waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForFunction(() => !document.querySelector('#p2iConvert')?.disabled, { timeout: 10000 });
-    await convertBtn.click({ force: true });
+    await page.evaluate(() => document.querySelector('#p2iConvert')?.click());
     await page.waitForFunction(() => !document.querySelector('#p2iZip')?.disabled, { timeout: 15000 });
     const [download] = await Promise.all([
       page.waitForEvent('download', { timeout: 15000 }),
