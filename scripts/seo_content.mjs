@@ -4235,8 +4235,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-username-generator': {
+    tagline: 'Generate cool, unique Roblox usernames with style filters.',
+    intro: [
+      'Need a Roblox username that stands out? The Roblox Username Generator helps you create cool, unique, and available-sounding usernames in seconds. Choose from styles like Mixed, Cool, Cute, OG, Aesthetic, and Pro, set your preferred length, and get instant suggestions.',
+      'All generation happens 100% in your browser — no uploads, no sign-up, no watermark. Click Copy to save any name you like.'
+    ],
+    features: [
+      'Multiple username styles: Mixed, Cool, Cute, OG, Aesthetic, Pro',
+      'Adjustable length (3–20 characters)',
+      'Copy any generated name to clipboard',
+      '12 instant suggestions per click',
+      '100% local; no uploads, no sign-up'
+    ],
+    steps: [
+      'Pick a username style from the dropdown.',
+      'Set the desired length (3–20 characters).',
+      'Click Generate to see 12 suggestions.',
+      'Click Copy on any name you like to save it to clipboard.',
+      'Generate again for more options.'
+    ],
+    faqs: [
+      ['Is the Roblox username generator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Can I copy the generated names?', 'Yes. Each suggestion has a Copy button to save it to your clipboard.'],
+      ['What is the Roblox username length limit?', 'Roblox usernames must be 3–20 characters. The generator respects this range.'],
+      ['Is my data sent to a server?', 'No. All generation happens 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
