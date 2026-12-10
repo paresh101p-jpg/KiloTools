@@ -61,9 +61,11 @@ function selectDailyTools(tools, state) {
   const selected = [];
   const selectedSlugs = new Set();
 
-  // Priority 1: Updated or never-checked tools (top-to-bottom by searchVolume)
-  for (const t of sorted) {
+  // Priority 1: Updated tools ONLY within already-visited high-volume range (0 .. cursor - 1)
+  const visitedLimit = Math.min(state.cursor || 0, sorted.length);
+  for (let i = 0; i < visitedLimit; i++) {
     if (selected.length >= DAILY_LIMIT) break;
+    const t = sorted[i];
     const prevUpdated = state.checked[t.slug];
     if (prevUpdated && prevUpdated !== (t.updatedAt || '')) {
       selected.push(t);
