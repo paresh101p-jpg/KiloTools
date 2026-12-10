@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:07:07.545Z",
-  "count": 15,
+  "generatedAt": "2026-12-10T03:09:37.203Z",
+  "count": 16,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -150,6 +150,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Roblox FPS Performance Estimator"
+      ]
+    },
+    "roblox-devex-calculator": {
+      "name": "Roblox DevEx Calculator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Roblox DevEx Calculator"
       ]
     }
   }
