@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'among-us-kill-cooldown-calculator': {
+    tagline: 'Plan Among Us imposter kills with cooldown timing, win math, and kills-per-window estimates.',
+    intro: [
+      'The Among Us Kill Cooldown Calculator helps imposters and lobby hosts understand kill cooldown timing. Enter the lobby cooldown, players left, impostors alive, and a time window to see how many kills are possible and how many kills are needed for imposter parity.',
+      'It also estimates ideal minimum time for solo or team impostor kills. Everything runs locally in your browser — no uploads, no sign-up, and no data leaves your device. Real matches still depend on meetings, sabotages, and positioning.'
+    ],
+    features: [
+      'Calculate kills possible in a time window by cooldown',
+      'See time for 2nd/3rd kill based on cooldown',
+      'Kills needed for imposter parity/win',
+      'Solo and team ideal minimum time estimate',
+      '100% client-side; no signup, no uploads'
+    ],
+    steps: [
+      'Enter the lobby kill cooldown in seconds.',
+      'Enter players left and impostors alive.',
+      'Set a time window (for example 60 seconds).',
+      'Click “Calculate”.',
+      'Review kills possible, kills needed, and ideal timing.'
+    ],
+    faqs: [
+      ['Is this Among Us kill cooldown calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['What is kill cooldown in Among Us?', 'Kill cooldown is the waiting time an imposter must wait after a kill before killing again. Lobby hosts can usually set it between 10 and 60 seconds.'],
+      ['How many kills do impostors need to win?', 'Impostors win when the number of impostors is equal to the number of crewmates. This tool shows the kills needed for that parity.'],
+      ['Does this guarantee a win strategy?', 'No. It is a timing/math helper. Real Among Us outcomes depend on vision, tasks, meetings, sabotages, and player decisions.'],
+      ['Is any data uploaded?', 'No. All calculations happen 100% locally in your browser.']
+    ]
+  },
   'pokemon-go-cp-calculator': {
     tagline: 'Calculate Pokemon GO CP and HP from base stats, IVs, and level using the official formula.',
     intro: [

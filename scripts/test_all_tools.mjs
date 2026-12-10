@@ -278,6 +278,21 @@ async function runExactTests(page, baseUrl) {
         if (cp !== '3558') failures.push(`pokemon-go-cp-calculator: expected CP 3558 got ${cp}`);
         if (hp !== '169') failures.push(`pokemon-go-cp-calculator: expected HP 169 got ${hp}`);
       }
+    },
+    {
+      slug: 'among-us-kill-cooldown-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=among-us-kill-cooldown-calculator`, { waitUntil: 'networkidle' });
+        await page.fill('#aukCooldown', '25');
+        await page.fill('#aukPlayers', '8');
+        await page.fill('#aukImpostors', '1');
+        await page.fill('#aukWindow', '60');
+        await page.click('#aukCalc');
+        const kills = (await page.textContent('#aukOutKills')||'').trim();
+        const need = (await page.textContent('#aukOutNeed')||'').trim();
+        if (kills !== '3') failures.push(`among-us-kill-cooldown-calculator: expected 3 kills got ${kills}`);
+        if (need !== '6') failures.push(`among-us-kill-cooldown-calculator: expected 6 needed got ${need}`);
+      }
     }
   ];
   for (const c of cases) {
