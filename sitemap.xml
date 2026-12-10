@@ -1443,6 +1443,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-island-code-validator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/minecraft-nether-portal-calculator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-nether-portal-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/fortnite-materials-calculator</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1497,6 +1504,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-xp-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/minecraft-nether-portal-calculator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-nether-portal-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/roblox-outfit-cost-calculator</loc>

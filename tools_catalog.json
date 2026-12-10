@@ -4060,6 +4060,27 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false
+    },
+    {
+      "id": 199,
+      "slug": "minecraft-nether-portal-calculator",
+      "name": "Minecraft Nether Portal Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect><path d=\"M10 7h4\"></path><path d=\"M7 10v4\"></path><path d=\"M14 10l-2 2 2 2\"></path></svg>",
+      "description": "Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100% private, runs in your browser.",
+      "features": [
+        "Overworld ↔ Nether coordinate conversion (8:1)",
+        "Exact linked portal location for Java & Bedrock",
+        "One-click swap direction",
+        "Teleport command output",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-10",
+      "createdAt": "2026-12-10",
+      "rankDate": "2026-12-10",
+      "needsFix": false
     }
   ]
 }

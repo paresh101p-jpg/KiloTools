@@ -3984,6 +3984,34 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
   },
+  'minecraft-nether-portal-calculator': {
+    tagline: 'Convert Overworld and Nether coordinates instantly (8:1) and build perfectly linked Minecraft portals.',
+    intro: [
+      'The Minecraft Nether Portal Calculator converts your Overworld coordinates to Nether coordinates (and back) using Minecraft’s exact 8:1 ratio. If your portals keep linking to the wrong place, this tool tells you the exact block coordinates where each portal should be built.',
+      'Enter your X, Y, Z from either dimension, click calculate, and you get the matching coordinates in the other dimension plus a ready-to-use /tp command. Everything runs locally in your browser — no uploads, no sign-up, no game login, and no data leaves your device.'
+    ],
+    features: [
+      'Convert Overworld → Nether coordinates using the real 8:1 ratio',
+      'Convert Nether → Overworld coordinates instantly',
+      'Shows exact portal build coordinates for both dimensions',
+      'Copy-ready /tp command for Java/Bedrock-style coordinates',
+      'One-click swap direction and reset; 100% client-side, no signup'
+    ],
+    steps: [
+      'Choose whether you know your coordinates in the Overworld or the Nether.',
+      'Enter your X, Y, and Z coordinates.',
+      'Click “Calculate Portal Coordinates”.',
+      'Read the matching Overworld and Nether portal locations.',
+      'Build the Nether portal at the calculated X, Y, Z to link it cleanly (stay within 128 Nether blocks of the target).'
+    ],
+    faqs: [
+      ['Is this Minecraft Nether portal calculator free?', 'Yes. It is completely free on Tools Maya with no sign-up, no watermark, and no limits.'],
+      ['What is the Nether portal coordinate formula?', 'Minecraft converts coordinates at an 8:1 ratio on X and Z: divide Overworld X/Z by 8 to get Nether coordinates, or multiply Nether X/Z by 8 to get Overworld coordinates. Y (height) stays the same.'],
+      ['Why do my Minecraft portals link to the wrong place?', 'Mislinks happen when portals are too close in the destination dimension. Minecraft searches within 128 blocks in the Nether (1024 in the Overworld) for an existing portal. Build the portal at the exact calculated coordinates to force the correct link.'],
+      ['Does this work for Java and Bedrock?', 'Yes. The 8:1 Overworld-to-Nether coordinate ratio is the same in Minecraft Java and Bedrock editions.'],
+      ['Is any game data uploaded?', 'No. You just type coordinates. All calculations happen 100% locally in your browser and nothing is uploaded.']
+    ]
+  },
   'minecraft-xp-level-calculator': {
     tagline: 'Convert Minecraft XP to levels and back — exact XP needed, next-level progress, 100% local.',
     intro: [
