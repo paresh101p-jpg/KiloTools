@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T08:20:39.974Z",
-  "count": 27,
+  "generatedAt": "2026-12-10T10:58:47.436Z",
+  "count": 28,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -270,6 +270,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Fortnite Build Materials Calculator"
+      ]
+    },
+    "fortnite-ping-estimator": {
+      "name": "Fortnite Ping / Latency Estimator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Fortnite Ping / Latency Estimator"
       ]
     }
   }
