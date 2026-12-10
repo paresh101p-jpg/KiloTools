@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:26:36.685Z",
-  "count": 23,
+  "generatedAt": "2026-12-10T03:31:50.433Z",
+  "count": 24,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -230,6 +230,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Fortnite Name Generator"
+      ]
+    },
+    "fortnite-sensitivity-converter": {
+      "name": "Fortnite Sensitivity Converter",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Fortnite Sensitivity Converter"
       ]
     }
   }
