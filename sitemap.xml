@@ -1352,6 +1352,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roblox-fps-estimator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/roblox-devex-calculator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roblox-devex-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/roblox-devex-calculator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roblox-devex-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/roblox-fps-estimator</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

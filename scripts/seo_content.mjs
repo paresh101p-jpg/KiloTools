@@ -4318,8 +4318,37 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.'],
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.']
     ]
+  },
+  'roblox-devex-calculator': {
+    tagline: 'Estimate USD payout from Robux via Roblox DevEx.',
+    intro: [
+      'Roblox Developer Exchange (DevEx) lets creators cash out earned Robux for real money. The Roblox DevEx Calculator estimates how much USD you will receive based on the current DevEx rate of about $0.0035 per Robux (~$3.50 per 1,000 Robux).',
+      'Enter your Robux amount to see the estimated USD payout. It also reminds you of the 100,000 Robux minimum payout requirement. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Convert Robux to USD at DevEx rate (~$0.0035 per Robux)',
+      'Shows payout per 1,000 Robux',
+      'Highlights 100,000 Robux minimum payout rule',
+      'Instant estimate with one click',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter the amount of Robux you want to cash out.',
+      'Click Calculate to see the estimated USD payout.',
+      'Check the rate used (per 1,000 Robux).',
+      'Review the 100,000 Robux minimum requirement note.',
+      'Adjust the amount and recalculate as needed.'
+    ],
+    faqs: [
+      ['Is this Roblox DevEx calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What is the DevEx rate?', 'About $0.0035 per Robux (~$3.50 per 1,000 Robux). The actual rate may change over time.'],
+      ['How is DevEx different from buying Robux?', 'Buying uses ~80 Robux = $1. DevEx pays out at ~$0.0035 per Robux (~285 Robux = $1) and is only for developers cashing out earned Robux.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
