@@ -194,6 +194,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Roblox Ping / Latency Estimator](https://toolsmaya.com/?tool=roblox-ping-estimator): Estimate latency to Roblox game servers by region and connection type. 100% client-side, no sign-up.
 - [Roblox Limited Item Value Calculator](https://toolsmaya.com/?tool=roblox-limited-item-value-calculator): Estimate Roblox limited/collectible item value from RAP and demand level. 100% client-side, no sign-up.
 - [Roblox Group Funds Splitter](https://toolsmaya.com/?tool=roblox-group-funds-splitter): Split Roblox group Robux funds evenly among members. 100% client-side, no sign-up.
+- [Roblox Trade Calculator](https://toolsmaya.com/?tool=roblox-trade-calculator): Check if a Roblox limited item trade is fair by comparing values you give vs. receive. 100% client-side, no sign-up.
 
 ## Guides
 
@@ -204,6 +205,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Roblox Limited Item Value Calculator Guide | Tools Maya](https://toolsmaya.com/blog/roblox-limited-item-value-calculator): Guide: Estimate Roblox limited/collectible item value from RAP and demand level. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.
 - [Roblox Ping / Latency Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/roblox-ping-estimator): Guide: Estimate latency to Roblox game servers by region and connection type. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.
 - [Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-robux-calculator): Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.
+- [Roblox Trade Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-trade-calculator): Guide: Check if a Roblox limited item trade is fair by comparing values you give vs. receive. 100% client-side, no sign-up. Free, private and instant.
 - [Roblox Username Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roblox-username-generator): Guide: Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up. Free, private and.
 - [AI Image Prompt Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ai-image-prompt-generator): Guide: Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and.
 - [AI Math Solver & Step-by-Step Equation Explainer Guide |](https://toolsmaya.com/blog/ai-math-solver-step-by-step-equation-explainer): Guide: Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.

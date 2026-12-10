@@ -4430,8 +4430,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-trade-calculator': {
+    tagline: 'Check if a Roblox trade is fair by comparing item values.',
+    intro: [
+      'Trading Roblox limited items? The Roblox Trade Calculator helps you check if a trade is fair. Enter the value of items you give and the value of items you receive, and see the difference plus a fairness verdict.',
+      'A fair trade has roughly equal value on both sides. If you receive more value than you give, it is good for you. If you give more, it is bad for you. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Compare value you give vs. value you get',
+      'Shows difference in Robux',
+      'Verdict: fair / good for you / bad for you',
+      'Instant check with one click',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter the total value of items you are giving (Robux).',
+      'Enter the total value of items you are receiving (Robux).',
+      'Click Check Trade to see the result.',
+      'Review the difference and fairness verdict.',
+      'Adjust values and recalculate as needed.'
+    ],
+    faqs: [
+      ['Is this Roblox trade calculator free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['What counts as a fair trade?', 'A trade is fair when the value given and received are within about 10% of each other.'],
+      ['Does it execute trades?', 'No. This tool only calculates fairness. You still need to complete the trade in Roblox yourself.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
