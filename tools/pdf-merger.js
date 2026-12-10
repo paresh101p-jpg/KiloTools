@@ -484,7 +484,7 @@ export function mount(container) {
   // Open a document with optional password; returns {doc, encrypted, needPassword}.
   async function openDoc(ab, password) {
     const lib = await loadPdfJs();
-    const loadingTask = lib.getDocument({ data: new Uint8Array(ab), password: password || '' });
+    const loadingTask = lib.getDocument({ data: new Uint8Array(ab.slice(0)), password: password || '' });
     try {
       const doc = await loadingTask.promise;
       return { doc, encrypted: false, needPassword: false };
@@ -619,7 +619,7 @@ export function mount(container) {
       }
 
       for (const item of items) {
-        const doc = await lib.getDocument({ data: new Uint8Array(item.arrayBuffer) }).promise;
+        const doc = await lib.getDocument({ data: new Uint8Array(item.arrayBuffer.slice(0)) }).promise;
         let indices = item.selectedIndices;
         if (!indices) {
           indices = [];
