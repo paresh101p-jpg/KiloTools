@@ -1219,13 +1219,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-placeholder-image-generator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/tools/nutri-maya</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-nutri-maya.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/tools/ai-math-solver-step-by-step-equation-explainer</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -1436,6 +1429,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-materials-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/fortnite-ping-estimator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-ping-estimator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/fortnite-materials-calculator</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1448,6 +1448,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-name-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/fortnite-ping-estimator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-ping-estimator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/fortnite-sensitivity-converter</loc>
@@ -1714,13 +1721,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-xp-level-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/nutri-maya</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-nutri-maya.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/og-image-preview</loc>
