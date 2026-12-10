@@ -12,13 +12,24 @@
         "Drill size cross-reference chart: integrated tap and clearance drill bit size recommendations matching the calculated decimal or fractional inch"
       ],
       "discoveredAt": "2026-12-09T20:49:24.604Z"
+    },
+    {
+      "slug": "us-passport-photo-maker",
+      "name": "Passport & Visa Photo Maker",
+      "category": "Image & Media",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Smart Attire Generator: Swap casual clothes with formal suit templates automatically using client-side canvas rendering",
+        "Digital Signature Pad: Draw, resize, and position a digital signature onto the photo sheet for official applications requiring signatures",
+        "Shadow & Lighting Fixer: Automatic histogram equalization and shadow reduction for uneven facial lighting using HTML5 canvas filters",
+        "Digital Photo Cropper with Aspect Ratio Lock: Custom crop utility locked strictly to 1:1, 3:4, or specific government aspect ratios with rule-of-thirds grid",
+        "Compliance Pass/Fail Audit Report: Detailed checklist report showing pass or fail status for background color uniformity, head angle, eye level, and dimension requirements",
+        "Batch Multi-Country Export: Generate and download compliance-checked photo sets for multiple countries simultaneously in a single zip archive"
+      ],
+      "discoveredAt": "2026-12-10T09:32:03.305Z"
     }
   ],
   "checkedToday": {
-    "percentage-calculator": "2026-12-09",
-    "typing-speed-test": "2026-12-09",
-    "hash-checksum-generator": "2026-12-09",
-    "strong-password-generator": "2026-12-09",
-    "fraction-to-decimal": "2026-12-09"
+    "us-passport-photo-maker": "2026-12-10"
   }
 }
