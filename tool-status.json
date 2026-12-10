@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:00:53.885Z",
-  "count": 13,
+  "generatedAt": "2026-12-10T03:04:15.631Z",
+  "count": 14,
   "tools": {
     "free-online-signature-generator-draw-download-png": {
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
@@ -130,6 +130,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Roblox Username Generator"
+      ]
+    },
+    "roblox-game-pass-profit-calculator": {
+      "name": "Roblox Game Pass Profit Calculator",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Roblox Game Pass Profit Calculator"
       ]
     }
   }
