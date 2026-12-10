@@ -4402,8 +4402,37 @@ export const TOOL_CONTENT = {
       ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
       ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
     ]
+  },
+  'roblox-group-funds-splitter': {
+    tagline: 'Split Roblox group Robux funds evenly among members.',
+    intro: [
+      'Managing Roblox group funds? The Roblox Group Funds Splitter helps you divide group Robux evenly among members. Enter the total funds and number of members, and see exactly how much each member gets, plus any remainder that cannot be distributed.',
+      'Robux are whole numbers, so the tool handles the remainder correctly. Everything runs in your browser — no uploads, no sign-up, no watermark.'
+    ],
+    features: [
+      'Split group Robux funds evenly among members',
+      'Shows each member’s share and remainder',
+      'Handles whole-number Robux correctly',
+      'Instant calculation with one click',
+      '100% local calculation; no server'
+    ],
+    steps: [
+      'Enter the total group funds in Robux.',
+      'Enter the number of members to split among.',
+      'Click Split Evenly to see the result.',
+      'Review each member’s share and any remainder.',
+      'Adjust the numbers and recalculate as needed.'
+    ],
+    faqs: [
+      ['Is this Roblox group funds splitter free?', 'Yes. It is completely free with no sign-up, no watermark, and no limits.'],
+      ['Does it handle remainders?', 'Yes. Since Robux are whole numbers, any leftover Robux that cannot be divided evenly is shown as a remainder.'],
+      ['Does it send group funds anywhere?', 'No. This tool only does the math locally. Actual group payouts are handled by Roblox.'],
+      ['Is my data sent to a server?', 'No. All calculations happen 100% locally in your browser.'],
+      ['Does it work on mobile?', 'Yes. The tool is responsive and works on mobile and desktop browsers.']
+    ]
   }
 };
+
 
 
 
