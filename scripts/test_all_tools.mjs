@@ -97,12 +97,10 @@ async function testPdfTools(page, baseUrl) {
       { name: 'a.pdf', mimeType: 'application/pdf', buffer: pdfBuf },
       { name: 'b.pdf', mimeType: 'application/pdf', buffer: pdfBuf },
     ]);
-    const mergeBtn = page.locator('button:has-text("Merge"), button:has-text("Download")').first();
-    await mergeBtn.waitFor({ state: 'visible', timeout: 10000 });
-    await page.waitForFunction((el) => !el.disabled, await mergeBtn.elementHandle(), { timeout: 10000 });
+    await page.waitForFunction(() => !document.querySelector('#pdf-dl')?.disabled, { timeout: 15000 });
     const [download] = await Promise.all([
-      page.waitForEvent('download', { timeout: 15000 }),
-      mergeBtn.click(),
+      page.waitForEvent('download', { timeout: 20000 }),
+      page.click('#pdf-dl'),
     ]);
     if (!download.suggestedFilename().endsWith('.pdf')) {
       failures.push('pdf-merger: downloaded file is not .pdf');
@@ -116,12 +114,14 @@ async function testPdfTools(page, baseUrl) {
     await page.goto(`${baseUrl}/?tool=free-pdf-to-jpg-png-image-converter`, { waitUntil: 'networkidle' });
     const fileInput = page.locator('input[type="file"]').first();
     await fileInput.setInputFiles({ name: 'sample.pdf', mimeType: 'application/pdf', buffer: pdfBuf });
-    const zipBtn = page.locator('button:has-text("ZIP"), button:has-text("Download")').first();
-    await zipBtn.waitFor({ state: 'visible', timeout: 15000 });
-    await page.waitForFunction((el) => !el.disabled, await zipBtn.elementHandle(), { timeout: 15000 });
+    const convertBtn = page.locator('#p2iConvert');
+    await convertBtn.waitFor({ state: 'visible', timeout: 10000 });
+    await page.waitForFunction(() => !document.querySelector('#p2iConvert')?.disabled, { timeout: 10000 });
+    await convertBtn.click();
+    await page.waitForFunction(() => !document.querySelector('#p2iZip')?.disabled, { timeout: 15000 });
     const [download] = await Promise.all([
       page.waitForEvent('download', { timeout: 15000 }),
-      zipBtn.click(),
+      page.click('#p2iZip'),
     ]);
     if (!download.suggestedFilename()) {
       failures.push('free-pdf-to-jpg-png-image-converter: no download filename');
