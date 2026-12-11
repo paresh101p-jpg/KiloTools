@@ -1318,6 +1318,9 @@ export function mountLabelCropTool(container, marketKey) {
     const regions = labels.concat(invoices);
     const out = $('lctOut').value;
     const market = cfg.short.toLowerCase();
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const baseName = `${market}-${labels.length}-labels-${today}`;
     goBtn.disabled = true;
     clearFallback();
     setStatus('Processing… 0%', '');
@@ -1332,16 +1335,16 @@ export function mountLabelCropTool(container, marketKey) {
     try {
       if (out === 'pdf') {
         const bytes = await buildCroppedPdf(pdfBytes, regions, step, pdfDoc);
-        offerDownload(new Blob([bytes], { type: 'application/pdf' }), `${market}-labels-cropped.pdf`);
+        offerDownload(new Blob([bytes], { type: 'application/pdf' }), `${baseName}.pdf`);
         setStatus(`Done — ${parts} ready (${fmtBytes(bytes.length)}), one page each.`, 'ok');
       } else if (out === 'a4') {
         const per = Number($('lctPer').value) || 4;
         const bytes = await buildA4Pdf(pdfBytes, regions, per, step, pdfDoc);
-        offerDownload(new Blob([bytes], { type: 'application/pdf' }), `${market}-labels-a4-${per}-per-sheet.pdf`);
+        offerDownload(new Blob([bytes], { type: 'application/pdf' }), `${baseName}-a4-${per}-per-sheet.pdf`);
         setStatus(`Done — ${parts} on A4 sheets, ${per} per page.`, 'ok');
       } else {
         const blob = await buildPngZip(pdfDoc, regions, step);
-        offerDownload(blob, `${market}-labels-png.zip`);
+        offerDownload(blob, `${baseName}-png.zip`);
         setStatus(`Done — ${parts} as PNG images in a ZIP (${fmtBytes(blob.size)}).`, 'ok');
       }
       setProgress(100);
