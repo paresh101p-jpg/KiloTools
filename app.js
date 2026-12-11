@@ -694,12 +694,26 @@ function attachShareAndEmbed(tool, workspace) {
     setTimeout(() => { shareBtn.textContent = '🔗 Copy Result Link'; }, 2000);
   };
 
+  const shareToolBtn = document.createElement('button');
+  shareToolBtn.type = 'button';
+  shareToolBtn.className = 'btn-ghost btn-sm';
+  shareToolBtn.style.cssText = 'white-space:nowrap;border-radius:10px;padding:7px 13px;font-size:0.84rem;font-weight:600;';
+  shareToolBtn.textContent = '🚀 Share';
+  shareToolBtn.onclick = async () => {
+    const url = `${location.origin}/?tool=${tool.slug}`;
+    if (navigator.share) {
+      try { await navigator.share({ title: tool.name, url }); return; } catch {}
+    }
+    navigator.clipboard?.writeText(url);
+    shareToolBtn.textContent = '✅ Shared Link Copied!';
+    setTimeout(() => { shareToolBtn.textContent = '🚀 Share'; }, 2000);
+  };
+
   bar.append(shareBtn);
   const guideLink = document.getElementById('tool-guide-link');
   const bookmarkBtn = document.getElementById('tool-bookmark-btn');
   const reportBtn = document.getElementById('report-issue-btn');
   const reportStatus = document.getElementById('report-status');
-  const shareToolBtn = document.getElementById('share-tool-btn');
   [guideLink, bookmarkBtn, shareToolBtn, reportBtn, reportStatus].forEach((el) => {
     if (el) bar.appendChild(el);
   });
