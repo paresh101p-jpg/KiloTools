@@ -1105,6 +1105,53 @@ export function mountLabelCropTool(container, marketKey) {
 
   function renderCards() {
     cards.innerHTML = '';
+    if ($('lctOut').value === 'a4') {
+      const per = Number($('lctPer').value) || 4;
+      const list = selectedRegions();
+      if (!list.length) {
+        const p = document.createElement('p');
+        p.className = 'hint';
+        p.textContent = 'No labels selected for A4 sheet.';
+        cards.appendChild(p);
+        return;
+      }
+      const cols = 2;
+      const rows = Math.max(1, Math.ceil(per / cols));
+      const sw = 420, sh = Math.round(sw * (842 / 595));
+      const pad = 16, gap = 10;
+      const cellW = (sw - pad * 2 - gap * (cols - 1)) / cols;
+      const cellH = (sh - pad * 2 - gap * (rows - 1)) / rows;
+      for (let i = 0; i < list.length; i += per) {
+        const chunk = list.slice(i, i + per);
+        const card = document.createElement('div');
+        card.className = 'lcard';
+        const cv = document.createElement('canvas');
+        cv.width = sw;
+        cv.height = sh;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#fff';
+        cx.fillRect(0, 0, sw, sh);
+        chunk.forEach((reg, idx) => {
+          const meta = metas.find((m) => m.pageIndex === reg.pageIndex);
+          if (!meta || !meta.thumb) return;
+          const r = Math.floor(idx / cols), c = idx % cols;
+          const x = pad + c * (cellW + gap), y = pad + r * (cellH + gap);
+          const s = meta.thumb.width / meta.pageW;
+          const rw = reg.w * s, rh = reg.h * s;
+          const scale = Math.min(cellW / rw, cellH / rh);
+          const dw = rw * scale, dh = rh * scale;
+          const dx = x + (cellW - dw) / 2, dy = y + (cellH - dh) / 2;
+          cx.drawImage(meta.thumb, reg.x * s, reg.y * s, rw, rh, dx, dy, dw, dh);
+        });
+        card.appendChild(cv);
+        const info = document.createElement('div');
+        info.className = 'lmeta';
+        info.innerHTML = `<b>A4 Sheet ${Math.floor(i / per) + 1}</b> · ${chunk.length} label${chunk.length === 1 ? '' : 's'} (${per}/sheet)`;
+        card.appendChild(info);
+        cards.appendChild(card);
+      }
+      return;
+    }
     let n = 0;
     for (const meta of metas) {
       for (const box of meta.boxes) {
@@ -1283,7 +1330,9 @@ export function mountLabelCropTool(container, marketKey) {
 
   $('lctOut').addEventListener('change', (e) => {
     $('lctPerWrap').style.display = e.target.value === 'a4' ? '' : 'none';
+    renderCards();
   });
+  $('lctPer').addEventListener('change', () => renderCards());
   $('lctSort').addEventListener('change', renderCards);
 
   const drop = $('lctDrop');
