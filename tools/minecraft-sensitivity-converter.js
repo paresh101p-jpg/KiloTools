@@ -155,4 +155,3 @@ export function mount(container) {
 
   calc();
 }
-JS

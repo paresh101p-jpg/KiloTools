@@ -160,4 +160,3 @@ export function mount(container) {
   // initial calc
   calc();
 }
-JS

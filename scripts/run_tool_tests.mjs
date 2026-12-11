@@ -591,6 +591,10 @@ export async function testTool(tool) {
   window.print = () => {};
   window.alert = () => {};
   window.confirm = () => false;
+  // jsdom does not implement scrollIntoView; stub it so tools that scroll to results don't crash.
+  if (window.Element) {
+    window.Element.prototype.scrollIntoView = function() {};
+  }
   // jsdom does not implement window.open; return a minimal print-window stub.
   window.open = () => ({
     document: { documentElement: { innerHTML: '' } },
@@ -662,6 +666,7 @@ export async function testTool(tool) {
   }
 
   const container = document.createElement('div');
+  document.body.appendChild(container);
   try {
     mountFn(container);
   } catch (err) {

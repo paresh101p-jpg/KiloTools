@@ -285,4 +285,3 @@ export function mount(container) {
   // initial generate
   generate();
 }
-JS

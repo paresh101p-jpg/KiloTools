@@ -15,6 +15,546 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/fortnite-materials-calculator",
+      "url": "https://toolsmaya.com/blog/fortnite-materials-calculator",
+      "title": "Fortnite Build Materials Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate total wood, brick, and metal needed for Fortnite walls, ramps, floors, and roofs. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-materials-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-island-code-validator",
+      "url": "https://toolsmaya.com/blog/fortnite-island-code-validator",
+      "title": "Fortnite Island Code Validator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Validate and format Fortnite Creative island codes (XXXX-XXXX-XXXX). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-island-code-validator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-name-generator",
+      "url": "https://toolsmaya.com/blog/fortnite-name-generator",
+      "title": "Fortnite Name Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-name-generator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-ping-estimator",
+      "url": "https://toolsmaya.com/blog/fortnite-ping-estimator",
+      "title": "Fortnite Ping / Latency Estimator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Estimate latency to Fortnite server regions by connection type. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-ping-estimator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-sensitivity-converter",
+      "url": "https://toolsmaya.com/blog/fortnite-sensitivity-converter",
+      "title": "Fortnite Sensitivity Converter: Free Tool, Examples & FAQ",
+      "summary": "Guide: Convert Fortnite sensitivity to eDPI, cm/360, and approximate equivalents in other games. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-sensitivity-converter.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-storm-timer",
+      "url": "https://toolsmaya.com/blog/fortnite-storm-timer",
+      "title": "Fortnite Storm Circle Timer: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Countdown timer for Fortnite storm circle phases with typical phase reference. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-storm-timer.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-storm-damage-calculator",
+      "url": "https://toolsmaya.com/blog/fortnite-storm-damage-calculator",
+      "title": "Fortnite Storm Damage Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Check Fortnite storm damage per second by circle phase and estimate total HP lost over time in storm. Fast, private, browser-based estimates.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-storm-damage-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-vbucks-calculator",
+      "url": "https://toolsmaya.com/blog/fortnite-vbucks-calculator",
+      "title": "Fortnite V-Bucks Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-vbucks-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/fortnite-xp-calculator",
+      "url": "https://toolsmaya.com/blog/fortnite-xp-calculator",
+      "title": "Fortnite XP / Level Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Convert Fortnite total XP to level, or target level to total XP needed. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.",
+      "image": "https://toolsmaya.com/assets/og/tool-fortnite-xp-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/free-online-signature-generator-draw-download-png",
+      "url": "https://toolsmaya.com/blog/free-online-signature-generator-draw-download-png",
+      "title": "Free Online Signature Generator & Draw Signature PNG Tool",
+      "summary": "Guide: Create a digital signature by drawing or typing on canvas. Download as transparent PNG for documents, emails, and PDFs — 100% local, no upload, no.",
+      "image": "https://toolsmaya.com/assets/og/tool-free-online-signature-generator-draw-download-png.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
+      "url": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
+      "title": "Minecraft Breeding Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Calculate food needed to breed animals and grow babies in Minecraft. Plan your farm with exact food counts, pairs, growth time, and cooldown — 100%.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-circle-generator",
+      "url": "https://toolsmaya.com/blog/minecraft-circle-generator",
+      "title": "Minecraft Circle Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate perfect circles and ovals for Minecraft builds with block coordinates. Place green blocks in-game to create towers, domes, and pixel art .",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-circle-generator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
+      "url": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
+      "title": "Minecraft Coordinate Distance: Free Tool, Examples & FAQ",
+      "summary": "Guide: Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-enchantment-calculator",
+      "url": "https://toolsmaya.com/blog/minecraft-enchantment-calculator",
+      "title": "Minecraft Enchantment Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed for your enchantment table — 100% local, no sign-up, no watermark.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-enchantment-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-name-generator",
+      "url": "https://toolsmaya.com/blog/minecraft-name-generator",
+      "title": "Minecraft Name Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate cool, unique Minecraft usernames and gamertags. Pick a style, set length, and copy your favorite — 100% local, no sign-up, no watermark.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-name-generator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-seed-analyzer",
+      "url": "https://toolsmaya.com/blog/minecraft-seed-analyzer",
+      "title": "Minecraft Seed Analyzer: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Analyze Minecraft world seeds, convert block↔chunk coordinates, and get structure hints — 100% local, no sign-up, no watermark. Free, private and.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-seed-analyzer.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
+      "url": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
+      "title": "Minecraft Sensitivity Converter: Free Tool, Examples & FAQ",
+      "summary": "Guide: Convert mouse sensitivity between Minecraft and other games like CS:GO, Valorant, Fortnite, Apex, Overwatch. Match your aim across titles — 100%.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-server-status",
+      "url": "https://toolsmaya.com/blog/minecraft-server-status",
+      "title": "Minecraft Server Status: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly — status is recorded by you, stored.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-server-status.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-sphere-generator",
+      "url": "https://toolsmaya.com/blog/minecraft-sphere-generator",
+      "title": "Minecraft Sphere Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate sphere and dome layer-by-layer block layouts for Minecraft. Each Y layer shows exact blocks to place — perfect for domes, towers, and round.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-sphere-generator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-xp-level-calculator",
+      "url": "https://toolsmaya.com/blog/minecraft-xp-level-calculator",
+      "title": "Minecraft XP Level Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Convert between Minecraft XP and levels. Calculate total XP for a target level, or find what level your current XP gives you — 100% local, no.",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-xp-level-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-outfit-cost-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-outfit-cost-calculator",
+      "title": "Roblox Avatar Outfit Cost Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-outfit-cost-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-devex-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-devex-calculator",
+      "title": "Roblox DevEx Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Estimate USD payout from Robux via Roblox Developer Exchange (DevEx). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-devex-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-fps-estimator",
+      "url": "https://toolsmaya.com/blog/roblox-fps-estimator",
+      "title": "Roblox FPS Performance Estimator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Estimate Roblox FPS based on GPU, CPU, RAM, and graphics quality settings. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-fps-estimator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-game-pass-profit-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-game-pass-profit-calculator",
+      "title": "Roblox Game Pass Profit Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate Robux profit after Roblox's 30% marketplace fee on game pass sales. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-game-pass-profit-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-group-funds-splitter",
+      "url": "https://toolsmaya.com/blog/roblox-group-funds-splitter",
+      "title": "Roblox Group Funds Splitter: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Split Roblox group Robux funds evenly among members. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-group-funds-splitter.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-limited-item-value-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-limited-item-value-calculator",
+      "title": "Roblox Limited Item Value Calculator Guide | Tools Maya",
+      "summary": "Guide: Estimate Roblox limited/collectible item value from RAP and demand level. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-limited-item-value-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-ping-estimator",
+      "url": "https://toolsmaya.com/blog/roblox-ping-estimator",
+      "title": "Roblox Ping / Latency Estimator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Estimate latency to Roblox game servers by region and connection type. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-ping-estimator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-robux-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-robux-calculator",
+      "title": "Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-trade-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-trade-calculator",
+      "title": "Roblox Trade Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Check if a Roblox limited item trade is fair by comparing values you give vs. receive. 100% client-side, no sign-up. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-trade-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-username-generator",
+      "url": "https://toolsmaya.com/blog/roblox-username-generator",
+      "title": "Roblox Username Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up. Free, private and.",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-username-generator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/among-us-kill-cooldown-calculator",
       "url": "https://toolsmaya.com/blog/among-us-kill-cooldown-calculator",
       "title": "Among Us Kill Cooldown Calculator: Free Tool, Examples & FAQ",
@@ -78,168 +618,6 @@
       "date_modified": "2026-12-10T09:00:00Z",
       "tags": [
         "Privacy & PDF"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-materials-calculator",
-      "url": "https://toolsmaya.com/blog/fortnite-materials-calculator",
-      "title": "Fortnite Build Materials Calculator Guide | Tools Maya",
-      "summary": "Guide: Calculate total wood, brick, and metal needed for Fortnite walls, ramps, floors, and roofs. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-materials-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-island-code-validator",
-      "url": "https://toolsmaya.com/blog/fortnite-island-code-validator",
-      "title": "Fortnite Island Code Validator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Validate and format Fortnite Creative island codes (XXXX-XXXX-XXXX). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-island-code-validator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-name-generator",
-      "url": "https://toolsmaya.com/blog/fortnite-name-generator",
-      "title": "Fortnite Name Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate random Fortnite-style gamertags and usernames. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-name-generator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-ping-estimator",
-      "url": "https://toolsmaya.com/blog/fortnite-ping-estimator",
-      "title": "Fortnite Ping / Latency Estimator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Estimate latency to Fortnite server regions by connection type. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-ping-estimator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-sensitivity-converter",
-      "url": "https://toolsmaya.com/blog/fortnite-sensitivity-converter",
-      "title": "Fortnite Sensitivity Converter: Free Tool, Examples & FAQ",
-      "summary": "Guide: Convert Fortnite sensitivity to eDPI, cm/360, and approximate equivalents in other games. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-sensitivity-converter.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-storm-timer",
-      "url": "https://toolsmaya.com/blog/fortnite-storm-timer",
-      "title": "Fortnite Storm Circle Timer: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Countdown timer for Fortnite storm circle phases with typical phase reference. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-storm-timer.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-storm-damage-calculator",
-      "url": "https://toolsmaya.com/blog/fortnite-storm-damage-calculator",
-      "title": "Fortnite Storm Damage Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Check Fortnite storm damage per second by circle phase and estimate total HP lost over time in storm. Fast, private, browser-based estimates.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-storm-damage-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-vbucks-calculator",
-      "url": "https://toolsmaya.com/blog/fortnite-vbucks-calculator",
-      "title": "Fortnite V-Bucks Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-vbucks-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/fortnite-xp-calculator",
-      "url": "https://toolsmaya.com/blog/fortnite-xp-calculator",
-      "title": "Fortnite XP / Level Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Convert Fortnite total XP to level, or target level to total XP needed. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.",
-      "image": "https://toolsmaya.com/assets/og/tool-fortnite-xp-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
       ],
       "authors": [
         {
@@ -326,186 +704,6 @@
       "title": "Pokemon GO CP Calculator: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Calculate Pokemon GO CP and HP from base stats, IVs, and level using the official formula. Fast, private, browser-based Pokemon GO calculator.",
       "image": "https://toolsmaya.com/assets/og/tool-pokemon-go-cp-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-outfit-cost-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-outfit-cost-calculator",
-      "title": "Roblox Avatar Outfit Cost Calculator Guide | Tools Maya",
-      "summary": "Guide: Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-outfit-cost-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-devex-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-devex-calculator",
-      "title": "Roblox DevEx Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Estimate USD payout from Robux via Roblox Developer Exchange (DevEx). 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-devex-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-fps-estimator",
-      "url": "https://toolsmaya.com/blog/roblox-fps-estimator",
-      "title": "Roblox FPS Performance Estimator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Estimate Roblox FPS based on GPU, CPU, RAM, and graphics quality settings. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-fps-estimator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-game-pass-profit-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-game-pass-profit-calculator",
-      "title": "Roblox Game Pass Profit Calculator Guide | Tools Maya",
-      "summary": "Guide: Calculate Robux profit after Roblox's 30% marketplace fee on game pass sales. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-game-pass-profit-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-group-funds-splitter",
-      "url": "https://toolsmaya.com/blog/roblox-group-funds-splitter",
-      "title": "Roblox Group Funds Splitter: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Split Roblox group Robux funds evenly among members. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-group-funds-splitter.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-limited-item-value-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-limited-item-value-calculator",
-      "title": "Roblox Limited Item Value Calculator Guide | Tools Maya",
-      "summary": "Guide: Estimate Roblox limited/collectible item value from RAP and demand level. 100% client-side, no sign-up. Free, private and instant. No sign-up, no.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-limited-item-value-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-ping-estimator",
-      "url": "https://toolsmaya.com/blog/roblox-ping-estimator",
-      "title": "Roblox Ping / Latency Estimator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Estimate latency to Roblox game servers by region and connection type. 100% client-side, no sign-up. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-ping-estimator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-robux-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-robux-calculator",
-      "title": "Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-trade-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-trade-calculator",
-      "title": "Roblox Trade Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Check if a Roblox limited item trade is fair by comparing values you give vs. receive. 100% client-side, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-trade-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/roblox-username-generator",
-      "url": "https://toolsmaya.com/blog/roblox-username-generator",
-      "title": "Roblox Username Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up. Free, private and.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-username-generator.png",
       "date_published": "2026-12-10T09:00:00Z",
       "date_modified": "2026-12-10T09:00:00Z",
       "tags": [
@@ -699,24 +897,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/free-online-signature-generator-draw-download-png",
-      "url": "https://toolsmaya.com/blog/free-online-signature-generator-draw-download-png",
-      "title": "Free Online Signature Generator & Draw Signature PNG Tool",
-      "summary": "Guide: Create a digital signature by drawing or typing on canvas. Download as transparent PNG for documents, emails, and PDFs — 100% local, no upload, no.",
-      "image": "https://toolsmaya.com/assets/og/tool-free-online-signature-generator-draw-download-png.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Image & Media"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/free-pdf-to-jpg-png-image-converter",
       "url": "https://toolsmaya.com/blog/free-pdf-to-jpg-png-image-converter",
       "title": "Free PDF to JPG PNG Image Converter Guide | Tools Maya",
@@ -780,186 +960,6 @@
       "date_modified": "2026-12-09T09:00:00Z",
       "tags": [
         "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
-      "url": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
-      "title": "Minecraft Breeding Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate food needed to breed animals and grow babies in Minecraft. Plan your farm with exact food counts, pairs, growth time, and cooldown — 100%.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-circle-generator",
-      "url": "https://toolsmaya.com/blog/minecraft-circle-generator",
-      "title": "Minecraft Circle Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate perfect circles and ovals for Minecraft builds with block coordinates. Place green blocks in-game to create towers, domes, and pixel art .",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-circle-generator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
-      "url": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
-      "title": "Minecraft Coordinate Distance: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-enchantment-calculator",
-      "url": "https://toolsmaya.com/blog/minecraft-enchantment-calculator",
-      "title": "Minecraft Enchantment Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed for your enchantment table — 100% local, no sign-up, no watermark.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-enchantment-calculator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-name-generator",
-      "url": "https://toolsmaya.com/blog/minecraft-name-generator",
-      "title": "Minecraft Name Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate cool, unique Minecraft usernames and gamertags. Pick a style, set length, and copy your favorite — 100% local, no sign-up, no watermark.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-name-generator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-seed-analyzer",
-      "url": "https://toolsmaya.com/blog/minecraft-seed-analyzer",
-      "title": "Minecraft Seed Analyzer: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Analyze Minecraft world seeds, convert block↔chunk coordinates, and get structure hints — 100% local, no sign-up, no watermark. Free, private and.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-seed-analyzer.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
-      "url": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
-      "title": "Minecraft Sensitivity Converter: Free Tool, Examples & FAQ",
-      "summary": "Guide: Convert mouse sensitivity between Minecraft and other games like CS:GO, Valorant, Fortnite, Apex, Overwatch. Match your aim across titles — 100%.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-server-status",
-      "url": "https://toolsmaya.com/blog/minecraft-server-status",
-      "title": "Minecraft Server Status: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly — status is recorded by you, stored.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-server-status.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-sphere-generator",
-      "url": "https://toolsmaya.com/blog/minecraft-sphere-generator",
-      "title": "Minecraft Sphere Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate sphere and dome layer-by-layer block layouts for Minecraft. Each Y layer shows exact blocks to place — perfect for domes, towers, and round.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-sphere-generator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-xp-level-calculator",
-      "url": "https://toolsmaya.com/blog/minecraft-xp-level-calculator",
-      "title": "Minecraft XP Level Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Convert between Minecraft XP and levels. Calculate total XP for a target level, or find what level your current XP gives you — 100% local, no.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-xp-level-calculator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
       ],
       "authors": [
         {

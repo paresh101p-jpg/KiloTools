@@ -322,4 +322,3 @@ export function mount(container) {
   fitCanvasToContainer();
   redraw();
 }
-JS

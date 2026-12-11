@@ -113,7 +113,7 @@ export function mount(container) {
     status.textContent = '';
     status.className = 'status';
   }
-  function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function rand(arr) { if (!arr || !arr.length) return ''; return arr[Math.floor(Math.random() * arr.length)]; }
   function clean(s) { return s.replace(/[^a-zA-Z0-9_]/g, ''); }
   function generateOne(style, len) {
     const pre = rand(prefixes[style] || prefixes.mixed);

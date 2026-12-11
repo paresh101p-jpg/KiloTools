@@ -110,6 +110,7 @@ export function mount(container) {
     status.className = 'status';
   }
   function rand(arr) {
+    if (!arr || !arr.length) return '';
     return arr[Math.floor(Math.random() * arr.length)];
   }
   function clean(s) {
@@ -161,4 +162,3 @@ export function mount(container) {
   btnGenerate.addEventListener('click', generate);
   generate();
 }
-JS

@@ -128,8 +128,10 @@ export function mount(container) {
     const add = connParts[1];
     const ping = base + add;
 
-    const regionLabel = REGIONS.find(r => r.key === regionParts[0]).label;
-    const connLabel = CONN.find(c => c.key === connParts[0]).label;
+    const regionMatch = REGIONS.find(r => r.key === regionParts[0]);
+    const connMatch = CONN.find(c => c.key === connParts[0]);
+    const regionLabel = regionMatch ? regionMatch.label : String(regionParts[0]);
+    const connLabel = connMatch ? connMatch.label : String(connParts[0]);
 
     outRegion.textContent = regionLabel;
     outConn.textContent = connLabel;

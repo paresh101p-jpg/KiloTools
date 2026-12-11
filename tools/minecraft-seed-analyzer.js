@@ -152,4 +152,3 @@ export function mount(container) {
   blockX.addEventListener('keypress', (e) => { if (e.key === 'Enter') convertChunk(); });
   blockZ.addEventListener('keypress', (e) => { if (e.key === 'Enter') convertChunk(); });
 }
-JS

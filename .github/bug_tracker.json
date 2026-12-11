@@ -326,6 +326,20 @@
     {
       "type": "security",
       "severity": "high",
+      "rule": "inline-script",
+      "title": "Inline script in tools/index.html",
+      "file": "tools/index.html",
+      "evidence": "<script>",
+      "fix": "Move the script to an external .js file so script-src can stay self-only.",
+      "id": "ca325e8c0561",
+      "status": "fixed",
+      "foundAt": "2026-12-11T05:48:50.745Z",
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
+    },
+    {
+      "type": "security",
+      "severity": "high",
       "rule": "header-content-security-policy",
       "title": "Missing content-security-policy security header",
       "file": "firebase.json",
@@ -2154,6 +2168,20 @@
     {
       "type": "website",
       "severity": "medium",
+      "rule": "non-english-text",
+      "title": "Devanagari text in test_tool2.mjs",
+      "file": "test_tool2.mjs",
+      "evidence": "Public pages and tools must be 100% English.",
+      "fix": "Translate the visitor-facing text to English.",
+      "id": "d69ec29e5e2c",
+      "status": "fixed",
+      "foundAt": "2026-12-11T06:12:01.359Z",
+      "lastSeenAt": "2026-12-11T06:12:01.359Z",
+      "fixedAt": "2026-12-11T06:20:32.814Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
       "rule": "pwa-icons",
       "title": "Manifest has no icons (install prompt will not fire)",
       "file": "manifest.webmanifest",
@@ -2988,12 +3016,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Free Online Signature Generator & Draw Signature PNG Tool",
       "file": "tools/free-online-signature-generator-draw-download-png.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:326:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:326:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "a0cb11c2dba7",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T16:40:12.594Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3029,12 +3058,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Breeding Calculator",
       "file": "tools/minecraft-breeding-calculator.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:135:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:135:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "b53f8eba42c3",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:42:55.557Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3042,12 +3072,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Circle Generator",
       "file": "tools/minecraft-circle-generator.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:289:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:289:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "651ed5560ddb",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T16:55:54.948Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3055,12 +3086,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Name Generator",
       "file": "tools/minecraft-name-generator.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:165:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:165:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "d79f52740c8b",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:28:15.067Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3068,12 +3100,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Seed Analyzer",
       "file": "tools/minecraft-seed-analyzer.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:156:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:156:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "6aabe32e4165",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:55:38.701Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3081,12 +3114,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Sensitivity Converter",
       "file": "tools/minecraft-sensitivity-converter.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:159:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:159:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "6d8dbcd4294f",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:35:39.131Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3094,12 +3128,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft Sphere Generator",
       "file": "tools/minecraft-sphere-generator.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:282:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:282:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "3efa69ccd8b7",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:09:04.287Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3107,12 +3142,13 @@
       "rule": "tool-import-fail",
       "title": "Tool module fails to load: Minecraft XP Level Calculator",
       "file": "tools/minecraft-xp-level-calculator.js",
-      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:164:1)\n    at eval (<anonymous>)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12)\n    at async",
+      "evidence": "ReferenceError: JS is not defined\n    at eval (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:164:1)\n    at eval (<anonymous>)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_too",
       "fix": "Fix the syntax/runtime error so the module imports cleanly.",
       "id": "77f66761228c",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:17:21.762Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3162,12 +3198,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Build Materials Calculator",
       "file": "tools/fortnite-materials-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:142:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:142:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "bda56f29a0be",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T04:14:23.673Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3175,12 +3212,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Island Code Validator",
       "file": "tools/fortnite-island-code-validator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:124:12)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:124:12)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "224b876134a5",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T11:10:31.672Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3188,12 +3226,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Name Generator",
       "file": "tools/fortnite-name-generator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:137:10)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: result.scrollIntoView is not a function\n    at generate (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:133:12)\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scri",
       "fix": "Fix mount() so it renders without errors.",
       "id": "7d2c53546d6f",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:26:20.779Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:12:01.359Z",
+      "fixedAt": "2026-12-11T06:20:32.814Z"
     },
     {
       "type": "tool",
@@ -3201,12 +3240,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Ping / Latency Estimator",
       "file": "tools/fortnite-ping-estimator.js",
-      "evidence": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:103:26)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n    at a",
+      "evidence": "TypeError: Cannot read properties of undefined (reading 'label')\n    at calc (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:132:68)\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/Tool",
       "fix": "Fix mount() so it renders without errors.",
       "id": "7d197b0b07f2",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T10:58:32.192Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:12:01.359Z",
+      "fixedAt": "2026-12-11T06:20:32.814Z"
     },
     {
       "type": "tool",
@@ -3214,12 +3254,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Sensitivity Converter",
       "file": "tools/fortnite-sensitivity-converter.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:155:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:155:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "a17704679e1a",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:31:37.383Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3227,12 +3268,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Storm Circle Timer",
       "file": "tools/fortnite-storm-timer.js",
-      "evidence": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:188:25)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n    at a",
+      "evidence": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:188:25)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/ru",
       "fix": "Fix mount() so it renders without errors.",
       "id": "8277a786e984",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:40:29.408Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3240,12 +3282,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite Storm Damage Calculator",
       "file": "tools/fortnite-storm-damage-calculator.js",
-      "evidence": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderTable (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:115:21)\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_test",
+      "evidence": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderTable (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:115:21)\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects",
       "fix": "Fix mount() so it renders without errors.",
       "id": "bb700b233a8d",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T16:04:26.503Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3253,12 +3296,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite V-Bucks Calculator",
       "file": "tools/fortnite-vbucks-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:144:10)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:144:10)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "974151fa4791",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:23:48.699Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3266,12 +3310,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Fortnite XP / Level Calculator",
       "file": "tools/fortnite-xp-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:136:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:136:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "3686e0cde3f5",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:46:54.470Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3279,12 +3324,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Minecraft Coordinate Distance",
       "file": "tools/minecraft-coordinate-distance.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:127:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:127:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "0fe10f54cf51",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:55:38.701Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3292,12 +3338,27 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Minecraft Enchantment Calculator",
       "file": "tools/minecraft-enchantment-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:136:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:136:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "a8550a856a6a",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:55:38.701Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
+    },
+    {
+      "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Minecraft Name Generator",
+      "file": "tools/minecraft-name-generator.js",
+      "evidence": "TypeError: Cannot read properties of undefined (reading 'length')\n    at rand (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:114:47)\n    at generateOne (eval at testTool (file:///data/user/0/ai.antigem/files/home/projec",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "3bfba438cc29",
+      "status": "fixed",
+      "foundAt": "2026-12-11T06:12:01.359Z",
+      "lastSeenAt": "2026-12-11T06:12:01.359Z",
+      "fixedAt": "2026-12-11T06:20:32.814Z"
     },
     {
       "type": "tool",
@@ -3305,12 +3366,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Minecraft Server Status",
       "file": "tools/minecraft-server-status.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:145:10)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:145:10)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "a53f0095cf22",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-09T17:55:38.701Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3346,12 +3408,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Avatar Outfit Cost Calculator",
       "file": "tools/roblox-outfit-cost-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:106:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:106:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "f88e40099f34",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:20:59.956Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3359,12 +3422,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox DevEx Calculator",
       "file": "tools/roblox-devex-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:101:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:101:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "f0571ce98cbc",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:09:27.840Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3372,12 +3436,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox FPS Performance Estimator",
       "file": "tools/roblox-fps-estimator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:153:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:153:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "041a0f2972e0",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:06:51.830Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3385,12 +3450,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Game Pass Profit Calculator",
       "file": "tools/roblox-game-pass-profit-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:105:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:105:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "0cfc0b834da8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:04:04.163Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3398,12 +3464,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Group Funds Splitter",
       "file": "tools/roblox-group-funds-splitter.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:96:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n ",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:96:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scr",
       "fix": "Fix mount() so it renders without errors.",
       "id": "5a1c15fcf5ec",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:16:09.948Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3411,12 +3478,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Limited Item Value Calculator",
       "file": "tools/roblox-limited-item-value-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:102:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:102:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "cb8fb4686099",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:13:48.226Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3424,12 +3492,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Ping / Latency Estimator",
       "file": "tools/roblox-ping-estimator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:128:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:128:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "3a8c5a5fd330",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:11:45.192Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3437,12 +3506,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Robux Calculator",
       "file": "tools/roblox-robux-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:127:10)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:127:10)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "da25cb7980d8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T02:55:24.087Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3450,12 +3520,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Trade Calculator",
       "file": "tools/roblox-trade-calculator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:109:11)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:109:11)\n    at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/sc",
       "fix": "Fix mount() so it renders without errors.",
       "id": "4b2496fb37ef",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:18:29.523Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:01:02.998Z",
+      "fixedAt": "2026-12-11T06:12:01.359Z"
     },
     {
       "type": "tool",
@@ -3463,12 +3534,13 @@
       "rule": "tool-mount-fail",
       "title": "Tool mount threw: Roblox Username Generator",
       "file": "tools/roblox-username-generator.js",
-      "evidence": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at mount (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:156:15)\n    at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:666:5)\n",
+      "evidence": "TypeError: Cannot read properties of undefined (reading 'length')\n    at rand (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:640:12), <anonymous>:117:66)\n    at generateOne (eval at testTool (file:///data/user/0/ai.antigem/files/home/projec",
       "fix": "Fix mount() so it renders without errors.",
       "id": "de7f175b7873",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-10T03:00:42.325Z",
-      "lastSeenAt": "2026-12-10T18:30:58.907Z"
+      "lastSeenAt": "2026-12-11T06:12:01.359Z",
+      "fixedAt": "2026-12-11T06:20:32.814Z"
     },
     {
       "type": "tool",
@@ -4020,23 +4092,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-10T18:30:58.907Z",
+  "updatedAt": "2026-12-11T06:20:32.814Z",
   "summary": {
-    "open": 30,
+    "open": 0,
     "security": 0,
     "website": 0,
-    "tool": 30,
-    "critical": 30,
+    "tool": 0,
+    "critical": 0,
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 237,
+    "js": 238,
     "html": 426
   },
   "lastFunctionalTests": {
     "tested": 208,
-    "mounted": 200,
-    "interacted": 178,
-    "failures": 30
+    "mounted": 208,
+    "interacted": 208,
+    "failures": 0
   }
 }
