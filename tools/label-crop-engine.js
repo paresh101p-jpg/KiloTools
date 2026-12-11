@@ -678,12 +678,13 @@ async function buildA4Pdf(pdfBytes, regions, perSheet, onProgress, pdfjsDoc) {
   const src = await PDFLib.PDFDocument.load(pdfBytes);
   const out = await PDFLib.PDFDocument.create();
   const A4W = 595.28, A4H = 841.89, margin = 18, gap = 12;
-  const cols = perSheet === 2 ? 1 : 2;
-  const rows = perSheet / cols;
-  const cellW = (A4W - margin * 2 - gap * (cols - 1)) / cols;
-  const cellH = (A4H - margin * 2 - gap * (rows - 1)) / rows;
   const pages = src.getPages();
   for (let i = 0; i < regions.length; i += perSheet) {
+    const chunkCount = Math.min(perSheet, regions.length - i);
+    const cols = chunkCount <= 2 ? 1 : 2;
+    const rows = chunkCount === 1 ? 1 : chunkCount === 2 ? 2 : Math.ceil(chunkCount / 2);
+    const cellW = (A4W - margin * 2 - gap * (cols - 1)) / cols;
+    const cellH = (A4H - margin * 2 - gap * (rows - 1)) / rows;
     const sheet = out.addPage([A4W, A4H]);
     for (let j = 0; j < perSheet && i + j < regions.length; j++) {
       const r = regions[i + j];
