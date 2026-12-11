@@ -555,7 +555,8 @@ async function analysePage(doc, pageNo, cfg, onStep) {
     const rowBand = rowBands[Math.max(0, rowBands.findIndex(([a, b]) => c.cy >= a && c.cy <= b))];
     const colBand = colBands[Math.max(0, colBands.findIndex(([a, b]) => c.cx >= a && c.cx <= b))];
     const region = { x: colBand[0], y: rowBand[0], w: colBand[1] - colBand[0], h: rowBand[1] - rowBand[0] };
-    const tight = tightenToInk(ctx, region, W, H, pad) || region;
+    const lessRule = trimTrailingRule(ctx, region, W, H);
+    const tight = tightenToInk(ctx, lessRule, W, H, pad) || tightenToInk(ctx, region, W, H, pad) || region;
     boxes.push({ ...tight, kind: 'label', pageNo, anchorY: c.cy });
   }
 
