@@ -893,6 +893,10 @@ export function mountLabelCropTool(container, marketKey) {
             <label for="lctLabelSize">Label size (in, e.g. 2x4)</label>
             <input type="text" id="lctLabelSize" placeholder="Auto (e.g. 2x4, 4x6)" style="padding:8px 10px;border:1px solid #d1d5db;border-radius:10px;font-size:.9rem;background:#fff" />
           </div>
+          <div class="field" id="lctGapWrap" style="display:none">
+            <label for="lctGapCm">Gap between labels (cm)</label>
+            <input type="number" id="lctGapCm" value="0.3" min="0" max="5" step="0.1" style="padding:8px 10px;border:1px solid #d1d5db;border-radius:10px;font-size:.9rem;background:#fff;width:110px" />
+          </div>
         </div>
         <div class="row" style="margin-top:12px">
           <button class="btn primary" id="lctGo" disabled>Download labels</button>
@@ -1139,7 +1143,10 @@ export function mountLabelCropTool(container, marketKey) {
       const cols = 2;
       const rows = Math.max(1, Math.ceil(per / cols));
       const sw = 1000, sh = Math.round(sw * (842 / 595));
-      const pad = 16, gap = 10;
+      const ptToPx = sw / 595.28;
+      const gapCm = Math.max(0, parseFloat($('lctGapCm')?.value ?? '0.3') || 0);
+      const gap = Math.round(gapCm * 28.3465 * ptToPx);
+      const pad = 16;
       const cellW = (sw - pad * 2 - gap * (cols - 1)) / cols;
       const cellH = (sh - pad * 2 - gap * (rows - 1)) / rows;
       for (let i = 0; i < list.length; i += per) {
@@ -1155,24 +1162,25 @@ export function mountLabelCropTool(container, marketKey) {
         chunk.forEach(({ meta, box }, idx) => {
           if (!meta || !meta.thumb) return;
           const r = Math.floor(idx / cols), c = idx % cols;
-          const x = pad + c * (cellW + gap), y = pad + r * (cellH + gap);
           const s = meta.thumb.width / meta.pageW;
           const rw = box.w * s, rh = box.h * s;
           const customSz = parseLabelSizeIn($('lctLabelSize')?.value);
-          let dw, dh;
+          let dw, dh, dx, dy;
           if (customSz) {
-            const ptToPx = sw / 595.28;
             const tw = customSz.wIn * 72 * ptToPx;
             const th = customSz.hIn * 72 * ptToPx;
             const fit = Math.min(1, cellW / tw, cellH / th);
             dw = tw * fit;
             dh = th * fit;
+            dx = pad + c * (dw + gap);
+            dy = pad + r * (dh + gap);
           } else {
             const scale = Math.min(cellW / rw, cellH / rh);
             dw = rw * scale;
             dh = rh * scale;
+            dx = pad + c * (cellW + gap) + (cellW - dw) / 2;
+            dy = pad + r * (cellH + gap) + (cellH - dh) / 2;
           }
-          const dx = x + (cellW - dw) / 2, dy = y + (cellH - dh) / 2;
           cx.drawImage(meta.thumb, box.x * s, box.y * s, rw, rh, dx, dy, dw, dh);
         });
         card.appendChild(cv);
@@ -1427,10 +1435,12 @@ export function mountLabelCropTool(container, marketKey) {
     const isA4 = e.target.value === 'a4';
     $('lctPerWrap').style.display = isA4 ? '' : 'none';
     if ($('lctLabelSizeWrap')) $('lctLabelSizeWrap').style.display = isA4 ? '' : 'none';
+    if ($('lctGapWrap')) $('lctGapWrap').style.display = isA4 ? '' : 'none';
     renderCards();
   });
   $('lctPer').addEventListener('change', () => renderCards());
   if ($('lctLabelSize')) $('lctLabelSize').addEventListener('input', () => renderCards());
+  if ($('lctGapCm')) $('lctGapCm').addEventListener('input', () => renderCards());
   $('lctSort').addEventListener('change', renderCards);
 
   const drop = $('lctDrop');
