@@ -293,8 +293,9 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;">
-        <input id="pdf-input" type="file" accept="application/pdf,.pdf" multiple class="btn-ghost" style="width:100%;max-width:100%;min-width:0;" />
-        <button id="pdf-clear" class="btn-ghost" disabled style="flex-shrink:0;">Clear All</button>
+        <button id="pdf-pick-btn" type="button" class="btn-primary" style="padding:10px 18px;border-radius:12px;font-weight:600;" onclick="document.getElementById('pdf-input').click()">📄 Choose PDF Files</button>
+        <input id="pdf-input" type="file" accept="application/pdf,.pdf" multiple style="display:none;" />
+        <button id="pdf-clear" class="btn-ghost" disabled style="flex-shrink:0;color:#b91c1c;border-color:#fecaca;background:#fef2f2;">✕ Clear All</button>
       </div>
 
       <p id="pdf-status" style="font-size:0.86rem;color:var(--muted);min-height:1.2em;">
