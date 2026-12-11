@@ -601,7 +601,7 @@ async function analysePage(doc, pageNo, cfg, onStep) {
 }
 
 function makeThumb(canvas, W, H) {
-  const tw = 260;
+  const tw = 480;
   const th = Math.max(1, Math.round((H / W) * tw));
   const t = document.createElement('canvas');
   t.width = tw;
