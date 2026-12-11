@@ -86,6 +86,23 @@ const CAT_COLORS_2 = {
   'General Utilities': '#b49df0',
   'Gaming & Fun': '#8ede9b'
 };
+
+// Deterministic emoji per category (no lookup table to maintain for 100+ cats).
+const CAT_EMOJI_POOL = [
+  '🚀','💼','📊','🎨','📱','💻','🔒','💰','📄','🖼️','🎮','🎓','🏥','✈️','🏠','🍕',
+  '👗','💄','💍','📸','🎵','📦','⚖️','🏦','💳','📈','₿','💾','🧮','🔬','💊','🐾','🌱',
+  '🌤️','☀️','🔌','🔧','⏰','📧','🌐','🔍','🌈','🔤','📁','🗓️','🏏','🃏','🎭','🎁',
+  '🛒','🏪','🍽️','🎒','🎯','🏅','🎯','🔥','⭐','💎','🎪','🧩','⚡','🛠️','📡','📶'
+];
+const getCatEmoji = (cat) => {
+  let h = 0;
+  for (let i = 0; i < cat.length; i++) h = ((h << 5) - h + cat.charCodeAt(i)) | 0;
+  return CAT_EMOJI_POOL[Math.abs(h) % CAT_EMOJI_POOL.length];
+};
+const toolCountByCat = (cat) =>
+  catalog.tools.filter((t) => isToolVisible(t) && t.category === cat).length;
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const getCatColor = (cat) => CAT_COLORS[cat] || '#6366f1';
 const getCatColor2 = (cat) => CAT_COLORS_2[cat] || '#ec4899';
 
@@ -373,6 +390,7 @@ function logIssue(slug, message) {
 }
 
 let showAllCategories = false;
+let viewCategories = false; // show ALL categories as cards instead of the tools grid
 
 function bumpCatUsage(cat) {
   if (!cat || cat === 'All') return;
@@ -390,70 +408,116 @@ function bumpToolUsage(slug) {
 
 function renderCategories() {
   const wrap = el('category-tabs');
+  const cards = el('category-cards');
   wrap.innerHTML = '';
+  if (cards) cards.innerHTML = '';
   const counts = JSON.parse(localStorage.getItem('toolsmaya_cat_clicks') || '{}');
-  const uniqueCats = [...new Set(catalog.tools.filter((t) => isToolVisible(t)).map((t) => t.category))];
-  uniqueCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
-  const liveCats = ['All', ...uniqueCats];
-  const visibleCats = showAllCategories ? liveCats : liveCats.slice(0, 6);
 
-  visibleCats.forEach((cat) => {
+  // ---- View: ALL categories as cards (best UI) ----
+  if (viewCategories) {
+    el('tools-grid').style.display = 'none';
+    el('pagination').style.display = 'none';
+    const hdr = el('category-header');
+    if (hdr) hdr.classList.add('hidden');
+    if (cards) cards.classList.remove('hidden');
+
+    const allCats = [...(catalog.categories || [])].filter(
+      (c) => c && c !== 'All' && (toolCountByCat(c) || 0) > 0
+    );
+    allCats.sort((a, b) => {
+      const ca = toolCountByCat(a) || 0;
+      const cb = toolCountByCat(b) || 0;
+      if (cb !== ca) return cb - ca;
+      return a.localeCompare(b);
+    });
+    if (allCats.length === 0) {
+      cards.innerHTML = '<div class="empty-cats">No tools in any category yet. New tools are being added soon.</div>';
+    } else {
+      allCats.forEach((cat) => cards.appendChild(createCategoryCard(cat)));
+    }
+    return;
+  }
+
+  // ---- Default: chips row + tools grid ----
+  if (cards) cards.classList.add('hidden');
+  el('tools-grid').style.display = '';
+  el('pagination').style.display = '';
+  const hdr = el('category-header');
+  if (hdr) hdr.classList.add('hidden');
+
+  const addChip = (cat, label, active, sort) => {
     const btn = document.createElement('button');
-    const isCatActive = cat === 'All' ? (activeCategory === 'All' && activeSort === 'popular') : (cat === activeCategory);
-    btn.className = `cat-tab ${isCatActive ? 'active' : ''}`;
-    btn.textContent = cat;
-    btn.style.setProperty('--cat-color', getCatColor(cat));
-    btn.style.setProperty('--cat-color-2', getCatColor2(cat));
+    btn.className = `cat-tab ${active ? 'active' : ''}`;
+    btn.textContent = label;
+    if (cat) {
+      btn.style.setProperty('--cat-color', getCatColor(cat));
+      btn.style.setProperty('--cat-color-2', getCatColor2(cat));
+    }
     btn.onclick = () => {
-      bumpCatUsage(cat);
-      activeSort = 'popular';
-      activeCategory = cat;
+      if (cat) bumpCatUsage(cat);
+      viewCategories = false;
+      activeSort = sort || 'popular';
+      activeCategory = cat || 'All';
       currentPage = 1;
       renderCategories();
       renderGrid();
     };
     wrap.appendChild(btn);
+  };
 
-    // Latest / New filter button right after "All"
-    if (cat === 'All') {
-      const latestBtn = document.createElement('button');
-      latestBtn.className = `cat-tab ${activeSort === 'latest' ? 'active' : ''}`;
-      latestBtn.textContent = 'Latest';
-      latestBtn.title = 'Show newest tools first';
-      latestBtn.onclick = () => {
-        activeSort = 'latest';
-        activeCategory = 'All';
-        currentPage = 1;
-        renderCategories();
-        renderGrid();
-      };
-      wrap.appendChild(latestBtn);
+  const uniqueCats = [...new Set(catalog.tools.filter((t) => isToolVisible(t)).map((t) => t.category))];
+  uniqueCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
 
-      const trendBtn = document.createElement('button');
-      trendBtn.className = `cat-tab ${activeSort === 'trending' ? 'active' : ''}`;
-      trendBtn.textContent = 'Top Trending Tools';
-      trendBtn.title = 'Show top trending tools';
-      trendBtn.onclick = () => {
-        activeCategory = 'All';
-        activeSort = 'trending';
-        currentPage = 1;
-        renderCategories();
-        renderGrid();
-      };
-      wrap.appendChild(trendBtn);
-    }
+  addChip('All', 'All', activeCategory === 'All' && activeSort === 'popular', 'popular');
+  addChip(null, 'Latest', activeSort === 'latest', 'latest');
+  addChip(null, 'Top Trending Tools', activeSort === 'trending', 'trending');
+
+  uniqueCats.slice(0, 4).forEach((cat) => {
+    addChip(cat, cat, cat === activeCategory, 'popular');
   });
 
-  if (liveCats.length > 6) {
-    const moreBtn = document.createElement('button');
-    moreBtn.className = 'cat-tab';
-    moreBtn.textContent = showAllCategories ? 'Show Less' : `+${liveCats.length - 6} More`;
-    moreBtn.onclick = () => {
-      showAllCategories = !showAllCategories;
+  // "View All Categories" card view when there are more categories than chips shown.
+  const shownCats = 1 + Math.min(4, uniqueCats.length);
+  if (uniqueCats.length > shownCats) {
+    const allBtn = document.createElement('button');
+    allBtn.className = 'cat-tab view-all-btn';
+    allBtn.textContent = `📂 View All Categories (${uniqueCats.length})`;
+    allBtn.title = 'Browse every category as cards';
+    allBtn.onclick = () => {
+      viewCategories = true;
+      activeCategory = 'All';
+      activeSort = 'popular';
+      currentPage = 1;
       renderCategories();
+      renderGrid();
     };
-    wrap.appendChild(moreBtn);
+    wrap.appendChild(allBtn);
   }
+}
+
+function createCategoryCard(cat) {
+  const count = toolCountByCat(cat);
+  const c1 = getCatColor(cat);
+  const c2 = getCatColor2(cat);
+  const card = document.createElement('div');
+  card.className = 'category-card';
+  card.style.setProperty('--cat-color', c1);
+  card.style.setProperty('--cat-color-2', c2);
+  card.innerHTML = `
+    <div class="cc-badge">${getCatEmoji(cat)}</div>
+    <h3>${escapeHtml(cat)}</h3>
+    <p class="cc-count">${count} tool${count !== 1 ? 's' : ''}</p>
+  `;
+  card.onclick = () => {
+    bumpCatUsage(cat);
+    viewCategories = false;
+    activeCategory = cat;
+    activeSort = 'popular';
+    currentPage = 1;
+    renderCategories();
+    renderGrid();
+  };
+  return card;
 }
 
 function getFilteredTools() {
@@ -554,13 +618,55 @@ function renderHomeLatestBlogs() {
 }
 
 function renderGrid() {
+  // Category cards view owns the screen; nothing to render in the tools grid.
+  if (viewCategories) {
+    el('tools-grid').innerHTML = '';
+    el('pagination').innerHTML = '';
+    return;
+  }
+
   const filtered = getFilteredTools();
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const start = (currentPage - 1) * PAGE_SIZE;
   const pageItems = filtered.slice(start, start + PAGE_SIZE);
 
+  // Category header when viewing a single category's tools.
+  const header = el('category-header');
+  const hTitle = el('category-header-title');
+  const hCount = el('category-header-count');
+  if (activeCategory && activeCategory !== 'All') {
+    header.classList.remove('hidden');
+    hTitle.textContent = activeCategory;
+    hCount.textContent = `${filtered.length} tool${filtered.length !== 1 ? 's' : ''}`;
+    el('back-to-categories').onclick = () => {
+      viewCategories = true;
+      activeCategory = 'All';
+      activeSort = 'popular';
+      currentPage = 1;
+      renderCategories();
+      renderGrid();
+    };
+  } else {
+    header.classList.add('hidden');
+  }
+
   const grid = el('tools-grid');
   grid.innerHTML = '';
+
+  // Empty state for a category that has no tools yet.
+  if (activeCategory && activeCategory !== 'All' && filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.style.cssText = 'grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 12px;color:var(--muted);';
+    empty.innerHTML = `
+      <div style="font-size:2.4rem;margin-bottom:10px;">📭</div>
+      <p style="margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--text);">No tools in <b>${escapeHtml(activeCategory)}</b> yet.</p>
+      <p style="margin:0;font-size:0.88rem;">Add the first tool in this category, or browse <b>${escapeHtml(activeCategory)}</b> guides on the blog.</p>
+    `;
+    grid.appendChild(empty);
+    el('pagination').innerHTML = '';
+    return;
+  }
 
   const loggedIssues = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]');
   const issueSlugs = new Set(loggedIssues.map((i) => i.slug));
@@ -779,6 +885,10 @@ function showDirectory(push = true) {
   }
   toolHistoryDepth = 0;
   activeToolSlug = null;
+  viewCategories = false;
+  activeCategory = 'All';
+  activeSort = 'popular';
+  currentPage = 1;
   resetMeta();
   if (cameFromTool) trackPageView(DEFAULT_TITLE, '/');
   el('tool-view').classList.add('hidden');

@@ -2169,6 +2169,20 @@
       "type": "website",
       "severity": "medium",
       "rule": "non-english-text",
+      "title": "Devanagari text in app.js",
+      "file": "app.js",
+      "evidence": "Public pages and tools must be 100% English.",
+      "fix": "Translate the visitor-facing text to English.",
+      "id": "892aa51920ea",
+      "status": "fixed",
+      "foundAt": "2026-12-11T10:41:04.863Z",
+      "lastSeenAt": "2026-12-11T10:41:04.863Z",
+      "fixedAt": "2026-12-11T10:43:27.352Z"
+    },
+    {
+      "type": "website",
+      "severity": "medium",
+      "rule": "non-english-text",
       "title": "Devanagari text in test_tool2.mjs",
       "file": "test_tool2.mjs",
       "evidence": "Public pages and tools must be 100% English.",
@@ -4092,7 +4106,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-11T10:20:25.982Z",
+  "updatedAt": "2026-12-11T10:43:27.352Z",
   "summary": {
     "open": 0,
     "security": 0,
