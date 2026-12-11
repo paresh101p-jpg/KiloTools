@@ -336,6 +336,60 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'job-offer-comparison-calculator-total-compensation': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const all = (s) => container.querySelectorAll(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const rankValue = (i) => (all('.joc-rank-row')[i]?.querySelector('.joc-total')?.dataset.value || '');
+
+    if (!q('.joc-ranking')) return { ok: true, message: 'skipped: job offer UI missing' };
+
+    // 1) Two seed offers, ranked by cost-of-living adjusted total.
+    if (all('.joc-offer').length !== 2) return { ok: false, message: 'seed should show 2 offers', actual: `offers=${all('.joc-offer').length}` };
+    if (all('.joc-rank-row').length !== 2) return { ok: false, message: 'ranking should list 2 offers', actual: `rows=${all('.joc-rank-row').length}` };
+    if (rankValue(0) !== '135600') return { ok: false, message: 'offer A adjusted total wrong', actual: rankValue(0) };
+    if (rankValue(1) !== '104347.83') return { ok: false, message: 'offer B cost-of-living adjusted total wrong', actual: rankValue(1) };
+    if (!text('.joc-winner').includes('Offer A')) return { ok: false, message: 'winner should be Offer A', actual: text('.joc-winner') };
+
+    // 2) Lower offer B's cost-of-living index to 100 → adjusted total becomes 120000.
+    const bCol = q('.joc-offer[data-offer="B"] .joc-col');
+    bCol.value = '100';
+    fire(bCol);
+    if (rankValue(1) !== '120000') return { ok: false, message: 'offer B adjusted total at index 100 wrong', actual: rankValue(1) };
+
+    // 3) Raise offer B base to 200000 → total 217200 becomes the best offer.
+    const bBase = q('.joc-offer[data-offer="B"] .joc-base');
+    bBase.value = '200000';
+    fire(bBase);
+    if (rankValue(0) !== '217200') return { ok: false, message: 'offer B total at 200k base wrong', actual: rankValue(0) };
+    if (!text('.joc-winner').includes('Offer B')) return { ok: false, message: 'winner should switch to Offer B', actual: text('.joc-winner') };
+
+    // 4) Add a third offer with a 300000 base → it takes first place.
+    q('.joc-add').click();
+    if (all('.joc-offer').length !== 3) return { ok: false, message: 'add offer did not append', actual: `offers=${all('.joc-offer').length}` };
+    const cBase = q('.joc-offer[data-offer="C"] .joc-base');
+    cBase.value = '300000';
+    fire(cBase);
+    if (rankValue(0) !== '300000') return { ok: false, message: 'new offer with 300k base should rank first', actual: rankValue(0) };
+
+    // 5) Remove the third offer → back to two.
+    q('.joc-offer[data-offer="C"] .joc-remove').click();
+    if (all('.joc-offer').length !== 2) return { ok: false, message: 'remove offer did not shrink list', actual: `offers=${all('.joc-offer').length}` };
+    if (all('.joc-rank-row').length !== 2) return { ok: false, message: 'ranking did not follow removal', actual: `rows=${all('.joc-rank-row').length}` };
+
+    // 6) Currency switch formats the same values in EUR.
+    const cur = q('#joc-currency');
+    cur.value = 'EUR';
+    fire(cur, 'change');
+    if (!text('.joc-total').includes('€')) return { ok: false, message: 'currency switch did not format in EUR', actual: text('.joc-total') };
+
+    // 7) Print action reports status without throwing.
+    q('.joc-print').click();
+    if (!text('.joc-status')) return { ok: false, message: 'print action gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');

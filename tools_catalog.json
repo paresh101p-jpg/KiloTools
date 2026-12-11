@@ -4555,6 +4555,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 216,
+      "slug": "job-offer-comparison-calculator-total-compensation",
+      "name": "Job Offer Comparison Calculator (Total Compensation)",
+      "category": "Resume & Career",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"8\" height=\"14\" rx=\"1.5\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"18\" rx=\"1.5\"/><path d=\"M6 11h2\"/><path d=\"M6 14h2\"/><path d=\"M16 7h2\"/><path d=\"M16 10h2\"/><path d=\"M16 13h2\"/></svg>",
+      "description": "Compare job offers on real total compensation. Enter base salary, signing and annual bonus, equity, retirement match, benefits, commute and cost of living to see which offer actually pays more — including a purchasing-power ranking, monthly gross, effective hourly rate, printable report, CSV export and a shareable link. 100% browser-based, nothing uploaded.",
+      "features": [
+        "Compare up to four offers side by side",
+        "Total comp from base, signing bonus, annual bonus, equity per year, retirement match and benefits",
+        "Cost-of-living adjusted ranking so an expensive city does not automatically win",
+        "Monthly gross and effective hourly rate for every offer",
+        "Eight currencies with locale-aware money formatting",
+        "Printable comparison report, CSV export and shareable result link"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }

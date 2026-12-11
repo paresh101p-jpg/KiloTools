@@ -477,6 +477,28 @@ async function runExactTests(page, baseUrl) {
         if (distA !== 'A: 2') failures.push(`grade-curve: scale-to-top A count should be 2, got "${distA}"`);
       }
     },
+    {
+      slug: 'job-offer-comparison-calculator-total-compensation',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=job-offer-comparison-calculator-total-compensation`, { waitUntil: 'networkidle' });
+        const offers = await page.locator('.joc-offer').count();
+        if (offers !== 2) failures.push(`job-offer: seed should show 2 offers, got ${offers}`);
+        const firstTotal = (await page.locator('.joc-rank-row').nth(0).locator('.joc-total').getAttribute('data-value') || '').trim();
+        if (firstTotal !== '135600') failures.push(`job-offer: offer A adjusted total should be 135600, got "${firstTotal}"`);
+        await page.fill('.joc-offer[data-offer="B"] .joc-base', '200000');
+        await page.locator('.joc-offer[data-offer="B"] .joc-base').dispatchEvent('input');
+        const newFirst = (await page.locator('.joc-rank-row').nth(0).locator('.joc-total').getAttribute('data-value') || '').trim();
+        if (newFirst !== '217200') failures.push(`job-offer: offer B at 200k base should rank first with 217200, got "${newFirst}"`);
+        const winner = (await page.textContent('.joc-winner') || '').trim();
+        if (!winner.includes('Offer B')) failures.push(`job-offer: winner line should name Offer B, got "${winner}"`);
+        await page.selectOption('#joc-currency', 'EUR');
+        const firstMoney = (await page.textContent('.joc-total') || '').trim();
+        if (!firstMoney.includes('€')) failures.push(`job-offer: EUR currency switch not applied, got "${firstMoney}"`);
+        await page.click('.joc-add');
+        const offers2 = await page.locator('.joc-offer').count();
+        if (offers2 !== 3) failures.push(`job-offer: add offer should reach 3, got ${offers2}`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

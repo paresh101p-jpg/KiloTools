@@ -5233,6 +5233,44 @@ export const TOOL_CONTENT = {
       scenario: 'A 10th-grade biology test out of 60 points averaged 61% and the top student scored 52/60. Rebuilding the class list in a spreadsheet and checking a square-root formula for 28 students took the teacher most of a lunch break, and three hand-typed scores had errors.',
       result: 'Pasting the gradebook list into the calculator converted every raw score, compared a flat +6 curve with scaling to the top score, and showed both means before choosing the flat curve. The letter distribution and printable report matched the gradebook on the first try, and the CSV went straight into the school system.'
     }
+  },
+  'job-offer-comparison-calculator-total-compensation': {
+    tagline: 'Compare job offers on real total compensation, not just base salary.',
+    intro: [
+      'A job offer is never just a salary number. Signing bonus, annual bonus, equity that vests over four years, retirement matching, health benefits, paid time off and the cost of commuting all change what a package is really worth — and a bigger base salary in an expensive city can easily leave you with less. This Job Offer Comparison Calculator puts every component in one place and ranks offers by purchasing power instead of headline pay.',
+      'You can compare up to four offers side by side in eight currencies. For each one the tool computes annual bonus value, equity per year, retirement match, total compensation, a cost-of-living adjusted total, monthly gross and an effective hourly rate based on your PTO. The ranking shows the winner and the exact yearly and monthly gap to the runner-up, and you can print a clean comparison, download a CSV or copy a shareable link. Everything is calculated in your browser — your salary details are never uploaded.'
+    ],
+    features: [
+      ['Up to four offers', 'Add, rename and remove offers to compare several packages side by side on the same screen.'],
+      ['Real total compensation', 'Base + signing bonus + annual bonus + equity per year + retirement match + benefits value − commute cost, all itemised.'],
+      ['Cost-of-living ranking', 'Each offer is divided by its cost-of-living index so a high salary in an expensive city is judged fairly against a lower one.'],
+      ['Monthly and hourly view', 'See monthly gross pay and an effective hourly rate that accounts for paid time off.'],
+      ['Eight currencies', 'USD, INR, EUR, GBP, CAD, AUD, SGD and AED, formatted with your locale’s separators.'],
+      ['Print, CSV and share link', 'Print a comparison report, export every field to CSV for a spreadsheet, or copy a link that reopens the same offers.']
+    ],
+    steps: [
+      'Pick the currency your offers are quoted in.',
+      'Enter each offer’s base salary, signing bonus, annual bonus percentage, equity grant and vesting years.',
+      'Add the retirement match, benefits value, yearly commute cost, PTO days and cost-of-living index (100 = your current city).',
+      'Press + Add offer to compare a third or fourth package — up to four at a time.',
+      'Check the purchasing-power ranking, the winner line and the yearly and monthly gap between the top two offers.',
+      'Print the comparison, download the CSV for your records, or copy the result link to share or reopen later.'
+    ],
+    faqs: [
+      ['Is the job offer comparison calculator free?', 'Yes. There is no account, no ads inside the tool, no watermark and no limit on how many comparisons you run.'],
+      ['Are my salary details uploaded?', 'No. Every calculation happens in your browser and the offers are only saved to your own localStorage; nothing is sent to a server.'],
+      ['How is total compensation calculated?', 'Base salary + signing bonus + (base × annual bonus %) + (equity grant ÷ vesting years) + (base × retirement match %) + benefits value − yearly commute cost. Income tax is not included.'],
+      ['What is the cost-of-living adjustment?', 'Each offer’s total is divided by its cost-of-living index ÷ 100. An offer in a city with index 120 needs 20% more pay to have the same purchasing power as one at 100.'],
+      ['Which index should I use?', 'Use any consistent index, such as a national cost-of-living index or your city’s index. Only the ratios matter, so 100 for your current city works well as a baseline.'],
+      ['Does it include taxes?', 'No. The comparison is gross compensation; take-home pay depends on your country, state and filing status. Use a tax calculator after you pick a favourite.'],
+      ['Can I share the comparison with someone?', 'Yes. Copy the result link — the offers, currency and values are encoded in the link and open the same comparison on another device.'],
+      ['Does it work on a phone and offline?', 'Yes. The layout stacks offer cards on small screens and the tool keeps working offline once it has loaded.']
+    ],
+    caseStudy: {
+      title: 'A product manager choosing between two offers in different cities',
+      scenario: 'Two offers looked close: one paid $110,000 in a city with a cost-of-living index of 115, the other $100,000 back home at index 100. The first offered 5% bonus and no equity, the second 10% bonus, $40,000 of equity over four years and a 5% retirement match, but a longer commute.',
+      result: 'Entering both packages showed the $100,000 offer was worth about $122,900 in total compensation and the $110,000 offer about $112,800 — and after the cost-of-living adjustment the lower salary was clearly ahead. The printable comparison made the decision easy to explain to family, and the CSV kept a record of the assumptions.'
+    }
   }
 };
 
