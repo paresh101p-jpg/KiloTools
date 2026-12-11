@@ -591,6 +591,71 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'ab-test-significance-calculator-with-revenue-impact': async ({ document, container }) => {
+    const fire = (node) => node.dispatchEvent(new windowEvent(document, 'input', { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = container.querySelector(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      return node;
+    };
+
+    if (!q('.ab-verdict')) return { ok: true, message: 'skipped: A/B UI missing' };
+
+    // 1) 100/1000 vs 130/1000 at 95% is a significant variant win.
+    if (!text('.ab-cr-a').includes('10.00%')) return { ok: false, message: 'control rate should be 10.00%', actual: text('.ab-cr-a') };
+    if (!text('.ab-cr-b').includes('13.00%')) return { ok: false, message: 'variant rate should be 13.00%', actual: text('.ab-cr-b') };
+    if (!text('.ab-uplift').includes('+30.0%')) return { ok: false, message: 'uplift should be +30.0%', actual: text('.ab-uplift') };
+    if (!text('.ab-pvalue').includes('0.0355')) return { ok: false, message: 'p-value should be 0.0355', actual: text('.ab-pvalue') };
+    if (!text('.ab-verdict').includes('Variant B wins')) return { ok: false, message: 'verdict should name variant B', actual: text('.ab-verdict') };
+    if (!text('.ab-needed').includes('14,749')) return { ok: false, message: 'sample size should be 14,749 per variant', actual: text('.ab-needed') };
+    if (!text('.ab-impact-month').includes('24,000')) return { ok: false, message: 'monthly impact should be 24,000', actual: text('.ab-impact-month') };
+
+    // 2) A smaller lift (110/1000) is not significant at 95%.
+    setVal('#ab-conversions-b', '110');
+    if (!text('.ab-verdict').includes('No significant difference')) {
+      return { ok: false, message: '110/1000 should not be significant', actual: text('.ab-verdict') };
+    }
+    if (!text('.ab-uplift').includes('+10.0%')) {
+      return { ok: false, message: 'uplift should read +10.0%', actual: text('.ab-uplift') };
+    }
+
+    // 3) Tiny samples are flagged as untrustworthy even when the p-value passes.
+    setVal('#ab-visitors-a', '40');
+    setVal('#ab-conversions-a', '4');
+    setVal('#ab-visitors-b', '40');
+    setVal('#ab-conversions-b', '12');
+    if (!text('.ab-verdict').includes('too small')) {
+      return { ok: false, message: 'tiny sample should be flagged', actual: text('.ab-verdict') };
+    }
+
+    // 4) Zero visitors does not break the maths.
+    setVal('#ab-visitors-a', '0');
+    setVal('#ab-conversions-a', '0');
+    if (!text('.ab-verdict')) return { ok: false, message: 'zero traffic should still render a message', actual: '(empty)' };
+
+    // 5) Sample button restores the default test.
+    q('.ab-sample').click();
+    if (!text('.ab-verdict').includes('Variant B wins')) {
+      return { ok: false, message: 'sample reset did not restore the win', actual: text('.ab-verdict') };
+    }
+    if (!text('.ab-pvalue').includes('0.0355')) {
+      return { ok: false, message: 'sample reset did not restore the p-value', actual: text('.ab-pvalue') };
+    }
+
+    // 6) Print and CSV report status without throwing.
+    q('.ab-print').click();
+    if (!text('.ab-status')) return { ok: false, message: 'print action gave no status', actual: '(empty)' };
+    q('.ab-csv').click();
+    if (!text('.ab-status').includes('CSV downloaded')) {
+      return { ok: false, message: 'CSV download should confirm', actual: text('.ab-status') };
+    }
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');

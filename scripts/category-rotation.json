@@ -2,10 +2,10 @@
   "version": 1,
   "lastIndex": 14,
   "lastCategory": "Marketing & SEO",
-  "totalRuns": 6,
+  "totalRuns": 7,
   "nextIndex": 15,
-  "nextCategory": "Data & Analytics",
-  "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run.",
+  "nextCategory": "Social Media & Creators",
+  "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run. Statistics & Data was picked out of order on 2026-12-11, so the pointer stays at slot 15.",
   "categories": {
     "US Finance & Tax": {
       "index": 1,
@@ -464,10 +464,10 @@
     },
     "Statistics & Data": {
       "index": 66,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-11",
+      "lastResult": "built",
+      "lastSlug": "ab-test-significance-calculator-with-revenue-impact"
     },
     "Science & Engineering": {
       "index": 67,

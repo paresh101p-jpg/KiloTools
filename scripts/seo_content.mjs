@@ -5386,6 +5386,45 @@ export const TOOL_CONTENT = {
       scenario: 'A small marketing team was about to launch a feature across a newsletter, three paid ad sets, two Instagram posts, a LinkedIn post and a partner’s blog. Their last launch produced four separate campaign names in GA4, two “email” and “Email” mediums, and one link that had been copied with the previous campaign’s tags still attached.',
       result: 'They built the first link, cleared the two failing checks (a capital letter in the source and a space in the creative name), and saved it as the reference. Section 6 tagged the remaining thirteen URLs in one pass — the two Instagram posts got their own campaign override — and the CSV went straight into the tracking sheet. The launch reported under one campaign, one medium and one source, with no duplicate tags and no cleanup the following week.'
     }
+  },
+  'ab-test-significance-calculator-with-revenue-impact': {
+    tagline: 'Find out whether your A/B test actually won — and what the lift is worth.',
+    intro: [
+      '“Variant B is 3% higher, ship it” is how teams make expensive mistakes. A difference of a few conversions is usually noise, and the only honest way to separate signal from noise is a significance test. This calculator runs a two-tailed two-proportion z-test on your two variants: it takes visitors and conversions for the control and the variant, returns the conversion rate of each, the relative uplift in percent, the absolute difference in percentage points, the z-score, the exact p-value and a confidence interval for the uplift.',
+      'It also answers the two questions a dashboard never does. The sample size planner tells you how much traffic each variant needs to detect the lift you actually care about at 80% power, and the business section turns the measured lift into extra conversions, monthly revenue and yearly revenue using your own traffic and conversion value. A verdict line states the outcome in plain language and warns you when the sample is too small to trust. Print a report for the growth meeting, export the metrics as CSV or copy a link that reopens the same numbers — all in the browser, with no account and no uploads.'
+    ],
+    features: [
+      ['Two-tailed z-test with a real p-value', 'Two-proportion test using the pooled standard error, with a normal CDF accurate to four decimals.'],
+      ['Relative and absolute lift', 'See “+30.0% better” and “+3.00 percentage points” — the numbers analytics tools disagree about.'],
+      ['Confidence interval for the uplift', 'A log-ratio interval shows the plausible range, so a wide interval never gets mistaken for a sure win.'],
+      ['Plain-language verdict', 'Winner, no significant difference, or sample too small — with the reason stated.'],
+      ['Sample size planner', 'Visitors needed per variant for any relative lift at 80% power, plus the progress and days at your traffic.'],
+      ['Revenue impact', 'Extra conversions, monthly revenue and yearly revenue if you ship the winning variant.'],
+      ['Print, CSV and share link', 'A printable report for the growth meeting, a CSV of every metric and a link that reopens the same test.']
+    ],
+    steps: [
+      'Enter the total visitors and total conversions for the control and for the variant, using the same date range.',
+      'Pick a confidence level — 95% is the normal choice, 99% when a mistake is expensive.',
+      'Read the verdict: the winner is only called when the p-value clears the threshold and the sample is large enough.',
+      'Check the confidence interval and the p-value before anyone says “ship it”.',
+      'In the planner, enter the smallest lift worth acting on to see how much traffic the test really needed.',
+      'Add monthly traffic and conversion value to see the revenue at stake, then print, export or share the result.'
+    ],
+    faqs: [
+      ['Is the A/B test calculator free?', 'Yes. There is no account, no ads inside the tool, no watermark and no limit on how many tests you check.'],
+      ['Are my test numbers uploaded?', 'No. The statistics run entirely in your browser and inputs are saved only to your own localStorage — nothing is sent to a server.'],
+      ['What test does it use?', 'A two-tailed two-proportion z-test on conversion rates, which is the standard test for A/B conversion data. The p-value is the chance of seeing a difference this large, or larger, if the two variants were really identical.'],
+      ['Is the p-value one-tailed or two-tailed?', 'Two-tailed, because you usually do not know in advance which variant will win. A one-tailed test would roughly halve the p-value and is only defensible when the direction was fixed before the test began.'],
+      ['Why does the tool say the sample is too small?', 'Below roughly 30 conversions per variant, the normal approximation behind the z-test gets shaky and small samples swing wildly. The tool still computes the numbers but refuses to call a winner.'],
+      ['How many visitors do I need?', 'It depends on the baseline rate and the lift. With a 10% baseline, detecting a 10% relative lift takes about 14,700 visitors per variant at 95% confidence and 80% power; detecting a 5% lift takes roughly four times as many.'],
+      ['Does a significant result mean the variant will keep winning?', 'No. Significance is evidence for the test window only. Seasonality, tracking changes or a novelty effect can all flip a result, so rerun the test or validate before you rebuild the whole funnel.'],
+      ['Can I use it for email, ads or app tests?', 'Yes. Any two groups with a visitor count and a conversion count work — email subjects, ad creatives, landing pages, onboarding flows or pricing pages.']
+    ],
+    caseStudy: {
+      title: 'A pricing page test that looked like a 3% win and was not',
+      scenario: 'A subscription team ran a new pricing-page headline for six days. The variant converted 13% against 10% on 1,000 visitors each, the dashboard showed “+30%”, and the team was ready to rebuild the page. One person ran the numbers first: the p-value was 0.0355 at 95% confidence, which is significant — but the confidence interval for the lift stretched from +1.7% to +66%, and the planner showed that a 10% lift needed nearly 14,700 visitors per variant.',
+      result: 'They kept the test running instead of rebuilding the page on six days of data. Traffic continued for three more weeks, the lift settled at about +11%, and the team shipped the headline with a measured revenue gain rather than a guessed one. The printed report became the standard “before we ship” attachment for every later test.'
+    }
   }
 };
 

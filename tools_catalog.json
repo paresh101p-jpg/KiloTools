@@ -4643,6 +4643,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 220,
+      "slug": "ab-test-significance-calculator-with-revenue-impact",
+      "name": "A/B Test Significance Calculator with Revenue Impact",
+      "category": "Statistics & Data",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20V10\"/><path d=\"M10 20V4\"/><path d=\"M16 20v-7\"/><path d=\"M22 20H2\"/><path d=\"M3 6l4-2 4 3 5-4 4 2\"/></svg>",
+      "description": "Run a two-tailed two-proportion z-test on A/B test results: conversion rates, relative uplift, z-score, p-value, confidence interval, significance verdict, the sample size needed for the lift you care about at 80% power, and the monthly and yearly revenue at stake. Printable report, CSV export and shareable link. Runs 100% in your browser.",
+      "features": [
+        "Two-tailed two-proportion z-test with an accurate p-value",
+        "Relative uplift, absolute percentage points and a log-ratio confidence interval",
+        "Clear verdict: winner, no significant difference, or sample too small to trust",
+        "Sample size planner for any relative lift at 80% power",
+        "Revenue impact per month and per year from your traffic and conversion value",
+        "Print report, CSV export, copy summary and shareable result link"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }

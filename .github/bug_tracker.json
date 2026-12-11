@@ -2943,16 +2943,16 @@
       "type": "website",
       "severity": "low",
       "rule": "catalog-category",
-      "title": "Unknown category \"Gaming & Fun\"",
+      "title": "Unknown category \"Data & Analytics\"",
       "file": "tools_catalog.json",
-      "evidence": "gta-6-stash-locator-map",
+      "evidence": "ab-test-significance-calculator-with-revenue-impact",
       "fix": "Use a category listed in catalog.categories.",
       "id": "705fd210d5f3",
       "status": "fixed",
       "foundAt": "2026-12-04T08:20:30.977Z",
-      "lastSeenAt": "2026-12-06T05:42:55.555Z",
-      "reopenedAt": "2026-12-05T18:36:32.485Z",
-      "fixedAt": "2026-12-06T10:53:46.258Z"
+      "lastSeenAt": "2026-12-11T17:20:59.454Z",
+      "reopenedAt": "2026-12-11T17:20:59.454Z",
+      "fixedAt": "2026-12-11T17:23:57.112Z"
     },
     {
       "type": "tool",
@@ -4148,7 +4148,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-11T17:12:23.102Z",
+  "updatedAt": "2026-12-11T17:26:11.082Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -4158,13 +4158,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 247,
-    "html": 444
+    "js": 248,
+    "html": 446
   },
   "lastFunctionalTests": {
-    "tested": 217,
-    "mounted": 217,
-    "interacted": 217,
+    "tested": 218,
+    "mounted": 218,
+    "interacted": 218,
     "failures": 0
   }
 }

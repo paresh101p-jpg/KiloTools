@@ -567,6 +567,25 @@ async function runExactTests(page, baseUrl) {
         if (bulkRows !== 2) failures.push(`utm-builder: bulk builder should tag 2 links, got ${bulkRows}`);
       }
     },
+    {
+      slug: 'ab-test-significance-calculator-with-revenue-impact',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=ab-test-significance-calculator-with-revenue-impact`, { waitUntil: 'networkidle' });
+        const control = (await page.textContent('.ab-cr-a') || '').trim();
+        if (!control.includes('10.00%')) failures.push(`ab-test: control rate should be 10.00%, got "${control}"`);
+        const verdict = (await page.textContent('.ab-verdict') || '').trim();
+        if (!verdict.includes('Variant B wins')) failures.push(`ab-test: sample should show a variant win, got "${verdict}"`);
+        const needed = (await page.textContent('.ab-needed') || '').trim();
+        if (!needed.includes('14,749')) failures.push(`ab-test: sample size should be 14,749, got "${needed}"`);
+        await page.fill('#ab-conversions-b', '110');
+        await page.locator('#ab-conversions-b').dispatchEvent('input');
+        const weak = (await page.textContent('.ab-verdict') || '').trim();
+        if (!weak.includes('No significant difference')) failures.push(`ab-test: 110/1000 should not be significant, got "${weak}"`);
+        await page.click('.ab-sample');
+        const reset = (await page.textContent('.ab-pvalue') || '').trim();
+        if (!reset.includes('0.0355')) failures.push(`ab-test: sample reset should restore p=0.0355, got "${reset}"`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }
