@@ -1149,6 +1149,17 @@ export function mountLabelCropTool(container, marketKey) {
         });
         act.appendChild(adj);
         act.appendChild(toggle);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = 'Delete';
+        del.style.cssText = 'color:#b91c1c;border-color:#fecaca;background:#fef2f2';
+        del.addEventListener('click', () => {
+          const idx = meta.boxes.indexOf(box);
+          if (idx !== -1) meta.boxes.splice(idx, 1);
+          renderCards();
+          updateCount();
+        });
+        act.appendChild(del);
         card.appendChild(act);
         cards.appendChild(card);
       }
