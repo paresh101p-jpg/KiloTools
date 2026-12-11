@@ -44,6 +44,79 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'free-ai-resume-builder-with-ats-score-checker': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const setVal = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (!el) return null;
+      el.value = value;
+      fire(el);
+      return el;
+    };
+    const score = () => {
+      const el = container.querySelector('#rb-score-value');
+      return el ? Number(el.textContent) : NaN;
+    };
+    if (!container.querySelector('#rb-ats-run') || !container.querySelector('#rb-score-value')) {
+      return { ok: true, message: 'skipped: missing resume controls' };
+    }
+
+    // 1. Empty resume must score near zero.
+    const reset = container.querySelector('#rb-reset');
+    reset.click();
+    reset.click();
+    const emptyScore = score();
+    if (!(emptyScore <= 10)) return { ok: false, message: 'empty resume should score <= 10', actual: 'score ' + emptyScore };
+
+    // 2. A complete, keyword-matched resume must score high.
+    setVal('#rb-name', 'Priya Raman');
+    setVal('#rb-email', 'priya@example.com');
+    setVal('#rb-phone', '+1 415 555 0111');
+    setVal('#rb-location', 'Austin, TX');
+    setVal('#rb-linkedin', 'linkedin.com/in/priya');
+    setVal(
+      '#rb-summary',
+      'Data analyst with 5 years of experience. Built dashboards that cut reporting time by 40% and grew activation 18%. Strong in SQL, Python and stakeholder communication.'
+    );
+    setVal('#rb-role-0', 'Data Analyst');
+    setVal('#rb-company-0', 'Northwind');
+    setVal('#rb-start-0', '2021');
+    setVal('#rb-end-0', 'Present');
+    setVal(
+      '#rb-bullets-0',
+      'Built 12 dashboards that reduced reporting time by 40%.\nAutomated weekly reports in Python, saving 9 hours per week.\nLed a migration to Snowflake that cut query cost by 25%.\nTrained 14 analysts on SQL best practices.'
+    );
+    setVal('#rb-skills', 'SQL, Python, Tableau, Snowflake, dbt, Excel, Statistics, A/B testing, Data modeling, Stakeholder communication');
+    setVal('#rb-jd', 'We need a data analyst with SQL, Python and Tableau experience. Familiarity with Snowflake and dbt is required. Experience with Kubernetes is a plus.');
+    container.querySelector('#rb-ats-run').click();
+
+    const filledScore = score();
+    if (!(filledScore >= 65 && filledScore <= 100)) {
+      return { ok: false, message: 'complete resume should score 65-100', actual: 'score ' + filledScore };
+    }
+    if (!(filledScore > emptyScore + 50)) {
+      return { ok: false, message: 'score should react to resume content', actual: `${emptyScore} -> ${filledScore}` };
+    }
+
+    // 3. Keyword gap detection must name matched and missing words.
+    const chips = (sel) =>
+      [...container.querySelectorAll(sel + ' .rb-chip')].map((c) => c.textContent.trim().toLowerCase());
+    const matched = chips('#rb-ats-host .rb-kw-col:first-child').join(' ');
+    const missing = chips('#rb-ats-host .rb-kw-col:last-child').join(' ');
+    if (!matched.includes('sql') || !matched.includes('python')) {
+      return { ok: false, message: 'matched keywords should include sql and python', actual: matched };
+    }
+    if (!missing.includes('kubernetes')) {
+      return { ok: false, message: 'missing keywords should include kubernetes', actual: missing };
+    }
+
+    // 4. The preview must render the candidate and the role.
+    const page = container.querySelector('#rb-page').textContent;
+    if (!page.includes('Priya Raman') || !page.includes('Data Analyst')) {
+      return { ok: false, message: 'preview should show name and role', actual: page.slice(0, 80) };
+    }
+    return { ok: true };
+  },
   'qr-code-generator': async ({ document, container }) => {
     const url = container.querySelector('#qr-url');
     const compact = container.querySelector('#qr-compact-on');
