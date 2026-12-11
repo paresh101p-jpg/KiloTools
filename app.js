@@ -476,9 +476,8 @@ function renderCategories() {
     addChip(cat, cat, cat === activeCategory, 'popular');
   });
 
-  // "View All Categories" card view when there are more categories than chips shown.
-  const shownCats = 1 + Math.min(4, uniqueCats.length);
-  if (uniqueCats.length > shownCats) {
+  // "View All Categories" card view at the end of the category list.
+  if (uniqueCats.length > 0) {
     const allBtn = document.createElement('button');
     allBtn.className = 'cat-tab view-all-btn';
     allBtn.textContent = `📂 View All Categories (${uniqueCats.length})`;

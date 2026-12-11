@@ -4,6 +4,14 @@
 
 ---
 
+## 🚨 Mandatory First Step: GitHub & Firebase Live Check
+
+जब भी यूज़र कुछ भी पूछे या कोई भी काम करने को बोले, तो **जवाब देने या कोई भी बदलाव करने से पहले**:
+1. **GitHub (`origin/master`) check करें** (`git fetch origin` और `git status` / `git show origin/master:...`) ताकि latest GitHub changes दिख जाएं।
+2. **Firebase live (`https://toolsmaya.com`) check करें** (live site/hosting status देखें) और जो latest change हुआ है उसे देखकर ही आगे काम करें।
+
+---
+
 ## 🔍 Step 0: Tool Research & Suggestion (नया)
 
 हर नए टूल से पहले रिसर्च करनी होगी:
