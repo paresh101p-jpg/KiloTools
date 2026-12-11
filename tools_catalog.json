@@ -4621,6 +4621,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 219,
+      "slug": "utm-campaign-link-builder-with-bulk-tracking-export",
+      "name": "UTM Campaign Link Builder with Bulk Tracking Export",
+      "category": "Marketing & SEO",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/><path d=\"M8 20H4v-4\"/></svg>",
+      "description": "Build GA4-compatible campaign links with utm_source, utm_medium, utm_campaign, utm_term and utm_content plus the optional GA4 parameters. Score the naming for lowercase, spacing, length and PII, inspect already-tagged links, bulk-tag up to 200 URLs, save campaigns on your device, print a campaign sheet and export CSV. Runs 100% in your browser.",
+      "features": [
+        "All five UTM parameters plus utm_id, source_platform, creative_format and marketing_tactic",
+        "Naming score out of 100 with fixes for lowercase, spaces, length and personal data",
+        "Presets for newsletter, cpc and social campaigns with source and medium datalists",
+        "Inspect an existing tagged link and load its values back into the form",
+        "Bulk-tag up to 200 URLs at once, with per-line campaign overrides",
+        "Saved campaigns, printable campaign sheet, CSV export and shareable setup link"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }

@@ -5348,6 +5348,44 @@ export const TOOL_CONTENT = {
       scenario: 'A two-person SaaS had $100,000 in the bank, $22,000 of monthly revenue growing about 3% a month, $30,000 of fixed costs, hosting and payment fees around 12% of revenue, and a $20,000 server contract due in month three. The founders believed they had “about seven months” because they divided cash by total spend.',
       result: 'The forecast showed a 10.5-month runway with cash running out mid-way through month 11 and break-even only around month 16 — so the real gap was growth, not the cash balance. Running the bear scenario at 1% growth cut the runway to 8 months, which started a cost review, while the bull case at 5% kept them solvent past 18 months. The CSV became the base of their next investor update.'
     }
+  },
+  'utm-campaign-link-builder-with-bulk-tracking-export': {
+    tagline: 'Tag campaign links correctly the first time, then bulk-tag a whole launch in one go.',
+    intro: [
+      'UTM parameters look simple until the first report: Newsletter and newsletter show up as two sources, spaces turn into %20, one link carries three campaign names, and nobody can remember which URL went into the Instagram bio. This builder keeps the five standard parameters — source, medium, campaign, term and content — plus the four optional GA4 fields in one form, rebuilds the tagged URL live, and scores the naming before it reaches analytics.',
+      'The score is a checklist, not a mystery: a valid http(s) landing page, the three required parameters, lowercase values, no spaces, sensible lengths, no emails or phone numbers, no #fragment and no duplicate utm_ tags, and https on the page. Each failed check tells you exactly what to fix. It also works the other way round — paste a link a partner sent you and the builder reads its tags back into the form — and it will bulk-tag up to 200 URLs at once, with a per-line campaign override, then export the whole set as CSV. Save campaigns on your device, print a campaign sheet, or copy a setup link that reopens the same parameters. Everything runs in your browser and nothing is uploaded.'
+    ],
+    features: [
+      ['Five standard parameters plus GA4 extras', 'utm_source, utm_medium, utm_campaign, utm_term and utm_content, plus utm_id, utm_source_platform, utm_creative_format and utm_marketing_tactic.'],
+      ['Naming score with a fix list', 'A 100-point checklist for required tags, lowercase values, spacing, length, personal data, fragments and duplicate tags.'],
+      ['Live tagged URL', 'The link rebuilds on every keystroke, and any existing utm_ parameters on the page URL are replaced rather than duplicated.'],
+      ['Inspect an existing link', 'Paste a tagged URL from a partner or agency and load its values straight back into the form.'],
+      ['Bulk tagging', 'Up to 200 URLs at once, with “ | campaign ” overrides per line, then a CSV with the base URL, tags, tagged link and validity.'],
+      ['Saved campaigns and printable sheet', 'Keep up to 50 campaigns in this browser, print a clean campaign sheet or copy a setup link that reopens the parameters.']
+    ],
+    steps: [
+      'Paste the full landing page URL, including https:// and the domain.',
+      'Fill utm_source, utm_medium and utm_campaign — or tap a preset for newsletter, cpc or social.',
+      'Add utm_term for paid keywords and utm_content for the ad or link variant.',
+      'Open the optional GA4 parameters if you report on campaign IDs, platforms, creative formats or tactics.',
+      'Read the score and clear every failing check until the link is tracking ready.',
+      'Copy the link, save the campaign, or paste a list of URLs into section 6 and export the whole campaign as CSV.'
+    ],
+    faqs: [
+      ['Is the UTM builder free?', 'Yes. There is no account, no ads inside the tool, no watermark and no limit on how many links you build, save or export.'],
+      ['Are my links uploaded?', 'No. The tags are assembled in your browser and saved campaigns live only in your own localStorage — nothing is sent to a server.'],
+      ['Which parameters does GA4 actually need?', 'Source, medium and campaign are the three that GA4 uses to group traffic. Term and content are optional but worth adding for paid search and for comparing two creatives in the same campaign.'],
+      ['Why does case matter in UTM values?', 'Analytics tools treat values as case-sensitive strings in most reports, so Newsletter and newsletter can appear as two separate sources. Keep everything lowercase and hyphenated so the report stays clean.'],
+      ['What happens if I tag a URL that already has utm_ parameters?', 'The builder removes the old utm_ values before adding yours, so a link is never double-tagged. The page URL field also warns you when it spots existing tags.'],
+      ['Can I tag a whole list of URLs at once?', 'Yes. Section 6 accepts one URL per line, up to 200 lines, and you can add “ | campaign-name ” to a line to override the campaign for that row before exporting the CSV.'],
+      ['Should I use a #fragment in the landing page URL?', 'No. A #section is never sent to the server and can hide the tracking parameters from some tools, so point the campaign at the clean page URL instead.'],
+      ['Does it work on a phone and offline?', 'Yes. The form stacks on small screens and the tool keeps working offline once it has loaded.']
+    ],
+    caseStudy: {
+      title: 'A 14-link product launch, tagged correctly the first time',
+      scenario: 'A small marketing team was about to launch a feature across a newsletter, three paid ad sets, two Instagram posts, a LinkedIn post and a partner’s blog. Their last launch produced four separate campaign names in GA4, two “email” and “Email” mediums, and one link that had been copied with the previous campaign’s tags still attached.',
+      result: 'They built the first link, cleared the two failing checks (a capital letter in the source and a space in the creative name), and saved it as the reference. Section 6 tagged the remaining thirteen URLs in one pass — the two Instagram posts got their own campaign override — and the CSV went straight into the tracking sheet. The launch reported under one campaign, one medium and one source, with no duplicate tags and no cleanup the following week.'
+    }
   }
 };
 

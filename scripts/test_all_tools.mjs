@@ -542,6 +542,31 @@ async function runExactTests(page, baseUrl) {
         if (!longer.includes('18+')) failures.push(`runway: extra cash should reach 18+ months, got "${longer}"`);
       }
     },
+    {
+      slug: 'utm-campaign-link-builder-with-bulk-tracking-export',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=utm-campaign-link-builder-with-bulk-tracking-export`, { waitUntil: 'networkidle' });
+        const score = (await page.textContent('.utm-score') || '').trim();
+        if (!score.includes('100 / 100')) failures.push(`utm-builder: sample campaign should score 100, got "${score}"`);
+        const url = (await page.textContent('.utm-url') || '').trim();
+        if (!url.includes('utm_source=newsletter')) failures.push(`utm-builder: tagged URL missing utm_source, got "${url.slice(0, 90)}"`);
+        await page.fill('#utm-source', 'News Letter');
+        await page.locator('#utm-source').dispatchEvent('input');
+        const messy = (await page.textContent('.utm-score') || '').trim();
+        if (!messy.includes('80 / 100')) failures.push(`utm-builder: messy source should score 80, got "${messy}"`);
+        await page.click('.utm-clear');
+        const reset = (await page.textContent('.utm-score') || '').trim();
+        if (!reset.includes('100 / 100')) failures.push(`utm-builder: sample reset should restore 100, got "${reset}"`);
+        await page.click('.utm-save');
+        const savedRows = await page.locator('.utm-saved-row').count();
+        if (savedRows !== 1) failures.push(`utm-builder: save should add one row, got ${savedRows}`);
+        await page.fill('.utm-bulk-input', 'https://example.com/one\nhttps://example.com/two | launch-b');
+        await page.locator('.utm-bulk-input').dispatchEvent('input');
+        await page.click('.utm-bulk-run');
+        const bulkRows = await page.locator('.utm-bulk-ok').count();
+        if (bulkRows !== 2) failures.push(`utm-builder: bulk builder should tag 2 links, got ${bulkRows}`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

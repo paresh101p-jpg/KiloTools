@@ -489,6 +489,108 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'utm-campaign-link-builder-with-bulk-tracking-export': async ({ document, container }) => {
+    const fire = (node) => node.dispatchEvent(new windowEvent(document, 'input', { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const all = (s) => container.querySelectorAll(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = container.querySelector(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      return node;
+    };
+
+    if (!q('.utm-score')) return { ok: true, message: 'skipped: UTM UI missing' };
+
+    // 1) Sample campaign: newsletter / email / spring-launch-2026 / hero-cta scores 100.
+    if (!text('.utm-score').includes('100 / 100')) {
+      return { ok: false, message: 'sample campaign should score 100', actual: text('.utm-score') };
+    }
+    if (!text('.utm-score-label').includes('Tracking-ready')) {
+      return { ok: false, message: 'sample campaign should read tracking-ready', actual: text('.utm-score-label') };
+    }
+    if (!text('.utm-url').includes('utm_source=newsletter')) {
+      return { ok: false, message: 'tagged URL missing utm_source', actual: text('.utm-url') };
+    }
+    if (!text('.utm-url').includes('utm_campaign=spring-launch-2026')) {
+      return { ok: false, message: 'tagged URL missing utm_campaign', actual: text('.utm-url') };
+    }
+    if (all('.utm-check-fail').length !== 0) {
+      return { ok: false, message: 'clean sample should have no failing checks', actual: `${all('.utm-check-fail').length} failing` };
+    }
+
+    // 2) Messy source loses lowercase and spacing points (100 - 20 = 80).
+    setVal('#utm-source', 'News Letter');
+    if (!text('.utm-score').includes('80 / 100')) {
+      return { ok: false, message: 'mixed-case source with a space should score 80', actual: text('.utm-score') };
+    }
+    if (all('.utm-check-fail').length !== 2) {
+      return { ok: false, message: 'mixed-case source should fail exactly two checks', actual: `${all('.utm-check-fail').length} failing` };
+    }
+
+    // 3) Restoring the source returns to 100, then dropping the campaign costs 10.
+    setVal('#utm-source', 'newsletter');
+    if (!text('.utm-score').includes('100 / 100')) {
+      return { ok: false, message: 'restored source should score 100 again', actual: text('.utm-score') };
+    }
+    setVal('#utm-campaign', '');
+    if (!text('.utm-score').includes('90 / 100')) {
+      return { ok: false, message: 'missing campaign should score 90', actual: text('.utm-score') };
+    }
+
+    // 4) Sample reset restores the clean campaign.
+    q('.utm-clear').click();
+    if (!text('.utm-score').includes('100 / 100')) {
+      return { ok: false, message: 'sample reset did not restore the score', actual: text('.utm-score') };
+    }
+
+    // 5) Saving adds one row and the count reflects it.
+    q('.utm-save').click();
+    if (all('.utm-saved-row').length !== 1) {
+      return { ok: false, message: 'save should add one campaign row', actual: `${all('.utm-saved-row').length} rows` };
+    }
+    if (!text('.utm-saved-count').includes('1 of 50')) {
+      return { ok: false, message: 'saved count should read 1 of 50', actual: text('.utm-saved-count') };
+    }
+
+    // 6) Bulk builder tags valid lines and flags the invalid one.
+    const bulk = q('.utm-bulk-input');
+    bulk.value = 'https://example.com/one\nhttps://example.com/two | launch-b\nnot a url';
+    fire(bulk);
+    q('.utm-bulk-run').click();
+    if (all('.utm-bulk-row').length !== 3) {
+      return { ok: false, message: 'bulk builder should list three rows', actual: `${all('.utm-bulk-row').length} rows` };
+    }
+    if (all('.utm-bulk-ok').length !== 2) {
+      return { ok: false, message: 'bulk builder should accept two valid URLs', actual: `${all('.utm-bulk-ok').length} valid` };
+    }
+    if (!text('.utm-bulk-count').includes('2 ready')) {
+      return { ok: false, message: 'bulk count should read 2 ready', actual: text('.utm-bulk-count') };
+    }
+
+    // 7) Inspecting an existing tagged link loads its values back into the form.
+    setVal('.utm-parse', 'https://example.com/sale?utm_source=google&utm_medium=cpc&utm_campaign=brand');
+    q('.utm-parse-btn').click();
+    const source = q('#utm-source');
+    if (!source || source.value !== 'google') {
+      return { ok: false, message: 'inspect should load utm_source into the form', actual: source ? source.value : '(missing)' };
+    }
+    if (!text('.utm-parse-out').includes('3 UTM parameters found')) {
+      return { ok: false, message: 'inspect should report three parameters', actual: text('.utm-parse-out') };
+    }
+
+    // 8) Print and CSV actions report status without throwing.
+    q('.utm-print').click();
+    if (!text('.utm-status')) return { ok: false, message: 'print action gave no status', actual: '(empty)' };
+    q('.utm-csv').click();
+    if (!text('.utm-status').includes('CSV downloaded')) {
+      return { ok: false, message: 'CSV download should confirm', actual: text('.utm-status') };
+    }
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');
