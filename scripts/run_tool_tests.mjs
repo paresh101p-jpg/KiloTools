@@ -272,6 +272,70 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'test-grade-curve-calculator-for-teachers': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const all = (s) => container.querySelectorAll(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+
+    if (!q('.gcc-table')) return { ok: true, message: 'skipped: grade curve UI missing' };
+
+    // 1) Seed class: 88, 92, 75, 60, 45 out of 100 → mean 72.0, flat +5 → 77.0.
+    if (all('.gcc-row').length !== 5) return { ok: false, message: 'seed class should have 5 rows', actual: `rows=${all('.gcc-row').length}` };
+    if (!text('.gcc-mean-before').includes('72.0%')) return { ok: false, message: 'seed mean before wrong', actual: text('.gcc-mean-before') };
+    if (!text('.gcc-mean-after').includes('77.0%')) return { ok: false, message: 'flat +5 mean after wrong', actual: text('.gcc-mean-after') };
+    const firstNew = () => (q('.gcc-row .gcc-new')?.textContent || '').trim();
+    const lastNew = () => {
+      const rows = all('.gcc-row');
+      return rows.length ? (rows[rows.length - 1].querySelector('.gcc-new')?.textContent || '').trim() : '';
+    };
+    if (firstNew() !== '93.0%') return { ok: false, message: 'flat +5 on 88 should be 93.0', actual: firstNew() };
+    if (lastNew() !== '50.0%') return { ok: false, message: 'flat +5 on 45 should be 50.0', actual: lastNew() };
+    if ((text('.gcc-dist-A') || '') !== 'A: 2') return { ok: false, message: 'flat distribution A count wrong', actual: text('.gcc-dist-A') };
+    if ((text('.gcc-dist-F') || '') !== 'F: 1') return { ok: false, message: 'flat distribution F count wrong', actual: text('.gcc-dist-F') };
+
+    // 2) Square root curve: 88 → 10√88 = 93.8, 45 → 67.1.
+    const sel = q('#gcc-method');
+    sel.value = 'sqrt';
+    fire(sel, 'change');
+    if (firstNew() !== '93.8%') return { ok: false, message: 'sqrt curve on 88 wrong', actual: firstNew() };
+    if (lastNew() !== '67.1%') return { ok: false, message: 'sqrt curve on 45 wrong', actual: lastNew() };
+
+    // 3) Target average 80: shift +8 → 96.0 for 88 and mean 80.0.
+    sel.value = 'target';
+    fire(sel, 'change');
+    if (firstNew() !== '96.0%') return { ok: false, message: 'target average shift on 88 wrong', actual: firstNew() };
+    if (!text('.gcc-mean-after').includes('80.0%')) return { ok: false, message: 'target average mean wrong', actual: text('.gcc-mean-after') };
+
+    // 4) Scale to highest: 92 → 100.0, 88 → 95.7.
+    sel.value = 'top';
+    fire(sel, 'change');
+    const secondNew = (all('.gcc-row')[1]?.querySelector('.gcc-new')?.textContent || '').trim();
+    if (secondNew !== '100.0%') return { ok: false, message: 'scale-to-top highest should be 100.0', actual: secondNew };
+    if (firstNew() !== '95.7%') return { ok: false, message: 'scale-to-top on 88 should be 95.7', actual: firstNew() };
+
+    // 5) Max points guard: out of 50 keeps only the 45 score, out of 40 rejects all, out of 100 restores all.
+    const maxIn = q('#gcc-max');
+    maxIn.value = '50';
+    fire(maxIn);
+    if (all('.gcc-row').length !== 1) return { ok: false, message: 'out-of-50 should keep only the 45 score', actual: `rows=${all('.gcc-row').length}` };
+    maxIn.value = '40';
+    fire(maxIn);
+    if (all('.gcc-row').length !== 0) return { ok: false, message: 'scores above max should be rejected', actual: `rows=${all('.gcc-row').length}` };
+    maxIn.value = '100';
+    fire(maxIn);
+    if (all('.gcc-row').length !== 5) return { ok: false, message: 'restoring max should show 5 rows', actual: `rows=${all('.gcc-row').length}` };
+
+    // 6) Empty list clears results; sample button restores them.
+    const scoresIn = q('.gcc-scores');
+    scoresIn.value = '';
+    fire(scoresIn);
+    if (all('.gcc-row').length !== 0) return { ok: false, message: 'clearing scores should clear rows', actual: `rows=${all('.gcc-row').length}` };
+    q('.gcc-sample').click();
+    if (all('.gcc-row').length !== 5) return { ok: false, message: 'sample button should restore 5 rows', actual: `rows=${all('.gcc-row').length}` };
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');

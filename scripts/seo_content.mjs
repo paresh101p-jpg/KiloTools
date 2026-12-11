@@ -5196,6 +5196,43 @@ export const TOOL_CONTENT = {
       scenario: 'Maya had four days before a pharmacology final and 320 drug terms spread across lecture slides. Quizlet wanted an account for offline study, and printing from the slides wasted hours of cutting and taping.',
       result: 'She pasted the term list into Bulk import, studied the due queue each morning, and printed 10-per-page sheets for the two topics that kept slipping. Cards she missed came back the next day automatically, and the CSV backup let her reopen the deck on her tablet.'
     }
+  },
+  'test-grade-curve-calculator-for-teachers': {
+    tagline: 'Curve a class test with clear math, class statistics and a printable report.',
+    intro: [
+      'Curving a test should not require a spreadsheet formula you have to re-check at 11 pm. This Test Grade Curve Calculator for Teachers takes your whole class list at once, converts raw points to percentages using your test maximum, and applies the curve method you choose: a flat point boost, scaling the top score to 100%, a square-root curve, or shifting the class to a target average.',
+      'Every student gets a curved percentage and a letter grade from a scale you control, and the page shows the class mean, median and highest score before and after the curve, plus the letter-grade distribution. A comparison table puts all four methods side by side so you can pick the fairest one, and the printable report or CSV export gives you a clean record for your gradebook. Nothing is uploaded — scores stay in your browser.'
+    ],
+    features: [
+      ['Whole-class input', 'Paste one student per line as “Name, score” or plain scores; the parser ignores blank lines and reports invalid entries.'],
+      ['Four curve methods', 'Flat points added to everyone, scale so the highest score becomes 100%, square-root curve (10 × √score) or shift the class to a target average.'],
+      ['Test maximum aware', 'Set what the test was out of (for example 60 points) and raw scores are converted to percentages before curving.'],
+      ['Before/after statistics', 'Class mean, median and highest score before and after the curve, plus a letter-grade distribution (A to F).'],
+      ['Method comparison', 'See the average and top score each curve method would produce for the same class before committing to one.'],
+      ['Report, CSV and share link', 'Print a clean curved-grades report, download a CSV for your gradebook, or copy a link that reopens the same setup.']
+    ],
+    steps: [
+      'Enter what the test was out of, then paste your class list — one “Name, score” per line (or just the scores).',
+      'Pick a curve method: flat points, scale to highest, square root or target class average.',
+      'Adjust the points to add, or the target average, and choose whether curved scores cap at 100%.',
+      'Check the class statistics and the comparison table to see which method is fairest for this test.',
+      'Adjust the letter-grade cut-offs if your school uses a different scale, then review each student’s curved score and grade.',
+      'Print the report, download the CSV for your gradebook, or copy the result link to reopen the same setup.'
+    ],
+    faqs: [
+      ['Is the grade curve calculator free?', 'Yes. There is no account, no ads inside the tool, no watermark and no limit on how many classes you curve.'],
+      ['Are my students’ scores uploaded?', 'No. All parsing and math happens in your browser; scores are saved only in your own localStorage if you keep the page open.'],
+      ['Which curve method should I use?', 'A flat curve is simplest and transparent. Scaling to the highest score rewards a class that found the test hard. Square root lifts low scores more than high ones, and the target-average curve is best when you need the class mean to land on a specific value.'],
+      ['Does it handle tests marked out of 60 or 80?', 'Yes. Enter the maximum points at the top; raw scores are converted to percentages before any curve is applied.'],
+      ['What happens to scores that go above 100%?', 'With the “Cap curved scores at 100%” option on (the default), curved scores stop at 100%. Turn it off if your school allows bonus percentages.'],
+      ['Can I use a different letter-grade scale?', 'Yes. The A, B, C and D minimum percentages are editable inputs, so you can match a 10-point, 7-point or custom scale.'],
+      ['Does it work on a phone?', 'Yes. The layout is mobile-first, the results table scrolls horizontally on small screens, and the tool works offline after it loads.']
+    ],
+    caseStudy: {
+      title: 'A biology teacher curving a test that averaged 61%',
+      scenario: 'A 10th-grade biology test out of 60 points averaged 61% and the top student scored 52/60. Rebuilding the class list in a spreadsheet and checking a square-root formula for 28 students took the teacher most of a lunch break, and three hand-typed scores had errors.',
+      result: 'Pasting the gradebook list into the calculator converted every raw score, compared a flat +6 curve with scaling to the top score, and showed both means before choosing the flat curve. The letter distribution and printable report matched the gradebook on the first try, and the CSV went straight into the school system.'
+    }
   }
 };
 

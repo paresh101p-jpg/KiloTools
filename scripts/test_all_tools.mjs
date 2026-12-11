@@ -459,6 +459,24 @@ async function runExactTests(page, baseUrl) {
         if (preview !== 4) failures.push(`flashcard-maker: print preview should show 4 cards, got ${preview}`);
       }
     },
+    {
+      slug: 'test-grade-curve-calculator-for-teachers',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=test-grade-curve-calculator-for-teachers`, { waitUntil: 'networkidle' });
+        const meanBefore = (await page.textContent('.gcc-mean-before') || '').trim();
+        if (!meanBefore.includes('72.0%')) failures.push(`grade-curve: seed mean before should be 72.0, got "${meanBefore}"`);
+        const meanAfter = (await page.textContent('.gcc-mean-after') || '').trim();
+        if (!meanAfter.includes('77.0%')) failures.push(`grade-curve: flat +5 mean after should be 77.0, got "${meanAfter}"`);
+        await page.selectOption('#gcc-method', 'sqrt');
+        const sqrtFirst = (await page.textContent('.gcc-row .gcc-new') || '').trim();
+        if (sqrtFirst !== '93.8%') failures.push(`grade-curve: sqrt curve on 88 should be 93.8, got "${sqrtFirst}"`);
+        await page.selectOption('#gcc-method', 'top');
+        const topSecond = (await page.locator('.gcc-row').nth(1).locator('.gcc-new').textContent() || '').trim();
+        if (topSecond !== '100.0%') failures.push(`grade-curve: top score should scale to 100.0, got "${topSecond}"`);
+        const distA = (await page.textContent('.gcc-dist-A') || '').trim();
+        if (distA !== 'A: 2') failures.push(`grade-curve: scale-to-top A count should be 2, got "${distA}"`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

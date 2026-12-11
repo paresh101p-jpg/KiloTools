@@ -4533,6 +4533,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 215,
+      "slug": "test-grade-curve-calculator-for-teachers",
+      "name": "Test Grade Curve Calculator for Teachers",
+      "category": "Teachers & Classroom",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"/><path d=\"M3 20V4\"/><path d=\"M6 16c3-9 9-12 15-12\"/><circle cx=\"9\" cy=\"11\" r=\"1.6\"/><circle cx=\"15\" cy=\"7\" r=\"1.6\"/></svg>",
+      "description": "Curve a class test in seconds. Paste scores, choose a flat, scale-to-highest, square-root or target-average curve, and get curved percentages with letter grades, class statistics, a method comparison and a printable report. 100% browser-based — no uploads, no signup.",
+      "features": [
+        "Paste a whole class list once — “Name, score” or plain scores",
+        "Four curve methods: flat points, scale to highest, square root and target average",
+        "Set the test maximum so raw points convert to percentages correctly",
+        "Before/after mean, median and highest score with letter-grade distribution",
+        "Side-by-side comparison of every curve method on the same class",
+        "Printable report, CSV export and shareable result link — all client-side"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }
