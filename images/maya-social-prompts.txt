@@ -1,0 +1,7 @@
+# Maya Social Post Prompts (ToolsMaya)
+# Har naye/updated tool ka prompt yahan append hota hai. Purane entries delete/overwrite mat karna.
+# Format:
+# DATE: YYYY-MM-DD
+# TOOL: <tool name> (<slug>)
+# TYPE: NEW TOOL | TOOL UPDATE
+# PROMPT: <ready-to-use 3:4 Instagram/Facebook image prompt>
