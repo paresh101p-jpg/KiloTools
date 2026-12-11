@@ -236,7 +236,8 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;">
-        <input id="red-file" type="file" accept="application/pdf,.pdf,image/*" multiple class="btn-ghost" style="max-width:100%;" />
+        <button id="red-pick-btn" type="button" class="btn-primary" style="padding:10px 18px;border-radius:12px;font-weight:600;" onclick="document.getElementById('red-file').click()">📄 Choose PDF / Image</button>
+        <input id="red-file" type="file" accept="application/pdf,.pdf,image/*" multiple style="display:none;" />
         <button id="red-close" class="btn-ghost btn-sm" disabled>New document</button>
       </div>
 
