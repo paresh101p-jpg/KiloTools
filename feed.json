@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/cumulative-gpa-calculator",
+      "url": "https://toolsmaya.com/blog/cumulative-gpa-calculator",
+      "title": "Cumulative GPA Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Calculate your cumulative GPA across multiple courses and semesters. Add courses with credits and letter grades, pick a 4.0 / 4.33 / 5.0 weighted /.",
+      "image": "https://toolsmaya.com/assets/og/tool-cumulative-gpa-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Students & Education"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/fortnite-materials-calculator",
       "url": "https://toolsmaya.com/blog/fortnite-materials-calculator",
       "title": "Fortnite Build Materials Calculator Guide | Tools Maya",
@@ -186,6 +204,24 @@
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
         "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/free-ai-resume-builder-with-ats-score-checker",
+      "url": "https://toolsmaya.com/blog/free-ai-resume-builder-with-ats-score-checker",
+      "title": "Free AI Resume Builder & ATS Score Checker (BYOK) Guide |",
+      "summary": "Guide: Build an ATS-friendly resume in your browser with a live A4 preview, a 0-100 ATS score, keyword gap analysis against the job post, and optional AI.",
+      "image": "https://toolsmaya.com/assets/og/tool-free-ai-resume-builder-with-ats-score-checker.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "General Utilities"
       ],
       "authors": [
         {

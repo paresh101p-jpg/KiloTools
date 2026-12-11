@@ -401,7 +401,22 @@ async function runExactTests(page, baseUrl) {
         const bar = await page.evaluate(() => document.querySelector('#qr-bulk-progress') !== null);
         if (!bar) failures.push('qr-code-generator: bulk progress bar missing');
       }
-    }
+    },
+    {
+      slug: 'cumulative-gpa-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=cumulative-gpa-calculator`, { waitUntil: 'networkidle' });
+        let gpa = (await page.textContent('.cgpa-gpa') || '').trim();
+        if (gpa !== '4.00') failures.push(`cumulative-gpa-calculator: default 3 cr A should be 4.00 got "${gpa}"`);
+        await page.selectOption('.cgpa-grade-select', '3');
+        gpa = (await page.textContent('.cgpa-gpa') || '').trim();
+        if (gpa !== '3.00') failures.push(`cumulative-gpa-calculator: grade B (3.0) should be 3.00 got "${gpa}"`);
+        await page.selectOption('#cgpa-scale', 'pct');
+        await page.fill('.cgpa-grade-select', '80');
+        gpa = (await page.textContent('.cgpa-gpa') || '').trim();
+        if (gpa !== '80.00') failures.push(`cumulative-gpa-calculator: percentage 80 should be 80.00 got "${gpa}"`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

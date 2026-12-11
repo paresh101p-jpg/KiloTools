@@ -33,6 +33,7 @@ ACCENTS = {
     "Image & Media": "#c084fc",
     "Privacy & PDF": "#fbbf24",
     "US Finance & Tax": "#2dd4bf",
+    "Students & Education": "#a78bfa",
     "Tools Maya": "#818cf8",
 }
 

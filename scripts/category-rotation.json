@@ -58,10 +58,10 @@
     },
     "Students & Education": {
       "index": 8,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": 8,
+      "lastResult": "built",
+      "lastSlug": "cumulative-gpa-calculator"
     },
     "Study & Exam Prep": {
       "index": 9,

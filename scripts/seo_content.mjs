@@ -7,6 +7,39 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  'free-ai-resume-builder-with-ats-score-checker': {
+    tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
+    intro: [
+      'Most resume builders hand you a polished template and then ask for a subscription the moment you try to download the file. This one is different: you type your details, the page renders a clean A4 resume instantly, and the PDF comes from your own browser print dialog with no watermark, no account and no page limit. Everything stays on your device, including the job description you paste for matching.',
+      'The checker scores the resume from 0 to 100 the way an applicant tracking system reads it: contact details, a summary with a measurable result, dated roles, six or more short achievement bullets, numbers, strong action verbs, a real skills section, clean writing and sensible length. Paste a job post and the tool extracts its keywords, then shows exactly which ones are matched and which are missing. If you want help with wording, add your own free AI key and ask it to write, polish or tailor the summary.'
+    ],
+    features: [
+      ['Live ATS-safe preview', 'A real A4 page updates while you type, using single-column layouts with no tables and no graphics that break parsers.'],
+      ['0-100 ATS score', 'Ten weighted checks with the exact points lost and a one-line fix for every weak area, recalculated as you edit.'],
+      ['Keyword gap analysis', 'Paste the job description and see matched and missing keywords side by side, with a one-tap copy button for the missing list.'],
+      ['Structured experience blocks', 'Add roles, dates, locations and one-achievement-per-line bullets; long bullets and missing dates are flagged automatically.'],
+      ['Optional AI on your own key', 'Write, polish or tailor the summary with your own API key. Requests go straight from the browser to the provider.'],
+      ['Print, PDF and plain text', 'Print to PDF without a watermark, export a JSON backup, or copy a plain-text version that pastes cleanly into job portals.'],
+      ['Autosave and import', 'The draft saves in this browser after every keystroke, and a JSON backup can be imported on another device.']
+    ],
+    steps: [
+      'Fill in your name, target title, email, phone, location and LinkedIn or portfolio link.',
+      'Add each role with company and dates, then write three to five achievement bullets that start with a verb and include a number.',
+      'Paste the job description you are targeting and press Check ATS score.',
+      'Work through the red checks and the missing keyword list until the score turns green.',
+      'Choose a template and accent colour, then press Print / Save as PDF for a clean one or two page file.',
+      'Optionally add your own AI key to rewrite the summary before you export.'
+    ],
+    faqs: [
+      ['Is this resume builder really free?', 'Yes. Building, scoring, keyword matching, printing and exporting are free with no account, no watermark and no page limit. Only the optional AI rewriting needs an API key, and free tiers from Google AI Studio or Groq are enough for personal use.'],
+      ['Is my resume uploaded anywhere?', 'No. The resume, the job description and the scoring all run in your browser. Your draft is saved in local storage on your own device, and only the AI buttons send anything, directly to the provider that owns your key.'],
+      ['How accurate is the ATS score?', 'The score follows the rules most applicant tracking systems care about: standard section headings, dates, keyword coverage, simple formatting and readable bullets. It is a practical readiness check, not a copy of the private algorithm of any one company.'],
+      ['What should I do with the missing keywords?', 'Add the ones that are genuinely true for you to your skills line, summary or an achievement bullet. Do not stuff every keyword: recruiters read the document after the software does.'],
+      ['Does it work on a phone?', 'Yes. The builder stacks the form above the preview on small screens, and the print dialog can save a PDF straight to your phone storage.'],
+      ['Can I edit the resume later?', 'Every keystroke is saved in this browser, so you can close the tab and come back. Export the JSON backup if you want to move the draft to another device.'],
+      ['Will the printed PDF look like the preview?', 'Yes. The print stylesheet prints only the resume page at A4 size, without the buttons, score panel or footer note.']
+    ]
+  },
   'strong-password-generator': {
     tagline: 'Cryptographic passwords, passphrases and PINs with live entropy.',
     intro: [
@@ -5062,8 +5095,39 @@ export const TOOL_CONTENT = {
       scenario: 'A reseller downloads a 120-page Meesho PDF where every page is half label and half tax invoice. Printing the full pages on a 4x6 thermal printer uses three rolls a week, and manually folding each page to guess the cut line damages a few barcodes every batch.',
       result: 'The tool finds all 120 labels, cuts each one above the invoice heading, and sorts them by SKU so the printout matches the packing table. Two rolls a week are saved, no barcode is clipped, and the invoices can be exported as a separate PDF for the accountant.'
     }
+  },
+  'cumulative-gpa-calculator': {
+    tagline: 'Cumulative GPA across courses and semesters on any scale — free, private, and instant.',
+    intro: [
+      'Cumulative GPA Calculator removes the guesswork from tracking academic progress. You add each course, its credit hours and the letter grade you earned, choose a grading scale, and the page instantly shows your total quality points, total credits and cumulative GPA — total quality points divided by total credits. There is no student portal to log into, no app to install and nothing to upload.',
+      'It supports the 4.0 scale, 4.33 scale (with A+), 5.0 weighted scale (AP/IB), 10.0 point scale (India CBCS) and percentage mode, so it works for high school, college and university students alike. An optional Target GPA planner shows how many more quality points or top-grade credits you would need to reach a goal GPA. Everything is calculated in your browser, so your grades stay private.'
+    ],
+    features: [
+      ['Unlimited courses', 'Add as many courses as you need, each with a name, credit hours and a grade, then add or remove courses at any time.'],
+      ['Multiple grading scales', 'Pick 4.0, 4.33 (A+), 5.0 weighted (AP/IB), 10.0 point (India CBCS) or percentage mode — each converts letter grades to grade points correctly.'],
+      ['Cumulative GPA formula', 'Every grade becomes quality points (credits × grade points); cumulative GPA is total quality points ÷ total credits, shown live as you type.'],
+      ['Target GPA planner', 'Enter a goal GPA and see the extra quality points and approximate top-grade credits you would need to reach it.'],
+      ['Live recalculation', 'Results update immediately when you change a credit, grade or scale, so you can test "what if" scenarios for your next semester.'],
+      ['100% client-side', 'No account, no sign-up, no uploads and no ads — your grades never leave your device and the page works offline once loaded.'],
+    ],
+    steps: [
+      'Open Cumulative GPA Calculator and choose your grading scale at the top (4.0, 4.33, 5.0, 10.0 or percentage).',
+      'Add each course with its name, credit hours and the letter grade you earned.',
+      'Add more courses with + Add course, or remove any course with ✕.',
+      'Read the live result: total credits, total quality points and cumulative GPA.',
+      'Use the Target GPA planner to see what it takes to reach a goal GPA.',
+      'Copy the result link to share the same setup with a friend or counselor.'
+    ],
+    faqs: [
+      ['Is Cumulative GPA Calculator really free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Does Cumulative GPA Calculator upload my data?', 'No. The tool runs in your browser and does not send your grades or credits to a Tools Maya server.'],
+      ['Does Cumulative GPA Calculator work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
+      ['How do I open Cumulative GPA Calculator?', 'Use the Open tool button on the Tools Maya page, or find it in the Students & Education section of the directory.'],
+      ['Which grading scale should I pick?', 'Match your school: 4.0 for most US schools, 4.33 if your school awards A+, 5.0 for weighted AP/IB classes, 10.0 for India CBCS, or percentage if your grades are percentages.'],
+      ['Is this my official GPA?', 'It is an estimation and planning tool. Your school\'s official grading policy, rounding and repeated-course rules may differ — always check your transcript for the official GPA.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.']
+    ]
   }
-
 };
 
 
