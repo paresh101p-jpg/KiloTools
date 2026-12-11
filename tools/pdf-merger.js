@@ -646,7 +646,7 @@ export function mount(container) {
       }
       status('Building merged PDF…');
       status(`Merged ${items.length} file(s) into merged.pdf — `);
-      triggerDownload(buildMergedPdf(jpegs), 'merged.pdf', q('#pdf-status'));
+      triggerDownload(buildMergedPdf(jpegs), 'merged.pdf', document.querySelector('#pdf-status'));
     } catch (err) {
       status(`Merge failed: ${err.message}`);
     } finally {
