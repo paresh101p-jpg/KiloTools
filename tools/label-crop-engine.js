@@ -1141,7 +1141,7 @@ export function mountLabelCropTool(container, marketKey) {
         adj.addEventListener('click', () => openEditor(meta, box));
         const toggle = document.createElement('button');
         toggle.type = 'button';
-        toggle.textContent = box.excluded ? 'Include' : 'Skip';
+        toggle.textContent = box.excluded ? 'Unskip' : 'Skip';
         toggle.addEventListener('click', () => {
           box.excluded = !box.excluded;
           renderCards();
