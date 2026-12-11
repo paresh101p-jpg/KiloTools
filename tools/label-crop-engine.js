@@ -1132,7 +1132,7 @@ export function mountLabelCropTool(container, marketKey) {
         cx.fillStyle = '#fff';
         cx.fillRect(0, 0, sw, sh);
         chunk.forEach((reg, idx) => {
-          const meta = metas.find((m) => m.pageIndex === reg.pageIndex);
+          const meta = metas.find((m) => m.pageNo === reg.pageNo || m.pageIndex === reg.pageIndex);
           if (!meta || !meta.thumb) return;
           const r = Math.floor(idx / cols), c = idx % cols;
           const x = pad + c * (cellW + gap), y = pad + r * (cellH + gap);
