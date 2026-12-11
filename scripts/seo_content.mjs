@@ -464,28 +464,32 @@ export const TOOL_CONTENT = {
   },
 
   'qr-code-generator': {
-    tagline: 'QR codes for links, Wi-Fi, email, SMS and vCards, with no expiry.',
+    tagline: 'QR codes for links, Wi-Fi, email, SMS, vCards and social profiles, with UTM tracking.',
     intro: [
       'A QR code is only useful if it still works next year. This generator encodes the final destination directly into the pattern, with no redirect through a third-party domain, so a printed code cannot expire because a subscription lapsed.',
-      'Create codes for a URL, a Wi-Fi network, an email draft, an SMS or a vCard contact. Add custom foreground and background colours, a centre logo, a quiet zone and an export size, then download a PNG for print or an SVG that stays sharp at any scale. Everything is generated locally, so a Wi-Fi password never leaves the device.'
+      'Create codes for a URL, a Wi-Fi network, an email draft, an SMS, a vCard contact or a social profile. Add UTM campaign tags and strip click-tracking junk so scans are measurable in analytics without making the pattern dense, switch to a contact CSV to batch out vCard codes, pick a platform template with brand colours and a call-to-action frame, then download a PNG for print or an SVG that stays sharp at any scale. Everything is generated locally, so a Wi-Fi password or a customer list never leaves the device.'
     ],
     features: [
-      ['Five code types', 'URL, Wi-Fi, email, SMS and vCard, each with the fields that type needs.'],
-      ['Logo and colours', 'Place a logo in the centre with a safe size limit and set high-contrast colours.'],
-      ['PNG and SVG export', 'A PNG at your chosen pixel size for print, or vector SVG for signs and packaging.'],
-      ['No expiry, no redirect', 'The destination is encoded in the code itself, not in a short link that can die.']
+      ['Social templates', 'Instagram, WhatsApp, TikTok, YouTube, Facebook, X, LinkedIn, Telegram and Pinterest links with one-click brand colours and matching CTA frames.'],
+      ['UTM campaign builder', 'Add source, medium, campaign, term and content tags so scans appear in your analytics instead of showing up as direct traffic.'],
+      ['Compact link cleaner', 'Strip fbclid, gclid and other tracking junk before encoding, keeping the QR pattern short and reliable at small print sizes.'],
+      ['Contacts CSV to vCards', 'Paste a spreadsheet of people and download one vCard QR per contact, with a ready-made CSV template.'],
+      ['Design controls', 'Five code types, gradient fills, five module shapes, three eye styles, a centre logo, frames and PNG or SVG export.'],
+      ['Bulk and saved styles', 'Generate hundreds of codes with live progress, or save a design in your browser and swap the link later.']
     ],
     steps: [
-      'Pick the code type: URL, Wi-Fi, email, SMS or vCard.',
-      'Fill in the destination fields, such as the link or the network name and password.',
-      'Adjust colours, quiet zone, export size and optional logo.',
+      'Pick the code type: URL, Wi-Fi, email, SMS, vCard or Social.',
+      'Fill in the destination, or paste a website address and add UTM campaign tags.',
+      'Adjust colours, quiet zone, export size and an optional centre logo or CTA frame.',
+      'For events or teams, switch to Bulk and paste links or a contacts CSV.',
       'Download the PNG or SVG and scan it with a phone before you print.'
     ],
     faqs: [
       ['Do the QR codes expire?', 'No. The data is encoded directly in the pattern, so there is no redirect service that can shut down or start charging.'],
+      ['Can I track how many scans a code gets?', 'QR scans are counted by your analytics when the link carries UTM tags. Add utm_source and utm_medium here, then read the results in Google Analytics or a similar tool. Per-scan counters need a redirect server, which this no-expiry design avoids on purpose.'],
       ['Can I add a logo in the middle?', 'Yes. Keep the logo small relative to the code and test the scan; too much coverage breaks error correction.'],
       ['Does it work offline?', 'Yes. Code generation runs in your browser, and the page works offline once it has loaded.'],
-      ['Is my Wi-Fi password uploaded?', 'No. The password is encoded locally into the image and is never sent to a server.']
+      ['Is my Wi-Fi password or contact list uploaded?', 'No. Passwords, vCards and CSV rows are encoded locally into images and are never sent to a server.']
     ]
   },
 

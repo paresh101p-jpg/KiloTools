@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/qr-code-generator</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-qr-code-generator.png</image:loc></image:image>
@@ -1681,6 +1681,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-passport-photo-maker.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/qr-code-generator</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-qr-code-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/roblox-outfit-cost-calculator</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2939,13 +2946,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-personal-loan-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/qr-code-generator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-qr-code-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/random-number-generator</loc>

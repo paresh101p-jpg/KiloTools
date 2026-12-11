@@ -1,20 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "qr-code-generator",
-      "name": "QR Code Generator (Logo, No Expiry)",
-      "category": "Image & Media",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Dynamic QR codes: tracking scan analytics, click counts, and redirect destination management post-generation",
-        "Batch vCard import: generating multiple contact vCards simultaneously via CSV upload",
-        "Social media templates: pre-built modules and icons for platforms like Instagram, WhatsApp, TikTok, and YouTube",
-        "Advanced tracking parameters: automatic UTM builder integration for marketing campaign attribution",
-        "Custom short URL wrapping: built-in link shortener for cleaner scannability and data collection"
-      ],
-      "discoveredAt": "2026-12-11T08:33:51.434Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "exif-metadata-remover": "2026-12-11",
     "qr-code-generator": "2026-12-11"

@@ -358,6 +358,49 @@ async function runExactTests(page, baseUrl) {
           failures.push(`exif-metadata-remover: JSON report not downloaded (${download.suggestedFilename()})`);
         }
       }
+    },
+    {
+      slug: 'qr-code-generator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=qr-code-generator`, { waitUntil: 'networkidle' });
+        await page.fill('#qr-url', 'https://www.example.com/?fbclid=abc&utm_source=old');
+        await page.check('#qr-compact-on');
+        await page.waitForFunction(() => document.querySelector('#qr-final-link').value === 'https://example.com/', { timeout: 5000 });
+        const compact = await page.inputValue('#qr-final-link');
+        if (compact !== 'https://example.com/') failures.push(`qr-code-generator: compact link expected https://example.com/ got ${compact}`);
+        await page.check('#qr-utm-on');
+        await page.fill('#qr-utm-source', 'instagram');
+        await page.fill('#qr-utm-medium', 'qr');
+        await page.fill('#qr-utm-campaign', 'spring-menu');
+        await page.waitForFunction(
+          () => document.querySelector('#qr-final-link').value.includes('utm_campaign=spring-menu'),
+          { timeout: 5000 }
+        );
+        const tagged = await page.inputValue('#qr-final-link');
+        if (!tagged.includes('utm_source=instagram') || !tagged.includes('utm_medium=qr')) {
+          failures.push(`qr-code-generator: UTM tags missing in ${tagged}`);
+        }
+        await page.click('button[data-mode="social"]');
+        await page.click('button[data-platform="whatsapp"]');
+        await page.fill('#qr-soc-handle', '+1 555 000 1234');
+        await page.waitForFunction(() => document.querySelector('#qr-soc-url').value.length > 0, { timeout: 5000 });
+        const socialUrl = await page.inputValue('#qr-soc-url');
+        if (socialUrl !== 'https://wa.me/15550001234') {
+          failures.push(`qr-code-generator: WhatsApp link expected https://wa.me/15550001234 got ${socialUrl}`);
+        }
+        await page.click('button[data-view="bulk"]');
+        await page.selectOption('#qr-bulk-format', 'vcard');
+        await page.fill(
+          '#qr-bulk-input',
+          'First Name,Last Name,Company,Phone,Email\nAva,Patel,Northwind,+1 555 0100,ava@example.com\nLiam,Chen,Bright Labs,+44 20 7946 0000,liam@example.com'
+        );
+        await page.click('#qr-bulk-generate');
+        await page.waitForFunction(() => document.querySelectorAll('#qr-bulk-grid canvas').length === 2, { timeout: 5000 });
+        const bulkStatus = await page.textContent('#qr-bulk-status');
+        if (!bulkStatus.includes('2 contacts')) failures.push(`qr-code-generator: contacts CSV expected 2 contacts got "${bulkStatus}"`);
+        const bar = await page.evaluate(() => document.querySelector('#qr-bulk-progress') !== null);
+        if (!bar) failures.push('qr-code-generator: bulk progress bar missing');
+      }
     }
   ];
   for (const c of cases) {

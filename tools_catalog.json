@@ -229,18 +229,22 @@
       "name": "QR Code Generator (Logo, No Expiry)",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><path d='M14 14h3v3h-3zM21 14v3M14 21h3M21 21h.01'/></svg>",
-      "description": "Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colors, custom shapes, CTA frames, bulk CSV export and no expiry. Free and private.",
+      "description": "Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colours, custom shapes, UTM campaign tags, social templates, contacts CSV batch and no expiry. Free and private.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-11",
       "features": [
+        "Social templates: Instagram, WhatsApp, TikTok, YouTube, Facebook, X, LinkedIn, Telegram and Pinterest actions with one-click brand colours and CTA frames.",
+        "UTM builder: add source, medium, campaign, term and content tags so QR scans show up in your analytics.",
+        "Compact link cleaner: strip fbclid, gclid and other tracking junk so every code stays low-density and easy to scan.",
+        "Contacts CSV to vCards: turn a spreadsheet of people into individual vCard QR codes, with a downloadable CSV template.",
         "Five code types: URL, text, Wi-Fi, email, SMS and vCard contact cards.",
-        "Gradient fills: two-color linear or radial gradients with an adjustable angle.",
+        "Gradient fills: two-colour linear or radial gradients with an adjustable angle.",
         "Design shapes: square, rounded, smooth, dots or diamond modules plus three eye styles.",
         "Frame and CTA templates: add Scan Me, Visit Website or custom call-to-action text on the code.",
-        "Bulk generation: paste one link per line or CSV rows, then download every PNG or one print-ready sheet.",
+        "Bulk generation: paste one link per line or CSV rows, then download every PNG or one print-ready sheet with live progress.",
         "Saved designs: keep a finished style in your browser and swap the destination link later.",
         "Logo and export: centre logo with automatic error-correction boost, PNG up to 2048 px and vector SVG.",
-        "Private by design: every code is rendered on your device, so Wi-Fi passwords never leave the browser."
+        "Private by design: every code is rendered on your device, so Wi-Fi passwords and contact lists never leave the browser."
       ]
     },
     {

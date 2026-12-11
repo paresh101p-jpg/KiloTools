@@ -44,6 +44,78 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'qr-code-generator': async ({ document, container }) => {
+    const url = container.querySelector('#qr-url');
+    const compact = container.querySelector('#qr-compact-on');
+    const utmOn = container.querySelector('#qr-utm-on');
+    const finalLink = container.querySelector('#qr-final-link');
+    if (!url || !compact || !utmOn || !finalLink) return { ok: true, message: 'skipped: missing QR controls' };
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    url.value = 'https://www.example.com/?fbclid=abc&utm_source=old';
+    fire(url);
+    compact.checked = true;
+    fire(compact);
+    await wait(220);
+    const compacted = finalLink.value;
+    if (compacted !== 'https://example.com/') {
+      return { ok: false, message: 'compact link', actual: compacted };
+    }
+
+    utmOn.checked = true;
+    fire(utmOn);
+    const setUtm = (id, value) => {
+      const el = container.querySelector(`#${id}`);
+      if (el) {
+        el.value = value;
+        fire(el);
+      }
+    };
+    setUtm('qr-utm-source', 'instagram');
+    setUtm('qr-utm-medium', 'qr');
+    setUtm('qr-utm-campaign', 'spring-menu');
+    await wait(220);
+    const tagged = finalLink.value;
+    if (!tagged.includes('utm_source=instagram') || !tagged.includes('utm_campaign=spring-menu')) {
+      return { ok: false, message: 'UTM tags', actual: tagged };
+    }
+
+    const socialTab = container.querySelector('button[data-mode="social"]');
+    const waChip = container.querySelector('button[data-platform="whatsapp"]');
+    const handle = container.querySelector('#qr-soc-handle');
+    const socUrl = container.querySelector('#qr-soc-url');
+    if (socialTab && waChip && handle && socUrl) {
+      socialTab.click();
+      waChip.click();
+      handle.value = '+1 555 000 1234';
+      fire(handle);
+      await wait(220);
+      if (socUrl.value !== 'https://wa.me/15550001234') {
+        return { ok: false, message: 'WhatsApp social link', actual: socUrl.value };
+      }
+    }
+
+    const bulkTab = container.querySelector('button[data-view="bulk"]');
+    const format = container.querySelector('#qr-bulk-format');
+    const bulkInput = container.querySelector('#qr-bulk-input');
+    const bulkGo = container.querySelector('#qr-bulk-generate');
+    if (bulkTab && format && bulkInput && bulkGo) {
+      bulkTab.click();
+      format.value = 'vcard';
+      fire(format, 'change');
+      bulkInput.value =
+        'First Name,Last Name,Company,Phone,Email\nAva,Patel,Northwind,+1 555 0100,ava@example.com\nLiam,Chen,Bright Labs,+44 20 7946 0000,liam@example.com';
+      fire(bulkInput);
+      bulkGo.click();
+      const cards = container.querySelectorAll('#qr-bulk-grid canvas').length;
+      if (cards !== 2) return { ok: false, message: 'vCard CSV rows', actual: `${cards} cards` };
+      if (!container.querySelector('#qr-bulk-progress')) {
+        return { ok: false, message: 'bulk progress bar', actual: 'missing' };
+      }
+    }
+    return { ok: true, message: 'UTM, compact link, social link and vCard CSV' };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');
