@@ -192,14 +192,16 @@
       header.parentNode.insertBefore(bar, header.nextSibling);
     }
 
-    const closeBtn = document.getElementById("tm-ai-close-btn");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => { bar.style.display = "none"; });
-    }
-    const toggleBtn = document.getElementById("free-ai-tools-btn");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        bar.style.display = bar.style.display === "none" ? "block" : "none";
+    if (!window.__tmAiToggleBound) {
+      window.__tmAiToggleBound = true;
+      document.addEventListener("click", (e) => {
+        const b = document.getElementById("tm-ai-bar");
+        if (!b) return;
+        if (e.target.closest("#tm-ai-close-btn")) {
+          b.style.display = "none";
+        } else if (e.target.closest("#free-ai-tools-btn")) {
+          b.style.display = b.style.display === "none" ? "block" : "none";
+        }
       });
     }
     } else {
