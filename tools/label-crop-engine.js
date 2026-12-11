@@ -843,7 +843,8 @@ export function mountLabelCropTool(container, marketKey) {
         <div class="drop" id="lctDrop">
           <b>Drop your ${esc(cfg.short)} label PDF here</b>
           <span>${esc(cfg.fileHint)} · files never leave this device</span>
-          <input type="file" id="lctFile" accept="application/pdf,.pdf" />
+          <button type="button" class="btn primary" id="lctPickBtn" style="margin-top:6px;padding:11px 20px;font-size:.95rem;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,.15)">📄 Choose PDF File</button>
+          <input type="file" id="lctFile" accept="application/pdf,.pdf" style="display:none" />
         </div>
         <div class="bar" id="lctBar"><i id="lctBarFill"></i></div>
         <div class="status" id="lctStatus" role="status" aria-live="polite"></div>
@@ -1244,6 +1245,9 @@ export function mountLabelCropTool(container, marketKey) {
 
   const drop = $('lctDrop');
   const fileInput = $('lctFile');
+  const pickBtn = $('lctPickBtn');
+  if (pickBtn) pickBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  drop.addEventListener('click', (e) => { if (e.target !== fileInput && e.target !== pickBtn) fileInput.click(); });
   fileInput.addEventListener('change', (e) => handleFile(e.target.files && e.target.files[0]));
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
