@@ -601,7 +601,7 @@ async function analysePage(doc, pageNo, cfg, onStep) {
 }
 
 function makeThumb(canvas, W, H) {
-  const tw = 900;
+  const tw = 1400;
   const th = Math.max(1, Math.round((H / W) * tw));
   const t = document.createElement('canvas');
   t.width = tw;
@@ -1117,7 +1117,7 @@ export function mountLabelCropTool(container, marketKey) {
       }
       const cols = 2;
       const rows = Math.max(1, Math.ceil(per / cols));
-      const sw = 420, sh = Math.round(sw * (842 / 595));
+      const sw = 1000, sh = Math.round(sw * (842 / 595));
       const pad = 16, gap = 10;
       const cellW = (sw - pad * 2 - gap * (cols - 1)) / cols;
       const cellH = (sh - pad * 2 - gap * (rows - 1)) / rows;
