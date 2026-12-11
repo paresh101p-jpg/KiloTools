@@ -938,6 +938,18 @@ export function mountLabelCropTool(container, marketKey) {
           </div>
         </div>
       </div>
+
+      <div class="editor" id="lctPreviewModal" role="dialog" aria-modal="true" aria-label="HD Preview">
+        <div class="editor-box" style="max-width:920px">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong id="lctPreviewTitle" style="font-size:1rem">HD Preview</strong>
+            <button class="btn" id="lctPreviewClose" type="button">✕ Close</button>
+          </div>
+          <div style="overflow:auto;max-height:80vh;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;padding:8px;text-align:center">
+            <canvas id="lctPreviewCanvas" style="max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(15,23,42,.12)"></canvas>
+          </div>
+        </div>
+      </div>
     </div>
   `;
 
@@ -1180,6 +1192,11 @@ export function mountLabelCropTool(container, marketKey) {
           renderCards();
           updateCount();
         });
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.textContent = 'Preview';
+        prevBtn.addEventListener('click', () => openHdPreview(`A4 Sheet ${Math.floor(i / per) + 1}`, cv));
+        act.appendChild(prevBtn);
         act.appendChild(adjBtn);
         act.appendChild(skipBtn);
         act.appendChild(delBtn);
@@ -1230,6 +1247,11 @@ export function mountLabelCropTool(container, marketKey) {
           renderCards();
           updateCount();
         });
+        const prev = document.createElement('button');
+        prev.type = 'button';
+        prev.textContent = 'Preview';
+        prev.addEventListener('click', () => openHdPreview(`Page ${meta.pageNo}`, cv));
+        act.appendChild(prev);
         act.appendChild(adj);
         act.appendChild(toggle);
         const del = document.createElement('button');
@@ -1265,6 +1287,19 @@ export function mountLabelCropTool(container, marketKey) {
   }
 
   /* ---------------- editor ---------------- */
+
+  function openHdPreview(title, srcCanvas) {
+    $('lctPreviewTitle').textContent = title + ' — HD Preview';
+    const dst = $('lctPreviewCanvas');
+    dst.width = srcCanvas.width;
+    dst.height = srcCanvas.height;
+    dst.getContext('2d').drawImage(srcCanvas, 0, 0);
+    $('lctPreviewModal').classList.add('show');
+  }
+  $('lctPreviewClose').addEventListener('click', () => $('lctPreviewModal').classList.remove('show'));
+  $('lctPreviewModal').addEventListener('click', (e) => {
+    if (e.target === $('lctPreviewModal')) $('lctPreviewModal').classList.remove('show');
+  });
 
   function openEditor(meta, box) {
     const editor = $('lctEditor');
