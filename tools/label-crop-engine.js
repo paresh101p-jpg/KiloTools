@@ -844,7 +844,10 @@ export function mountLabelCropTool(container, marketKey) {
         <div class="drop" id="lctDrop">
           <b>Drop your ${esc(cfg.short)} label PDF here</b>
           <span>${esc(cfg.fileHint)} · files never leave this device</span>
-          <button type="button" class="btn primary" id="lctPickBtn" style="margin-top:6px;padding:11px 20px;font-size:.95rem;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,.15)">📄 Choose PDF File</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:6px">
+            <button type="button" class="btn primary" id="lctPickBtn" style="padding:11px 20px;font-size:.95rem;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,.15)">📄 Choose PDF File</button>
+            <button type="button" class="btn" id="lctClearBtn" style="display:none;padding:11px 16px;font-size:.9rem;border-radius:12px;color:#b91c1c;border-color:#fecaca;background:#fef2f2">✕ Clear</button>
+          </div>
           <input type="file" id="lctFile" accept="application/pdf,.pdf" style="display:none" />
         </div>
         <div class="bar" id="lctBar"><i id="lctBarFill"></i></div>
@@ -1247,9 +1250,31 @@ export function mountLabelCropTool(container, marketKey) {
   const drop = $('lctDrop');
   const fileInput = $('lctFile');
   const pickBtn = $('lctPickBtn');
+  const clearBtn = $('lctClearBtn');
   if (pickBtn) pickBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
-  drop.addEventListener('click', (e) => { if (e.target !== fileInput && e.target !== pickBtn) fileInput.click(); });
-  fileInput.addEventListener('change', (e) => handleFile(e.target.files && e.target.files[0]));
+  if (clearBtn) {
+    clearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.value = '';
+      state.pages = [];
+      state.pdfBytes = null;
+      state.fileName = '';
+      if (state.pdfjsDoc) { try { state.pdfjsDoc.destroy(); } catch (_) {} state.pdfjsDoc = null; }
+      $('lctOptions').style.display = 'none';
+      $('lctResults').style.display = 'none';
+      $('lctCards').innerHTML = '';
+      $('lctStatus').textContent = '';
+      $('lctBar').style.display = 'none';
+      $('lctFallback').style.display = 'none';
+      clearBtn.style.display = 'none';
+    });
+  }
+  drop.addEventListener('click', (e) => { if (e.target !== fileInput && e.target !== pickBtn && e.target !== clearBtn) fileInput.click(); });
+  fileInput.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f && clearBtn) clearBtn.style.display = 'inline-flex';
+    handleFile(f);
+  });
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', (e) => {
