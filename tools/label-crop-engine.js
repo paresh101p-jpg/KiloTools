@@ -564,17 +564,22 @@ async function analysePage(doc, pageNo, cfg, onStep) {
   if (boxes.length === 1 && meta.hasInvoice) {
     const box = boxes[0];
     const anchorBottom = Math.max(...clusters[0].items.map((i) => i.it.cy + i.it.h));
-    // Only a real "Tax invoice" heading is trusted as the start of the invoice.
-    // Seller/price lines can appear inside the label itself, so using them
-    // would risk slicing the barcode off the label.
-    const invoiceTops = items
-      .filter((it) => it.cy > anchorBottom + 6 && /tax\s*invoice/i.test(it.str))
+    // Prefer "Tax invoice" / "Original for Recipient" heading, but fall back to
+    // other invoice anchors (e.g. "Invoice No", "HSN") if PDF.js split the heading.
+    let invoiceTops = items
+      .filter((it) => it.cy > anchorBottom + 6 && (/tax\s*invoice/i.test(it.str) || /original\s*for\s*recipient/i.test(it.str)))
       .map((it) => it.y)
       .filter((y) => y > box.y + box.h * 0.2);
+    if (!invoiceTops.length) {
+      invoiceTops = items
+        .filter((it) => it.cy > anchorBottom + 10 && cfg.invoiceAnchors.some((re) => re.test(it.str)))
+        .map((it) => it.y)
+        .filter((y) => y > box.y + box.h * 0.32);
+    }
     if (invoiceTops.length) {
       const firstTop = Math.min(...invoiceTops);
       const cut = emptyRunAbove(rowInk, firstTop, Math.max(4, Math.round(H * 0.004)));
-      if (cut && cut > anchorBottom + 10 && cut - box.y > H * 0.25) {
+      if (cut && cut > anchorBottom + 10 && cut - box.y > H * 0.22) {
         box.h = cut - box.y;
       }
     }
