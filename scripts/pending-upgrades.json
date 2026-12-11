@@ -1,48 +1,6 @@
 {
   "tools": [
     {
-      "slug": "fraction-to-decimal",
-      "name": "Fraction to Decimal & Inch to MM Converter",
-      "category": "US Converters",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Reverse converter decimal/mm to nearest fraction: ability to input a decimal or millimeter value and instantly find the closest standard fractional inch with error margin",
-        "Copy-to-clipboard quick action buttons: one-click copying for decimal, millimeter, and fraction values to speed up CAD and drafting workflows",
-        "Customizable fraction denominator limit: option to restrict fraction simplification to common building trades increments like 1/2, 1/4, 1/8, 1/16, or full 1/64 precision",
-        "Drill size cross-reference chart: integrated tap and clearance drill bit size recommendations matching the calculated decimal or fractional inch"
-      ],
-      "discoveredAt": "2026-12-09T20:49:24.604Z"
-    },
-    {
-      "slug": "us-passport-photo-maker",
-      "name": "Passport & Visa Photo Maker",
-      "category": "Image & Media",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Smart Attire Generator: Swap casual clothes with formal suit templates automatically using client-side canvas rendering",
-        "Digital Signature Pad: Draw, resize, and position a digital signature onto the photo sheet for official applications requiring signatures",
-        "Shadow & Lighting Fixer: Automatic histogram equalization and shadow reduction for uneven facial lighting using HTML5 canvas filters",
-        "Digital Photo Cropper with Aspect Ratio Lock: Custom crop utility locked strictly to 1:1, 3:4, or specific government aspect ratios with rule-of-thirds grid",
-        "Compliance Pass/Fail Audit Report: Detailed checklist report showing pass or fail status for background color uniformity, head angle, eye level, and dimension requirements",
-        "Batch Multi-Country Export: Generate and download compliance-checked photo sets for multiple countries simultaneously in a single zip archive"
-      ],
-      "discoveredAt": "2026-12-10T09:32:03.305Z"
-    },
-    {
-      "slug": "exif-metadata-remover",
-      "name": "Image EXIF & GPS Metadata Stripper",
-      "category": "Privacy & PDF",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "JSON and CSV Metadata Export: Export extracted EXIF data reports in structured formats for auditing and archival purposes.",
-        "Advanced Image Resizing and Compression: Option to resize dimensions or reduce file size alongside metadata stripping to save storage.",
-        "Folder Drag-and-Drop: Support for dropping entire directory structures while maintaining relative folder paths.",
-        "Customizable Watermarking: Add text or image watermarks to photos during the batch cleaning process.",
-        "EXIF Template Prescriptions: Save and apply predefined metadata cleaning profiles (e.g., 'Strip GPS only', 'Wipe everything except copyright') across batches."
-      ],
-      "discoveredAt": "2026-12-11T03:23:44.682Z"
-    },
-    {
       "slug": "qr-code-generator",
       "name": "QR Code Generator (Logo, No Expiry)",
       "category": "Image & Media",

@@ -72,14 +72,14 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/fraction-to-decimal</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fraction-to-decimal.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/us-passport-photo-maker</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-passport-photo-maker.png</image:loc></image:image>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/exif-metadata-remover</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png</image:loc></image:image>
@@ -1583,11 +1583,25 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fortnite-xp-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/fraction-to-decimal</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fraction-to-decimal.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/free-online-signature-generator-draw-download-png</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-free-online-signature-generator-draw-download-png.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/exif-metadata-remover</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/minecraft-breeding-calculator</loc>
@@ -1658,6 +1672,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-xp-level-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/us-passport-photo-maker</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-passport-photo-maker.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/roblox-outfit-cost-calculator</loc>
@@ -2864,13 +2885,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-discount-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/fraction-to-decimal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-fraction-to-decimal.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/gpa-grade-calculator</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -2883,13 +2897,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-image-compressor.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/exif-metadata-remover</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/image-resizer</loc>
@@ -2911,13 +2918,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-mortgage-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/us-passport-photo-maker</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-passport-photo-maker.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/password-strength-checker</loc>

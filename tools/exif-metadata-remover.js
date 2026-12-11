@@ -42,6 +42,7 @@ const GPS_TAGS = {
 
 const KEEP_ALLOWED = new Set([0x010e, 0x010f, 0x0110, 0x0112, 0x0131, 0x0132, 0x013b, 0x8298]);
 const STRIP_DATES = new Set([0x0132]);
+const COPYRIGHT_ONLY = new Set([0x013b, 0x8298]);
 
 const inputStyle =
   'width:100%;padding:10px;margin-top:4px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
@@ -218,8 +219,9 @@ function readExifSegment(buf) {
   return null;
 }
 
-function buildExifSegment(entries, little, keepDates) {
-  const kept = entries.filter((e) => KEEP_ALLOWED.has(e.tag) && (keepDates || !STRIP_DATES.has(e.tag)));
+function buildExifSegment(entries, little, keepDates, keepSet) {
+  const allowed = keepSet || KEEP_ALLOWED;
+  const kept = entries.filter((e) => allowed.has(e.tag) && (keepDates || !STRIP_DATES.has(e.tag)));
   const dataStart = 8 + 2 + kept.length * 12 + 4;
   let dataLength = 0;
   kept.forEach((e) => {
@@ -262,11 +264,11 @@ function buildExifSegment(entries, little, keepDates) {
 }
 
 // Replaces EXIF (and drops XMP/IPTC) while keeping the original JPEG pixels.
-function stripSelective(buffer, keepDates) {
+function stripSelective(buffer, keepDates, keepSet) {
   const src = new Uint8Array(buffer);
   const exif = readExifSegment(src);
   if (!exif) return null;
-  const app1 = buildExifSegment(exif.entries, exif.little, keepDates);
+  const app1 = buildExifSegment(exif.entries, exif.little, keepDates, keepSet);
   const chunks = [new Uint8Array([0xff, 0xd8]), app1];
   let o = 2;
   let inserted = false;
@@ -402,13 +404,23 @@ export function mount(container) {
             <input id="em-file" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:0.1px;height:0.1px;" />
             <span class="btn-ghost" style="text-decoration:none;">Select images</span>
           </label>
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="em-folder" type="file" accept="image/*" multiple webkitdirectory directory style="position:absolute;opacity:0;width:0.1px;height:0.1px;" />
+            <span class="btn-ghost" style="text-decoration:none;">Choose folder</span>
+          </label>
           <button id="em-clear" class="btn-ghost hidden" type="button">Clear all</button>
         </div>
       </div>
 
       <div id="em-options" class="${'hidden'}" style="${cardStyle}">
-        <strong style="font-size:0.9rem;">What should be removed?</strong>
-        <div style="display:grid;gap:8px;margin-top:10px;min-width:0;">
+        <strong style="font-size:0.9rem;">Cleaning preset</strong>
+        <select id="em-preset" style="${inputStyle}margin-bottom:10px;">
+          <option value="all">Preset: Strip everything (safest)</option>
+          <option value="gps">Preset: GPS only — keep camera &amp; dates</option>
+          <option value="gpsdates">Preset: GPS + dates — keep camera &amp; copyright</option>
+          <option value="copyright">Preset: Keep copyright only — all location and camera data out</option>
+        </select>
+        <div style="display:grid;gap:8px;min-width:0;">
           <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.85rem;line-height:1.45;cursor:pointer;">
             <input type="radio" name="em-mode" value="all" checked style="margin-top:3px;" />
             <span><strong>Everything (safest)</strong><br /><span style="color:var(--muted);font-size:0.78rem;">Re-encodes pixels, so EXIF, GPS, XMP and IPTC are all gone.</span></span>
@@ -421,8 +433,46 @@ export function mount(container) {
             <input type="radio" name="em-mode" value="gpsdates" style="margin-top:3px;" />
             <span><strong>GPS and dates — keep camera and copyright</strong><br /><span style="color:var(--muted);font-size:0.78rem;">JPEG only. Removes when the photo was taken along with its location.</span></span>
           </label>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.85rem;line-height:1.45;cursor:pointer;">
+            <input type="radio" name="em-mode" value="copyright" style="margin-top:3px;" />
+            <span><strong>Keep copyright only</strong><br /><span style="color:var(--muted);font-size:0.78rem;">JPEG only. Camera, dates, software and location are removed; artist and copyright stay.</span></span>
+          </label>
         </div>
+
+        <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px;min-width:0;">
+          <label style="font-size:0.82rem;">Resize — max width (px)
+            <input id="em-resize" type="number" min="0" step="50" placeholder="0 = keep original" style="${inputStyle}" />
+          </label>
+          <label style="font-size:0.82rem;">JPEG quality <span id="em-quality-label" style="color:var(--muted);">85%</span>
+            <input id="em-quality" type="range" min="40" max="100" step="1" value="85" style="width:100%;margin-top:8px;" />
+          </label>
+        </div>
+
+        <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px;min-width:0;">
+          <label style="font-size:0.82rem;">Watermark text (optional)
+            <input id="em-watermark" type="text" maxlength="80" placeholder="© Your Name" style="${inputStyle}" />
+          </label>
+          <label style="font-size:0.82rem;">Watermark position
+            <select id="em-watermark-pos" style="${inputStyle}">
+              <option value="bottom-right">Bottom right</option>
+              <option value="bottom-left">Bottom left</option>
+              <option value="top-right">Top right</option>
+              <option value="center">Center</option>
+              <option value="tile">Tiled across the photo</option>
+            </select>
+          </label>
+          <label style="font-size:0.82rem;">Opacity <span id="em-opacity-label" style="color:var(--muted);">55%</span>
+            <input id="em-opacity" type="range" min="10" max="90" step="5" value="55" style="width:100%;margin-top:8px;" />
+          </label>
+        </div>
+        <small style="display:block;margin-top:8px;font-size:0.73rem;color:var(--muted);line-height:1.5;">Resizing or watermarking re-encodes the image, which removes every metadata block — the GPS-only and copyright presets then behave like a full strip.</small>
       </div>
+
+      <div id="em-report" class="hidden" style="display:flex;flex-wrap:wrap;gap:8px;min-width:0;">
+        <button id="em-export-json" class="btn-ghost btn-sm" type="button">Export metadata JSON</button>
+        <button id="em-export-csv" class="btn-ghost btn-sm" type="button">Export metadata CSV</button>
+      </div>
+
 
       <div id="em-summary" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;min-width:0;">
         <div style="${cardStyle}text-align:center;">
@@ -451,6 +501,9 @@ export function mount(container) {
       </div>
 
       <p id="em-status" role="status" aria-live="polite" style="font-size:0.8rem;min-height:1.1em;margin:0;color:var(--muted);line-height:1.5;"></p>
+      <p id="em-fallback-wrap" class="hidden" style="font-size:0.78rem;margin:0;color:var(--muted);">
+        Download not starting? <a id="em-fallback" download href="#" style="color:var(--cat-color,#6366f1);font-weight:700;">Tap here to save the file</a>
+      </p>
 
       <details style="border:1px solid var(--border-outer);border-radius:12px;padding:10px 12px;min-width:0;background:var(--surface);">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">How the stripping works</summary>
@@ -481,6 +534,18 @@ export function mount(container) {
   const zipBtn = q('#em-zip');
   const cleanBtn = q('#em-clean');
   const clearBtn = q('#em-clear');
+  const presetSelect = q('#em-preset');
+  const resizeInput = q('#em-resize');
+  const qualityInput = q('#em-quality');
+  const qualityLabel = q('#em-quality-label');
+  const watermarkInput = q('#em-watermark');
+  const watermarkPos = q('#em-watermark-pos');
+  const opacityInput = q('#em-opacity');
+  const opacityLabel = q('#em-opacity-label');
+  const reportRow = q('#em-report');
+  const folderIn = q('#em-folder');
+  const fallbackWrap = q('#em-fallback-wrap');
+  const fallbackLink = q('#em-fallback');
 
   let entries = [];
   let seq = 0;
@@ -521,9 +586,66 @@ export function mount(container) {
     return checked ? checked.value : 'all';
   };
 
+  const showFallback = (url, name) => {
+    if (!fallbackLink) return;
+    fallbackLink.href = url;
+    fallbackLink.download = name;
+    fallbackLink.textContent = `Tap here to save ${name}`;
+    fallbackWrap.classList.remove('hidden');
+  };
+
   const cleanName = (file, extension) => {
     const base = (file.name || 'photo').replace(/\.[^/.]+$/, '').replace(/[^\w-]+/g, '-').slice(0, 60) || 'photo';
     return `toolsmaya-clean-${base}.${extension}`;
+  };
+
+  const folderPrefix = (relPath) => {
+    if (!relPath || !relPath.includes('/')) return '';
+    const dir = relPath.slice(0, relPath.lastIndexOf('/'));
+    return `${dir.replace(/[^\w/-]+/g, '-').slice(0, 120)}/`;
+  };
+
+  const resizeTarget = () => {
+    const value = Number(resizeInput.value);
+    return Number.isFinite(value) && value > 0 ? Math.round(value) : 0;
+  };
+
+  const watermarkText = () => watermarkInput.value.trim().slice(0, 80);
+
+  const drawWatermark = (context, width, height) => {
+    const text = watermarkText();
+    if (!text) return;
+    const opacity = Number(opacityInput.value) / 100;
+    const size = Math.max(12, Math.round(width * 0.035));
+    const pad = Math.max(8, Math.round(width * 0.03));
+    context.save();
+    context.globalAlpha = opacity;
+    context.fillStyle = '#ffffff';
+    context.strokeStyle = 'rgba(0,0,0,0.45)';
+    context.lineWidth = Math.max(1, size / 8);
+    context.font = `700 ${size}px -apple-system, sans-serif`;
+    const pos = watermarkPos.value;
+
+    if (pos === 'tile') {
+      context.textAlign = 'left';
+      context.textBaseline = 'middle';
+      const stepX = context.measureText(text).width + size * 4;
+      const stepY = size * 4;
+      for (let y = stepY; y < height; y += stepY) {
+        for (let x = pad; x < width; x += stepX) {
+          context.strokeText(text, x, y);
+          context.fillText(text, x, y);
+        }
+      }
+    } else {
+      context.textAlign = pos === 'center' ? 'center' : pos.endsWith('right') ? 'right' : 'left';
+      const x = pos === 'center' ? width / 2 : pos.endsWith('right') ? width - pad : pad;
+      const y = pos === 'center' ? height / 2 : pos.startsWith('bottom') ? height - pad : pad + size;
+      context.textBaseline = pos === 'center' ? 'middle' : 'alphabetic';
+      context.strokeText(text, x, y);
+      context.fillText(text, x, y);
+    }
+    context.restore();
   };
 
   const processEntry = async (entry) => {
@@ -538,27 +660,29 @@ export function mount(container) {
     try {
       const buffer = await readArrayBuffer(file);
       const isJpeg = /jpe?g/.test(file.type);
-      const gps = entry.gps;
       const selected = mode();
+      const needsCanvas = selected === 'all' || resizeTarget() > 0 || watermarkText() !== '';
 
-      if (isJpeg && selected !== 'all' && gps !== null) {
-        const stripped = stripSelective(buffer, selected === 'gps');
+      if (isJpeg && !needsCanvas) {
+        const keepSet = selected === 'copyright' ? COPYRIGHT_ONLY : undefined;
+        const stripped = stripSelective(buffer, selected === 'gps', keepSet);
         if (stripped) {
           entry.cleanBlob = new Blob([stripped], { type: 'image/jpeg' });
           entry.outputName = cleanName(file, 'jpg');
-          entry.method = selected === 'gpsdates' ? 'EXIF rewritten — GPS and dates removed' : 'EXIF rewritten — GPS removed, camera and dates kept';
+          entry.method =
+            selected === 'copyright'
+              ? 'EXIF rewritten — only artist and copyright kept'
+              : selected === 'gpsdates'
+                ? 'EXIF rewritten — GPS and dates removed'
+                : 'EXIF rewritten — GPS removed, camera and dates kept';
           entry.cleanUrl = URL.createObjectURL(entry.cleanBlob);
           entry.status = 'ready';
           renderEntry(entry);
           return;
         }
-      }
-
-      if (isJpeg && selected !== 'all' && gps === null) {
-        // Nothing to remove from the EXIF header: keep the original file untouched.
         entry.cleanBlob = new Blob([buffer], { type: file.type });
         entry.outputName = cleanName(file, 'jpg');
-        entry.method = 'No GPS found — original file copied';
+        entry.method = 'No EXIF block found — original file copied';
         entry.cleanUrl = URL.createObjectURL(entry.cleanBlob);
         entry.status = 'ready';
         renderEntry(entry);
@@ -566,18 +690,32 @@ export function mount(container) {
       }
 
       const img = await loadImage(entry.origUrl);
+      let width = img.naturalWidth || img.width;
+      let height = img.naturalHeight || img.height;
+      const maxWidth = resizeTarget();
+      if (maxWidth > 0 && width > maxWidth) {
+        height = Math.max(1, Math.round((height * maxWidth) / width));
+        width = maxWidth;
+      }
+
       const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth || img.width;
-      canvas.height = img.naturalHeight || img.height;
+      canvas.width = width;
+      canvas.height = height;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0);
+      ctx.drawImage(img, 0, 0, width, height);
+      drawWatermark(ctx, width, height);
+
       const type = isJpeg ? 'image/jpeg' : file.type === 'image/webp' ? 'image/webp' : 'image/png';
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, type, 0.92));
+      const quality = Math.min(1, Math.max(0.4, Number(qualityInput.value) / 100));
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, type, quality));
       if (!blob) throw new Error('Could not re-encode this image.');
       entry.cleanBlob = blob;
       const ext = type === 'image/jpeg' ? 'jpg' : type === 'image/webp' ? 'webp' : 'png';
       entry.outputName = cleanName(file, ext);
-      entry.method = 'Re-encoded — all metadata removed';
+      const extras = [];
+      if (maxWidth > 0) extras.push(`resized to ${width} px`);
+      if (watermarkText()) extras.push('watermarked');
+      entry.method = `Re-encoded${extras.length ? ` (${extras.join(', ')})` : ''} — all metadata removed`;
       entry.cleanUrl = URL.createObjectURL(blob);
       entry.status = 'ready';
     } catch (err) {
@@ -739,6 +877,7 @@ export function mount(container) {
     summary.classList.toggle('hidden', total === 0);
     optionsCard.classList.toggle('hidden', total === 0);
     actions.classList.toggle('hidden', total === 0);
+    reportRow.classList.toggle('hidden', total === 0);
     clearBtn.classList.toggle('hidden', total === 0);
     zipBtn.disabled = !entries.some((e) => e.status === 'ready');
     cleanBtn.disabled = !entries.some((e) => e.status === 'ready');
@@ -750,6 +889,7 @@ export function mount(container) {
     a.href = entry.cleanUrl;
     a.download = entry.outputName || 'toolsmaya-clean.jpg';
     a.click();
+    showFallback(entry.cleanUrl, a.download);
   };
 
   const removeEntry = (entry) => {
@@ -775,8 +915,10 @@ export function mount(container) {
     showStatus('');
   };
 
-  const addFiles = async (files) => {
-    const incoming = Array.from(files || []).filter((file) => file.type.startsWith('image/'));
+  const addFiles = async (items) => {
+    const incoming = Array.from(items || [])
+      .map((item) => (item instanceof File ? { file: item, relPath: item.webkitRelativePath || '' } : item))
+      .filter((item) => item && item.file && item.file.type.startsWith('image/'));
     if (!incoming.length) {
       showStatus('Please choose image files (JPG, PNG or WebP).', '#ef4444');
       return;
@@ -786,9 +928,10 @@ export function mount(container) {
       return;
     }
     const currentRun = ++runId;
-    for (const file of incoming) {
+    for (const item of incoming) {
+      const file = item.file;
       const entry = {
-        id: ++seq, file, status: 'queued', error: '', origUrl: URL.createObjectURL(file),
+        id: ++seq, file, relPath: item.relPath || '', status: 'queued', error: '', origUrl: URL.createObjectURL(file),
         cleanUrl: null, cleanBlob: null, outputName: '', method: '', exif: [], gps: null
       };
       entries.push(entry);
@@ -811,7 +954,7 @@ export function mount(container) {
       if (currentRun !== runId) return;
       const entry = entries[i];
       if (entry.status === 'ready' || entry.status === 'error') continue;
-      showStatus(`Processing ${i + 1} of ${entries.length}: ${entry.file.name}`);
+      showStatus(`Processing ${i + 1} of ${entries.length} (${Math.round(((i + 1) / entries.length) * 100)}%) — ${entry.file.name}`);
       await processEntry(entry);
       refreshSummary();
     }
@@ -825,6 +968,138 @@ export function mount(container) {
       failed ? '#f59e0b' : 'var(--badge-text)'
     );
   };
+
+  const downloadBlob = (blob, name) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    showFallback(url, name);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  };
+
+  const metadataRows = () =>
+    entries.map((entry) => ({
+      file: entry.file.name,
+      folder: entry.relPath || '',
+      sizeBytes: entry.file.size,
+      fieldCount: entry.exif.length,
+      gps: entry.gps ? `${entry.gps.lat.toFixed(6)}, ${entry.gps.lon.toFixed(6)}` : '',
+      metadata: entry.exif.reduce((acc, field) => {
+        acc[field.name] = field.value;
+        return acc;
+      }, {})
+    }));
+
+  q('#em-export-json').addEventListener('click', () => {
+    if (!entries.length) {
+      showStatus('Add images first.', '#f59e0b');
+      return;
+    }
+    const payload = { generatedAt: new Date().toISOString(), images: metadataRows() };
+    downloadBlob(
+      new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
+      `toolsmaya-metadata-${new Date().toISOString().slice(0, 10)}.json`
+    );
+    showStatus('Metadata report downloaded as JSON.', 'var(--badge-text)');
+  });
+
+  q('#em-export-csv').addEventListener('click', () => {
+    if (!entries.length) {
+      showStatus('Add images first.', '#f59e0b');
+      return;
+    }
+    const escapeCell = (value) => `"${String(value === undefined || value === null ? '' : value).replace(/"/g, '""')}"`;
+    const lines = [['File', 'Folder', 'SizeBytes', 'FieldCount', 'GPS', 'Field', 'Value'].join(',')];
+    entries.forEach((entry) => {
+      const gps = entry.gps ? `${entry.gps.lat.toFixed(6)}, ${entry.gps.lon.toFixed(6)}` : '';
+      if (!entry.exif.length) {
+        lines.push([entry.file.name, entry.relPath || '', entry.file.size, 0, gps, '', ''].map(escapeCell).join(','));
+        return;
+      }
+      entry.exif.forEach((field) => {
+        lines.push(
+          [entry.file.name, entry.relPath || '', entry.file.size, entry.exif.length, gps, field.name, field.value]
+            .map(escapeCell)
+            .join(',')
+        );
+      });
+    });
+    downloadBlob(
+      new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' }),
+      `toolsmaya-metadata-${new Date().toISOString().slice(0, 10)}.csv`
+    );
+    showStatus('Metadata report downloaded as CSV.', 'var(--badge-text)');
+  });
+
+  const readDirectoryEntry = (entry, path = '') =>
+    new Promise((resolve) => {
+      if (!entry) {
+        resolve([]);
+        return;
+      }
+      if (entry.isFile) {
+        entry.file(
+          (file) => resolve([{ file, relPath: path ? `${path}/${file.name}` : file.name }]),
+          () => resolve([])
+        );
+        return;
+      }
+      if (!entry.isDirectory) {
+        resolve([]);
+        return;
+      }
+      const reader = entry.createReader();
+      const collected = [];
+      const basePath = path ? `${path}/${entry.name}` : entry.name;
+      const readBatch = () => {
+        reader.readEntries(
+          async (batch) => {
+            if (!batch.length) {
+              const nested = await Promise.all(collected.map((child) => readDirectoryEntry(child, basePath)));
+              resolve(nested.flat());
+              return;
+            }
+            collected.push(...batch);
+            readBatch();
+          },
+          () => resolve([])
+        );
+      };
+      readBatch();
+    });
+
+  const filesFromDataTransfer = async (dataTransfer) => {
+    const items = dataTransfer && dataTransfer.items ? Array.from(dataTransfer.items) : [];
+    if (!items.some((item) => typeof item.webkitGetAsEntry === 'function')) {
+      return dataTransfer && dataTransfer.files ? Array.from(dataTransfer.files) : [];
+    }
+    const groups = await Promise.all(
+      items.map((item) => {
+        const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+        const file = item.getAsFile ? item.getAsFile() : null;
+        if (!entry) return Promise.resolve(file ? [{ file, relPath: file.webkitRelativePath || '' }] : []);
+        return readDirectoryEntry(entry, '');
+      })
+    );
+    return groups.flat();
+  };
+
+  presetSelect.addEventListener('change', () => {
+    const target = container.querySelector(`input[name="em-mode"][value="${presetSelect.value}"]`);
+    if (target) {
+      target.checked = true;
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+
+  const syncLabels = () => {
+    qualityLabel.textContent = `${qualityInput.value}%`;
+    opacityLabel.textContent = `${opacityInput.value}%`;
+  };
+  qualityInput.addEventListener('input', syncLabels);
+  opacityInput.addEventListener('input', syncLabels);
 
   // Re-process everything when the strip mode changes.
   container.querySelectorAll('input[name="em-mode"]').forEach((radio) => {
@@ -854,7 +1129,9 @@ export function mount(container) {
     event.preventDefault();
     drop.style.borderColor = 'var(--border)';
     drop.style.background = 'var(--surface)';
-    if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files);
+    filesFromDataTransfer(event.dataTransfer).then((items) => {
+      if (items.length) addFiles(items);
+    });
   });
   drop.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -866,6 +1143,12 @@ export function mount(container) {
     addFiles(event.target.files);
     event.target.value = '';
   });
+  folderIn.addEventListener('change', (event) => {
+    addFiles(
+      Array.from(event.target.files || []).map((file) => ({ file, relPath: file.webkitRelativePath || '' }))
+    );
+    event.target.value = '';
+  });
 
   zipBtn.addEventListener('click', () => {
     const ready = entries.filter((e) => e.status === 'ready' && e.cleanBlob);
@@ -873,9 +1156,9 @@ export function mount(container) {
       showStatus('Nothing to download yet.', '#f59e0b');
       return;
     }
-    showStatus('Packing ZIP…');
+    showStatus('Packing ZIP… 60%');
     Promise.all(ready.map(async (entry) => ({
-      name: entry.outputName || 'toolsmaya-clean.jpg',
+      name: `${folderPrefix(entry.relPath)}${entry.outputName || 'toolsmaya-clean.jpg'}`,
       bytes: new Uint8Array(await entry.cleanBlob.arrayBuffer())
     }))).then((files) => {
       const zip = buildZip(files);
@@ -885,6 +1168,7 @@ export function mount(container) {
       a.href = url;
       a.download = `toolsmaya-clean-${new Date().toISOString().slice(0, 10)}.zip`;
       a.click();
+      showFallback(url, a.download);
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       showStatus(`ZIP with ${files.length} clean image${files.length === 1 ? '' : 's'} downloaded.`, 'var(--badge-text)');
     }).catch((err) => {
@@ -899,6 +1183,7 @@ export function mount(container) {
   });
 
   clearBtn.addEventListener('click', clearAll);
+  syncLabels();
   refreshSummary();
 }
 

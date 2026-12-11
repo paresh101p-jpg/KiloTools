@@ -197,6 +197,85 @@ const STEEL_GAUGE = {
   33: 0.0090, 34: 0.0082, 35: 0.0075, 36: 0.0067
 };
 
+/* ---------- Reverse lookup: decimal / mm → nearest standard fraction ---------- */
+
+// Returns the closest fraction at the chosen tick size plus the exact error.
+const nearestFraction = (inches, denominator) => {
+  const ticks = Math.round(inches * denominator);
+  const snapped = ticks / denominator;
+  return {
+    ticks,
+    inches: snapped,
+    fraction: fractionAt(inches, denominator),
+    errorIn: inches - snapped,
+    errorMm: (inches - snapped) * MM_PER_INCH
+  };
+};
+
+/* ---------- Drill size cross-reference ---------- */
+
+const FRACTIONAL_DRILLS = [];
+for (let ticks = 1; ticks < 64; ticks += 1) {
+  const divisor = gcd(ticks, 64);
+  FRACTIONAL_DRILLS.push({ label: `${ticks / divisor}/${64 / divisor}`, inches: ticks / 64, series: 'Fractional' });
+}
+
+const NUMBER_DRILLS = {
+  1: 0.228, 2: 0.221, 3: 0.213, 4: 0.209, 5: 0.2055, 6: 0.204, 7: 0.201, 8: 0.199,
+  9: 0.196, 10: 0.1935, 11: 0.191, 12: 0.189, 13: 0.185, 14: 0.182, 15: 0.18, 16: 0.177,
+  17: 0.173, 18: 0.1695, 19: 0.166, 20: 0.161, 21: 0.159, 22: 0.157, 23: 0.154, 24: 0.152,
+  25: 0.1495, 26: 0.147, 27: 0.144, 28: 0.1405, 29: 0.136, 30: 0.1285, 31: 0.12, 32: 0.116,
+  33: 0.113, 34: 0.111, 35: 0.11, 36: 0.1065, 37: 0.104, 38: 0.1015, 39: 0.0995, 40: 0.098,
+  41: 0.096, 42: 0.0935, 43: 0.089, 44: 0.086, 45: 0.082, 46: 0.081, 47: 0.0785, 48: 0.076,
+  49: 0.073, 50: 0.07, 51: 0.067, 52: 0.0635, 53: 0.0595, 54: 0.055, 55: 0.052, 56: 0.0465,
+  57: 0.043, 58: 0.042, 59: 0.041, 60: 0.04, 61: 0.039, 62: 0.038, 63: 0.037, 64: 0.036,
+  65: 0.035, 66: 0.033, 67: 0.032, 68: 0.031, 69: 0.0292, 70: 0.028, 71: 0.026, 72: 0.025,
+  73: 0.024, 74: 0.0225, 75: 0.021, 76: 0.02, 77: 0.018, 78: 0.016, 79: 0.0145, 80: 0.0135
+};
+
+const LETTER_DRILLS = {
+  A: 0.234, B: 0.238, C: 0.242, D: 0.246, E: 0.25, F: 0.257, G: 0.261, H: 0.266,
+  I: 0.272, J: 0.277, K: 0.281, L: 0.29, M: 0.295, N: 0.302, O: 0.316, P: 0.323,
+  Q: 0.332, R: 0.339, S: 0.348, T: 0.358, U: 0.368, V: 0.377, W: 0.386, X: 0.397,
+  Y: 0.404, Z: 0.413
+};
+
+const DRILL_INDEX = [
+  ...FRACTIONAL_DRILLS,
+  ...Object.entries(NUMBER_DRILLS).map(([label, inches]) => ({ label: `#${label}`, inches, series: 'Wire gauge' })),
+  ...Object.entries(LETTER_DRILLS).map(([label, inches]) => ({ label, inches, series: 'Letter' }))
+].sort((a, b) => a.inches - b.inches);
+
+// Common inch fasteners: tap drill for a 75% thread plus close/free clearance holes.
+const THREADS = [
+  { label: '#4-40', major: 0.112, tap: '#43', tapIn: 0.089, close: '#31', closeIn: 0.12, free: '#29', freeIn: 0.136 },
+  { label: '#6-32', major: 0.138, tap: '#36', tapIn: 0.1065, close: '#27', closeIn: 0.144, free: '#25', freeIn: 0.1495 },
+  { label: '#8-32', major: 0.164, tap: '#29', tapIn: 0.136, close: '#18', closeIn: 0.1695, free: '#16', freeIn: 0.177 },
+  { label: '#10-24', major: 0.19, tap: '#25', tapIn: 0.1495, close: '#10', closeIn: 0.1935, free: '#7', freeIn: 0.201 },
+  { label: '#10-32', major: 0.19, tap: '#21', tapIn: 0.159, close: '#10', closeIn: 0.1935, free: '#7', freeIn: 0.201 },
+  { label: '#12-24', major: 0.216, tap: '#16', tapIn: 0.177, close: 0.221, closeIn: 0.221, free: 0.228, freeIn: 0.228 },
+  { label: '1/4-20', major: 0.25, tap: '#7', tapIn: 0.201, close: 'F', closeIn: 0.257, free: 'H', freeIn: 0.266 },
+  { label: '1/4-28', major: 0.25, tap: '#3', tapIn: 0.213, close: 'F', closeIn: 0.257, free: 'H', freeIn: 0.266 },
+  { label: '5/16-18', major: 0.3125, tap: 'F', tapIn: 0.257, close: 'P', closeIn: 0.323, free: 'R', freeIn: 0.339 },
+  { label: '5/16-24', major: 0.3125, tap: 'I', tapIn: 0.272, close: 'P', closeIn: 0.323, free: 'R', freeIn: 0.339 },
+  { label: '3/8-16', major: 0.375, tap: '5/16', tapIn: 0.3125, close: 'W', closeIn: 0.386, free: 'Z', freeIn: 0.413 },
+  { label: '3/8-24', major: 0.375, tap: 'Q', tapIn: 0.332, close: 'W', closeIn: 0.386, free: 'Z', freeIn: 0.413 },
+  { label: '7/16-14', major: 0.4375, tap: 'U', tapIn: 0.368, close: '7/16', closeIn: 0.4375, free: '29/64', freeIn: 0.4531 },
+  { label: '1/2-13', major: 0.5, tap: '27/64', tapIn: 0.4219, close: '1/2', closeIn: 0.5, free: '17/32', freeIn: 0.5313 },
+  { label: '1/2-20', major: 0.5, tap: '29/64', tapIn: 0.4531, close: '1/2', closeIn: 0.5, free: '17/32', freeIn: 0.5313 },
+  { label: '9/16-12', major: 0.5625, tap: '31/64', tapIn: 0.4844, close: '9/16', closeIn: 0.5625, free: '37/64', freeIn: 0.5781 },
+  { label: '5/8-11', major: 0.625, tap: '17/32', tapIn: 0.5313, close: '5/8', closeIn: 0.625, free: '21/32', freeIn: 0.6563 },
+  { label: '3/4-10', major: 0.75, tap: '21/32', tapIn: 0.6563, close: '3/4', closeIn: 0.75, free: '13/16', freeIn: 0.8125 }
+];
+
+const nearestDrills = (inches, count = 3) =>
+  DRILL_INDEX.slice()
+    .sort((a, b) => Math.abs(a.inches - inches) - Math.abs(b.inches - inches))
+    .slice(0, count);
+
+const nearestThread = (inches) =>
+  THREADS.slice().sort((a, b) => Math.abs(a.major - inches) - Math.abs(b.major - inches))[0];
+
 // Simplifies a fraction written in the input ("4/8" → "1/2", "2 4/8" → "2 1/2").
 const simplifyFractionText = (input) => {
   const text = String(input || '')
@@ -318,6 +397,43 @@ export function mount(container) {
 
       <div id="frac-out" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;"></div>
 
+      <div id="frac-quick" class="hidden" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;">
+        <strong style="font-size:0.8rem;">Quick copy:</strong>
+        <button type="button" class="btn-ghost btn-sm" data-quick="decimal">Decimal inches</button>
+        <button type="button" class="btn-ghost btn-sm" data-quick="mm">Millimeters</button>
+        <button type="button" class="btn-ghost btn-sm" data-quick="fraction">Fraction</button>
+      </div>
+
+      <div style="display:grid;gap:10px;padding:12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+        <strong style="font-size:0.9rem;">Reverse lookup — decimal or mm → nearest fraction</strong>
+        <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));min-width:0;">
+          <label style="font-size:0.82rem;">Value to convert
+            <input id="frac-rev-in" type="number" step="0.0001" inputmode="decimal" placeholder="e.g. 0.4375 or 11.11" style="${inputStyle}" />
+          </label>
+          <label style="font-size:0.82rem;">Input unit
+            <select id="frac-rev-unit" style="${inputStyle}">
+              <option value="in">inches</option>
+              <option value="mm">millimeters</option>
+            </select>
+          </label>
+          <label style="font-size:0.82rem;">Fraction limit
+            <select id="frac-rev-den" style="${inputStyle}">
+              ${[2, 4, 8, 16, 32, 64]
+                .map((d) => `<option value="${d}"${d === 16 ? ' selected' : ''}>1/${d} increments</option>`)
+                .join('')}
+            </select>
+          </label>
+        </div>
+        <div id="frac-rev-out" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-width:0;"></div>
+        <small style="font-size:0.73rem;color:var(--muted);">The error line shows how far your exact value sits from the nearest standard fraction — pick a smaller limit (1/32 or 1/64) for tighter work.</small>
+      </div>
+
+      <div id="frac-drill-wrap" style="display:grid;gap:10px;padding:12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+        <strong style="font-size:0.9rem;">Drill bit cross-reference for this measurement</strong>
+        <div id="frac-drill" aria-live="polite" style="display:grid;gap:8px;min-width:0;"></div>
+        <small style="font-size:0.73rem;color:var(--muted);">Tap drills cut a 75% thread in mild steel; clearance sizes let a bolt shank pass through. Always confirm against your tap maker's chart for stainless or aluminium.</small>
+      </div>
+
       <div id="frac-summary-wrap" class="hidden" style="display:grid;gap:8px;min-width:0;">
         <strong style="font-size:0.88rem;">Multi-unit summary</strong>
         <div style="overflow-x:auto;min-width:0;">
@@ -388,6 +504,23 @@ export function mount(container) {
         </div>
         <small style="display:block;margin-top:8px;font-size:0.73rem;color:var(--muted);">US Standard Gauge for sheet steel. Aluminium, galvanised and stainless steel use different gauge series — check the supplier datasheet.</small>
       </details>
+
+      <details style="border:1px solid var(--border-outer);border-radius:10px;padding:10px 12px;min-width:0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.9rem;">Tap drill &amp; clearance hole chart (inch threads)</summary>
+        <div style="overflow-x:auto;margin-top:10px;min-width:0;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.8rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Thread</th>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Tap drill</th>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Close fit</th>
+                <th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border-outer);">Free fit</th>
+              </tr>
+            </thead>
+            <tbody id="frac-table-threads"></tbody>
+          </table>
+        </div>
+      </details>
     </div>
   `;
 
@@ -405,6 +538,12 @@ export function mount(container) {
   const tolUnit = q('#frac-tol-unit');
   const tolUpper = q('#frac-tol-upper');
   const tolLower = q('#frac-tol-lower');
+  const revIn = q('#frac-rev-in');
+  const revUnit = q('#frac-rev-unit');
+  const revDen = q('#frac-rev-den');
+  const revOut = q('#frac-rev-out');
+  const quickRow = q('#frac-quick');
+  const drillWrap = q('#frac-drill');
   let copyAllText = '';
   let currentInches = null;
   let currentDenominator = 16;
@@ -522,6 +661,97 @@ export function mount(container) {
 
   const rulerSpan = () => (ruler.clientWidth && ruler.clientWidth < 560 ? 6 : 12);
 
+  const renderReverse = () => {
+    revOut.textContent = '';
+    const raw = Number(revIn.value);
+    if (revIn.value.trim() === '' || !Number.isFinite(raw)) {
+      const hint = document.createElement('small');
+      hint.textContent = 'Type a decimal inch or millimeter value to see the closest standard fraction.';
+      hint.style.cssText = 'font-size:0.78rem;color:var(--muted);';
+      revOut.appendChild(hint);
+      return;
+    }
+    const inches = revUnit.value === 'mm' ? raw / MM_PER_INCH : raw;
+    const denominator = Number(revDen.value);
+    const near = nearestFraction(inches, denominator);
+    const direction = near.errorIn === 0 ? 'exact match' : near.errorIn > 0 ? 'trimmed down to the tick below' : 'opened up to the tick above';
+    const rows = [
+      { label: `Nearest 1/${denominator}"`, value: near.fraction },
+      { label: 'Decimal inches', value: `${trimZeros(inches, 4)}"` },
+      { label: 'Millimeters', value: `${trimZeros(inches * MM_PER_INCH, 3)} mm` },
+      {
+        label: 'Error vs standard',
+        value: `${trimZeros(Math.abs(near.errorIn), 4)}" · ${trimZeros(Math.abs(near.errorMm), 3)} mm`,
+        note: near.errorIn === 0 ? 'Exact match — no error.' : `Fraction is ${direction}.`
+      }
+    ];
+    rows.forEach((row) => {
+      const card = buildCard(row.label, row.value);
+      if (row.note) {
+        const note = document.createElement('small');
+        note.textContent = row.note;
+        note.style.cssText = 'font-size:0.72rem;color:var(--muted);overflow-wrap:anywhere;';
+        card.appendChild(note);
+      }
+      revOut.appendChild(card);
+    });
+  };
+
+  const renderDrill = (inches) => {
+    drillWrap.textContent = '';
+    if (!Number.isFinite(inches)) {
+      const hint = document.createElement('small');
+      hint.textContent = 'Enter a measurement above to see the closest drill bits.';
+      hint.style.cssText = 'font-size:0.78rem;color:var(--muted);';
+      drillWrap.appendChild(hint);
+      return;
+    }
+
+    const table = document.createElement('div');
+    table.style.cssText = 'display:grid;gap:0;font-size:0.82rem;min-width:0;';
+    const header = document.createElement('div');
+    header.style.cssText =
+      'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:4px 0;border-bottom:1px solid var(--border-outer);font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;';
+    ['Drill', 'Size', 'Difference'].forEach((text) => {
+      const cell = document.createElement('span');
+      cell.textContent = text;
+      header.appendChild(cell);
+    });
+    table.appendChild(header);
+
+    nearestDrills(inches, 3).forEach((drill) => {
+      const diff = inches - drill.inches;
+      const row = document.createElement('div');
+      row.style.cssText =
+        'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--border-outer);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8rem;';
+      [drill.label, `${trimZeros(drill.inches, 4)}"`, `${diff >= 0 ? '+' : '−'}${trimZeros(Math.abs(diff), 4)}"`].forEach(
+        (text) => {
+          const cell = document.createElement('span');
+          cell.textContent = text;
+          cell.style.cssText = 'overflow-wrap:anywhere;';
+          row.appendChild(cell);
+        }
+      );
+      table.appendChild(row);
+    });
+    drillWrap.appendChild(table);
+
+    const thread = nearestThread(inches);
+    const gap = Math.abs(thread.major - inches);
+    const note = document.createElement('div');
+    note.style.cssText =
+      'padding:8px 10px;border-left:3px solid var(--cat-color, #6366f1);background:rgba(99,102,241,0.06);border-radius:8px;font-size:0.8rem;line-height:1.5;';
+    const title = document.createElement('strong');
+    title.textContent = gap <= 0.05 ? `Closest fastener: ${thread.label}` : `Nearest fastener size: ${thread.label} (${trimZeros(gap, 3)}" away)`;
+    const body = document.createElement('div');
+    body.textContent = `Tap drill ${thread.tap} (${trimZeros(thread.tapIn, 4)}") · close clearance ${thread.close} (${trimZeros(thread.closeIn, 4)}") · free clearance ${thread.free} (${trimZeros(thread.freeIn, 4)}").`;
+    body.style.cssText = 'font-size:0.76rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere;';
+    note.append(title, body);
+    drillWrap.appendChild(note);
+  };
+
+
+
   const drawRuler = (inches) => {
     const ctx2d = ruler.getContext('2d');
     if (!ctx2d) return;
@@ -588,6 +818,8 @@ export function mount(container) {
       currentInches = null;
       summaryWrap.classList.add('hidden');
       tolOut.classList.add('hidden');
+      quickRow.classList.add('hidden');
+      renderDrill(null);
       drawRuler(null);
       setMessage(parsed ? parsed.error : 'Enter a value to convert.', true);
       return;
@@ -613,6 +845,9 @@ export function mount(container) {
     render(rows);
     renderSummary(inches, denominator);
     renderTolerance(inches);
+    renderReverse();
+    renderDrill(inches);
+    quickRow.classList.remove('hidden');
     drawRuler(inches);
     copyAllText = rows.map((row) => `${row.label}: ${row.value}`).join('\n');
     setMessage(
@@ -662,6 +897,24 @@ export function mount(container) {
       });
       gaugeBody.appendChild(row);
     });
+
+    const threadBody = q('#frac-table-threads');
+    THREADS.forEach((thread) => {
+      const row = document.createElement('tr');
+      [
+        thread.label,
+        `${thread.tap} · ${trimZeros(thread.tapIn, 4)}"`,
+        `${thread.close} · ${trimZeros(thread.closeIn, 4)}"`,
+        `${thread.free} · ${trimZeros(thread.freeIn, 4)}"`
+      ].forEach((text, index) => {
+        const cell = document.createElement(index === 0 ? 'th' : 'td');
+        if (index === 0) cell.scope = 'row';
+        cell.textContent = text;
+        cell.style.cssText = 'text-align:left;padding:5px 8px;border-bottom:1px solid var(--border-outer);white-space:nowrap;';
+        row.appendChild(cell);
+      });
+      threadBody.appendChild(row);
+    });
   };
 
   const syncToleranceMode = () => {
@@ -705,6 +958,19 @@ export function mount(container) {
   [tolValue, tolUpper, tolLower].forEach((el) => el.addEventListener('input', () => {
     if (currentInches !== null) renderTolerance(currentInches);
   }));
+  [revIn, revUnit, revDen].forEach((el) => el.addEventListener('input', renderReverse));
+  [revUnit, revDen].forEach((el) => el.addEventListener('change', renderReverse));
+
+  quickRow.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-quick]');
+    if (!button || currentInches === null) return;
+    let text = '';
+    if (button.dataset.quick === 'decimal') text = `${trimZeros(currentInches, 4)}"`;
+    else if (button.dataset.quick === 'mm') text = `${trimZeros(currentInches * MM_PER_INCH, 3)} mm`;
+    else text = fractionAt(currentInches, currentDenominator);
+    const ok = await copyText(text);
+    setMessage(ok ? `Copied ${text} to the clipboard.` : 'Copy blocked — select the value and press Ctrl+C.');
+  });
 
   container.querySelectorAll('.frac-example').forEach((button) => {
     button.addEventListener('click', () => {
@@ -737,6 +1003,8 @@ export function mount(container) {
     currentInches = null;
     summaryWrap.classList.add('hidden');
     tolOut.classList.add('hidden');
+    quickRow.classList.add('hidden');
+    renderDrill(null);
     drawRuler(null);
     setMessage('');
     input.focus();
@@ -744,5 +1012,7 @@ export function mount(container) {
 
   syncToleranceMode();
   fillTables();
+  renderReverse();
+  renderDrill(null);
   calc();
 }

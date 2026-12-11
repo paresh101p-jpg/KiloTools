@@ -293,6 +293,71 @@ async function runExactTests(page, baseUrl) {
         if (kills !== '3') failures.push(`among-us-kill-cooldown-calculator: expected 3 kills got ${kills}`);
         if (need !== '6') failures.push(`among-us-kill-cooldown-calculator: expected 6 needed got ${need}`);
       }
+    },
+    {
+      slug: 'fraction-to-decimal',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=fraction-to-decimal`, { waitUntil: 'networkidle' });
+        await page.fill('#frac-in', '3/8');
+        const msg = (await page.textContent('#frac-msg') || '').trim();
+        if (!msg.includes('3/8') || !msg.includes('9.53 mm')) {
+          failures.push(`fraction-to-decimal: 3/8 should equal 9.53 mm -> ${msg}`);
+        }
+        await page.fill('#frac-rev-in', '0.4375');
+        await page.selectOption('#frac-rev-den', '16');
+        const rev = (await page.textContent('#frac-rev-out') || '').trim();
+        if (!rev.includes('7/16')) failures.push(`fraction-to-decimal: reverse 0.4375 at 1/16 should be 7/16 -> ${rev}`);
+        const drill = (await page.textContent('#frac-drill') || '').trim();
+        if (!drill.includes('Tap drill')) failures.push('fraction-to-decimal: drill cross-reference missing');
+        await page.fill('#frac-rev-in', '11.11');
+        await page.selectOption('#frac-rev-unit', 'mm');
+        const revMm = (await page.textContent('#frac-rev-out') || '').trim();
+        if (!revMm.includes('7/16')) failures.push(`fraction-to-decimal: 11.11 mm should round to 7/16 -> ${revMm}`);
+      }
+    },
+    {
+      slug: 'us-passport-photo-maker',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=us-passport-photo-maker`, { waitUntil: 'networkidle' });
+        await page.setInputFiles('#pp-file', { name: 'face.png', mimeType: 'image/png', buffer: createSamplePngBuffer() });
+        await page.waitForFunction(
+          () => (document.querySelector('#pp-status')?.textContent || '').includes('Loaded'),
+          { timeout: 20000 }
+        );
+        const verdict = (await page.textContent('#pp-audit-verdict') || '').trim();
+        if (!/checks pass/.test(verdict)) {
+          failures.push(`us-passport-photo-maker: compliance verdict not produced -> ${verdict}`);
+        }
+        const attireOptions = await page.locator('#pp-attire option').count();
+        if (attireOptions < 5) failures.push(`us-passport-photo-maker: expected 5+ attire presets got ${attireOptions}`);
+        const batchCount = await page.locator('.pp-batch').count();
+        if (batchCount < 10) failures.push(`us-passport-photo-maker: batch country list too short (${batchCount})`);
+        await page.selectOption('#pp-attire', 'navy');
+        await page.check('#pp-light-fix');
+        if (!(await page.isChecked('#pp-thirds') === false)) {
+          failures.push('us-passport-photo-maker: rule-of-thirds grid should start unchecked');
+        }
+      }
+    },
+    {
+      slug: 'exif-metadata-remover',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=exif-metadata-remover`, { waitUntil: 'networkidle' });
+        await page.setInputFiles('#em-file', { name: 'photo.png', mimeType: 'image/png', buffer: createSamplePngBuffer() });
+        await page.waitForFunction(
+          () => !document.querySelector('#em-report')?.classList.contains('hidden'),
+          { timeout: 25000 }
+        );
+        const presets = await page.locator('#em-preset option').count();
+        if (presets < 4) failures.push(`exif-metadata-remover: expected 4 cleaning presets got ${presets}`);
+        const [download] = await Promise.all([
+          page.waitForEvent('download', { timeout: 20000 }),
+          page.click('#em-export-json'),
+        ]);
+        if (!download.suggestedFilename().endsWith('.json')) {
+          failures.push(`exif-metadata-remover: JSON report not downloaded (${download.suggestedFilename()})`);
+        }
+      }
     }
   ];
   for (const c of cases) {

@@ -25,9 +25,9 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image EXIF & GPS Metadata Stripper","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.","url":"https://toolsmaya.com/tools/exif-metadata-remover","image":"https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Batch processing for up to 30 photos at once, with per-file status and previews.","Metadata inspector shows camera, date, copyright and decoded GPS coordinates before stripping.","Choose full removal or selective stripping that keeps camera, date and copyright while dropping GPS.","Original pixels preserved in selective JPEG mode, so image quality stays identical.","One-click ZIP download for the whole cleaned batch, plus individual downloads.","Drag-and-drop upload area, mobile-friendly layout and zero uploads or sign-ups."],"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image EXIF & GPS Metadata Stripper","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Strip hidden EXIF, GPS, camera and date metadata from batches of photos, preview what is inside and download a clean ZIP, all in your browser.","url":"https://toolsmaya.com/tools/exif-metadata-remover","image":"https://toolsmaya.com/assets/og/tool-exif-metadata-remover.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Batch processing for up to 30 photos at once, with per-file status and previews.","Metadata inspector shows camera, date, copyright and decoded GPS coordinates before stripping.","Choose full removal or selective stripping that keeps camera, date and copyright while dropping GPS.","Original pixels preserved in selective JPEG mode, so image quality stays identical.","One-click ZIP download for the whole cleaned batch, plus individual downloads.","Drag-and-drop upload area, mobile-friendly layout and zero uploads or sign-ups.","Metadata report export as JSON or CSV with every field and decoded GPS point","Resize and JPEG compression controls to shrink files while stripping metadata"],"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolsmaya.com/tools/"},{"@type":"ListItem","position":3,"name":"Image EXIF & GPS Metadata Stripper","item":"https://toolsmaya.com/tools/exif-metadata-remover"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this really remove the data, or just hide it?","acceptedAnswer":{"@type":"Answer","text":"It removes it. The image is drawn onto a canvas and saved as a new PNG, which has no EXIF segment at all. The original characters and coordinates are not present in the output."}},{"@type":"Question","name":"Can someone still recover the location from the stripped image?","acceptedAnswer":{"@type":"Answer","text":"Not from the stripped file. The GPS bytes are never written to the output. Keep the original safe and share only the cleaned copy."}},{"@type":"Question","name":"What formats does it support?","acceptedAnswer":{"@type":"Answer","text":"JPG, JPEG, PNG and WebP as input; the output is always a PNG so there is no format that can silently re-attach metadata."}},{"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. FileReader and canvas work in your browser tab. The file never crosses the internet, and nothing is stored after you close the tab."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this really remove the data, or just hide it?","acceptedAnswer":{"@type":"Answer","text":"It removes it. You either rewrite the EXIF header without the stripped fields or re-encode the pixels into a fresh file, so the original coordinates are not present in the output."}},{"@type":"Question","name":"Can someone still recover the location from the stripped image?","acceptedAnswer":{"@type":"Answer","text":"Not from the stripped file. The GPS bytes are never written to the output. Keep the original safe and share only the cleaned copy."}},{"@type":"Question","name":"Which preset should I use?","acceptedAnswer":{"@type":"Answer","text":"Strip everything is safest. Use GPS only or GPS plus dates when you want to keep camera and copyright details, and keep copyright only for portfolio or stock photos."}},{"@type":"Question","name":"What does resizing do to the metadata?","acceptedAnswer":{"@type":"Answer","text":"Resizing or watermarking re-encodes the image, which removes every metadata block, so the selective presets then behave like a full strip."}}]}</script>
   <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
     <section>
       <h2 style="font-size:1.2rem;margin-bottom:8px;">What Image EXIF &amp; GPS Metadata Stripper does</h2>
       <p style="margin:0 0 10px;">Every photo you take carries invisible baggage: where it was shot, what camera took it, when, and sometimes which direction you faced. That EXIF data stays in the file when you upload it to social media or send it in a message, which is how locations leak from photos that look perfectly ordinary.</p>
-      <p style="margin:0 0 10px;">This tool re-encodes the pixels onto a canvas and exports a fresh image, so the EXIF segment — GPS coordinates, camera make and model, date and time, orientation — is not merely hidden behind a strip, it is gone from the file. Everything runs in your browser; the photo is never uploaded.</p>
+      <p style="margin:0 0 10px;">This tool inspects the hidden fields, then either rewrites the EXIF header while keeping the original JPEG pixels or fully re-encodes the image, so GPS coordinates, camera make and model and dates are gone from the file rather than hidden behind a strip. Batch up to 30 photos, drag in whole folders, export a JSON or CSV report of what was found, resize or compress as you clean, add a watermark, and download everything as a ZIP. Everything runs in your browser; the photo is never uploaded.</p>
     </section>
 
     <section style="margin-top:24px;">
@@ -79,20 +79,24 @@
           <span style="color:var(--muted);font-size:0.9rem;">Latitude and longitude embedded by your phone are stripped, so a stripped photo cannot be geolocated from its file.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Camera and date removed</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Make, model, serial-adjacent data and the shot date are dropped with the rest of the EXIF block.</span>
+          <strong style="display:block;margin-bottom:4px;">Selective presets</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Strip everything, GPS only, GPS plus dates, or keep copyright only — pick the rule that fits the job.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Works with JPG, PNG and WebP</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Open any common image format; the output is a clean PNG with no metadata block at all.</span>
+          <strong style="display:block;margin-bottom:4px;">Metadata report export</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Download every field and decoded GPS point as a JSON or CSV report for auditing and records.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">Nothing uploaded</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">Decoding and re-encoding happen entirely on your device. No server sees the photo.</span>
+          <strong style="display:block;margin-bottom:4px;">Resize and compress</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Cap the width and set JPEG quality while stripping, so the cleaned file is smaller too.</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">100% local</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">All calculations run in your browser tab — nothing is uploaded or stored.</span>
+          <strong style="display:block;margin-bottom:4px;">Folder drag-and-drop</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Drop a folder and the ZIP keeps the relative folder paths of every cleaned image.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Custom watermark</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Add text in a corner, the centre or tiled across the photo, with adjustable opacity.</span>
         </div>
       </div>
     </section>
@@ -100,10 +104,10 @@
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
       <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
-          <li><strong>Step 1</strong> — Select a photo from your device with the file picker.</li>
-          <li><strong>Step 2</strong> — See the metadata the tool found — GPS, camera, date — listed on the left.</li>
-          <li><strong>Step 3</strong> — Click &quot;Strip metadata &amp; download&quot; to get a clean PNG with the EXIF block removed.</li>
-          <li><strong>Step 4</strong> — Verify the stripped image has no location data before sharing it online.</li>
+          <li><strong>Step 1</strong> — Select images or drag in a whole folder of photos.</li>
+          <li><strong>Step 2</strong> — Review the metadata found for each file — GPS, camera, date and the decoded coordinates.</li>
+          <li><strong>Step 3</strong> — Pick a cleaning preset, or resize, compress and add a watermark if you need to.</li>
+          <li><strong>Step 4</strong> — Export a JSON or CSV metadata report if you need a record of what was removed.</li>
       </ol>
     </section>
 
@@ -137,19 +141,19 @@
       <div style="display:grid;gap:12px;">
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
             <strong>Does this really remove the data, or just hide it?</strong>
-            <p style="color:var(--muted);margin-top:4px;">It removes it. The image is drawn onto a canvas and saved as a new PNG, which has no EXIF segment at all. The original characters and coordinates are not present in the output.</p>
+            <p style="color:var(--muted);margin-top:4px;">It removes it. You either rewrite the EXIF header without the stripped fields or re-encode the pixels into a fresh file, so the original coordinates are not present in the output.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
             <strong>Can someone still recover the location from the stripped image?</strong>
             <p style="color:var(--muted);margin-top:4px;">Not from the stripped file. The GPS bytes are never written to the output. Keep the original safe and share only the cleaned copy.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>What formats does it support?</strong>
-            <p style="color:var(--muted);margin-top:4px;">JPG, JPEG, PNG and WebP as input; the output is always a PNG so there is no format that can silently re-attach metadata.</p>
+            <strong>Which preset should I use?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Strip everything is safest. Use GPS only or GPS plus dates when you want to keep camera and copyright details, and keep copyright only for portfolio or stock photos.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Is my photo uploaded anywhere?</strong>
-            <p style="color:var(--muted);margin-top:4px;">No. FileReader and canvas work in your browser tab. The file never crosses the internet, and nothing is stored after you close the tab.</p>
+            <strong>What does resizing do to the metadata?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Resizing or watermarking re-encodes the image, which removes every metadata block, so the selective presets then behave like a full strip.</p>
           </div>
       </div>
       <p style="margin-top:12px;"><a href="/blog/exif-metadata-remover">Read the complete Image EXIF &amp; GPS Metadata Stripper guide, with worked examples and tips &rarr;</a></p>

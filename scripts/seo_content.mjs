@@ -47,46 +47,61 @@ export const TOOL_CONTENT = {
     ],
     features: [
       ['Flexible input', 'Fractions, mixed numbers, decimals, unicode fractions and feet-plus-inch notation.'],
-      ['Tape-measure chart', 'A complete 1/64 inch table with decimal and millimetre values for quick reference.'],
-      ['Honest rounding', 'Float noise is corrected before display, so metric conversions do not drift.'],
-      ['Copy in one click', 'Copy the decimal, the fraction or the full chart row for a build note or shopping list.']
+      ['Reverse lookup', 'Type a decimal inch or millimetre value and get the nearest standard fraction plus the exact error.'],
+      ['Fraction limit', 'Restrict output to 1/2, 1/4, 1/8, 1/16, 1/32 or 1/64 increments to match how you actually build.'],
+      ['Quick copy buttons', 'One tap copies decimal inches, millimetres or the fraction for a CAD note or cut list.'],
+      ['Drill cross-reference', 'See the nearest fractional, wire-gauge and letter drill bits, plus tap and clearance sizes for the closest fastener.'],
+      ['Tape-measure and thread charts', 'A complete 1/64 inch table and a tap drill chart for #4 through 3/4 inch threads.'],
+      ['Honest rounding', 'Float noise is corrected before display, so metric conversions do not drift.']
     ],
     steps: [
-      'Type a fraction, decimal or measurement into the input box.',
+      'Type a fraction, decimal or measurement into the top input box.',
       'Pick a precision for the decimal and fraction output if you need a specific tolerance.',
-      'Read the decimal, reduced fraction, inch and millimetre results together.',
-      'Use the 1/64 chart below to confirm the nearest standard size.'
+      'Read the decimal, reduced fraction, inch and millimetre results together and copy the one you need.',
+      'For a decimal or millimetre value, use the reverse lookup to find the nearest standard fraction.',
+      'Check the drill cross-reference for the closest bit, tap drill and clearance hole.',
+      'Use the 1/64 chart and tap drill chart below to confirm the standard size.'
     ],
     faqs: [
       ['Does it handle mixed numbers and feet?', 'Yes. Inputs like 1 1/2 and 2\' 3 1/2" are parsed, and the result is also shown as a total in inches and millimetres.'],
       ['What is 3/8 inch in millimetres?', '3/8 inch is 0.375 inches, which is 9.525 millimetres exactly at the standard 25.4 mm per inch.'],
+      ['How does the reverse lookup work?', 'Enter a decimal inch or millimetre value, choose a fraction limit, and the tool snaps it to the nearest tick and shows how far off your exact value is in both inches and millimetres.'],
+      ['What drill bit should I use?', 'The cross-reference lists the nearest fractional, numbered and letter drills. For threads it also shows the tap drill and the close and free clearance sizes for the nearest standard fastener.'],
       ['Why does 1/3 inch not appear in the 1/64 chart?', 'One third cannot be written exactly with a power-of-two denominator, so it is shown as a decimal and as the nearest 1/64 value.'],
       ['Is the converter accurate for machining?', 'The maths is exact for the values you type, but always confirm the tolerance your drawing or supplier requires before cutting metal.']
     ]
   },
 
   'us-passport-photo-maker': {
-    tagline: 'Passport and visa photos for 7 countries at exact 300 DPI.',
+    tagline: 'Passport and visa photos for 30+ countries at exact 300 DPI.',
     intro: [
-      'A passport photo is rejected for millimetres, not for looks. This tool turns an ordinary phone photo into the correct pixel size for US, India, EU, UK, Canada, China and Australia, with a head guide based on each country published rule, then writes 300 DPI into the JPEG header so a lab prints it at the right physical size.',
-      'You drag the portrait until the crown, eye line and chin sit on the guide, adjust brightness and contrast, and download either a single photo for an online portal or a 4x6 inch sheet with multiple copies for printing. Nothing is uploaded and no account is needed.'
+      'A passport photo is rejected for millimetres, not for looks. This tool turns an ordinary phone photo into the correct pixel size for more than 30 passport, visa and ID presets across the US, India, EU, UK, Canada, China, Australia and more, with a head guide based on each published rule, then writes 300 DPI into the JPEG header so a lab prints it at the right physical size.',
+      'You crop with an aspect-locked helper, drag and zoom until the crown, eye line and chin sit on the guide, fix flat indoor lighting, add a formal attire overlay, and download either a single photo, a 4x6 inch print sheet with your signature, or a batch ZIP for several countries at once. A pass/fail report lists every check in plain language. Nothing is uploaded and no account is needed.'
     ],
     features: [
-      ['Seven country presets', 'US 2x2 in, India and EU 35x45 mm, UK, Canada 50x70 mm, China 33x48 mm, Australia.'],
+      ['30+ country presets', 'US 2x2 in, India and EU 35x45 mm, UK, Canada, China, Australia and many more.'],
       ['Real 300 DPI files', 'The JPEG header is rewritten, so a 600x600 image prints at 2x2 inches, not 8x8.'],
-      ['Head and eye guides', 'Overlay lines show where the crown, eyes and chin belong for the selected country.'],
-      ['Print sheet', 'A 4x6 inch sheet keeps every photo at its true aspect ratio with cutting borders.']
+      ['Smart attire overlay', 'Navy, charcoal or black suit with tie, a formal blouse or a sweater drawn over the shoulders.'],
+      ['Shadow and lighting fix', 'A histogram stretch lifts uneven indoor shadows, with an adjustable strength slider.'],
+      ['Aspect-locked cropper', 'Crop to 1:1, 3:4, 2:3 or 4:3, or match the document ratio, with an optional rule-of-thirds grid.'],
+      ['Digital signature pad', 'Draw a signature with your finger and print it under the photo strip on the sheet.'],
+      ['Compliance pass/fail report', 'See every head, eye-line, centring and background check marked pass or fail, and copy the report.'],
+      ['Batch multi-country export', 'Pick several countries and download one 300 DPI JPG per country inside a single ZIP.']
     ],
     steps: [
       'Pick the document preset, for example United States 2x2 inch or India 35x45 mm.',
       'Choose a photo taken against a plain light wall, facing the camera.',
-      'Drag and zoom until the head guide matches the crown, eyes and chin.',
-      'Check the live warnings, then download the single photo or the 4x6 sheet.'
+      'Use the crop helper if you need a tighter frame, then drag and zoom until the head guide matches the crown, eyes and chin.',
+      'Turn on the lighting fix and pick an attire overlay if the original photo was casual or badly lit.',
+      'Read the compliance pass/fail report and fix anything marked fail.',
+      'Download the single photo, a print sheet with your signature, or a batch ZIP for several countries.'
     ],
     faqs: [
-      ['Is the passport photo maker free?', 'Yes. Every preset, the guides, the 300 DPI export and the print sheet are free with no watermark or sign-up.'],
+      ['Is the passport photo maker free?', 'Yes. Every preset, the guides, the attire overlay, the 300 DPI export and the batch ZIP are free with no watermark or sign-up.'],
       ['Are my photos uploaded?', 'No. The photo is decoded and drawn by your own browser. Nothing is uploaded, stored or logged, which matters for identity photos.'],
       ['Why does 300 DPI matter?', 'Photo labs read the DPI value in the file header. Without it a 600 pixel photo can be printed too small or too large, so the tool embeds 300 DPI directly.'],
+      ['Does the attire overlay fake a suit?', 'It paints a suit, blouse or sweater over the shoulders of your existing photo. Keep the neckline and face from the original and check the result looks natural before submitting.'],
+      ['Can I make photos for more than one country at once?', 'Yes. Select the countries in the batch section and the tool builds one 300 DPI JPG per country inside a single ZIP, using the current framing.'],
       ['Can I use it for visas as well as passports?', 'Yes. The presets cover common passport and visa sizes. Always confirm the current rule on the official government or embassy site before submitting.']
     ]
   },
@@ -180,25 +195,32 @@ export const TOOL_CONTENT = {
     tagline: 'Strip hidden GPS and camera data from photos before you share them.',
     intro: [
       'Every photo you take carries invisible baggage: where it was shot, what camera took it, when, and sometimes which direction you faced. That EXIF data stays in the file when you upload it to social media or send it in a message, which is how locations leak from photos that look perfectly ordinary.',
-      'This tool re-encodes the pixels onto a canvas and exports a fresh image, so the EXIF segment — GPS coordinates, camera make and model, date and time, orientation — is not merely hidden behind a strip, it is gone from the file. Everything runs in your browser; the photo is never uploaded.',
+      'This tool inspects the hidden fields, then either rewrites the EXIF header while keeping the original JPEG pixels or fully re-encodes the image, so GPS coordinates, camera make and model and dates are gone from the file rather than hidden behind a strip. Batch up to 30 photos, drag in whole folders, export a JSON or CSV report of what was found, resize or compress as you clean, add a watermark, and download everything as a ZIP. Everything runs in your browser; the photo is never uploaded.'
     ],
     features: [
       ['GPS coordinates removed', 'Latitude and longitude embedded by your phone are stripped, so a stripped photo cannot be geolocated from its file.'],
-      ['Camera and date removed', 'Make, model, serial-adjacent data and the shot date are dropped with the rest of the EXIF block.'],
-      ['Works with JPG, PNG and WebP', 'Open any common image format; the output is a clean PNG with no metadata block at all.'],
-      ['Nothing uploaded', 'Decoding and re-encoding happen entirely on your device. No server sees the photo.']
+      ['Selective presets', 'Strip everything, GPS only, GPS plus dates, or keep copyright only — pick the rule that fits the job.'],
+      ['Metadata report export', 'Download every field and decoded GPS point as a JSON or CSV report for auditing and records.'],
+      ['Resize and compress', 'Cap the width and set JPEG quality while stripping, so the cleaned file is smaller too.'],
+      ['Folder drag-and-drop', 'Drop a folder and the ZIP keeps the relative folder paths of every cleaned image.'],
+      ['Custom watermark', 'Add text in a corner, the centre or tiled across the photo, with adjustable opacity.'],
+      ['Works with JPG, PNG and WebP', 'Open any common image format; batch previews show before and after side by side.'],
+      ['Nothing uploaded', 'Decoding, stripping and ZIP packing happen entirely on your device. No server sees the photo.']
     ],
     steps: [
-      'Select a photo from your device with the file picker.',
-      'See the metadata the tool found — GPS, camera, date — listed on the left.',
-      'Click "Strip metadata & download" to get a clean PNG with the EXIF block removed.',
-      'Verify the stripped image has no location data before sharing it online.'
+      'Select images or drag in a whole folder of photos.',
+      'Review the metadata found for each file — GPS, camera, date and the decoded coordinates.',
+      'Pick a cleaning preset, or resize, compress and add a watermark if you need to.',
+      'Export a JSON or CSV metadata report if you need a record of what was removed.',
+      'Download each cleaned image or one ZIP for the whole batch, and open one to confirm no location data remains.'
     ],
     faqs: [
-      ['Does this really remove the data, or just hide it?', 'It removes it. The image is drawn onto a canvas and saved as a new PNG, which has no EXIF segment at all. The original characters and coordinates are not present in the output.'],
+      ['Does this really remove the data, or just hide it?', 'It removes it. You either rewrite the EXIF header without the stripped fields or re-encode the pixels into a fresh file, so the original coordinates are not present in the output.'],
       ['Can someone still recover the location from the stripped image?', 'Not from the stripped file. The GPS bytes are never written to the output. Keep the original safe and share only the cleaned copy.'],
-      ['What formats does it support?', 'JPG, JPEG, PNG and WebP as input; the output is always a PNG so there is no format that can silently re-attach metadata.'],
-      ['Is my photo uploaded anywhere?', 'No. FileReader and canvas work in your browser tab. The file never crosses the internet, and nothing is stored after you close the tab.']
+      ['Which preset should I use?', 'Strip everything is safest. Use GPS only or GPS plus dates when you want to keep camera and copyright details, and keep copyright only for portfolio or stock photos.'],
+      ['What does resizing do to the metadata?', 'Resizing or watermarking re-encodes the image, which removes every metadata block, so the selective presets then behave like a full strip.'],
+      ['What formats does it support?', 'JPG, JPEG, PNG and WebP as input. JPEG files can keep their original pixels in selective mode; other formats are re-encoded.'],
+      ['Is my photo uploaded anywhere?', 'No. FileReader, canvas and the ZIP writer work in your browser tab. The file never crosses the internet, and nothing is stored after you close the tab.']
     ]
   },
 

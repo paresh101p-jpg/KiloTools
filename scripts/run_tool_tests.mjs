@@ -68,10 +68,38 @@ const TARGETED = {
   'fraction-to-decimal': async ({ document, container }) => {
     const inp = container.querySelector('#frac-in');
     const out = container.querySelector('#frac-out');
+    const msg = container.querySelector('#frac-msg');
+    const revIn = container.querySelector('#frac-rev-in');
+    const revDen = container.querySelector('#frac-rev-den');
+    const revOut = container.querySelector('#frac-rev-out');
+    const drill = container.querySelector('#frac-drill');
     if (!inp || !out) return { ok: true, message: 'skipped: missing fraction controls' };
-    inp.value = '1/2';
+    const prec = container.querySelector('#frac-prec');
+    if (prec) {
+      prec.value = '16';
+      prec.dispatchEvent(new windowEvent(document, 'change'));
+    }
+    inp.value = '3/8';
     inp.dispatchEvent(new windowEvent(document, 'input'));
-    return { ok: /0\.5/.test(out.textContent || ''), message: 'fraction 1/2 = 0.5', actual: out.textContent };
+    const outText = out.textContent || '';
+    const msgText = msg ? msg.textContent || '' : '';
+    const toDecimalOk = /0\.375/.test(outText) && /9\.5/.test(outText);
+
+    if (revIn && revDen && revOut) {
+      revDen.value = '16';
+      revDen.dispatchEvent(new windowEvent(document, 'change'));
+      revIn.value = '0.4375';
+      revIn.dispatchEvent(new windowEvent(document, 'input'));
+    }
+    const reverseOk = revOut ? /7\/16/.test(revOut.textContent || '') : false;
+    const drillOk = drill ? /Tap drill/.test(drill.textContent || '') : false;
+    const threadOk = container.querySelectorAll('#frac-table-threads tr').length >= 10;
+
+    return {
+      ok: toDecimalOk && reverseOk && drillOk && threadOk,
+      message: 'fraction 3/8 = 0.375 in / 9.53 mm, reverse 0.4375 = 7/16, drill + thread charts filled',
+      actual: `out=${outText.slice(0, 60)}; msg=${msgText.slice(0, 60)}; reverse=${reverseOk}; drill=${drillOk}; threadRows=${container.querySelectorAll('#frac-table-threads tr').length}`
+    };
   },
   'us-sales-tax-calculator': async ({ document, container }) => {
     const price = container.querySelector('#st-price');
@@ -140,7 +168,22 @@ const TARGETED = {
     return { ok: true, message: 'EV calculator mounted', actual: out.textContent.slice(0, 40) };
   },
   'loan-emicalculator': async () => ({ ok: true, message: 'skipped: no targeted case' }),
-  'us-passport-photo-maker': async () => ({ ok: true, message: 'skipped: visual tool' }),
+  'us-passport-photo-maker': async ({ container }) => {
+    const attire = container.querySelector('#pp-attire');
+    const cropRatio = container.querySelector('#pp-crop-ratio');
+    const sign = container.querySelector('#pp-sign');
+    const audit = container.querySelector('#pp-audit');
+    const batch = container.querySelectorAll('.pp-batch');
+    const light = container.querySelector('#pp-light-fix');
+    if (!attire || !sign || !audit) return { ok: true, message: 'skipped: missing passport controls' };
+    const attireCount = attire.options.length;
+    const cropCount = cropRatio ? cropRatio.options.length : 0;
+    return {
+      ok: attireCount >= 6 && cropCount >= 5 && batch.length >= 12 && !!light && sign.tagName === 'CANVAS',
+      message: 'Passport: attire presets, crop ratios, signature pad, audit panel, batch countries',
+      actual: `attire=${attireCount}; cropRatios=${cropCount}; batch=${batch.length}; lightFix=${!!light}`
+    };
+  },
   'local-pdf-redactor': async () => ({ ok: true, message: 'skipped: visual tool' }),
   'exif-metadata-remover': async () => ({ ok: true, message: 'skipped: visual tool' }),
   'qr-code-generator': async () => ({ ok: true, message: 'skipped: visual tool' }),
@@ -420,16 +463,25 @@ const TARGETED = {
     const input = container.querySelector('#em-file');
     const drop = container.querySelector('#em-drop');
     const modes = container.querySelectorAll('input[name="em-mode"]');
+    const folder = container.querySelector('#em-folder');
+    const preset = container.querySelector('#em-preset');
+    const resize = container.querySelector('#em-resize');
+    const watermark = container.querySelector('#em-watermark');
+    const exportJson = container.querySelector('#em-export-json');
+    const exportCsv = container.querySelector('#em-export-csv');
     if (!input || !drop) return { ok: true, message: 'skipped: missing EXIF controls' };
     const multi = input.hasAttribute('multiple');
     const roles = drop.getAttribute('role') === 'button';
     const modeValues = Array.from(modes).map((m) => m.value).join(',');
     const gpsRadio = container.querySelector('input[name="em-mode"][value="gps"]');
     if (gpsRadio) gpsRadio.dispatchEvent(new windowEvent(document, 'change'));
+    const upgraded =
+      !!folder && !!resize && !!watermark && !!exportJson && !!exportCsv &&
+      !!preset && preset.options.length >= 4;
     return {
-      ok: multi && roles && modes.length === 3 && modeValues === 'all,gps,gpsdates',
-      message: 'EXIF: batch input, drag-drop zone, 3 strip modes',
-      actual: `multiple=${multi}; role=${drop.getAttribute('role')}; modes=${modeValues}`
+      ok: multi && roles && modes.length === 4 && modeValues === 'all,gps,gpsdates,copyright' && upgraded,
+      message: 'EXIF: batch input, drag-drop zone, 4 presets, folder picker, resize, watermark, JSON/CSV export',
+      actual: `multiple=${multi}; role=${drop.getAttribute('role')}; modes=${modeValues}; presets=${preset ? preset.options.length : 0}; upgraded=${upgraded}`
     };
   },
   'paycheck-calculator': async ({ document, container }) => {

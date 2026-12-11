@@ -267,6 +267,195 @@ const inputStyle =
 const cardStyle =
   'display:grid;gap:6px;padding:12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;';
 
+/* ---------- Smart attire presets ---------- */
+
+const ATTIRE = {
+  none: { label: 'None', jacket: null },
+  navy: { label: 'Navy suit + tie', jacket: '#1e3a5f', lapel: '#16293f', shirt: '#ffffff', tie: '#7f1d1d' },
+  charcoal: { label: 'Charcoal suit + tie', jacket: '#374151', lapel: '#252c36', shirt: '#f8fafc', tie: '#1e3a5f' },
+  black: { label: 'Black suit + tie', jacket: '#111827', lapel: '#0a0f18', shirt: '#ffffff', tie: '#4c1d95' },
+  blouse: { label: 'Formal blouse', jacket: '#f3e8de', lapel: '#e4d3c3', shirt: '#fdfbf8', tie: null },
+  sweater: { label: 'Crew-neck sweater', jacket: '#294a3f', lapel: '#1f3b32', shirt: null, tie: null }
+};
+
+// Paints a suit / blouse over the shoulders. Everything scales with the canvas.
+const drawAttire = (context, p, style) => {
+  if (!style || !style.jacket) return;
+  const w = p.w;
+  const h = p.h;
+  const shoulderY = h * 0.70;
+
+  context.save();
+  context.beginPath();
+  context.moveTo(0, h);
+  context.lineTo(0, shoulderY + h * 0.16);
+  context.quadraticCurveTo(w * 0.14, shoulderY - h * 0.02, w * 0.33, shoulderY - h * 0.03);
+  context.lineTo(w * 0.42, shoulderY + h * 0.10);
+  context.lineTo(w * 0.5, shoulderY + h * 0.24);
+  context.lineTo(w * 0.58, shoulderY + h * 0.10);
+  context.lineTo(w * 0.67, shoulderY - h * 0.03);
+  context.quadraticCurveTo(w * 0.86, shoulderY - h * 0.02, w, shoulderY + h * 0.16);
+  context.lineTo(w, h);
+  context.closePath();
+  context.fillStyle = style.jacket;
+  context.fill();
+
+  if (style.shirt) {
+    context.beginPath();
+    context.moveTo(w * 0.40, shoulderY + h * 0.08);
+    context.lineTo(w * 0.5, shoulderY + h * 0.30);
+    context.lineTo(w * 0.60, shoulderY + h * 0.08);
+    context.closePath();
+    context.fillStyle = style.shirt;
+    context.fill();
+  }
+
+  if (style.tie) {
+    context.beginPath();
+    context.moveTo(w * 0.5, shoulderY + h * 0.13);
+    context.lineTo(w * 0.535, shoulderY + h * 0.19);
+    context.lineTo(w * 0.515, h * 0.99);
+    context.lineTo(w * 0.485, h * 0.99);
+    context.lineTo(w * 0.465, shoulderY + h * 0.19);
+    context.closePath();
+    context.fillStyle = style.tie;
+    context.fill();
+  }
+
+  // Lapel highlights keep the jacket from looking like a flat blob.
+  context.strokeStyle = style.lapel;
+  context.lineWidth = Math.max(2, w * 0.012);
+  context.beginPath();
+  context.moveTo(w * 0.33, shoulderY - h * 0.02);
+  context.lineTo(w * 0.42, shoulderY + h * 0.10);
+  context.lineTo(w * 0.5, shoulderY + h * 0.24);
+  context.moveTo(w * 0.67, shoulderY - h * 0.02);
+  context.lineTo(w * 0.58, shoulderY + h * 0.10);
+  context.lineTo(w * 0.5, shoulderY + h * 0.24);
+  context.stroke();
+  context.restore();
+};
+
+/* ---------- Histogram shadow / lighting fix ---------- */
+
+const applyLightingFix = (context, p, strength) => {
+  if (strength <= 0) return;
+  let data;
+  try {
+    data = context.getImageData(0, 0, p.w, p.h);
+  } catch {
+    return;
+  }
+  const histogram = new Uint32Array(256);
+  const pixels = data.data;
+  for (let i = 0; i < pixels.length; i += 4) {
+    histogram[Math.round(0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2])] += 1;
+  }
+  const total = pixels.length / 4;
+  const cdf = new Uint8Array(256);
+  let running = 0;
+  for (let i = 0; i < 256; i += 1) {
+    running += histogram[i];
+    cdf[i] = Math.round((running / total) * 255);
+  }
+  const blend = Math.min(1, strength);
+  for (let i = 0; i < pixels.length; i += 4) {
+    for (let c = 0; c < 3; c += 1) {
+      const equalized = cdf[pixels[i + c]];
+      pixels[i + c] = Math.round(pixels[i + c] * (1 - blend) + equalized * blend);
+    }
+  }
+  try {
+    context.putImageData(data, 0, 0);
+  } catch {
+    // Tainted canvas — skip quietly.
+  }
+};
+
+/* ---------- ZIP writer (store only) ---------- */
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+const crc32 = (bytes) => {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i += 1) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+};
+
+const buildZip = (files) => {
+  const encoder = new TextEncoder();
+  const parts = [];
+  const entries = [];
+  let offset = 0;
+  const now = new Date();
+  const time = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() / 2) & 31);
+  const day = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+  files.forEach((file) => {
+    const nameBytes = encoder.encode(file.name);
+    const data = file.bytes;
+    const crc = crc32(data);
+    const local = new Uint8Array(30 + nameBytes.length + data.length);
+    const view = new DataView(local.buffer);
+    view.setUint32(0, 0x04034b50, true);
+    view.setUint16(4, 20, true);
+    view.setUint16(10, time, true);
+    view.setUint16(12, day, true);
+    view.setUint32(14, crc, true);
+    view.setUint32(18, data.length, true);
+    view.setUint32(22, data.length, true);
+    view.setUint16(26, nameBytes.length, true);
+    local.set(nameBytes, 30);
+    local.set(data, 30 + nameBytes.length);
+    parts.push(local);
+    entries.push({ nameBytes, crc, size: data.length, offset });
+    offset += local.length;
+  });
+
+  const centralStart = offset;
+  entries.forEach((entry) => {
+    const header = new Uint8Array(46 + entry.nameBytes.length);
+    const view = new DataView(header.buffer);
+    view.setUint32(0, 0x02014b50, true);
+    view.setUint16(4, 20, true);
+    view.setUint16(6, 20, true);
+    view.setUint16(10, time, true);
+    view.setUint16(12, day, true);
+    view.setUint32(16, entry.crc, true);
+    view.setUint32(20, entry.size, true);
+    view.setUint32(24, entry.size, true);
+    view.setUint16(28, entry.nameBytes.length, true);
+    view.setUint32(42, entry.offset, true);
+    header.set(entry.nameBytes, 46);
+    parts.push(header);
+    offset += header.length;
+  });
+
+  const end = new Uint8Array(22);
+  const endView = new DataView(end.buffer);
+  endView.setUint32(0, 0x06054b50, true);
+  endView.setUint16(8, entries.length, true);
+  endView.setUint16(10, entries.length, true);
+  endView.setUint32(12, offset - centralStart, true);
+  endView.setUint32(16, centralStart, true);
+  parts.push(end);
+
+  let total = 0;
+  parts.forEach((part) => { total += part.length; });
+  const out = new Uint8Array(total);
+  let at = 0;
+  parts.forEach((part) => { out.set(part, at); at += part.length; });
+  return out;
+};
+
 export const sheetLayout = (cw, ch, sheetW = SHEET_W, sheetH = SHEET_H) => {
   const cols = Math.max(1, Math.floor(sheetW / cw));
   const rows = Math.max(1, Math.floor(sheetH / ch));
@@ -401,6 +590,73 @@ export function mount(container) {
             <button id="pp-erase-reset" class="btn-ghost btn-sm" type="button" style="justify-self:start;">Reset eraser</button>
           </div>
 
+          <div style="display:grid;gap:10px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+            <strong style="font-size:0.82rem;">Smart attire &amp; lighting</strong>
+            <label style="font-size:0.78rem;">Attire overlay
+              <select id="pp-attire" style="${inputStyle}">
+                ${Object.entries(ATTIRE).map(([id, item]) => `<option value="${id}">${item.label}</option>`).join('')}
+              </select>
+            </label>
+            <label style="display:flex;gap:6px;align-items:center;font-size:0.82rem;">
+              <input id="pp-light-fix" type="checkbox" /> Shadow &amp; lighting fix
+            </label>
+            <label style="font-size:0.78rem;">Fix strength
+              <input id="pp-light-strength" type="range" min="0" max="100" step="5" value="55" style="width:100%;" />
+            </label>
+            <small style="font-size:0.72rem;color:var(--muted);">Attire is drawn over the shoulders only — keep the neckline of the original photo visible. The lighting fix lifts shadows with a histogram stretch, good for phone photos taken indoors.</small>
+          </div>
+
+          <div style="display:grid;gap:10px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+            <strong style="font-size:0.82rem;">Crop helper (aspect-locked)</strong>
+            <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));min-width:0;">
+              <label style="font-size:0.78rem;">Crop ratio
+                <select id="pp-crop-ratio" style="${inputStyle}">
+                  <option value="current">Match document</option>
+                  <option value="1:1">1 : 1 square</option>
+                  <option value="3:4">3 : 4 portrait</option>
+                  <option value="2:3">2 : 3 portrait</option>
+                  <option value="4:3">4 : 3 landscape</option>
+                </select>
+              </label>
+              <label style="font-size:0.78rem;">Crop size
+                <input id="pp-crop-size" type="range" min="20" max="100" step="1" value="80" style="width:100%;" />
+              </label>
+              <label style="font-size:0.78rem;">Crop X
+                <input id="pp-crop-x" type="range" min="0" max="100" step="1" value="50" style="width:100%;" />
+              </label>
+              <label style="font-size:0.78rem;">Crop Y
+                <input id="pp-crop-y" type="range" min="0" max="100" step="1" value="50" style="width:100%;" />
+              </label>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <label style="display:flex;gap:6px;align-items:center;font-size:0.8rem;"><input id="pp-thirds" type="checkbox" /> Rule-of-thirds grid</label>
+              <button id="pp-crop-apply" class="btn-ghost btn-sm" type="button">Apply crop</button>
+              <button id="pp-crop-restore" class="btn-ghost btn-sm" type="button">Restore original</button>
+            </div>
+            <small style="font-size:0.72rem;color:var(--muted);">Cropping bakes the selected area into the working photo before you align it. Restore original brings back the uploaded file.</small>
+          </div>
+
+          <div style="display:grid;gap:10px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:10px;min-width:0;">
+            <strong style="font-size:0.82rem;">Digital signature</strong>
+            <canvas id="pp-sign" width="480" height="160" style="width:100%;height:auto;background:#fff;border:1px dashed var(--border);border-radius:8px;touch-action:none;cursor:crosshair;"></canvas>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button id="pp-sign-clear" class="btn-ghost btn-sm" type="button">Clear signature</button>
+              <label style="display:flex;gap:6px;align-items:center;font-size:0.8rem;"><input id="pp-sign-use" type="checkbox" /> Add to print sheet</label>
+            </div>
+            <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));min-width:0;">
+              <label style="font-size:0.78rem;">Size
+                <input id="pp-sign-size" type="range" min="10" max="60" step="1" value="26" style="width:100%;" />
+              </label>
+              <label style="font-size:0.78rem;">Position X
+                <input id="pp-sign-x" type="range" min="0" max="100" step="1" value="50" style="width:100%;" />
+              </label>
+              <label style="font-size:0.78rem;">Position Y
+                <input id="pp-sign-y" type="range" min="0" max="100" step="1" value="88" style="width:100%;" />
+              </label>
+            </div>
+            <small style="font-size:0.72rem;color:var(--muted);">Draw with your finger or mouse. The signature is printed under the photo strip on the sheet, never inside the photo itself.</small>
+          </div>
+
           <ul id="pp-checks" style="list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:0.8rem;"></ul>
         </div>
 
@@ -411,6 +667,12 @@ export function mount(container) {
               <div id="pp-head" style="position:absolute;left:50%;transform:translateX(-50%);border:2px dashed rgba(16,185,129,0.9);border-radius:50%;background:rgba(16,185,129,0.05);"></div>
               <div id="pp-eye" style="position:absolute;left:8%;right:8%;border-top:2px dashed rgba(16,185,129,0.9);"></div>
               <div id="pp-chin" style="position:absolute;left:8%;right:8%;border-top:2px dashed rgba(244,114,182,0.85);"></div>
+              <div id="pp-thirds-grid" style="position:absolute;inset:0;display:none;">
+                <div style="position:absolute;left:33.33%;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,0.8);"></div>
+                <div style="position:absolute;left:66.66%;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,0.8);"></div>
+                <div style="position:absolute;top:33.33%;left:0;right:0;border-top:1px dashed rgba(255,255,255,0.8);"></div>
+                <div style="position:absolute;top:66.66%;left:0;right:0;border-top:1px dashed rgba(255,255,255,0.8);"></div>
+              </div>
             </div>
           </div>
           <small id="pp-guide-note" style="font-size:0.74rem;color:var(--muted);text-align:center;max-width:320px;"></small>
@@ -442,6 +704,35 @@ export function mount(container) {
       </div>
 
       <p id="pp-status" role="status" aria-live="polite" style="font-size:0.8rem;min-height:1.1em;margin:0;color:var(--muted);"></p>
+      <p id="pp-fallback-wrap" class="hidden" style="font-size:0.78rem;margin:0;color:var(--muted);">
+        Download not starting? <a id="pp-fallback" download href="#" style="color:var(--cat-color,#6366f1);font-weight:700;">Tap here to save the file</a>
+      </p>
+
+      <div style="${cardStyle}">
+        <strong style="font-size:0.85rem;">Compliance pass / fail report</strong>
+        <div id="pp-audit" style="display:grid;gap:4px;font-size:0.79rem;min-width:0;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <span id="pp-audit-verdict" class="badge-local">Waiting for a photo</span>
+          <button id="pp-audit-copy" class="btn-ghost btn-sm" type="button">Copy report</button>
+        </div>
+        <small style="font-size:0.72rem;color:var(--muted);">Pass/fail is measured in the browser. Final acceptance is always decided by the passport office.</small>
+      </div>
+
+      <div style="${cardStyle}">
+        <strong style="font-size:0.85rem;">Batch multi-country export</strong>
+        <div id="pp-batch-list" style="display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));min-width:0;">
+          ${PRESETS.slice(0, 12)
+            .map(
+              (p) =>
+                `<label style="display:flex;gap:6px;align-items:center;font-size:0.78rem;"><input type="checkbox" class="pp-batch" value="${p.id}" /> ${p.label.replace(' — ', ' (') + (p.label.includes(' — ') ? ')' : '')}</label>`
+            )
+            .join('')}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="pp-batch-build" class="btn-ghost btn-sm" type="button" disabled>Build batch ZIP</button>
+          <small style="font-size:0.72rem;color:var(--muted);align-self:center;">Same photo, current framing, one 300 DPI JPG per country.</small>
+        </div>
+      </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <span class="badge-local">300 DPI JPG</span>
@@ -486,14 +777,38 @@ export function mount(container) {
   const cleanTolInput = q('#pp-clean-tol');
   const eraserInput = q('#pp-eraser');
   const brushInput = q('#pp-brush');
+  const attireSelect = q('#pp-attire');
+  const lightFixInput = q('#pp-light-fix');
+  const lightStrength = q('#pp-light-strength');
+  const cropRatio = q('#pp-crop-ratio');
+  const cropSize = q('#pp-crop-size');
+  const cropX = q('#pp-crop-x');
+  const cropY = q('#pp-crop-y');
+  const thirdsInput = q('#pp-thirds');
+  const thirdsGrid = q('#pp-thirds-grid');
+  const signCanvas = q('#pp-sign');
+  const signUse = q('#pp-sign-use');
+  const signSize = q('#pp-sign-size');
+  const signX = q('#pp-sign-x');
+  const signY = q('#pp-sign-y');
+  const auditBox = q('#pp-audit');
+  const auditVerdict = q('#pp-audit-verdict');
+  const fallbackWrap = q('#pp-fallback-wrap');
+  const fallbackLink = q('#pp-fallback');
+  const batchBuild = q('#pp-batch-build');
+  const signCtx = signCanvas.getContext('2d');
 
   const renderCanvas = document.createElement('canvas');
   let img = null;
+  let originalImg = null;
   let rotation = 0;
   let layout = null;
   let eraseMask = null;
   let erasing = false;
   let lastErasePoint = null;
+  let lastAudit = [];
+  let lastAuditText = '';
+  let signatureDirty = false;
 
   const preset = () => PRESETS.find((p) => p.id === presetSelect.value) || PRESETS[0];
 
@@ -695,7 +1010,11 @@ export function mount(container) {
     rctx.filter = 'none';
     rctx.restore();
 
+    if (lightFixInput.checked) {
+      applyLightingFix(rctx, p, Number(lightStrength.value) / 100);
+    }
     if (autoCleanInput.checked) cleanBackground(rctx, p);
+    drawAttire(rctx, p, ATTIRE[attireSelect.value]);
     if (eraseMask) rctx.drawImage(eraseMask, 0, 0);
 
     ctx.clearRect(0, 0, p.w, p.h);
@@ -754,6 +1073,39 @@ export function mount(container) {
 
     rows.push({ ok: true, text: 'Head guide uses the published size rule for this country.' });
     setChecks(rows);
+    renderAudit(rows, p, backgroundOk);
+  };
+
+  const renderAudit = (rows, p, backgroundOk) => {
+    lastAudit = rows;
+    auditBox.textContent = '';
+    rows.forEach((row) => {
+      const line = document.createElement('div');
+      line.style.cssText = 'display:flex;gap:8px;align-items:flex-start;min-width:0;';
+      const mark = document.createElement('span');
+      mark.textContent = row.ok ? '✓' : '✗';
+      mark.style.cssText = `font-weight:900;color:${row.ok ? 'var(--badge-text,#065f46)' : '#ef4444'};`;
+      const text = document.createElement('span');
+      text.textContent = row.text;
+      text.style.cssText = 'overflow-wrap:anywhere;color:var(--muted);';
+      line.append(mark, text);
+      auditBox.appendChild(line);
+    });
+    const passed = rows.filter((row) => row.ok).length;
+    const failed = rows.length - passed;
+    auditVerdict.textContent = failed
+      ? `NEEDS FIX — ${passed}/${rows.length} checks pass`
+      : `PASS — all ${rows.length} checks pass`;
+    auditVerdict.style.color = failed ? '#b45309' : 'var(--badge-text,#065f46)';
+    lastAuditText = [
+      `Tools Maya passport photo compliance report`,
+      `Document: ${p.label} (${p.mm}, ${p.w} × ${p.h} px at ${DPI} DPI)`,
+      `Background luminance: ${backgroundOk === null ? 'not measurable' : Math.round(backgroundOk)} / 255`,
+      '',
+      ...rows.map((row) => `${row.ok ? 'PASS' : 'FAIL'} — ${row.text}`),
+      '',
+      `Result: ${failed ? `${failed} check(s) need attention` : 'all checks pass'}`
+    ].join('\n');
   };
 
   const faceDetector = () => {
@@ -862,6 +1214,234 @@ export function mount(container) {
     }
   };
 
+  const showFallback = (url, name) => {
+    if (!fallbackLink) return;
+    fallbackLink.href = url;
+    fallbackLink.download = name;
+    fallbackLink.textContent = `Tap here to save ${name}`;
+    fallbackWrap.classList.remove('hidden');
+  };
+
+  const cropAspect = () => {
+    if (cropRatio.value === 'current') {
+      const p = preset();
+      return p.w / p.h;
+    }
+    const [a, b] = cropRatio.value.split(':').map(Number);
+    return a && b ? a / b : 1;
+  };
+
+  const applyCrop = () => {
+    if (!img) {
+      setStatus('Upload a photo first.', 'error');
+      return;
+    }
+    const srcW = img.width;
+    const srcH = img.height;
+    const ratio = cropAspect();
+    const size = Number(cropSize.value) / 100;
+    let cropH = srcH * size;
+    let cropW = cropH * ratio;
+    if (cropW > srcW * size * 2) {
+      cropW = srcW * size;
+      cropH = cropW / ratio;
+    }
+    if (cropW > srcW) cropW = srcW;
+    if (cropH > srcH) cropH = srcH;
+    const cx = (Number(cropX.value) / 100) * srcW;
+    const cy = (Number(cropY.value) / 100) * srcH;
+    const sx = Math.max(0, Math.min(srcW - cropW, cx - cropW / 2));
+    const sy = Math.max(0, Math.min(srcH - cropH, cy - cropH / 2));
+
+    const out = document.createElement('canvas');
+    out.width = Math.max(1, Math.round(cropW));
+    out.height = Math.max(1, Math.round(cropH));
+    const octx = out.getContext('2d');
+    if (!octx) return;
+    octx.drawImage(img, sx, sy, cropW, cropH, 0, 0, out.width, out.height);
+
+    const cropped = new Image();
+    cropped.onload = () => {
+      img = cropped;
+      rotation = 0;
+      zoomInput.value = '1';
+      xInput.value = '0';
+      yInput.value = '0';
+      setStatus(`Cropped to ${out.width} × ${out.height} px (${ratio.toFixed(2)} : 1).`, 'ok');
+      draw();
+    };
+    cropped.onerror = () => setStatus('Could not crop this photo.', 'error');
+    cropped.src = out.toDataURL('image/png');
+  };
+
+  const restoreOriginal = () => {
+    if (!originalImg) {
+      setStatus('Upload a photo first.', 'error');
+      return;
+    }
+    img = originalImg;
+    rotation = 0;
+    zoomInput.value = '1';
+    xInput.value = '0';
+    yInput.value = '0';
+    brightInput.value = '100';
+    contrastInput.value = '100';
+    setStatus('Original photo restored.', 'muted');
+    draw();
+  };
+
+  // Renders the current framing into any preset size (used by the batch export).
+  const drawPresetFrame = (p) => {
+    const out = document.createElement('canvas');
+    out.width = p.w;
+    out.height = p.h;
+    const octx = out.getContext('2d');
+    if (!octx) return out;
+    octx.fillStyle = '#ffffff';
+    octx.fillRect(0, 0, p.w, p.h);
+    if (!img) return out;
+
+    const current = preset();
+    const factor = p.w / current.w;
+    const zoom = Number(zoomInput.value);
+    const ox = Number(xInput.value) * factor;
+    const oy = Number(yInput.value) * factor;
+    const swapped = rotation % 180 !== 0;
+    const sourceW = swapped ? img.height : img.width;
+    const sourceH = swapped ? img.width : img.height;
+    const scale = Math.max(p.w / sourceW, p.h / sourceH) * zoom;
+
+    octx.save();
+    octx.translate(p.w / 2 + ox, p.h / 2 + oy);
+    octx.rotate((rotation * Math.PI) / 180);
+    octx.filter = `brightness(${brightInput.value}%) contrast(${contrastInput.value}%)`;
+    octx.drawImage(img, (-img.width * scale) / 2, (-img.height * scale) / 2, img.width * scale, img.height * scale);
+    octx.filter = 'none';
+    octx.restore();
+
+    if (lightFixInput.checked) applyLightingFix(octx, p, Number(lightStrength.value) / 100);
+    if (autoCleanInput.checked) cleanBackground(octx, p);
+    drawAttire(octx, p, ATTIRE[attireSelect.value]);
+    return out;
+  };
+
+  const batchIds = () =>
+    Array.from(container.querySelectorAll('.pp-batch:checked')).map((checkbox) => checkbox.value);
+
+  if (signCtx) {
+    signCtx.lineWidth = 3;
+    signCtx.lineCap = 'round';
+    signCtx.lineJoin = 'round';
+    signCtx.strokeStyle = '#111827';
+    signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height);
+  }
+
+  let signing = false;
+  let lastSignPoint = null;
+
+  const signAt = (event) => {
+    if (!signCtx) return;
+    const rect = signCanvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const x = ((event.clientX - rect.left) * signCanvas.width) / rect.width;
+    const y = ((event.clientY - rect.top) * signCanvas.height) / rect.height;
+    signCtx.beginPath();
+    if (lastSignPoint) {
+      signCtx.moveTo(lastSignPoint.x, lastSignPoint.y);
+      signCtx.lineTo(x, y);
+      signCtx.stroke();
+    }
+    signCtx.beginPath();
+    signCtx.arc(x, y, 1.6, 0, Math.PI * 2);
+    signCtx.fillStyle = '#111827';
+    signCtx.fill();
+    lastSignPoint = { x, y };
+    signatureDirty = true;
+  };
+
+  signCanvas.addEventListener('pointerdown', (event) => {
+    signing = true;
+    lastSignPoint = null;
+    if (signCanvas.setPointerCapture) signCanvas.setPointerCapture(event.pointerId);
+    signAt(event);
+  });
+  signCanvas.addEventListener('pointermove', (event) => {
+    if (signing) signAt(event);
+  });
+  const endSign = () => {
+    signing = false;
+    lastSignPoint = null;
+  };
+  signCanvas.addEventListener('pointerup', endSign);
+  signCanvas.addEventListener('pointercancel', endSign);
+
+  q('#pp-sign-clear').addEventListener('click', () => {
+    if (signCtx) signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height);
+    signatureDirty = false;
+    setStatus('Signature cleared.', 'muted');
+  });
+
+  q('#pp-crop-apply').addEventListener('click', applyCrop);
+  q('#pp-crop-restore').addEventListener('click', restoreOriginal);
+  thirdsInput.addEventListener('change', () => {
+    thirdsGrid.style.display = thirdsInput.checked ? 'block' : 'none';
+  });
+
+  q('#pp-audit-copy').addEventListener('click', async () => {
+    if (!lastAuditText) {
+      setStatus('Upload a photo to generate the report first.', 'error');
+      return;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(lastAuditText);
+        setStatus('Compliance report copied to the clipboard.', 'ok');
+      } else {
+        setStatus('Clipboard is blocked — select the report text and copy it.', 'error');
+      }
+    } catch {
+      setStatus('Clipboard is blocked — select the report text and copy it.', 'error');
+    }
+  });
+
+  container.querySelectorAll('.pp-batch').forEach((checkbox) => {
+    checkbox.addEventListener('change', () => {
+      batchBuild.disabled = !batchIds().length || !img;
+    });
+  });
+
+  batchBuild.addEventListener('click', () => {
+    const ids = batchIds();
+    if (!ids.length || !img) {
+      setStatus('Select at least one country and upload a photo first.', 'error');
+      return;
+    }
+    try {
+      const files = [];
+      ids.forEach((id, index) => {
+        const p = PRESETS.find((item) => item.id === id);
+        if (!p) return;
+        setStatus(`Building batch ZIP… ${Math.round(((index + 1) / ids.length) * 100)}%`);
+        const frame = drawPresetFrame(p);
+        const dataUrl = jpegAt300(frame, 0.95);
+        files.push({ name: `passport-${p.id}-${p.w}x${p.h}-300dpi.jpg`, bytes: readBytes(dataUrl) });
+      });
+      const zip = buildZip(files);
+      const blob = new Blob([zip], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      const name = `passport-batch-${ids.length}-countries.zip`;
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      showFallback(url, name);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      setStatus(`Batch ZIP ready — ${files.length} 300 DPI photo${files.length === 1 ? '' : 's'} in ${name}.`, 'ok');
+    } catch (err) {
+      setStatus('Could not build the batch ZIP. Try fewer countries.', 'error');
+    }
+  });
+
   const readFile = (file) => {
     if (!file.type.startsWith('image/')) {
       setStatus('That file is not an image. Choose a JPG, PNG or WebP photo.', 'error');
@@ -873,14 +1453,19 @@ export function mount(container) {
       const next = new Image();
       next.onload = () => {
         img = next;
+        originalImg = next;
         rotation = 0;
         zoomInput.value = '1';
         xInput.value = '0';
         yInput.value = '0';
         brightInput.value = '100';
         contrastInput.value = '100';
+        cropSize.value = '80';
+        cropX.value = '50';
+        cropY.value = '50';
         downloadBtn.disabled = false;
         sheetBtn.disabled = false;
+        batchBuild.disabled = false;
         setStatus(`Loaded ${img.width} × ${img.height} px photo.`, 'muted');
         draw();
       };
@@ -917,6 +1502,9 @@ export function mount(container) {
   paperSelect.addEventListener('change', updateSheetLabel);
   gridSelect.addEventListener('change', updateSheetLabel);
   [autoCleanInput, cleanTolInput].forEach((input) => input.addEventListener('input', draw));
+  attireSelect.addEventListener('change', draw);
+  [lightFixInput, lightStrength].forEach((input) => input.addEventListener('input', draw));
+  lightFixInput.addEventListener('change', draw);
   autoCleanInput.addEventListener('change', draw);
   brushInput.addEventListener('input', () => {});
   eraserInput.addEventListener('change', () => {
@@ -1003,10 +1591,14 @@ export function mount(container) {
   downloadBtn.addEventListener('click', () => {
     if (!img) return;
     const p = preset();
+    setStatus('Rendering photo… 40%');
+    const name = `passport-${p.id}-${p.w}x${p.h}-300dpi.jpg`;
+    const href = jpegAt300(canvas, 0.95);
     const a = document.createElement('a');
-    a.download = `passport-${p.id}-${p.w}x${p.h}-300dpi.jpg`;
-    a.href = jpegAt300(canvas, 0.95);
+    a.download = name;
+    a.href = href;
     a.click();
+    showFallback(href, name);
     setStatus(`Saved ${p.w} × ${p.h} px at ${DPI} DPI.`, 'ok');
   });
 
@@ -1041,10 +1633,19 @@ export function mount(container) {
       }
     }
 
+    if (signUse.checked && signatureDirty) {
+      const w = plan.paper.w * (Number(signSize.value) / 100);
+      const h = w * (signCanvas.height / signCanvas.width);
+      const x = Math.max(0, Math.min(plan.paper.w - w, (Number(signX.value) / 100) * plan.paper.w - w / 2));
+      const y = Math.max(0, Math.min(plan.paper.h - h, (Number(signY.value) / 100) * plan.paper.h - h / 2));
+      sctx.drawImage(signCanvas, x, y, w, h);
+    }
+
     const a = document.createElement('a');
     a.download = `passport-sheet-${paperSelect.value}-${plan.cols}x${plan.rows}-300dpi.jpg`;
     a.href = jpegAt300(sheet, 0.95);
     a.click();
+    showFallback(a.href, a.download);
     setStatus(`Saved a ${plan.paper.label} sheet with ${index} photos at ${DPI} DPI.`, 'ok');
   });
 
