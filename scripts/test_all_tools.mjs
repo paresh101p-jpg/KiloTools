@@ -438,6 +438,27 @@ async function runExactTests(page, baseUrl) {
         if (!total2.includes('Available: 1.0h/week')) failures.push(`weekly-study-timetable-generator: overloaded available wrong: "${total2}"`);
       }
     },
+    {
+      slug: 'free-printable-flashcard-maker-with-spaced-repetition-study',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=free-printable-flashcard-maker-with-spaced-repetition-study`, { waitUntil: 'networkidle' });
+        const total = (await page.textContent('.fc-stat-total') || '').trim();
+        if (!total.includes('Cards: 6')) failures.push(`flashcard-maker: seed deck should have 6 cards, got "${total}"`);
+        await page.click('.fc-add');
+        await page.fill('.fc-import-text', 'bonjour | hello\nmerci | thanks');
+        await page.click('.fc-import');
+        const total2 = (await page.textContent('.fc-stat-total') || '').trim();
+        if (!total2.includes('Cards: 9')) failures.push(`flashcard-maker: after add + import expected 9 cards, got "${total2}"`);
+        await page.click('button[data-tab="study"]');
+        await page.click('.fc-show-answer');
+        await page.click('.fc-grade-good');
+        const due = (await page.textContent('.fc-study-count') || '').trim();
+        if (!due.includes('Due today: 8')) failures.push(`flashcard-maker: grading should leave 8 due, got "${due}"`);
+        await page.click('button[data-tab="print"]');
+        const preview = await page.locator('.fc-sheet-card').count();
+        if (preview !== 4) failures.push(`flashcard-maker: print preview should show 4 cards, got ${preview}`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

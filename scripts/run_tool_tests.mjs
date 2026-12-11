@@ -223,6 +223,55 @@ const TARGETED = {
     }
     return { ok: true, message: 'UTM, compact link, social link and vCard CSV' };
   },
+  'free-printable-flashcard-maker-with-spaced-repetition-study': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const rows = () => container.querySelectorAll('.fc-card-row').length;
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+
+    if (!q('.fc-stat-total')) return { ok: true, message: 'skipped: flashcard UI missing' };
+
+    // 1) Seed deck: 6 cards, all due today.
+    if (rows() !== 6) return { ok: false, message: 'seed deck should have 6 cards', actual: `rows=${rows()}` };
+    if (!text('.fc-stat-total').includes('Cards: 6')) return { ok: false, message: 'seed total wrong', actual: text('.fc-stat-total') };
+    if (!text('.fc-stat-due').includes('Due today: 6')) return { ok: false, message: 'seed due count wrong', actual: text('.fc-stat-due') };
+
+    // 2) Add one empty card -> 7.
+    q('.fc-add').click();
+    if (rows() !== 7) return { ok: false, message: 'add card did not append', actual: `rows=${rows()}` };
+
+    // 3) Bulk import two cards -> 9.
+    const imp = q('.fc-import-text');
+    imp.value = 'bonjour | hello\nmerci | thanks';
+    fire(imp);
+    q('.fc-import').click();
+    if (rows() !== 9) return { ok: false, message: 'bulk import did not add 2 cards', actual: `rows=${rows()}` };
+    if (!text('.fc-stat-total').includes('Cards: 9')) return { ok: false, message: 'imported total wrong', actual: text('.fc-stat-total') };
+
+    // 4) Study: reveal + grade Good moves card to box 2 and due count to 8.
+    container.querySelector('button[data-tab="study"]').click();
+    if (!text('.fc-study-count').includes('Due today: 9')) return { ok: false, message: 'study due count wrong before grading', actual: text('.fc-study-count') };
+    const show = q('.fc-show-answer');
+    if (!show) return { ok: false, message: 'show answer button missing', actual: text('.fc-session') };
+    show.click();
+    if (!q('.fc-session-back')) return { ok: false, message: 'answer did not reveal', actual: text('.fc-session') };
+    const good = q('.fc-grade-good');
+    if (!good) return { ok: false, message: 'grade buttons missing after reveal', actual: text('.fc-session') };
+    good.click();
+    if (!text('.fc-study-count').includes('Due today: 8')) return { ok: false, message: 'grading did not schedule card forward', actual: text('.fc-study-count') };
+    container.querySelector('button[data-tab="cards"]').click();
+    const firstRow = container.querySelector('.fc-card-row');
+    if (!firstRow || !firstRow.textContent.includes('Box 2')) return { ok: false, message: 'graded card not moved to box 2', actual: firstRow ? firstRow.textContent.slice(0, 80) : '(none)' };
+
+    // 5) Print preview renders cards and print action does not throw.
+    container.querySelector('button[data-tab="print"]').click();
+    const preview = container.querySelectorAll('.fc-sheet-card').length;
+    if (preview !== 4) return { ok: false, message: 'print preview should show 4 cards (2x2)', actual: `preview=${preview}` };
+    q('.fc-print').click();
+    if (!text('.fc-print-status')) return { ok: false, message: 'print action gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');
@@ -966,6 +1015,7 @@ export async function testTool(tool) {
     try {
       const fresh = document.createElement('div');
       container.remove();
+      try { window.localStorage.clear(); } catch (e) { /* storage blocked */ }
       document.body.appendChild(fresh);
       mountFn(fresh);
       target = fresh;

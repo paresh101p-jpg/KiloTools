@@ -5158,6 +5158,44 @@ export const TOOL_CONTENT = {
       ['Is this my official GPA?', 'It is an estimation and planning tool. Your school\'s official grading policy, rounding and repeated-course rules may differ — always check your transcript for the official GPA.'],
       ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.']
     ]
+  },
+  'free-printable-flashcard-maker-with-spaced-repetition-study': {
+    tagline: 'Make flashcards, study with spaced repetition, and print double-sided cards — free and private.',
+    intro: [
+      'Flashcards work because they force active recall, but most flashcard sites hide that behind an account, a subscription, or an app install. This Flashcard Maker gives you the whole loop in one page: write cards or paste a list, study them with a Leitner spaced-repetition scheduler, and print physical cards for the classroom, the desk, or the commute. There is no sign-up, no upload and no daily limit.',
+      'Each card lives in a review box from 1 to 5. A correct answer moves the card forward, a miss sends it back, and the tool sets the next review date at 0, 1, 3, 7 or 14 days so you revise the cards you are about to forget instead of re-reading everything. Your deck is saved in your browser, can be exported as CSV or shared as a link, and prints on A4, US Letter or index cards with cut guides and mirrored backs for duplex printing.'
+    ],
+    features: [
+      ['Create and edit cards', 'Add unlimited cards with a front question and a back answer, edit any card in place, and remove cards you no longer need.'],
+      ['Bulk import', 'Paste a whole list in one go — front | back, comma, semicolon or tab separated — or import a CSV/TSV export from another flashcard app.'],
+      ['Leitner spaced repetition', 'Five review boxes with 0, 1, 3, 7 and 14-day intervals; Again, Hard, Good and Easy grading moves each card automatically.'],
+      ['Due-today study queue', 'The study tab only shows cards that are due today, with a cram mode when you want to revise the whole deck before an exam.'],
+      ['Printable double-sided cards', 'Print fronts and mirrored backs on A4, US Letter or index cards in 4, 8, 10 or 12 per page layouts with dashed cut guides.'],
+      ['CSV export and share link', 'Download the deck as CSV for backup or spreadsheets, and copy a deck link that opens the same cards on another device.'],
+      ['Private and offline', 'The deck is stored in your browser localStorage; nothing is uploaded and the tool keeps working offline once loaded.']
+    ],
+    steps: [
+      'Open the tool — a sample six-card deck loads so you can try the workflow immediately.',
+      'Edit the sample cards or press + Add card to write your own front and back text.',
+      'Paste your word list or CSV into Bulk import (front | back per line) and press Import cards.',
+      'Open the Study tab, press Show answer, then grade yourself with Again, Hard, Good or Easy to schedule the next review.',
+      'Switch to Print, choose A4, US Letter or index cards and the cards-per-page layout, then print or save as PDF.',
+      'Download the CSV or copy the deck link to keep a backup or move the deck to another device.'
+    ],
+    faqs: [
+      ['Is the flashcard maker really free?', 'Yes. The tool is free with no account, no watermark, no card limit and no daily limit.'],
+      ['Do my cards get uploaded to a server?', 'No. Cards are stored in your browser localStorage and never leave your device. The site has no backend for this tool.'],
+      ['How does the spaced repetition schedule work?', 'Cards start in box 1 and are due today. Good moves a card up one box, Easy moves it up two, Hard drops it one box and Again sends it back to box 1. Boxes 1 to 5 wait 0, 1, 3, 7 and 14 days.'],
+      ['Can I print the flashcards?', 'Yes. The Print tab lays the cards out with cut guides on A4, US Letter or 3 × 5 index cards, and the backs page is mirrored so a long-edge duplex print lines up.'],
+      ['Can I import cards from Quizlet, Anki or a spreadsheet?', 'Export your deck as CSV or a two-column list, then paste it into Bulk import using comma, pipe, semicolon or tab as the separator.'],
+      ['Which paper or layout should I choose?', 'A4 or US Letter with 8 per page works for most home printers; index card mode is for 3 × 5 cards; 12 per page saves paper for small, short answers.'],
+      ['Does it work on a phone and offline?', 'Yes. The layout is mobile-first, the deck is saved locally, and the tool keeps working offline after the first load.']
+    ],
+    caseStudy: {
+      title: 'A nursing student revising 320 terms before finals',
+      scenario: 'Maya had four days before a pharmacology final and 320 drug terms spread across lecture slides. Quizlet wanted an account for offline study, and printing from the slides wasted hours of cutting and taping.',
+      result: 'She pasted the term list into Bulk import, studied the due queue each morning, and printed 10-per-page sheets for the two topics that kept slipping. Cards she missed came back the next day automatically, and the CSV backup let her reopen the deck on her tablet.'
+    }
   }
 };
 
