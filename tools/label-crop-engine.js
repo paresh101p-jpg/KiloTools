@@ -848,7 +848,7 @@ export function mountLabelCropTool(container, marketKey) {
             <button type="button" class="btn primary" id="lctPickBtn" style="padding:11px 20px;font-size:.95rem;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,.15)">📄 Choose PDF File</button>
             <button type="button" class="btn" id="lctClearBtn" style="display:none;padding:11px 16px;font-size:.9rem;border-radius:12px;color:#b91c1c;border-color:#fecaca;background:#fef2f2">✕ Clear</button>
           </div>
-          <input type="file" id="lctFile" accept="application/pdf,.pdf" style="display:none" />
+          <input type="file" id="lctFile" accept="application/pdf,.pdf" multiple style="display:none" />
         </div>
         <div class="bar" id="lctBar"><i id="lctBarFill"></i></div>
         <div class="status" id="lctStatus" role="status" aria-live="polite"></div>
@@ -1002,26 +1002,42 @@ export function mountLabelCropTool(container, marketKey) {
     goBtn.disabled = true;
     invBtn.style.display = 'none';
     cards.innerHTML = '';
-    metas = [];
     try {
       const pdfjsLib = await loadPdfJs();
-      pdfBytes = new Uint8Array(await file.arrayBuffer());
-      pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+      const newBytes = new Uint8Array(await file.arrayBuffer());
+      let startPage = 1;
+      let mergedDoc = null;
+      if (metas.length && pdfBytes) {
+        const PDFLib = await loadPdfLib();
+        const baseDoc = await PDFLib.PDFDocument.load(pdfBytes);
+        const addDoc = await PDFLib.PDFDocument.load(newBytes);
+        startPage = baseDoc.getPageCount() + 1;
+        const copied = await baseDoc.copyPages(addDoc, addDoc.getPageIndices());
+        copied.forEach((p) => baseDoc.addPage(p));
+        pdfBytes = new Uint8Array(await baseDoc.save());
+        mergedDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+      } else {
+        pdfBytes = newBytes;
+        mergedDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+      }
+      pdfDoc = mergedDoc;
       setStatus(`Reading labels… 0%`, '');
       setProgress(4);
       const out = [];
-      for (let p = 1; p <= pdfDoc.numPages; p++) {
+      const totalNew = pdfDoc.numPages - startPage + 1;
+      for (let p = startPage; p <= pdfDoc.numPages; p++) {
         const meta = await analysePage(pdfDoc, p, cfg, () => {});
         meta.pageIndex = p - 1;
         out.push(meta);
-        const pct = 4 + Math.round((p / pdfDoc.numPages) * 90);
-        setStatus(`Reading labels… ${Math.round((p / pdfDoc.numPages) * 100)}% (page ${p} of ${pdfDoc.numPages})`, '');
+        const done = p - startPage + 1;
+        const pct = 4 + Math.round((done / totalNew) * 90);
+        setStatus(`Reading labels… ${Math.round((done / totalNew) * 100)}% (page ${done} of ${totalNew})`, '');
         setProgress(pct);
         await new Promise((r) => (window.requestAnimationFrame ? requestAnimationFrame(() => r()) : setTimeout(r, 0)));
       }
-      metas = out;
-      const labelCount = out.reduce((n, m) => n + m.boxes.filter((b) => b.kind !== 'invoice').length, 0);
-      const invoiceCount = out.filter((m) => m.invoiceBox).length;
+      metas = metas.concat(out);
+      const labelCount = metas.reduce((n, m) => n + m.boxes.filter((b) => b.kind !== 'invoice').length, 0);
+      const invoiceCount = metas.filter((m) => m.invoiceBox).length;
       if (!labelCount) {
         setStatus('No label blocks were found. Use Adjust crop on any page to mark the label yourself — the PDF is fine, the template may be new.', 'err');
       } else {
@@ -1256,10 +1272,9 @@ export function mountLabelCropTool(container, marketKey) {
     clearBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       fileInput.value = '';
-      state.pages = [];
-      state.pdfBytes = null;
-      state.fileName = '';
-      if (state.pdfjsDoc) { try { state.pdfjsDoc.destroy(); } catch (_) {} state.pdfjsDoc = null; }
+      metas = [];
+      pdfBytes = null;
+      if (pdfDoc) { try { pdfDoc.destroy(); } catch (_) {} pdfDoc = null; }
       $('lctOptions').style.display = 'none';
       $('lctResults').style.display = 'none';
       $('lctCards').innerHTML = '';
@@ -1270,10 +1285,11 @@ export function mountLabelCropTool(container, marketKey) {
     });
   }
   drop.addEventListener('click', (e) => { if (e.target !== fileInput && e.target !== pickBtn && e.target !== clearBtn) fileInput.click(); });
-  fileInput.addEventListener('change', (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (f && clearBtn) clearBtn.style.display = 'inline-flex';
-    handleFile(f);
+  fileInput.addEventListener('change', async (e) => {
+    const files = [...(e.target.files || [])];
+    if (files.length && clearBtn) clearBtn.style.display = 'inline-flex';
+    for (const f of files) await handleFile(f);
+    fileInput.value = '';
   });
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
