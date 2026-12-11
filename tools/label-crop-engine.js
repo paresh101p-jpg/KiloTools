@@ -889,6 +889,10 @@ export function mountLabelCropTool(container, marketKey) {
               <option value="8">8 per sheet</option>
             </select>
           </div>
+          <div class="field" id="lctLabelSizeWrap" style="display:none">
+            <label for="lctLabelSize">Label size (in, e.g. 2x4)</label>
+            <input type="text" id="lctLabelSize" placeholder="Auto (e.g. 2x4, 4x6)" style="padding:8px 10px;border:1px solid #d1d5db;border-radius:10px;font-size:.9rem;background:#fff" />
+          </div>
         </div>
         <div class="row" style="margin-top:12px">
           <button class="btn primary" id="lctGo" disabled>Download labels</button>
@@ -1154,8 +1158,20 @@ export function mountLabelCropTool(container, marketKey) {
           const x = pad + c * (cellW + gap), y = pad + r * (cellH + gap);
           const s = meta.thumb.width / meta.pageW;
           const rw = box.w * s, rh = box.h * s;
-          const scale = Math.min(cellW / rw, cellH / rh);
-          const dw = rw * scale, dh = rh * scale;
+          const customSz = parseLabelSizeIn($('lctLabelSize')?.value);
+          let dw, dh;
+          if (customSz) {
+            const ptToPx = sw / 595.28;
+            const tw = customSz.wIn * 72 * ptToPx;
+            const th = customSz.hIn * 72 * ptToPx;
+            const fit = Math.min(1, cellW / tw, cellH / th);
+            dw = tw * fit;
+            dh = th * fit;
+          } else {
+            const scale = Math.min(cellW / rw, cellH / rh);
+            dw = rw * scale;
+            dh = rh * scale;
+          }
           const dx = x + (cellW - dw) / 2, dy = y + (cellH - dh) / 2;
           cx.drawImage(meta.thumb, box.x * s, box.y * s, rw, rh, dx, dy, dw, dh);
         });
@@ -1399,11 +1415,22 @@ export function mountLabelCropTool(container, marketKey) {
     updateCount();
   }));
 
+  function parseLabelSizeIn(val) {
+    const m = String(val || '').trim().match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)$/i);
+    if (!m) return null;
+    const wIn = parseFloat(m[1]), hIn = parseFloat(m[2]);
+    if (!(wIn > 0 && hIn > 0)) return null;
+    return { wIn, hIn };
+  }
+
   $('lctOut').addEventListener('change', (e) => {
-    $('lctPerWrap').style.display = e.target.value === 'a4' ? '' : 'none';
+    const isA4 = e.target.value === 'a4';
+    $('lctPerWrap').style.display = isA4 ? '' : 'none';
+    if ($('lctLabelSizeWrap')) $('lctLabelSizeWrap').style.display = isA4 ? '' : 'none';
     renderCards();
   });
   $('lctPer').addEventListener('change', () => renderCards());
+  if ($('lctLabelSize')) $('lctLabelSize').addEventListener('input', () => renderCards());
   $('lctSort').addEventListener('change', renderCards);
 
   const drop = $('lctDrop');
