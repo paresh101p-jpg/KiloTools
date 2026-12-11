@@ -5,3 +5,9 @@
 # TOOL: <tool name> (<slug>)
 # TYPE: NEW TOOL | TOOL UPDATE
 # PROMPT: <ready-to-use 3:4 Instagram/Facebook image prompt>
+
+# DATE: 2026-12-11
+# TOOL: QR Code Generator (qr-code-generator)
+# TYPE: TOOL UPDATE
+# PROMPT: Use the exact same woman from the reference image: same face, warm smile, body proportions, choli neckline and silhouette, and the same floral bird-vine tattoo on her left chest. She is standing in a bright modern print studio, leaning slightly over a wooden table, holding up a smartphone with its camera aimed at a large QR code card on the table. Confident, excited expression as she watches the scan. She wears a deep teal embroidered choli with gold trim and a soft coral dupatta. Warm morning light, shallow depth of field, crisp premium product-photography look.
+# Create a premium 3:4 Instagram and Facebook social post. Large bold 3D typography across the top: "SCAN. SHARE. GROW." in white with a thick gold outline and subtle glow. Below it a clean line: "QR Code Generator". On the lower third, three short bullet highlights with small check icons: "Social + UTM ready", "Wi-Fi, vCard and bulk", "No expiry, 100% private". Bottom bar in deep teal with white text: "Search: toolsmaya.com". Vibrant high-contrast colors, tidy layout, all text spelled correctly and clearly legible, no watermark, no gibberish text.
