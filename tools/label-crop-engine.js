@@ -383,7 +383,7 @@ function trimTrailingRule(ctx, box, pageW, pageH) {
   let limit = h - 1;
   let removed = false;
   const hairline = Math.max(4, Math.round(pageH * 0.006));
-  for (let pass = 0; pass < 2; pass++) {
+  for (let pass = 0; pass < 3; pass++) {
     let last = limit;
     while (last >= 0 && !rowHasInk[last]) last--;
     if (last < 0) break;
@@ -394,7 +394,7 @@ function trimTrailingRule(ctx, box, pageW, pageH) {
     let gap = start - 1;
     while (gap >= 0 && !rowHasInk[gap]) gap--;
     const gapH = start - 1 - gap;
-    if (gapH < Math.max(4, runH * 2)) break;
+    if (gapH < Math.max(2, runH)) break;
     limit = start - 1;
     removed = true;
   }
