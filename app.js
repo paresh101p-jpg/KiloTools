@@ -502,8 +502,13 @@ function createToolCard(tool, issueSlugs) {
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
-      <span class="tc-open">${isBeta ? 'Open beta' : 'Open tool'} <span class="tc-arrow">&rarr;</span></span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;">
+        <span class="tc-open">${isBeta ? 'Open beta' : 'Open tool'} <span class="tc-arrow">&rarr;</span></span>
+        <span class="tc-views" data-slug="${tool.slug}" style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">👁 0 views</span>
+      </div>
     `;
+  const viewEl = card.querySelector('.tc-views');
+  if (viewEl) loadToolViews(tool.slug, viewEl);
   if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
   }
@@ -583,7 +588,35 @@ function renderPagination(totalPages) {
   }
 }
 
+function loadToolViews(slug, el) {
+  const cached = sessionStorage.getItem('tm_views_' + slug);
+  if (cached !== null) {
+    el.textContent = `👁 ${Number(cached).toLocaleString()} views`;
+    return;
+  }
+  fetch(`https://api.counterapi.dev/v1/toolsmaya/${encodeURIComponent(slug)}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (d && typeof d.count === 'number') {
+        sessionStorage.setItem('tm_views_' + slug, String(d.count));
+        el.textContent = `👁 ${d.count.toLocaleString()} views`;
+      }
+    })
+    .catch(() => {});
+}
+
 async function openTool(tool, push = true) {
+  fetch(`https://api.counterapi.dev/v1/toolsmaya/${encodeURIComponent(tool.slug)}/up`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (d && typeof d.count === 'number') {
+        sessionStorage.setItem('tm_views_' + tool.slug, String(d.count));
+        document.querySelectorAll(`.tc-views[data-slug="${tool.slug}"]`).forEach((el) => {
+          el.textContent = `👁 ${d.count.toLocaleString()} views`;
+        });
+      }
+    })
+    .catch(() => {});
   if (push) {
     toolHistoryDepth++;
     history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `?tool=${tool.slug}`);
