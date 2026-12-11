@@ -8,8 +8,8 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v35';
-const TOOLS_CACHE = 'toolsmaya-tools-v35';
+const CACHE_NAME = 'toolsmaya-v36';
+const TOOLS_CACHE = 'toolsmaya-tools-v36';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [

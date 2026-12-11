@@ -680,7 +680,8 @@ function attachShareAndEmbed(tool, workspace) {
   bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border,rgba(128,128,128,.2));align-items:center;';
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';
-  shareBtn.className = 'btn btn-secondary';
+  shareBtn.className = 'btn-ghost btn-sm';
+  shareBtn.style.cssText = 'white-space:nowrap;border-radius:10px;padding:7px 13px;font-size:0.84rem;font-weight:600;';
   shareBtn.textContent = '🔗 Copy Result Link';
   shareBtn.onclick = () => {
     const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
@@ -693,18 +694,15 @@ function attachShareAndEmbed(tool, workspace) {
     setTimeout(() => { shareBtn.textContent = '🔗 Copy Result Link'; }, 2000);
   };
 
-  const embedBtn = document.createElement('button');
-  embedBtn.type = 'button';
-  embedBtn.className = 'btn btn-secondary';
-  embedBtn.textContent = '</> Embed Widget';
-  embedBtn.onclick = () => {
-    const code = `<iframe src="${location.origin}/?tool=${tool.slug}&embed=1" width="100%" height="560" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"></iframe>`;
-    navigator.clipboard?.writeText(code);
-    embedBtn.textContent = '✅ Embed Code Copied!';
-    setTimeout(() => { embedBtn.textContent = '</> Embed Widget'; }, 2000);
-  };
-
-  bar.append(shareBtn, embedBtn);
+  bar.append(shareBtn);
+  const guideLink = document.getElementById('tool-guide-link');
+  const bookmarkBtn = document.getElementById('tool-bookmark-btn');
+  const reportBtn = document.getElementById('report-issue-btn');
+  const reportStatus = document.getElementById('report-status');
+  const shareToolBtn = document.getElementById('share-tool-btn');
+  [guideLink, bookmarkBtn, shareToolBtn, reportBtn, reportStatus].forEach((el) => {
+    if (el) bar.appendChild(el);
+  });
   workspace.appendChild(bar);
 }
 
