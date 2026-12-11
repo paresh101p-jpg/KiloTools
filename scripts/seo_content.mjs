@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Unique SEO copy for each live tool landing page.
  *
  * Google treats thin, near-duplicate landing pages as doorway pages, so every
@@ -5066,9 +5066,10 @@ export const CORE_PAGES = [
   { file: 'index.html', url: 'https://toolsmaya.com/', image: 'home.png', title: 'Free PDF, Image & Finance Tools — No Uploads | Tools Maya', desc: 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.' },
   { file: 'blog/index.html', url: 'https://toolsmaya.com/blog/', image: 'blog.png', title: 'Tools Maya Blog — Guides for Every Free Browser Tool', desc: 'In-depth guides and tutorials for every Tools Maya browser utility, from PDF redaction and image conversion to mortgage maths and passport photos.' },
   { file: 'about.html', url: 'https://toolsmaya.com/about', image: 'home.png', title: 'About Tools Maya — 100% Local, Private Browser Tools', desc: 'Tools Maya is a fast, privacy-first collection of free browser utilities. Every calculator, converter and PDF tool runs 100% locally — no uploads, no signup.' },
-  { file: 'contact.html', url: 'https://toolsmaya.com/contact', image: 'home.png', title: 'Contact Tools Maya — Tool Requests, Bugs & Feedback', desc: 'Contact Tools Maya for tool requests, bug reports or feedback. Email support@krishnavibez.in — we read every message and keep all tools free and local-first.' },
+  { file: 'contact.html', url: 'https://toolsmaya.com/contact', image: 'home.png', title: 'Contact Tools Maya — Tool Requests, Bugs & Feedback', desc: 'Contact Tools Maya for tool requests, bug reports or feedback. Email support@toolsmaya.com — we read every message and keep all tools free and local-first.' },
   { file: 'privacy-policy.html', url: 'https://toolsmaya.com/privacy-policy', image: 'home.png', title: 'Privacy Policy — Tools Maya Keeps Your Data 100% Local', desc: 'Tools Maya processes all files, calculations and conversions locally in your browser. Zero uploads, zero file storage, and standard privacy-safe analytics.' },
   { file: 'terms.html', url: 'https://toolsmaya.com/terms', image: 'home.png', title: 'Terms of Service — Tools Maya Free Local Browser Tools', desc: 'Terms of Service for Tools Maya. All browser utilities are provided free of charge for informational and productivity purposes, with no account required.' },
   { file: 'disclaimer.html', url: 'https://toolsmaya.com/disclaimer', image: 'home.png', title: 'Disclaimer — Tools Maya Free Local Browser Tools & Limits', desc: 'Disclaimer for Tools Maya. Calculators, converters, PDF redactors, and photo tools are for informational and productivity purposes only. Verify before use.' },
   { file: 'faq.html', url: 'https://toolsmaya.com/faq', image: 'home.png', title: 'Tools Maya FAQ — Local-First Browser Tools Explained', desc: 'Common questions about Tools Maya: are tools really 100% local, do I need an account, is it free, does it work offline, and how do I report a bug?' }
 ];
+

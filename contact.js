@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Contact page: turn the form into a prefilled email draft. Kept in an
  * external file so the site can use script-src 'self' without unsafe-inline.
  */
@@ -12,6 +12,7 @@
     const msg = document.getElementById('c-msg').value.trim();
     const subject = encodeURIComponent('[Tools Maya] ' + topic + ' — ' + name);
     const body = encodeURIComponent('Name: ' + name + '\nTopic: ' + topic + '\n\n' + msg);
-    window.location.href = 'mailto:support@krishnavibez.in?subject=' + subject + '&body=' + body;
+    window.location.href = 'mailto:support@toolsmaya.com?subject=' + subject + '&body=' + body;
   });
 })();
+
