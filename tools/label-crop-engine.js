@@ -578,7 +578,8 @@ async function analysePage(doc, pageNo, cfg, onStep) {
     }
     if (invoiceTops.length) {
       const firstTop = Math.min(...invoiceTops);
-      const cut = emptyRunAbove(rowInk, firstTop, Math.max(4, Math.round(H * 0.004)));
+      const cut = emptyRunAbove(rowInk, firstTop, Math.max(4, Math.round(H * 0.004)))
+        || Math.floor(firstTop - Math.max(4, Math.round(H * 0.008)));
       if (cut && cut > anchorBottom + 10 && cut - box.y > H * 0.22) {
         box.h = cut - box.y;
       }
