@@ -159,11 +159,13 @@
     const bar = document.createElement("section");
     bar.id = "tm-ai-bar";
     bar.className = "tm-ai-bar";
+    bar.style.display = "none";
     bar.innerHTML = `
       <div class="tm-ai-inner">
         <div class="tm-ai-top">
           <strong class="tm-ai-title">✨ Unlock All AI Tools Free — 100% Private in Browser - 1 Key = All AI Tools</strong>
           <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "⚪ Not Set"}</span>
+          <button id="tm-ai-close-btn" class="tm-ai-btn" type="button" style="margin-left:auto;">✕ Close</button>
         </div>
         <div class="tm-ai-row">
           <select id="tm-ai-provider" class="tm-ai-select" aria-label="Select AI Provider">
@@ -188,6 +190,18 @@
       searchWrap.parentNode.insertBefore(bar, searchWrap);
     } else if (header && header.parentNode) {
       header.parentNode.insertBefore(bar, header.nextSibling);
+    }
+
+    const closeBtn = document.getElementById("tm-ai-close-btn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => { bar.style.display = "none"; });
+    }
+    const toggleBtn = document.getElementById("free-ai-tools-btn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        bar.style.display = bar.style.display === "none" ? "block" : "none";
+      });
+    }
     } else {
       document.body.prepend(bar);
     }
