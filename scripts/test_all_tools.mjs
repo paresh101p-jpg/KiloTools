@@ -499,6 +499,28 @@ async function runExactTests(page, baseUrl) {
         if (offers2 !== 3) failures.push(`job-offer: add offer should reach 3, got ${offers2}`);
       }
     },
+    {
+      slug: 'star-method-interview-answer-builder-with-practice-plan',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=star-method-interview-answer-builder-with-practice-plan`, { waitUntil: 'networkidle' });
+        const score = (await page.textContent('.star-score') || '').trim();
+        if (!score.includes('100 / 100')) failures.push(`star-builder: sample should score 100, got "${score}"`);
+        const time = (await page.textContent('.star-time') || '').trim();
+        if (!time.includes('124 words')) failures.push(`star-builder: sample word count should be 124, got "${time}"`);
+        await page.fill('.star-result', 'It went well and everyone was happy.');
+        await page.locator('.star-result').dispatchEvent('input');
+        const weak = (await page.textContent('.star-score') || '').trim();
+        if (!weak.includes('70 / 100')) failures.push(`star-builder: weak result should score 70, got "${weak}"`);
+        await page.click('.star-save');
+        const saved = await page.locator('.star-saved-row').count();
+        if (saved !== 1) failures.push(`star-builder: save should add one row, got ${saved}`);
+        const plan = await page.locator('.star-plan-item').count();
+        if (plan !== 5) failures.push(`star-builder: practice plan should have 5 items, got ${plan}`);
+        await page.click('.star-plan-item .star-practice');
+        const planCount = (await page.textContent('.star-plan-count') || '').trim();
+        if (!planCount.includes('1 of 5')) failures.push(`star-builder: practice tick should count 1 of 5, got "${planCount}"`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

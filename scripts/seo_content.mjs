@@ -5271,6 +5271,44 @@ export const TOOL_CONTENT = {
       scenario: 'Two offers looked close: one paid $110,000 in a city with a cost-of-living index of 115, the other $100,000 back home at index 100. The first offered 5% bonus and no equity, the second 10% bonus, $40,000 of equity over four years and a 5% retirement match, but a longer commute.',
       result: 'Entering both packages showed the $100,000 offer was worth about $122,900 in total compensation and the $110,000 offer about $112,800 — and after the cost-of-living adjustment the lower salary was clearly ahead. The printable comparison made the decision easy to explain to family, and the CSV kept a record of the assumptions.'
     }
+  },
+  'star-method-interview-answer-builder-with-practice-plan': {
+    tagline: 'Turn rough interview notes into a structured STAR answer you can actually say out loud.',
+    intro: [
+      'Most candidates know the STAR method — Situation, Task, Action, Result — but freeze when they try to tell the story in 90 seconds. This answer builder keeps the structure in front of you: choose a behavioural question, write each part in plain language, and the page assembles one clean answer with a speaking-time estimate, a word count and a readiness score built from detail, quantified results, strong action verbs and length.',
+      'It goes beyond a text box. The readiness score flags the exact weak spots — an unquantified result, a thin Action, an answer that runs long — and a five-question practice plan rotates through roles, conflicts, failures and pressure questions so you rehearse a balanced set instead of one well-polished story. Save answers on your device, print a rehearsal sheet, download the answer as text, or copy a link that reopens the same answer. Everything runs in your browser and nothing is uploaded.'
+    ],
+    features: [
+      ['Behavioural question bank', 'Twenty-four curated questions across teamwork, conflict, leadership, failure, pressure, customer impact, initiative and adaptability — plus your own custom question.'],
+      ['Guided STAR fields', 'Separate Situation, Task, Action and Result boxes with live character counts and prompts that show what belongs in each part.'],
+      ['Readiness score out of 100', 'Points for a detailed sentence in each STAR part, a quantified Result, at least two strong action verbs and a spoken length between 80 and 220 words.'],
+      ['Speaking-time estimate', 'Word count and an out-loud duration at 130 words per minute, so you know whether the answer fits a 60–90 second slot.'],
+      ['Targeted fixes', 'Plain-language tips point at what to change — quantify the result, lead with strong verbs, add detail, or trim the answer.'],
+      ['Saved answers and print sheet', 'Keep up to 40 answers on your device, reload one into the form, print a clean rehearsal sheet or download it as a .txt file.'],
+      ['Five-question practice plan', 'A rotating plan of five questions with progress ticks, so you rehearse the themes interviewers actually ask about.']
+    ],
+    steps: [
+      'Pick a behavioural question from the bank, or type your own into the custom field.',
+      'Write the Situation in two or three sentences — where you worked, what was at stake.',
+      'Fill in the Task you owned, then the Action steps you personally took (start sentences with verbs).',
+      'Add the Result with numbers: time saved, percent improved, users reached or money earned.',
+      'Watch the score and speaking time, and apply the fixes until the answer is interview ready.',
+      'Save the answer, print the rehearsal sheet or download the text, then tick questions off the practice plan.'
+    ],
+    faqs: [
+      ['Is the STAR answer builder free?', 'Yes. There is no account, no ads inside the tool, no watermark and no limit on how many answers you build or save.'],
+      ['Are my answers uploaded?', 'No. Everything is assembled and scored in your browser, and saved answers live only in your own localStorage — nothing is sent to a server.'],
+      ['What is a good STAR answer length?', 'Aim for 120–180 spoken words, which is about 60–90 seconds at a normal pace. The score rewards 80–220 words and warns when the answer runs longer than roughly two minutes.'],
+      ['How is the readiness score calculated?', 'Each of the four STAR parts earns 15 points when it has at least one full sentence (40 characters), a quantified Result earns 15, two or more strong action verbs earn 10, and a good spoken length earns 15.'],
+      ['What counts as a quantified result?', 'Any number in the Result — hours saved, percent faster, tickets closed, revenue added or people trained. Numbers make the story credible and easy to remember.'],
+      ['Can I practise questions for my own role?', 'Yes. Type a role-specific question into the custom field and the builder scores and plans around it just like the built-in questions.'],
+      ['Does it work on a phone and offline?', 'Yes. The form stacks cleanly on small screens and the tool keeps working offline once it has loaded.']
+    ],
+    caseStudy: {
+      title: 'A support lead rebuilding three interview stories the night before',
+      scenario: 'After eight years at one company, a support lead had strong stories in her head but no structure. Her first mock answer about a difficult teammate rambled for four minutes and never mentioned a result, and she had a final-round panel the next morning.',
+      result: 'Writing the same story into the builder cut it to 140 words, added the ticket-volume numbers she had forgotten, and raised the score from 45 to 90. She saved three answers, printed the rehearsal sheets, and practised the five-question plan out loud — the panel asked two of those exact themes.'
+    }
   }
 };
 

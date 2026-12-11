@@ -4577,6 +4577,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 217,
+      "slug": "star-method-interview-answer-builder-with-practice-plan",
+      "name": "STAR Method Interview Answer Builder with Practice Plan",
+      "category": "Jobs & Interview",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z\"/><path d=\"M8 22h8\"/></svg>",
+      "description": "Build a speakable STAR interview answer from rough notes. Pick a behavioural question, fill in Situation, Task, Action and Result, and get a structured answer, a speaking-time estimate, a 100-point readiness score, fixes to apply and a five-question practice plan. Save answers, print them, download as text or share a link — 100% in your browser.",
+      "features": [
+        "Curated behavioural question bank across eight interview themes, plus your own questions",
+        "Situation, Task, Action and Result guidance with live character counts",
+        "100-point readiness score for detail, quantified results, strong verbs and length",
+        "Speaking-time estimate and word count based on 130 words per minute",
+        "Saved answers list, print-ready answer sheet and .txt download",
+        "Five-question practice plan with progress ticks and shareable answer links"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }

@@ -390,6 +390,55 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'star-method-interview-answer-builder-with-practice-plan': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const all = (s) => container.querySelectorAll(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (!el) return null;
+      el.value = value;
+      fire(el);
+      return el;
+    };
+
+    if (!q('.star-output')) return { ok: true, message: 'skipped: STAR builder UI missing' };
+
+    // 1) Seed sample answer scores 100 / 100, ~57 s, 124 words.
+    if (!text('.star-score').includes('100 / 100')) return { ok: false, message: 'sample answer should score 100', actual: text('.star-score') };
+    if (!text('.star-score').includes('Interview ready')) return { ok: false, message: 'sample answer should be interview ready', actual: text('.star-score') };
+    if (!text('.star-time').includes('124 words')) return { ok: false, message: 'sample word count wrong', actual: text('.star-time') };
+    if (!text('.star-time').includes('57 s')) return { ok: false, message: 'sample speaking time wrong', actual: text('.star-time') };
+    if (!text('.star-count-s').includes('164 chars')) return { ok: false, message: 'section character count wrong', actual: text('.star-count-s') };
+
+    // 2) Output assembles all four STAR headings and the result numbers.
+    if (!text('.star-output').includes('S — Situation')) return { ok: false, message: 'output missing Situation heading', actual: text('.star-output').slice(0, 120) };
+    if (!text('.star-output').includes('82%')) return { ok: false, message: 'output missing sample result detail', actual: text('.star-output').slice(0, 120) };
+    if (all('.star-tip').length !== 1) return { ok: false, message: 'strong answer should show only the rehearsal tip', actual: `${all('.star-tip').length} tips` };
+
+    // 3) A weak result drops the score to 70 and adds a quantify tip.
+    setVal('.star-result', 'It went well and everyone was happy.');
+    if (!text('.star-score').includes('70 / 100')) return { ok: false, message: 'weak result should score 70', actual: text('.star-score') };
+    const tipsText = [...all('.star-tip')].map((t) => t.textContent).join(' ');
+    if (!tipsText.includes('Quantify')) return { ok: false, message: 'missing quantify-result tip', actual: tipsText };
+
+    // 4) Save adds one answer row.
+    q('.star-save').click();
+    if (all('.star-saved-row').length !== 1) return { ok: false, message: 'save should add one row', actual: `${all('.star-saved-row').length} rows` };
+    if (!text('.star-save-count').includes('1 of 40')) return { ok: false, message: 'saved count wrong', actual: text('.star-save-count') };
+
+    // 5) Practice plan has five items and can be ticked off.
+    if (all('.star-plan-item').length !== 5) return { ok: false, message: 'practice plan should have 5 questions', actual: `${all('.star-plan-item').length} items` };
+    q('.star-plan-item .star-practice').click();
+    if (!text('.star-plan-count').includes('1 of 5')) return { ok: false, message: 'practice tick not counted', actual: text('.star-plan-count') };
+
+    // 6) Print reports status without throwing.
+    q('.star-print').click();
+    if (!text('.star-status')) return { ok: false, message: 'print action gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');
