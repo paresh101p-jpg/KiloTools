@@ -954,6 +954,7 @@ export function mountLabelCropTool(container, marketKey) {
   let pdfBytes = null;
   let pdfDoc = null;
   let metas = [];
+  let uploadCounts = {};
   let includeMode = 'label';
   let editorState = null;
 
@@ -1025,9 +1026,11 @@ export function mountLabelCropTool(container, marketKey) {
       setProgress(4);
       const out = [];
       const totalNew = pdfDoc.numPages - startPage + 1;
+      uploadCounts[file.name] = (uploadCounts[file.name] || 0) + 1;
       for (let p = startPage; p <= pdfDoc.numPages; p++) {
         const meta = await analysePage(pdfDoc, p, cfg, () => {});
         meta.pageIndex = p - 1;
+        meta.fileName = file.name;
         out.push(meta);
         const done = p - startPage + 1;
         const pct = 4 + Math.round((done / totalNew) * 90);
@@ -1109,6 +1112,12 @@ export function mountLabelCropTool(container, marketKey) {
         n++;
         const card = document.createElement('div');
         card.className = 'lcard' + (box.excluded ? ' off' : '');
+        if (meta.fileName && (uploadCounts[meta.fileName] || 0) > 1) {
+          const dup = document.createElement('div');
+          dup.style.cssText = 'background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:3px 8px;font-size:.75rem;font-weight:700;margin-bottom:6px;text-align:center';
+          dup.textContent = '⚠ Duplicate';
+          card.appendChild(dup);
+        }
         const cv = document.createElement('canvas');
         drawPreview(cv, meta, box);
         const metaLine = [
@@ -1273,6 +1282,7 @@ export function mountLabelCropTool(container, marketKey) {
       e.stopPropagation();
       fileInput.value = '';
       metas = [];
+      uploadCounts = {};
       pdfBytes = null;
       if (pdfDoc) { try { pdfDoc.destroy(); } catch (_) {} pdfDoc = null; }
       $('lctOptions').style.display = 'none';
