@@ -521,6 +521,27 @@ async function runExactTests(page, baseUrl) {
         if (!planCount.includes('1 of 5')) failures.push(`star-builder: practice tick should count 1 of 5, got "${planCount}"`);
       }
     },
+    {
+      slug: 'startup-runway-and-cash-flow-forecast-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=startup-runway-and-cash-flow-forecast-calculator`, { waitUntil: 'networkidle' });
+        const runway = (await page.textContent('.rw-runway-value') || '').trim();
+        if (!runway.includes('10.5 months')) failures.push(`runway: default runway should be 10.5 months, got "${runway}"`);
+        const breakEven = (await page.textContent('.rw-breakeven') || '').trim();
+        if (!breakEven.includes('Month 16')) failures.push(`runway: break-even should be month 16, got "${breakEven}"`);
+        const rows = await page.locator('.rw-month-row').count();
+        if (rows !== 18) failures.push(`runway: forecast should have 18 rows, got ${rows}`);
+        const bear = Number(await page.locator('.rw-scenario[data-scenario="bear"]').getAttribute('data-runway'));
+        const base = Number(await page.locator('.rw-scenario[data-scenario="base"]').getAttribute('data-runway'));
+        const bull = Number(await page.locator('.rw-scenario[data-scenario="bull"]').getAttribute('data-runway'));
+        if (!(bear < base)) failures.push(`runway: bear word count ordering wrong (${bear} vs ${base})`);
+        if (!(bull >= base)) failures.push(`runway: bull ordering wrong (${bull} vs ${base})`);
+        await page.fill('#rw-cash', '200000');
+        await page.locator('#rw-cash').dispatchEvent('input');
+        const longer = (await page.textContent('.rw-runway-value') || '').trim();
+        if (!longer.includes('18+')) failures.push(`runway: extra cash should reach 18+ months, got "${longer}"`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

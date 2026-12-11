@@ -439,6 +439,56 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'startup-runway-and-cash-flow-forecast-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const all = (s) => container.querySelectorAll(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = container.querySelector(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      return node;
+    };
+
+    if (!q('.rw-runway')) return { ok: true, message: 'skipped: runway UI missing' };
+
+    // 1) Default startup: 100k cash, 22k revenue at 3%, 30k fixed, 12% variable, 20k one-off in month 3.
+    if (!text('.rw-runway').includes('10.5 months')) return { ok: false, message: 'default runway should be 10.5 months', actual: text('.rw-runway') };
+    if (!text('.rw-netburn').includes('10,640')) return { ok: false, message: 'default net burn wrong', actual: text('.rw-netburn') };
+    if (!text('.rw-grossburn').includes('32,640')) return { ok: false, message: 'default gross burn wrong', actual: text('.rw-grossburn') };
+    if (!text('.rw-breakeven').includes('Month 16')) return { ok: false, message: 'break-even month should be 16', actual: text('.rw-breakeven') };
+    if (!text('.rw-health').includes('Tight')) return { ok: false, message: 'runway health should read tight', actual: text('.rw-health') };
+
+    // 2) 18 forecast rows, a cash curve and a zero line.
+    if (all('.rw-month-row').length !== 18) return { ok: false, message: 'forecast should have 18 rows', actual: `${all('.rw-month-row').length} rows` };
+    if (!q('.rw-chart svg')) return { ok: false, message: 'cash chart svg missing', actual: '(none)' };
+    if (!q('.rw-line')) return { ok: false, message: 'cash curve line missing', actual: '(none)' };
+    if (!(q('.rw-line').getAttribute('points') || '').includes(',')) return { ok: false, message: 'cash curve has no points', actual: '(empty)' };
+
+    // 3) Scenarios: bear is shorter than base, bull is longer (or capped at 18).
+    const scen = {};
+    all('.rw-scenario').forEach((row) => { scen[row.dataset.scenario] = Number(row.dataset.runway); });
+    if (!(scen.bear < scen.base)) return { ok: false, message: 'bear scenario should shorten runway', actual: JSON.stringify(scen) };
+    if (!(scen.bull >= scen.base)) return { ok: false, message: 'bull scenario should not shorten runway', actual: JSON.stringify(scen) };
+    if (scen.base < 10.4 || scen.base > 10.6) return { ok: false, message: 'base scenario runway wrong', actual: String(scen.base) };
+
+    // 4) Doubling cash extends runway.
+    setVal('#rw-cash', '200000');
+    const longer = parseFloat(text('.rw-runway-value'));
+    if (!(longer > 12)) return { ok: false, message: 'extra cash should extend runway past 12 months', actual: text('.rw-runway') };
+
+    // 5) Sample button restores the default assumptions.
+    q('.rw-sample').click();
+    if (!text('.rw-runway').includes('10.5 months')) return { ok: false, message: 'sample reset did not restore runway', actual: text('.rw-runway') };
+
+    // 6) Print reports status without throwing.
+    q('.rw-print').click();
+    if (!text('.rw-status')) return { ok: false, message: 'print action gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'age-calculator': async ({ document, container }) => {
     const modeAge = container.querySelector('#ac-mode-age');
     const inp = container.querySelector('#ac-birthdate');

@@ -5309,6 +5309,45 @@ export const TOOL_CONTENT = {
       scenario: 'After eight years at one company, a support lead had strong stories in her head but no structure. Her first mock answer about a difficult teammate rambled for four minutes and never mentioned a result, and she had a final-round panel the next morning.',
       result: 'Writing the same story into the builder cut it to 140 words, added the ticket-volume numbers she had forgotten, and raised the score from 45 to 90. She saved three answers, printed the rehearsal sheets, and practised the five-question plan out loud — the panel asked two of those exact themes.'
     }
+  },
+  'startup-runway-and-cash-flow-forecast-calculator': {
+    tagline: 'See how many months of cash you really have, and when it runs out.',
+    intro: [
+      'Cash ÷ monthly burn is the runway number most founders quote, and it is usually wrong. Revenue changes, costs scale with it, and one-off payments land in specific months. This Startup Runway & Cash Flow Forecast Calculator projects 18 months month by month from your starting cash, monthly revenue and its growth rate, fixed expenses, variable costs as a percentage of revenue, and any one-off cash event you schedule.',
+      'The result is a fractional runway (for example 10.5 months), the calendar month your cash hits zero, net and gross burn, the first break-even month and the cash you will have left after a year. A chart shows the cash curve, bear and bull scenarios show what two points of slower or faster growth does to survival, and the forecast table gives every month’s revenue, expenses, net and closing cash. Print the report, export the CSV or copy a shareable link — all calculated locally in your browser, with no account and no uploads.'
+    ],
+    features: [
+      ['Real runway, not cash ÷ burn', 'Projects revenue and expenses month by month and interpolates the exact month cash crosses zero.'],
+      ['Growth-aware revenue', 'Set a monthly growth rate and see how compounding revenue changes the burn over 18 months.'],
+      ['Fixed + variable costs', 'Fixed monthly expenses plus variable costs as a percentage of revenue, matching how most businesses actually spend.'],
+      ['One-off cash events', 'Schedule a large payment or inflow in a specific month — equipment, a tax bill, a grant or a big invoice.'],
+      ['Burn and break-even', 'Net burn, gross burn, the first break-even month and cash left at month 12, all from the same model.'],
+      ['Bear, base and bull scenarios', 'Compare runway at two points slower and two points faster growth with the same cost base.'],
+      ['Chart, table, print, CSV and share link', 'An 18-month cash curve, a full forecast table, a printable report, CSV export and a link that reopens the same assumptions.']
+    ],
+    steps: [
+      'Enter the cash you have in the bank today and your current monthly revenue.',
+      'Set the monthly revenue growth rate you expect, then add fixed monthly expenses and variable costs as a percentage of revenue.',
+      'If a large one-off payment is coming, enter the amount and the month number it lands in.',
+      'Read the runway chip, cash-out date, net and gross burn, break-even month and cash at month 12.',
+      'Check the cash curve and the bear / base / bull scenarios to see how sensitive your survival is to growth.',
+      'Print the forecast, download the CSV for your finance sheet, or copy the result link to share with a co-founder or advisor.'
+    ],
+    faqs: [
+      ['Is the runway calculator free?', 'Yes. There is no account, no ads inside the tool, no watermark and no limit on how many scenarios you run.'],
+      ['Are my financial numbers uploaded?', 'No. The model runs entirely in your browser and assumptions are saved only to your own localStorage — nothing is sent to a server.'],
+      ['How is runway calculated?', 'Each month the tool grows revenue by your monthly rate, adds fixed expenses plus variable costs plus any one-off event, and updates the cash balance. The runway is the number of full months before cash goes negative plus the fraction of the final month, so 10.5 months means cash runs out mid-way through month 11.'],
+      ['What is the difference between gross and net burn?', 'Gross burn is total monthly spending (fixed plus variable costs). Net burn subtracts the revenue that month, so it is the real cash you are losing. Net burn is the number that drives runway.'],
+      ['Does it include taxes?', 'Only if you include them in your expenses or variable percentage. The forecast is a cash model, not an accounting P&L; add a rough tax reserve as a fixed monthly cost if you want it reflected.'],
+      ['What do the bear and bull scenarios do?', 'Bear runs the same model with growth two percentage points slower, bull two points faster. It shows how much your runway depends on hitting the revenue plan.'],
+      ['Can I use it for a small business, not just a startup?', 'Yes. Any business with recurring revenue and monthly costs can use it — a shop, a freelance studio or a SaaS product all work with the same inputs.'],
+      ['Does it work on a phone and offline?', 'Yes. The forecast table scrolls horizontally on small screens and the tool keeps working offline once loaded.']
+    ],
+    caseStudy: {
+      title: 'A two-founder SaaS with 100k in the bank and a hardware bill',
+      scenario: 'A two-person SaaS had $100,000 in the bank, $22,000 of monthly revenue growing about 3% a month, $30,000 of fixed costs, hosting and payment fees around 12% of revenue, and a $20,000 server contract due in month three. The founders believed they had “about seven months” because they divided cash by total spend.',
+      result: 'The forecast showed a 10.5-month runway with cash running out mid-way through month 11 and break-even only around month 16 — so the real gap was growth, not the cash balance. Running the bear scenario at 1% growth cut the runway to 8 months, which started a cost review, while the bull case at 5% kept them solvent past 18 months. The CSV became the base of their next investor update.'
+    }
   }
 };
 

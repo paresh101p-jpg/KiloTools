@@ -4599,6 +4599,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 218,
+      "slug": "startup-runway-and-cash-flow-forecast-calculator",
+      "name": "Startup Runway & Cash Flow Forecast Calculator",
+      "category": "Business & Startup",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18\"/><path d=\"M5 21V9\"/><path d=\"M9 21v-6\"/><path d=\"M13 21v-9\"/><path d=\"M17 21v-4\"/><path d=\"M3 5l6 3 4-4 5 2 3-3\"/></svg>",
+      "description": "Project 18 months of startup cash flow from revenue growth, fixed and variable costs and one-off cash events. See runway in months, the zero-cash date, net and gross burn, break-even month, bear/base/bull growth scenarios, a cash curve chart, month-by-month table, printable report, CSV export and a shareable link. Runs 100% in your browser.",
+      "features": [
+        "Runway in months with a zero-cash date, not just cash ÷ burn",
+        "Revenue growth, fixed costs, variable costs and one-off cash events",
+        "Net burn, gross burn, break-even month and cash at month 12",
+        "Bear, base and bull growth scenarios side by side",
+        "18-month cash curve chart and month-by-month forecast table",
+        "Printable report, CSV export and shareable result link — 100% local"
+      ],
+      "searchVolume": "high",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }
