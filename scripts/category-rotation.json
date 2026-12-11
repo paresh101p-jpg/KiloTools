@@ -1,0 +1,907 @@
+{
+  "version": 1,
+  "lastIndex": 7,
+  "lastCategory": "Gaming & Fun",
+  "totalRuns": 0,
+  "nextIndex": 8,
+  "nextCategory": "Students & Education",
+  "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run.",
+  "categories": {
+    "US Finance & Tax": {
+      "index": 1,
+      "toolsAdded": 42,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "Privacy & PDF": {
+      "index": 2,
+      "toolsAdded": 6,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "Image & Media": {
+      "index": 3,
+      "toolsAdded": 15,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "US Converters": {
+      "index": 4,
+      "toolsAdded": 3,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "General Utilities": {
+      "index": 5,
+      "toolsAdded": 36,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "Developer & Security": {
+      "index": 6,
+      "toolsAdded": 29,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "Gaming & Fun": {
+      "index": 7,
+      "toolsAdded": 77,
+      "lastPicked": null,
+      "lastResult": "seeded-existing",
+      "lastSlug": null
+    },
+    "Students & Education": {
+      "index": 8,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Study & Exam Prep": {
+      "index": 9,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Teachers & Classroom": {
+      "index": 10,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Resume & Career": {
+      "index": 11,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Jobs & Interview": {
+      "index": 12,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Business & Startup": {
+      "index": 13,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Marketing & SEO": {
+      "index": 14,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Social Media & Creators": {
+      "index": 15,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "YouTube Tools": {
+      "index": 16,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Instagram & Reels Tools": {
+      "index": 17,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "TikTok & Shorts Tools": {
+      "index": 18,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Writing & Content": {
+      "index": 19,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "AI Writing & Prompts": {
+      "index": 20,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "AI Image & Design": {
+      "index": 21,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Ecommerce & Dropshipping": {
+      "index": 22,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Amazon & Marketplace Sellers": {
+      "index": 23,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Freelancers & Agencies": {
+      "index": 24,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Accounting & Bookkeeping": {
+      "index": 25,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Invoice & Billing": {
+      "index": 26,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "HR & Payroll": {
+      "index": 27,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Real Estate & Property": {
+      "index": 28,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Home & Interior": {
+      "index": 29,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Construction & Renovation": {
+      "index": 30,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Architecture & Floor Plan": {
+      "index": 31,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Automotive & Car": {
+      "index": 32,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Bike & EV Tools": {
+      "index": 33,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Travel & Trip Planning": {
+      "index": 34,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Visa & Immigration": {
+      "index": 35,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Hotel & Booking": {
+      "index": 36,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Food & Cooking": {
+      "index": 37,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Recipe & Nutrition": {
+      "index": 38,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Health & Fitness": {
+      "index": 39,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Yoga & Meditation": {
+      "index": 40,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Pregnancy & Parenting": {
+      "index": 41,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Baby & Kids": {
+      "index": 42,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Women & Lifestyle": {
+      "index": 43,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Men's Grooming & Style": {
+      "index": 44,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Fashion & Clothing": {
+      "index": 45,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Beauty & Skincare": {
+      "index": 46,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Jewelry & Accessories": {
+      "index": 47,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Weddings & Events": {
+      "index": 48,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Photography & Video": {
+      "index": 49,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Audio & Music": {
+      "index": 50,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Podcasting & Streaming": {
+      "index": 51,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Printing & Labels": {
+      "index": 52,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Packaging & Shipping": {
+      "index": 53,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Logistics & Courier": {
+      "index": 54,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Legal & Compliance": {
+      "index": 55,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Contracts & Agreements": {
+      "index": 56,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Insurance Tools": {
+      "index": 57,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Banking & Loans": {
+      "index": 58,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Credit & Debt": {
+      "index": 59,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Investing & Stocks": {
+      "index": 60,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Crypto & Web3": {
+      "index": 61,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Budgeting & Savings": {
+      "index": 62,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Retirement & Pension": {
+      "index": 63,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Currency & Forex": {
+      "index": 64,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Math & Numbers": {
+      "index": 65,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Statistics & Data": {
+      "index": 66,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Science & Engineering": {
+      "index": 67,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Electrical & Electronics": {
+      "index": 68,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Mechanical & Manufacturing": {
+      "index": 69,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Civil & Surveying": {
+      "index": 70,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Chemistry & Lab": {
+      "index": 71,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Biology & Medical Study": {
+      "index": 72,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Medical & Clinic": {
+      "index": 73,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Pharmacy & Dosage": {
+      "index": 74,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Dental & Eye Care": {
+      "index": 75,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Pet & Veterinary": {
+      "index": 76,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Agriculture & Farming": {
+      "index": 77,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Gardening & Plants": {
+      "index": 78,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Weather & Environment": {
+      "index": 79,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Sustainability & Carbon": {
+      "index": 80,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Solar & Energy": {
+      "index": 81,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Home Appliances & Repair": {
+      "index": 82,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Plumbing & Water": {
+      "index": 83,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Electricity & Power": {
+      "index": 84,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Time & Productivity": {
+      "index": 85,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Project Management": {
+      "index": 86,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Meeting & Collaboration": {
+      "index": 87,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Email & Communication": {
+      "index": 88,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Privacy & Cybersecurity": {
+      "index": 89,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Password & Identity": {
+      "index": 90,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Networking & IP Tools": {
+      "index": 91,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Web & Developer Tools": {
+      "index": 92,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "App & Mobile Tools": {
+      "index": 93,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "API & JSON Tools": {
+      "index": 94,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Database & SQL Tools": {
+      "index": 95,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Cloud & DevOps": {
+      "index": 96,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Domain & Website Tools": {
+      "index": 97,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Hosting & Performance": {
+      "index": 98,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Accessibility & UX": {
+      "index": 99,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Design & Branding": {
+      "index": 100,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Color & Palette": {
+      "index": 101,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Typography & Fonts": {
+      "index": 102,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "PDF & Document Tools": {
+      "index": 103,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Spreadsheet & CSV Tools": {
+      "index": 104,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "File Conversion Tools": {
+      "index": 105,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Compression & Zip Tools": {
+      "index": 106,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "QR & Barcode Tools": {
+      "index": 107,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Calculator & Converter Tools": {
+      "index": 108,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Date & Calendar Tools": {
+      "index": 109,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Language & Translation": {
+      "index": 110,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Religion & Spirituality": {
+      "index": 111,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Astrology & Panchang": {
+      "index": 112,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Festival & Holiday": {
+      "index": 113,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "News & Media Tools": {
+      "index": 114,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Sports & Cricket": {
+      "index": 115,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Football & Soccer": {
+      "index": 116,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Esports & Streaming Games": {
+      "index": 117,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Board & Card Games": {
+      "index": 118,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Fun & Entertainment": {
+      "index": 119,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Memes & Viral Tools": {
+      "index": 120,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Gift & Celebration": {
+      "index": 121,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Shopping & Deals": {
+      "index": 122,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Coupons & Price Tools": {
+      "index": 123,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Local Business & Services": {
+      "index": 124,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Restaurant & Cafe": {
+      "index": 125,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Hotel & Food Business": {
+      "index": 126,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Education Abroad": {
+      "index": 127,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    },
+    "Scholarship & Grants": {
+      "index": 128,
+      "toolsAdded": 0,
+      "lastPicked": null,
+      "lastResult": null,
+      "lastSlug": null
+    }
+  }
+}
