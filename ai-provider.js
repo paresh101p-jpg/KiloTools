@@ -190,6 +190,8 @@
       searchWrap.parentNode.insertBefore(bar, searchWrap);
     } else if (header && header.parentNode) {
       header.parentNode.insertBefore(bar, header.nextSibling);
+    } else {
+      document.body.prepend(bar);
     }
 
     if (!window.__tmAiToggleBound) {
@@ -203,9 +205,6 @@
           b.style.display = b.style.display === "none" ? "block" : "none";
         }
       });
-    }
-    } else {
-      document.body.prepend(bar);
     }
 
     const providerSel = document.getElementById("tm-ai-provider");
