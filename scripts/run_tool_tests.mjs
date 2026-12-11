@@ -44,6 +44,40 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'weekly-study-timetable-generator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const total = () => (container.querySelector('.wst-total')?.textContent || '').trim();
+    const warn = () => (container.querySelector('.wst-warning')?.textContent || '').trim();
+    const days = () => container.querySelectorAll('.wst-day-result').length;
+
+    // 1) Default seeded plan: 12h needed, 20h available, 5 weekdays.
+    const t1 = total();
+    if (!t1.includes('Needed: 12.0h/week')) return { ok:false, message:'default needed hours wrong', actual:t1 };
+    if (!t1.includes('Available: 20.0h/week')) return { ok:false, message:'default available hours wrong', actual:t1 };
+    if (days() !== 5) return { ok:false, message:'default should show 5 study days', actual:String(days()) };
+
+    // 2) Overload: 1 day * 1h available vs 12h needed.
+    const hrs = container.querySelector('#wst-hours-per-day');
+    hrs.value = '1'; fire(hrs);
+    ['tue','wed','thu','fri'].forEach(k => {
+      const cb = container.querySelector(`.wst-days input[value="${k}"]`);
+      if (cb) { cb.checked = false; cb.dispatchEvent(new windowEvent(document, 'change', { bubbles:true })); }
+    });
+    if (!warn().includes('Overload')) return { ok:false, message:'overload warning missing', actual:warn() };
+    const t2 = total();
+    if (!t2.includes('Available: 1.0h/week')) return { ok:false, message:'overload available wrong', actual:t2 };
+    if (days() !== 1) return { ok:false, message:'overload should show 1 day', actual:String(days()) };
+
+    // 3) Realistic fit: 2 days * 6h = 12h available.
+    const sat = container.querySelector('.wst-days input[value="sat"]');
+    if (sat) { sat.checked = true; sat.dispatchEvent(new windowEvent(document, 'change', { bubbles:true })); }
+    hrs.value = '6'; fire(hrs);
+    if (warn() !== '') return { ok:false, message:'warning should clear when plan fits', actual:warn() };
+    const t3 = total();
+    if (!t3.includes('Available: 12.0h/week')) return { ok:false, message:'fit available wrong', actual:t3 };
+    return { ok:true };
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const setVal = (sel, value) => {
@@ -923,10 +957,23 @@ export async function testTool(tool) {
   }
 
   // Targeted calculation cases.
+  // Run them on a fresh mount: the interaction sweep above clicks every button
+  // (removing subject rows, unchecking days) and types "test" into inputs, so
+  // default-state assertions must not run on that mutated DOM.
   const runner = TARGETED[tool.slug];
   if (runner) {
+    let target = container;
     try {
-      const result = await runner({ document, container, window });
+      const fresh = document.createElement('div');
+      container.remove();
+      document.body.appendChild(fresh);
+      mountFn(fresh);
+      target = fresh;
+    } catch (err) {
+      errors.push(`remount: ${String(err.message || err).slice(0, 120)}`);
+    }
+    try {
+      const result = await runner({ document, container: target, window });
       if (result.ok === false) {
         findings.push({
           type: 'tool', severity: 'high', rule: 'tool-calculation-fail',

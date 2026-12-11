@@ -4489,6 +4489,28 @@
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
       "needsFix": false
+    },
+    {
+      "id": 213,
+      "slug": "weekly-study-timetable-generator",
+      "name": "Weekly Study Timetable Generator",
+      "category": "Students & Education",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"/></svg>",
+      "description": "Build a weekly study timetable in seconds. Add your subjects with the hours you need each week, pick your study days and daily study hours, and get a day-by-day plan that fits your available time. Everything runs in your browser — no account, no uploads, no ads.",
+      "features": [
+        "Add unlimited subjects with weekly hours needed",
+        "Pick study days (Mon–Sun) and hours available per day",
+        "Auto-distributes subject hours across your study days",
+        "Shows per-day plan with subject-wise hour split",
+        "Flags overload when subjects need more hours than available",
+        "100% client-side, no signup, no uploads, works offline"
+      ],
+      "searchVolume": "medium",
+      "status": "live",
+      "updatedAt": "2026-12-11",
+      "createdAt": "2026-12-11",
+      "rankDate": "2026-12-11",
+      "needsFix": false
     }
   ]
 }

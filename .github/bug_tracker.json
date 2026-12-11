@@ -2349,6 +2349,20 @@
     },
     {
       "type": "website",
+      "severity": "medium",
+      "rule": "blog-missing",
+      "title": "No guide page for \"Weekly Study Timetable Generator\"",
+      "file": "blog/weekly-study-timetable-generator.html",
+      "evidence": "Generated blog page missing.",
+      "fix": "Run node scripts/generate_blogs.mjs.",
+      "id": "d89a1177e4a8",
+      "status": "fixed",
+      "foundAt": "2026-12-11T14:02:49.494Z",
+      "lastSeenAt": "2026-12-11T14:02:49.494Z",
+      "fixedAt": "2026-12-11T14:56:31.926Z"
+    },
+    {
+      "type": "website",
       "severity": "low",
       "rule": "sitemap-blog",
       "title": "Guide \"Age Calculator & Date Difference\" missing from sitemap",
@@ -2394,16 +2408,16 @@
       "type": "website",
       "severity": "low",
       "rule": "sitemap-blog",
-      "title": "Guide \"PPF Calculator (India)\" missing from sitemap",
+      "title": "Guide \"Weekly Study Timetable Generator\" missing from sitemap",
       "file": "sitemap.xml",
-      "evidence": "ppf-calculator-india",
+      "evidence": "weekly-study-timetable-generator",
       "fix": "Regenerate sitemap.xml.",
       "id": "c45f99724e77",
       "status": "fixed",
       "foundAt": "2026-12-03T05:16:28.095Z",
-      "lastSeenAt": "2026-12-08T10:19:05.222Z",
-      "reopenedAt": "2026-12-08T10:19:05.222Z",
-      "fixedAt": "2026-12-08T10:22:52.525Z"
+      "lastSeenAt": "2026-12-11T14:02:49.494Z",
+      "reopenedAt": "2026-12-11T14:02:49.494Z",
+      "fixedAt": "2026-12-11T14:56:31.926Z"
     },
     {
       "type": "website",
@@ -3630,6 +3644,20 @@
     },
     {
       "type": "tool",
+      "severity": "critical",
+      "rule": "tool-mount-fail",
+      "title": "Tool mount threw: Weekly Study Timetable Generator",
+      "file": "tools/weekly-study-timetable-generator.js",
+      "evidence": "ReferenceError: Cannot access 'warn' before initialization\n    at render (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMaya/scripts/run_tool_tests.mjs:841:12), <anonymous>:164:5)\n    at addRow (eval at testTool (file:///data/user/0/ai.antigem/files/home/projects/ToolsMay",
+      "fix": "Fix mount() so it renders without errors.",
+      "id": "297a5afa30b9",
+      "status": "fixed",
+      "foundAt": "2026-12-11T14:02:49.494Z",
+      "lastSeenAt": "2026-12-11T14:02:49.494Z",
+      "fixedAt": "2026-12-11T14:56:31.926Z"
+    },
+    {
+      "type": "tool",
       "severity": "high",
       "rule": "tool-calculation-fail",
       "title": "Calculation check failed: Age Calculator & Date Difference — age years output",
@@ -3655,6 +3683,20 @@
       "foundAt": "2026-12-04T17:58:53.946Z",
       "lastSeenAt": "2026-12-04T18:00:20.166Z",
       "fixedAt": "2026-12-04T18:01:35.430Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-calculation-fail",
+      "title": "Calculation check failed: Weekly Study Timetable Generator — default needed hours wrong",
+      "file": "tools/weekly-study-timetable-generator.js",
+      "evidence": "expected correct output; actual: Needed: 0.0h/week · Available: 0.0h/week · 2 study days",
+      "fix": "Fix the calculation logic so targeted test values match.",
+      "id": "ed891eb4ef07",
+      "status": "fixed",
+      "foundAt": "2026-12-11T14:56:31.926Z",
+      "lastSeenAt": "2026-12-11T15:05:43.963Z",
+      "fixedAt": "2026-12-11T15:12:20.227Z"
     },
     {
       "type": "tool",
@@ -4106,7 +4148,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-11T11:59:05.779Z",
+  "updatedAt": "2026-12-11T15:12:20.227Z",
   "summary": {
     "open": 0,
     "security": 0,
@@ -4116,13 +4158,13 @@
     "high": 0
   },
   "lastAuditFiles": {
-    "js": 240,
-    "html": 430
+    "js": 241,
+    "html": 432
   },
   "lastFunctionalTests": {
-    "tested": 210,
-    "mounted": 210,
-    "interacted": 210,
+    "tested": 211,
+    "mounted": 211,
+    "interacted": 211,
     "failures": 0
   }
 }

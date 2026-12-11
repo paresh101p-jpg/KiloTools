@@ -417,6 +417,27 @@ async function runExactTests(page, baseUrl) {
         if (gpa !== '80.00') failures.push(`cumulative-gpa-calculator: percentage 80 should be 80.00 got "${gpa}"`);
       }
     },
+    {
+      slug: 'weekly-study-timetable-generator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=weekly-study-timetable-generator`, { waitUntil: 'networkidle' });
+        // Default seed: Math 6 + Science 4 + English 2 = 12h needed, 5 days * 4h = 20h available.
+        const total = (await page.textContent('.wst-total') || '').trim();
+        if (!total.includes('Needed: 12.0h/week')) failures.push(`weekly-study-timetable-generator: default needed hours wrong: "${total}"`);
+        if (!total.includes('Available: 20.0h/week')) failures.push(`weekly-study-timetable-generator: default available hours wrong: "${total}"`);
+        const dayCount = await page.locator('.wst-day-result').count();
+        if (dayCount !== 5) failures.push(`weekly-study-timetable-generator: default 5 study days expected, got ${dayCount}`);
+        // Overload case: 1 day * 1h available vs 12h needed.
+        await page.fill('#wst-hours-per-day', '1');
+        for (const day of ['tue','wed','thu','fri']) {
+          await page.locator(`.wst-days input[value="${day}"]`).uncheck();
+        }
+        const warn = (await page.textContent('.wst-warning') || '').trim();
+        if (!warn.includes('Overload')) failures.push(`weekly-study-timetable-generator: overload warning missing: "${warn}"`);
+        const total2 = (await page.textContent('.wst-total') || '').trim();
+        if (!total2.includes('Available: 1.0h/week')) failures.push(`weekly-study-timetable-generator: overloaded available wrong: "${total2}"`);
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

@@ -5096,6 +5096,37 @@ export const TOOL_CONTENT = {
       result: 'The tool finds all 120 labels, cuts each one above the invoice heading, and sorts them by SKU so the printout matches the packing table. Two rolls a week are saved, no barcode is clipped, and the invoices can be exported as a separate PDF for the accountant.'
     }
   },
+  'weekly-study-timetable-generator': {
+    tagline: 'Build a weekly study timetable that fits your real available hours.',
+    intro: [
+      "A good study plan is not the one with the most hours on paper — it is the one you can actually follow. The Weekly Study Timetable Generator turns your subjects, weekly hour targets, and available study days into a clear day-by-day plan in seconds. Instead of guessing how to split time between Math, Science, English, or any other subject, you get a practical schedule that shows exactly what to study on each day.",
+      "Everything runs 100% in your browser. You can add unlimited subjects, choose the days you can study, set how many hours you have per day, and instantly see whether your plan is realistic. If your subjects need more time than you have available, the tool flags the overload so you can adjust before the week starts. No account, no uploads, and no distractions."
+    ],
+    features: [
+      'Add unlimited subjects with custom weekly hour targets so every course gets the time it needs.',
+      'Choose study days from Monday to Sunday and set daily study hours to match your real routine.',
+      'Auto-distributes subject hours across selected days and shows a subject-wise split for each day.',
+      'Overload warning compares needed hours vs available hours so you can fix unrealistic plans early.',
+      'Works on mobile and desktop with instant recalculation as you edit subjects, days, or hours.',
+      '100% client-side and private — your timetable stays in your browser with no signup or uploads.'
+    ],
+    steps: [
+      'Add each subject and enter how many hours per week you want to spend on it.',
+      'Select the days you can study (for example Monday to Friday or the full week).',
+      'Enter how many hours you can study per day.',
+      'Review the generated day-by-day timetable and the total needed vs available hours.',
+      'Adjust subject hours or study days until the plan fits, then copy the result link to reopen it later.'
+    ],
+    faqs: [
+      ['Is the Weekly Study Timetable Generator free?', 'Yes. It is completely free to use with no account, no watermark, and no daily limit.'],
+      ['Does this study planner upload my subjects or schedule?', 'No. The timetable is generated in your browser. Your subjects and hours are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The tool is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What happens if I need more hours than I have available?', 'The tool shows an overload warning with your needed hours versus available hours so you can add study days, increase daily hours, or reduce subject targets.'],
+      ['How many subjects can I add?', 'You can add as many subjects as you need. Use the Add subject button to create more rows and the remove button to delete one.'],
+      ['Can I create a weekend-only or weekday-only plan?', 'Yes. You can select any combination of days from Monday to Sunday, including weekend-only or weekday-only schedules.'],
+      ['Does it work offline?', 'After the page loads, the planner runs in your browser. Installed PWA usage can also work offline depending on your device cache.']
+    ]
+  },
   'cumulative-gpa-calculator': {
     tagline: 'Cumulative GPA across courses and semesters on any scale — free, private, and instant.',
     intro: [
