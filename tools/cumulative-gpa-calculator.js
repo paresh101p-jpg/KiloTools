@@ -207,8 +207,6 @@ export function mount(container){
     refreshRemoveButtons();
   }
 
-  const td = res.querySelector('.cgpa-target-needed');
-
   // seed one course
   buildRow('Mathematics','3','4.0');
   render();
