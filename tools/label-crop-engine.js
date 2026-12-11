@@ -1150,6 +1150,15 @@ export function mountLabelCropTool(container, marketKey) {
         card.appendChild(info);
         const act = document.createElement('div');
         act.className = 'lact';
+        const adjBtn = document.createElement('button');
+        adjBtn.type = 'button';
+        adjBtn.textContent = 'Adjust crop';
+        adjBtn.addEventListener('click', () => {
+          const reg = chunk[0];
+          const m = reg && metas.find((mm) => mm.pageNo === reg.pageNo || mm.pageIndex === reg.pageIndex);
+          const b = m && m.boxes.find((bb) => bb.x === reg.x && bb.y === reg.y && bb.w === reg.w && bb.h === reg.h);
+          if (m && b) openEditor(m, b);
+        });
         const skipBtn = document.createElement('button');
         skipBtn.type = 'button';
         skipBtn.textContent = 'Skip';
@@ -1176,6 +1185,7 @@ export function mountLabelCropTool(container, marketKey) {
           renderCards();
           updateCount();
         });
+        act.appendChild(adjBtn);
         act.appendChild(skipBtn);
         act.appendChild(delBtn);
         card.appendChild(act);
