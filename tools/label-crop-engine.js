@@ -1148,6 +1148,37 @@ export function mountLabelCropTool(container, marketKey) {
         info.className = 'lmeta';
         info.innerHTML = `<b>A4 Sheet ${Math.floor(i / per) + 1}</b> · ${chunk.length} label${chunk.length === 1 ? '' : 's'} (${per}/sheet)`;
         card.appendChild(info);
+        const act = document.createElement('div');
+        act.className = 'lact';
+        const skipBtn = document.createElement('button');
+        skipBtn.type = 'button';
+        skipBtn.textContent = 'Skip';
+        skipBtn.addEventListener('click', () => {
+          chunk.forEach((reg) => {
+            const m = metas.find((mm) => mm.pageNo === reg.pageNo || mm.pageIndex === reg.pageIndex);
+            const b = m && m.boxes.find((bb) => bb.x === reg.x && bb.y === reg.y && bb.w === reg.w && bb.h === reg.h);
+            if (b) b.excluded = true;
+          });
+          renderCards();
+          updateCount();
+        });
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Delete';
+        delBtn.style.cssText = 'color:#b91c1c;border-color:#fecaca;background:#fef2f2';
+        delBtn.addEventListener('click', () => {
+          chunk.forEach((reg) => {
+            const m = metas.find((mm) => mm.pageNo === reg.pageNo || mm.pageIndex === reg.pageIndex);
+            if (!m) return;
+            const idx = m.boxes.findIndex((bb) => bb.x === reg.x && bb.y === reg.y && bb.w === reg.w && bb.h === reg.h);
+            if (idx !== -1) m.boxes.splice(idx, 1);
+          });
+          renderCards();
+          updateCount();
+        });
+        act.appendChild(skipBtn);
+        act.appendChild(delBtn);
+        card.appendChild(act);
         cards.appendChild(card);
       }
       return;
