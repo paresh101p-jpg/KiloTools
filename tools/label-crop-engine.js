@@ -891,7 +891,7 @@ export function mountLabelCropTool(container, marketKey) {
           </div>
         </div>
         <div class="row" style="margin-top:12px">
-          <button class="btn primary" id="lctGo" disabled>Build my file</button>
+          <button class="btn primary" id="lctGo" disabled>Download labels</button>
           <button class="btn" id="lctInvoices" style="display:none">Download invoices only (PDF)</button>
           <span class="status" id="lctCount" style="margin:0;flex:1 1 200px"></span>
         </div>
@@ -1165,6 +1165,7 @@ export function mountLabelCropTool(container, marketKey) {
     const inv = metas.filter((m) => m.invoiceBox && !m.boxes.every((b) => b.excluded)).length;
     $('lctCount').textContent = `${list.length} selected${includeMode === 'both' && inv ? ` · ${inv} invoice${inv === 1 ? '' : 's'}` : ''}`;
     goBtn.disabled = !list.length;
+    goBtn.textContent = list.length ? `Download labels (${list.length})` : 'Download labels';
   }
 
   /* ---------------- editor ---------------- */
