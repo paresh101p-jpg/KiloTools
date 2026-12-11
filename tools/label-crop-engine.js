@@ -1112,7 +1112,9 @@ export function mountLabelCropTool(container, marketKey) {
         n++;
         const card = document.createElement('div');
         card.className = 'lcard' + (box.excluded ? ' off' : '');
-        if (meta.fileName && (uploadCounts[meta.fileName] || 0) > 1) {
+        const isDupName = meta.fileName && (uploadCounts[meta.fileName] || 0) > 1;
+        const isDupAwb = meta.awb && metas.filter((m) => m.awb === meta.awb).length > 1;
+        if (isDupName || isDupAwb) {
           const dup = document.createElement('div');
           dup.style.cssText = 'background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:3px 8px;font-size:.75rem;font-weight:700;margin-bottom:6px;text-align:center';
           dup.textContent = '⚠ Duplicate';
