@@ -90,20 +90,17 @@
 
     <section id="tool-view" class="tool-view hidden">
       <button id="back-btn" class="btn-ghost">&larr; All Tools</button>
-      <div class="tool-header">
+      <div class="tool-header" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;margin:0;padding:0;">
         <div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-            <h2 id="active-tool-title"></h2>
-            <a id="tool-guide-link" href="blog/" class="btn-primary btn-sm" style="text-decoration:none;white-space:nowrap;">How to Work
-              &rarr;</a>
-            <button id="tool-bookmark-btn" type="button" class="btn-ghost btn-sm" style="white-space:nowrap;" aria-label="Bookmark this tool">☆ Bookmark</button>
-          </div>
+          <h2 id="active-tool-title"></h2>
           <p id="active-tool-desc"></p>
         </div>
         <span id="tool-badge" class="badge-local" title="Tool runs locally in your browser">Runs Locally</span>
       </div>
       <div id="tool-workspace" class="tool-workspace"></div>
-      <div class="tool-footer">
+      <div class="tool-footer" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <a id="tool-guide-link" href="blog/" class="btn-primary btn-sm" style="text-decoration:none;white-space:nowrap;">How to Work &rarr;</a>
+        <button id="tool-bookmark-btn" type="button" class="btn-ghost btn-sm" style="white-space:nowrap;" aria-label="Bookmark this tool">☆ Bookmark</button>
         <button id="report-issue-btn" class="btn-ghost btn-sm">Report Bug / Layout Issue</button>
         <span id="report-status" class="report-status"></span>
       </div>
