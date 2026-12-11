@@ -819,11 +819,15 @@ export function mountLabelCropTool(container, marketKey) {
       .lct .editor-stage{position:relative;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;touch-action:none}
       .lct .editor-stage canvas{display:block;width:100%;height:auto}
       .lct .crop{position:absolute;border:2px solid var(--acc);box-shadow:0 0 0 9999px rgba(15,23,42,.45);cursor:move}
-      .lct .handle{position:absolute;width:16px;height:16px;background:#fff;border:2px solid var(--acc);border-radius:50%;touch-action:none}
-      .lct .h-nw{left:-9px;top:-9px;cursor:nwse-resize}
-      .lct .h-ne{right:-9px;top:-9px;cursor:nesw-resize}
-      .lct .h-sw{left:-9px;bottom:-9px;cursor:nesw-resize}
-      .lct .h-se{right:-9px;bottom:-9px;cursor:nwse-resize}
+      .lct .handle{position:absolute;width:20px;height:20px;background:#fff;border:2.5px solid var(--acc);border-radius:50%;box-shadow:0 1px 4px rgba(15,23,42,.28);touch-action:none}
+      .lct .h-nw{left:-10px;top:-10px;cursor:nwse-resize}
+      .lct .h-ne{right:-10px;top:-10px;cursor:nesw-resize}
+      .lct .h-sw{left:-10px;bottom:-10px;cursor:nesw-resize}
+      .lct .h-se{right:-10px;bottom:-10px;cursor:nwse-resize}
+      .lct .h-n{left:50%;top:-10px;transform:translateX(-50%);width:34px;height:14px;border-radius:999px;cursor:ns-resize}
+      .lct .h-s{left:50%;bottom:-10px;transform:translateX(-50%);width:34px;height:14px;border-radius:999px;cursor:ns-resize}
+      .lct .h-w{left:-10px;top:50%;transform:translateY(-50%);width:14px;height:34px;border-radius:999px;cursor:ew-resize}
+      .lct .h-e{right:-10px;top:50%;transform:translateY(-50%);width:14px;height:34px;border-radius:999px;cursor:ew-resize}
       .lct .hint{font-size:.78rem;color:#64748b;margin:8px 0}
       .lct .warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:.82rem;padding:9px 11px;border-radius:9px;margin-top:10px;line-height:1.5}
       .lct .note{font-size:.8rem;color:#64748b;margin-top:10px;line-height:1.55}
@@ -917,6 +921,10 @@ export function mountLabelCropTool(container, marketKey) {
               <span class="handle h-ne" data-h="ne"></span>
               <span class="handle h-sw" data-h="sw"></span>
               <span class="handle h-se" data-h="se"></span>
+              <span class="handle h-n" data-h="n"></span>
+              <span class="handle h-s" data-h="s"></span>
+              <span class="handle h-w" data-h="w"></span>
+              <span class="handle h-e" data-h="e"></span>
             </div>
           </div>
           <div class="row" style="margin-top:10px">

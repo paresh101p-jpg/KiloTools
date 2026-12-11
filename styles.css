@@ -634,6 +634,49 @@ body {
   border-color: var(--cat-color, var(--accent));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--accent)) 20%, transparent);
 }
+.tool-workspace input[type="file"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--cat-color, var(--accent)) 40%, var(--border-outer));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 5%, var(--surface, #fff));
+  color: var(--muted, #475569);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tool-workspace input[type="file"]:hover {
+  border-color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 9%, var(--surface, #fff));
+}
+.tool-workspace input[type="file"]::file-selector-button,
+.tool-workspace input[type="file"]::-webkit-file-upload-button {
+  appearance: none;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  margin-right: 10px;
+  background: var(--cat-color, var(--accent));
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.tool-workspace input[type="file"]::file-selector-button:hover,
+.tool-workspace input[type="file"]::-webkit-file-upload-button:hover {
+  filter: brightness(1.08);
+}
+.tool-workspace input[type="file"]::file-selector-button:active,
+.tool-workspace input[type="file"]::-webkit-file-upload-button:active {
+  transform: scale(0.98);
+}
 
 .site-footer {
   border-top: 1px solid var(--border-outer);
