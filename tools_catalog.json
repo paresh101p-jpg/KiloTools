@@ -4718,6 +4718,26 @@
       ],
       "searchVolume": "high",
       "needsFix": false
+    },
+    {
+      "id": 223,
+      "slug": "social-media-safe-zone-previewer",
+      "name": "Social Media Safe Zone & Crop Previewer",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M9 7h6M9 17h6\"/></svg>",
+      "description": "Preview Instagram Reels, YouTube Shorts, TikTok, Stories, and Thumbnails with UI safe-zone overlays and export cropped PNGs locally.",
+      "features": [
+        "Reels, Shorts, TikTok & Story safe zones",
+        "Zoom and live overlay toggle",
+        "Export full-res cropped PNG",
+        "100% client-side, no upload"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }
