@@ -5213,6 +5213,26 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 244,
+      "slug": "2d-floor-plan-room-layout-designer",
+      "name": "2D Floor Plan & Room Layout Designer",
+      "category": "Architecture & Floor Plan",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 12h18M12 3v18\"/></svg>",
+      "description": "Design 2D floor plans and room layouts in your browser with drag-and-drop rooms, doors, windows, furniture, live area calculation, and free PNG/SVG export without watermarks.",
+      "features": [
+        "Drag-and-drop rooms, doors, windows, and furniture on a snap grid",
+        "Switch between Feet (ft) and Meters (m) with live total area calculation",
+        "Export high-resolution PNG and vector SVG with zero watermarks",
+        "100% client-side, no sign-up, and works offline"
+      ],
+      "searchVolume": "60K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

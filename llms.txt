@@ -249,9 +249,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Heart Rate Zone & VO2 Max Calculator](https://toolsmaya.com/?tool=heart-rate-zone-vo2-max-calculator): Calculate your 5 heart rate training zones using the Karvonen method, plus estimated max heart rate and VO2 max.
 - [Pregnancy Due Date & Week Calculator](https://toolsmaya.com/?tool=pregnancy-due-date-week-calculator): Estimate your due date, current gestational age in weeks and days, trimester, and days remaining from LMP, conception, or IVF.
 - [Ideal Body Weight & Frame Size Calculator](https://toolsmaya.com/?tool=ideal-body-weight-frame-size-calculator): Compare ideal body weight estimates across Devine, Robinson, Miller, and Hamwi formulas alongside your healthy BMI weight range.
+- [2D Floor Plan & Room Layout Designer](https://toolsmaya.com/?tool=2d-floor-plan-room-layout-designer): Design 2D floor plans and room layouts in your browser with drag-and-drop rooms, doors, windows, furniture, live area calculation, and free PNG/SVG export without watermarks.
 
 ## Guides
 
+- [2D Floor Plan & Room Layout Designer Guide | Tools Maya](https://toolsmaya.com/blog/2d-floor-plan-room-layout-designer): Guide: Design 2D floor plans and room layouts in your browser with drag-and-drop rooms, doors, windows, furniture, live area calculation, and free PNG/SVG.
 - [Audio Trimmer & Cutter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/audio-trimmer-cutter): Guide: Trim and cut MP3, WAV, OGG, and M4A audio files with a visual waveform, optional fade-in/out, and instant WAV export in your browser.
 - [Body Fat Percentage Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/body-fat-percentage-calculator): Guide: Calculate body fat percentage using the U.S. Navy tape-measure method and BMI estimate, plus lean body mass and fitness category. Free, private and.
 - [Break-Even ROAS & Dropshipping Profit Calculator Guide |](https://toolsmaya.com/blog/break-even-roas-dropshipping-profit-calculator): Guide: Calculate break-even ROAS, break-even CPA, real profit per order and monthly profit after product cost, shipping, payment and marketplace fees.
