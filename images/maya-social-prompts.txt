@@ -113,3 +113,8 @@ DATE: 2026-12-12
 TOOL: Text Diff & Side-by-Side Compare (text-diff-compare-tool)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a fresh emerald-teal choli pointing to a split-screen holographic text comparison showing green additions and red removals in a clean modern workspace; bold clean typography at top: "SPOT EVERY TEXT CHANGE INSTANTLY!", tool title "Text Diff & Side-by-Side Compare", bullet highlights: "Line-by-Line Diff • Ignore Case/Space • 100% Free & Private", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Schema Markup & JSON-LD Generator (schema-markup-json-ld-generator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a warm amber-gold choli standing in a bright SEO analytics studio with a glowing Google Rich Results JSON-LD card; bold clean typography at top: "BOOST GOOGLE RICH RESULTS FAST!", tool title "Schema Markup & JSON-LD Generator", bullet highlights: "Article, Product & FAQ • Global Currencies • 100% Free", and CTA "Search: toolsmaya.com".
