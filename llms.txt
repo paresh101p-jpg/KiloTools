@@ -232,10 +232,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [PDF Splitter & Page Extractor](https://toolsmaya.com/?tool=pdf-splitter-page-extractor): Split PDFs by page range or extract selected pages with HD previews, Skip/Delete controls, and 100% client-side privacy.
 - [Text Diff & Side-by-Side Compare](https://toolsmaya.com/?tool=text-diff-compare-tool): Compare two texts line-by-line to highlight additions and removals with ignore-whitespace and ignore-case options.
 - [Schema Markup & JSON-LD Generator](https://toolsmaya.com/?tool=schema-markup-json-ld-generator): Generate valid JSON-LD structured data for Article, Product (with global currencies), FAQPage, and LocalBusiness in your browser.
+- [Daily Water Intake & Hydration Calculator](https://toolsmaya.com/?tool=daily-water-intake-calculator): Calculate your daily water intake in liters, ounces, glasses, and bottles based on weight, exercise, and climate.
 
 ## Guides
 
 - [Audio Trimmer & Cutter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/audio-trimmer-cutter): Guide: Trim and cut MP3, WAV, OGG, and M4A audio files with a visual waveform, optional fade-in/out, and instant WAV export in your browser.
+- [Daily Water Intake & Hydration Calculator Guide | Tools Maya](https://toolsmaya.com/blog/daily-water-intake-calculator): Guide: Calculate your daily water intake in liters, ounces, glasses, and bottles based on weight, exercise, and climate. Free, private and instant.
 - [JSON to TypeScript & Zod Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-typescript-zod-converter): Guide: Convert any JSON payload into clean TypeScript interfaces, types, or Zod validation schemas instantly in your browser. Free, private and instant.
 - [Mortgage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/mortgage-calculator): Guide: Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.
 - [PDF Splitter & Page Extractor: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-splitter-page-extractor): Guide: Split PDFs by page range or extract selected pages with HD previews, Skip/Delete controls, and 100% client-side privacy. Free, private and instant.

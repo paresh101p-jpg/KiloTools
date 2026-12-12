@@ -4838,6 +4838,26 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 229,
+      "slug": "daily-water-intake-calculator",
+      "name": "Daily Water Intake & Hydration Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z\"/></svg>",
+      "description": "Calculate your daily water intake in liters, ounces, glasses, and bottles based on weight, exercise, and climate.",
+      "features": [
+        "Supports kg and lbs",
+        "Adjusts for exercise & climate",
+        "Shows liters, oz, glasses & bottles",
+        "100% client-side, instant plan download"
+      ],
+      "searchVolume": 12000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

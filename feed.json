@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/daily-water-intake-calculator",
+      "url": "https://toolsmaya.com/blog/daily-water-intake-calculator",
+      "title": "Daily Water Intake & Hydration Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate your daily water intake in liters, ounces, glasses, and bottles based on weight, exercise, and climate. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-daily-water-intake-calculator.png",
+      "date_published": "2026-12-12T09:00:00Z",
+      "date_modified": "2026-12-12T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/json-to-typescript-zod-converter",
       "url": "https://toolsmaya.com/blog/json-to-typescript-zod-converter",
       "title": "JSON to TypeScript & Zod Converter Guide | Tools Maya",
