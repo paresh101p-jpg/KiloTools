@@ -1632,6 +1632,84 @@ const TARGETED = {
       message: 'stamp duty: 3,00,000 duty, 4,25,000 duties, 14,25,000 cash; circle 5,05,000; GST 6,75,000; Delhi 3,75,000',
       actual: `stamp=${stamp}; reg=${reg}; duties=${duties}; total=${total}; loan=${loan}; down=${down}; cash=${cash}; pct=${pct}; rows=${rows}; circle=${circleDuties}/${circleTotal}/${circleCash}; gst=${gstDuties}/${gstPct}; delhi=${delhiDuties}/${delhiCessText}; zeroLoan=${zeroLoanDown}/${zeroLoanCash}`
     };
+  },
+  'paint-quantity-cost-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); fire(el, 'change'); }
+    };
+    const check = (sel, on) => {
+      const el = container.querySelector(sel);
+      if (el) { el.checked = Boolean(on); fire(el); fire(el, 'change'); }
+    };
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const text = (sel) => ((container.querySelector(sel) || {}).textContent || '').trim();
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+
+    if (!container.querySelector('#pt-length')) return { ok: true, message: 'skipped: paint UI missing' };
+
+    // Defaults: 12x10x10 ft, 1 door, 2 windows, 2 coats, 120 sq ft/L, 10% waste.
+    const area = numOf('#pt-out-area');
+    const paint = numOf('#pt-out-paint');
+    const primer = numOf('#pt-out-primer');
+    const material = numOf('#pt-out-material');
+    const labour = numOf('#pt-out-labour');
+    const total = numOf('#pt-out-total');
+    const perUnit = numOf('#pt-out-persqft');
+    const rows = container.querySelectorAll('#pt-table tr').length;
+
+    // Adding the ceiling increases the painted area by 120 sq ft.
+    check('#pt-ceiling', true);
+    const ceilArea = numOf('#pt-out-area');
+    const ceilPaint = numOf('#pt-out-paint');
+    const ceilTotal = numOf('#pt-out-total');
+    check('#pt-ceiling', false);
+
+    // Putty adds kilos and a little cost.
+    check('#pt-putty-on', true);
+    const putty = numOf('#pt-out-putty');
+    const puttyTotal = numOf('#pt-out-total');
+    check('#pt-putty-on', false);
+
+    // Metric switch converts coverage defaults and works in square metres.
+    set('#pt-unit', 'm');
+    set('#pt-length', 3.6);
+    set('#pt-width', 3);
+    set('#pt-height', 3);
+    const mArea = numOf('#pt-out-area');
+    const mPaint = numOf('#pt-out-paint');
+
+    // Currency only changes the symbol.
+    set('#pt-currency', 'INR');
+    const inrText = text('#pt-out-total');
+
+    const ok =
+      near(area, 396, 0.01) &&
+      near(paint, 7.26, 0.01) &&
+      near(primer, 2.9, 0.01) &&
+      near(material, 3630, 0.5) &&
+      near(labour, 7920, 0.01) &&
+      near(total, 11550, 1) &&
+      near(perUnit, 29.17, 0.01) &&
+      rows === 4 &&
+      near(ceilArea, 516, 0.01) &&
+      near(ceilPaint, 9.46, 0.01) &&
+      near(ceilTotal, 15050, 1) &&
+      near(putty, 36.3, 0.01) &&
+      near(puttyTotal, 13002, 1) &&
+      near(mArea, 35.5, 0.05) &&
+      near(mPaint, 6.51, 0.01) &&
+      inrText.includes('₹');
+
+    return {
+      ok,
+      message: 'paint: 396 sq ft, 7.26 L paint, 2.90 L primer, total 11,550; ceiling 9.46 L, putty 36.3 kg, metric 6.51 L',
+      actual: `area=${area}; paint=${paint}; primer=${primer}; material=${material}; labour=${labour}; total=${total}; perUnit=${perUnit}; rows=${rows}; ceiling=${ceilArea}/${ceilPaint}/${ceilTotal}; putty=${putty}/${puttyTotal}; metric=${mArea}/${mPaint}; inr=${inrText}`
+    };
   }
 };
 

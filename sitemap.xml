@@ -1702,6 +1702,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-stamp-duty-registration-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/paint-quantity-cost-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-paint-quantity-cost-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/audio-trimmer-cutter</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -1770,6 +1777,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-mortgage-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/paint-quantity-cost-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-paint-quantity-cost-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/pdf-splitter-page-extractor</loc>

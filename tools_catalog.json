@@ -5018,6 +5018,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 237,
+      "slug": "paint-quantity-cost-calculator",
+      "name": "Paint Quantity & Cost Calculator",
+      "category": "Home & Interior",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 3H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h7l4 4v4\"/><path d=\"M14 21h6\"/></svg>",
+      "description": "Work out how much paint, primer and putty a room needs from its dimensions, then estimate material and labour cost with coverage, waste and local prices.",
+      "features": [
+        "Wall and ceiling area with door and window deductions",
+        "Paint, primer and putty quantities in litres and kilos",
+        "One to five coats with editable coverage and wastage",
+        "Feet or metres, 30 currencies",
+        "Material plus labour cost estimate and cost per square foot",
+        "Buy-at-the-shop quantity, CSV export and copyable summary",
+        "100% client-side and offline"
+      ],
+      "searchVolume": 50000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

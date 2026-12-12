@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 28,
-  "lastCategory": "Real Estate & Property",
-  "totalRuns": 21,
-  "nextIndex": 29,
-  "nextCategory": "Home & Interior",
+  "lastIndex": 29,
+  "lastCategory": "Home & Interior",
+  "totalRuns": 22,
+  "nextIndex": 30,
+  "nextCategory": "Construction & Renovation",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run. Statistics & Data was picked out of order on 2026-12-11, so the pointer stays at slot 15.",
   "categories": {
     "US Finance & Tax": {
@@ -205,10 +205,10 @@
     },
     "Home & Interior": {
       "index": 29,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-12",
+      "lastResult": "added",
+      "lastSlug": "paint-quantity-cost-calculator"
     },
     "Construction & Renovation": {
       "index": 30,

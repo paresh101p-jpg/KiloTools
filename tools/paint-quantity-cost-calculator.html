@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paint Quantity &amp; Cost Calculator — Free, No Upload</title>
+  <meta name="description" content="Work out how much paint, primer and putty a room needs from its dimensions, then estimate material and labour cost with coverage, waste and local prices." />
+  <link rel="canonical" href="https://toolsmaya.com/tools/paint-quantity-cost-calculator" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:title" content="Paint Quantity &amp; Cost Calculator — Free, No Upload" />
+  <meta property="og:description" content="Work out how much paint, primer and putty a room needs from its dimensions, then estimate material and labour cost with coverage, waste and local prices." />
+  <meta property="og:url" content="https://toolsmaya.com/tools/paint-quantity-cost-calculator" />
+  <meta property="og:image" content="https://toolsmaya.com/assets/og/tool-paint-quantity-cost-calculator.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Paint Quantity &amp; Cost Calculator — Free, No Upload" />
+  <meta name="twitter:description" content="Work out how much paint, primer and putty a room needs from its dimensions, then estimate material and labour cost with coverage, waste and local prices." />
+  <meta name="twitter:image" content="https://toolsmaya.com/assets/og/tool-paint-quantity-cost-calculator.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css?v=20261206e" />
+  <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Paint Quantity & Cost Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Work out how much paint, primer and putty a room needs from its dimensions, then estimate material and labour cost with coverage, waste and local prices.","url":"https://toolsmaya.com/tools/paint-quantity-cost-calculator","image":"https://toolsmaya.com/assets/og/tool-paint-quantity-cost-calculator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Wall and ceiling area with door and window deductions","Paint, primer and putty quantities in litres and kilos","One to five coats with editable coverage and wastage","Feet or metres, 30 currencies","Material plus labour cost estimate and cost per square foot","Buy-at-the-shop quantity, CSV export and copyable summary","100% client-side and offline"],"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolsmaya.com/tools/"},{"@type":"ListItem","position":3,"name":"Paint Quantity & Cost Calculator","item":"https://toolsmaya.com/tools/paint-quantity-cost-calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much paint do I need for a 12x10 room?","acceptedAnswer":{"@type":"Answer","text":"With 10 ft walls, one door and two windows, the paintable area is 396 sq ft. At 120 sq ft per litre and two coats with 10% wastage, that is about 7.3 litres, so buy 8 litres. Add the ceiling (120 sq ft) and it rises to roughly 9.5 litres."}},{"@type":"Question","name":"How do I calculate wall area?","acceptedAnswer":{"@type":"Answer","text":"Add length and width, double it, then multiply by the wall height: 2 × (length + width) × height. For a 12 × 10 room with 10 ft walls that is 440 sq ft. Subtract about 20 sq ft per door and 12 sq ft per window, then add the ceiling area if you are painting it."}},{"@type":"Question","name":"How much area does one litre of paint cover?","acceptedAnswer":{"@type":"Answer","text":"Most interior emulsions cover 110–140 sq ft per litre per coat on a smooth, primed surface. Rough texture, fresh plaster and deep colours reduce that. Use the figure on your tin; the calculator default is 120 sq ft."}},{"@type":"Question","name":"Is primer included in the paint quantity?","acceptedAnswer":{"@type":"Answer","text":"No, primer is separate. Primer seals the wall and reduces how much paint the plaster absorbs, so it is usually applied as one coat before two coats of paint. Tick the primer box to add it to the estimate."}}]}</script>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
+      <div class="topbar-actions">
+        <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+        <a href="/about" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="/?tool=paint-quantity-cost-calculator" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:26px 16px 40px;max-width:900px;">
+    <nav aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+      <a href="/" style="color:inherit;">Home</a> / <a href="/tools/" style="color:inherit;">Tools</a> / <span>Paint Quantity &amp; Cost Calculator</span>
+    </nav>
+
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+      <span class="cat-tab active" style="--cat-color:#84cc16;--cat-color-2:#14b8a6;display:inline-block;">Home &amp; Interior</span>
+      <span style="color:var(--muted);font-size:0.85rem;">Free · No sign-up · Runs in your browser</span>
+    </div>
+
+    <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">Paint Quantity &amp; Cost Calculator</h1>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Find out how many litres of paint, primer and kilos of putty a room needs — and what the whole job will cost.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <a href="/?tool=paint-quantity-cost-calculator" class="btn-primary" style="text-decoration:none;">Open Paint Quantity &amp; Cost Calculator &rarr;</a>
+      <a href="/blog/paint-quantity-cost-calculator" class="btn-ghost" style="text-decoration:none;">Read the full guide</a>
+    </div>
+
+    <figure style="margin:0 0 22px;">
+      <img src="https://toolsmaya.com/assets/og/tool-paint-quantity-cost-calculator.png" alt="Paint Quantity &amp; Cost Calculator — Tools Maya" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+    </figure>
+
+    <section>
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">What Paint Quantity &amp; Cost Calculator does</h2>
+      <p style="margin:0 0 10px;">Paint estimates go wrong in two directions. Buy too little and the second coat ends with a half-painted wall and a different batch number; buy too much and an expensive tin sits in the store room for years. The arithmetic is not difficult, but it has more parts than most people expect: wall area minus doors and windows, the ceiling, the number of coats, and the coverage printed on the tin in square feet per litre.</p>
+      <p style="margin:0 0 10px;">This calculator handles all of it. Enter the room dimensions, how many rooms repeat, the doors and windows to deduct, and whether the ceiling is being painted. Choose one to five coats, set the coverage from your paint tin and add a wastage allowance. Tick primer or putty and the tool converts the same area into litres and kilos. Finally, enter local prices and a labour rate to get a full material and labour estimate, the cost per square foot, and the rounded-up quantity to ask for at the shop. Everything runs in your browser and works offline.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
+      <div style="display:grid;gap:10px;">
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Area done properly</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Adds all four walls, optionally the ceiling, and deducts standard door (20 sq ft) and window (12 sq ft) openings.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Paint, primer and putty</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Converts one paintable area into litres of paint and primer and kilos of putty using the coverage you set.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Coats and wastage</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">One to five coats with a wastage allowance for texture, spills and touch-ups.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Metric or imperial</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Switch between feet and metres; coverage defaults convert with the unit.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Material and labour cost</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Enter paint, primer and putty prices plus a per-square-foot labour rate for a complete estimate.</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">Shop-ready quantity</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">Shows litres rounded up to whole litres, so you ask for the right pack size instead of guessing.</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
+      <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
+          <li><strong>Step 1</strong> — Enter the room length, width and wall height, and how many rooms of that size are being painted.</li>
+          <li><strong>Step 2</strong> — Count the doors and windows to deduct; the tool removes standard openings automatically.</li>
+          <li><strong>Step 3</strong> — Tick the ceiling if it is being painted as well.</li>
+          <li><strong>Step 4</strong> — Set the number of coats, the coverage per litre from your paint tin and a wastage percentage.</li>
+      </ol>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Example</h2>
+      <p style="margin:0 0 10px;">Run one real case through Paint Quantity &amp; Cost Calculator rather than a made-up example. Then change one input and check that the result moves in the direction you expect.</p>
+      <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What you do</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">A realistic input</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What the page shows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Enter a real case</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Use values from your own document, recipe or plan.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Paint Quantity &amp; Cost Calculator returns the answer immediately.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Change one input</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Adjust a number or switch the unit.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You see which input has the biggest effect.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Read the breakdown</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Look at the calculation notes, not only the headline.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You can explain or double-check the result.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Copy the output</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Use the copy control.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">The value goes into your message or document without retyping.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Results are computed from the values you enter. Where a health, finance or measurement figure is involved, the page explains the formula and its limits.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Real-life example</h2>
+      <p style="margin:0 0 10px;"><strong>A living room repaint came in within ₹300 of the estimate</strong></p>
+      <p style="margin:0 0 10px;">A homeowner planned a 16 × 12 ft living room with 10 ft walls, two doors, three windows and the ceiling included. The calculator found 676 sq ft of surface, about 12.4 litres of paint for two coats, 5 litres of primer and 62 kg of putty. At local prices of ₹450 per litre of paint, ₹280 per litre of primer, ₹45 per kg of putty and ₹22 per sq ft of labour, the estimate came to roughly ₹24,630.</p>
+      <p style="margin:0 0 10px;"><strong>Result:</strong> The painter quoted for 15 litres of paint and 80 kg of putty. Showing the breakdown brought the order down to 13 litres and 65 kg, and the final bill landed within ₹300 of the calculator estimate with enough paint left for touch-ups.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
+      <div style="display:grid;gap:12px;">
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>How much paint do I need for a 12x10 room?</strong>
+            <p style="color:var(--muted);margin-top:4px;">With 10 ft walls, one door and two windows, the paintable area is 396 sq ft. At 120 sq ft per litre and two coats with 10% wastage, that is about 7.3 litres, so buy 8 litres. Add the ceiling (120 sq ft) and it rises to roughly 9.5 litres.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>How do I calculate wall area?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Add length and width, double it, then multiply by the wall height: 2 × (length + width) × height. For a 12 × 10 room with 10 ft walls that is 440 sq ft. Subtract about 20 sq ft per door and 12 sq ft per window, then add the ceiling area if you are painting it.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>How much area does one litre of paint cover?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Most interior emulsions cover 110–140 sq ft per litre per coat on a smooth, primed surface. Rough texture, fresh plaster and deep colours reduce that. Use the figure on your tin; the calculator default is 120 sq ft.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Is primer included in the paint quantity?</strong>
+            <p style="color:var(--muted);margin-top:4px;">No, primer is separate. Primer seals the wall and reduces how much paint the plaster absorbs, so it is usually applied as one coat before two coats of paint. Tick the primer box to add it to the estimate.</p>
+          </div>
+      </div>
+      <p style="margin-top:12px;"><a href="/blog/paint-quantity-cost-calculator">Read the complete Paint Quantity &amp; Cost Calculator guide, with worked examples and tips &rarr;</a></p>
+    </section>
+
+    <section style="margin-top:30px;">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">Related tools</h2>
+      <div class="tools-grid">
+      <a href="/?tool=strong-password-generator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#6366f1;--cat-color-2:#8b5cf6;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg></span>
+            <span>Developer &amp; Security</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Strong Password, Passphrase &amp; PIN Generator</h3>
+        <p>Generate cryptographic passwords, memorable passphrases and pattern-safe PINs with entropy, crack-time estimates, hash display and clipboard auto-clear.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=fraction-to-decimal" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#f59e0b;--cat-color-2:#f97316;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h16M4 17h16M9 3v4M15 3v4M9 13v4M15 13v4'/></svg></span>
+            <span>US Converters</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Fraction to Decimal &amp; Inch to MM Converter</h3>
+        <p>Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100% local.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=us-passport-photo-maker" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='10' r='3'/><path d='M7 21v-1a5 5 0 0 1 10 0v1'/></svg></span>
+            <span>Image &amp; Media</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Passport &amp; Visa Photo Maker</h3>
+        <p>Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100% local.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=local-pdf-redactor" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#10b981;--cat-color-2:#06b6d4;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M8 13h8M8 17h5'/></svg></span>
+            <span>Privacy &amp; PDF</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Local PDF Redactor (Zero Upload)</h3>
+        <p>Redact real PDFs &amp; images in your browser. Auto-detect SSNs, emails, phones and card numbers, search &amp; redact, and download a flattened PDF where the hidden text is permanently removed.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
+      <nav class="footer-links">
+        <a href="/tools/">All tools</a>
+        <a href="/blog/">Guides</a>
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

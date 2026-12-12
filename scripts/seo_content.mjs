@@ -5778,6 +5778,45 @@ export const TOOL_CONTENT = {
       scenario: 'A first-time buyer shortlisted an under-construction flat at ₹80,00,000 in Mumbai. At 6% stamp duty, 1% metro cess, 1% registration, 5% GST and ₹30,000 of legal costs, the calculator showed ₹10,70,000 of charges on top of the price, taking the acquisition cost to ₹90,70,000. With an 80% loan of ₹64,00,000, the down payment was ₹16,00,000 and the cash needed on registration day was ₹26,70,000.',
       result: 'The buyer had budgeted ₹20 lakh in cash. Seeing the real figure a month before booking let them negotiate a slightly lower price and arrange a family top-up instead of cancelling the booking at the last minute.'
     }
+  },
+  'paint-quantity-cost-calculator': {
+    tagline: 'Find out how many litres of paint, primer and kilos of putty a room needs — and what the whole job will cost.',
+    intro: [
+      'Paint estimates go wrong in two directions. Buy too little and the second coat ends with a half-painted wall and a different batch number; buy too much and an expensive tin sits in the store room for years. The arithmetic is not difficult, but it has more parts than most people expect: wall area minus doors and windows, the ceiling, the number of coats, and the coverage printed on the tin in square feet per litre.',
+      'This calculator handles all of it. Enter the room dimensions, how many rooms repeat, the doors and windows to deduct, and whether the ceiling is being painted. Choose one to five coats, set the coverage from your paint tin and add a wastage allowance. Tick primer or putty and the tool converts the same area into litres and kilos. Finally, enter local prices and a labour rate to get a full material and labour estimate, the cost per square foot, and the rounded-up quantity to ask for at the shop. Everything runs in your browser and works offline.'
+    ],
+    features: [
+      ['Area done properly', 'Adds all four walls, optionally the ceiling, and deducts standard door (20 sq ft) and window (12 sq ft) openings.'],
+      ['Paint, primer and putty', 'Converts one paintable area into litres of paint and primer and kilos of putty using the coverage you set.'],
+      ['Coats and wastage', 'One to five coats with a wastage allowance for texture, spills and touch-ups.'],
+      ['Metric or imperial', 'Switch between feet and metres; coverage defaults convert with the unit.'],
+      ['Material and labour cost', 'Enter paint, primer and putty prices plus a per-square-foot labour rate for a complete estimate.'],
+      ['Shop-ready quantity', 'Shows litres rounded up to whole litres, so you ask for the right pack size instead of guessing.'],
+      ['30 currencies, no upload', 'Price the job in your own currency; no account, no server and no tracking of your room or budget.']
+    ],
+    steps: [
+      'Enter the room length, width and wall height, and how many rooms of that size are being painted.',
+      'Count the doors and windows to deduct; the tool removes standard openings automatically.',
+      'Tick the ceiling if it is being painted as well.',
+      'Set the number of coats, the coverage per litre from your paint tin and a wastage percentage.',
+      'Tick primer or putty to include them, and adjust their coverage if your product differs.',
+      'Enter local prices and labour, then read the material, labour and total estimate, and download or copy it.'
+    ],
+    faqs: [
+      ['How much paint do I need for a 12x10 room?', 'With 10 ft walls, one door and two windows, the paintable area is 396 sq ft. At 120 sq ft per litre and two coats with 10% wastage, that is about 7.3 litres, so buy 8 litres. Add the ceiling (120 sq ft) and it rises to roughly 9.5 litres.'],
+      ['How do I calculate wall area?', 'Add length and width, double it, then multiply by the wall height: 2 × (length + width) × height. For a 12 × 10 room with 10 ft walls that is 440 sq ft. Subtract about 20 sq ft per door and 12 sq ft per window, then add the ceiling area if you are painting it.'],
+      ['How much area does one litre of paint cover?', 'Most interior emulsions cover 110–140 sq ft per litre per coat on a smooth, primed surface. Rough texture, fresh plaster and deep colours reduce that. Use the figure on your tin; the calculator default is 120 sq ft.'],
+      ['Is primer included in the paint quantity?', 'No, primer is separate. Primer seals the wall and reduces how much paint the plaster absorbs, so it is usually applied as one coat before two coats of paint. Tick the primer box to add it to the estimate.'],
+      ['How much putty do I need?', 'Wall putty coverage is roughly 10–15 sq ft per kg for a thin levelling coat, depending on the brand and how uneven the wall is. The calculator uses 12 sq ft per kg by default and shows the kilos to buy.'],
+      ['Should I add wastage to the estimate?', 'Yes, a 5–10% allowance is sensible. It covers roller loss, cutting in, touch-ups and the odd patch that needs a third pass. Textured walls can absorb noticeably more.'],
+      ['Why is labour separate from material?', 'Painters usually quote per square foot of surface, while paint is priced per litre. Keeping them separate lets you compare quotes and see whether a higher material cost is actually buying better coverage.'],
+      ['Does the calculator store my room sizes?', 'No. The dimensions, prices and every other value stay in your browser tab. There is no sign-up, no upload and no tracking, and the page keeps working offline once loaded.']
+    ],
+    caseStudy: {
+      title: 'A living room repaint came in within ₹300 of the estimate',
+      scenario: 'A homeowner planned a 16 × 12 ft living room with 10 ft walls, two doors, three windows and the ceiling included. The calculator found 676 sq ft of surface, about 12.4 litres of paint for two coats, 5 litres of primer and 62 kg of putty. At local prices of ₹450 per litre of paint, ₹280 per litre of primer, ₹45 per kg of putty and ₹22 per sq ft of labour, the estimate came to roughly ₹24,630.',
+      result: 'The painter quoted for 15 litres of paint and 80 kg of putty. Showing the breakdown brought the order down to 13 litres and 65 kg, and the final bill landed within ₹300 of the calculator estimate with enough paint left for touch-ups.'
+    }
   }
 };
 
