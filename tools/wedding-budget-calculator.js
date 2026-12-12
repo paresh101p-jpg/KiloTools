@@ -93,6 +93,7 @@ export function mount(container) {
       padding: '16px', maxWidth: '900px', margin: '0 auto', fontFamily: 'system-ui, -apple-system, sans-serif'
     }
   });
+  container.appendChild(root);
 
   // ---------- Header ----------
   const header = el('div', {
@@ -219,6 +220,7 @@ export function mount(container) {
     el('strong', { textContent: 'Total Planned vs Actual' }),
     el('div', { textContent: '-', id: 'wbc-total-line', style: { fontVariantNumeric: 'tabular-nums', fontWeight: '700' } })
   ]);
+  const totalLineEl = totals.querySelector('#wbc-total-line');
   tableWrap.appendChild(totals);
 
   // ---------- Computation ----------
@@ -257,7 +259,7 @@ export function mount(container) {
     cards.balance.style.color = balance < 0 ? '#dc2626' : '#16a34a';
     cards.perHead.textContent = fmt(perHead);
 
-    document.getElementById('wbc-total-line').textContent =
+    totalLineEl.textContent =
       `Planned ${fmt(totalPlanned)} · Actual ${fmt(totalActual)} · Deposits ${fmt(totalDeposit)} · Due ${fmt(totalActual - totalDeposit)}`;
 
     updateShareLink();
@@ -296,7 +298,7 @@ export function mount(container) {
   });
 
   // ---------- Share link ----------
-  const copyBtn = document.getElementById('wbc-copy-link');
+  const copyBtn = root.querySelector('#wbc-copy-link');
   function updateShareLink() {
     const params = new URLSearchParams();
     params.set('budget', state.totalBudget);

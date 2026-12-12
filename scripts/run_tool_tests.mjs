@@ -1266,7 +1266,10 @@ export async function testTool(tool) {
     addEventListener: () => {}, removeEventListener: () => {}
   });
   window.fetch = async () => ({ ok: false, status: 404, statusText: 'Not Found', json: async () => ({}), text: async () => '' });
-  if (window.URL) window.URL.createObjectURL = () => '';
+  if (window.URL) {
+    window.URL.createObjectURL = () => '';
+    window.URL.revokeObjectURL = () => {};
+  }
   // Stub canvas so visual tools (QR, charts) don't crash in jsdom.
   if (window.HTMLCanvasElement) {
     window.HTMLCanvasElement.prototype.getContext = () => ({

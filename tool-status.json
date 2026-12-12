@@ -1,16 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:18:58.546Z",
-  "count": 1,
-  "tools": {
-    "wedding-budget-calculator": {
-      "name": "Wedding Budget Calculator",
-      "category": "Weddings & Events",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: Wedding Budget Calculator"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-12T03:33:14.390Z",
+  "count": 0,
+  "tools": {}
 }
