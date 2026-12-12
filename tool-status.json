@@ -1,5 +1,16 @@
 {
-  "generatedAt": "2026-12-12T12:16:25.932Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-12T15:15:02.255Z",
+  "count": 1,
+  "tools": {
+    "room-area-square-footage-calculator": {
+      "name": "Room Area & Square Footage Calculator",
+      "category": "Architecture & Floor Plan",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: Room Area & Square Footage Calculator"
+      ]
+    }
+  }
 }

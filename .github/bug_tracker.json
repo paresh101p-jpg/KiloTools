@@ -702,6 +702,19 @@
       "fixedAt": "2026-12-06T10:53:46.258Z"
     },
     {
+      "type": "security",
+      "severity": "medium",
+      "rule": "header-x-frame-options",
+      "title": "Missing x-frame-options security header",
+      "file": "firebase.json",
+      "evidence": "No \"x-frame-options\" header (frame protection).",
+      "fix": "Add the x-frame-options header to hosting.headers.",
+      "id": "e0e422e24118",
+      "status": "open",
+      "foundAt": "2026-12-12T15:14:37.618Z",
+      "lastSeenAt": "2026-12-12T15:14:37.618Z"
+    },
+    {
       "type": "website",
       "severity": "medium",
       "rule": "broken-link",
@@ -3941,6 +3954,19 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Room Area & Square Footage Calculator",
+      "file": "tools/room-area-square-footage-calculator.js",
+      "evidence": "roomIdCounter is not defined",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "1cf6d1d00735",
+      "status": "open",
+      "foundAt": "2026-12-12T15:14:37.618Z",
+      "lastSeenAt": "2026-12-12T15:14:37.618Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: Strong Password, Passphrase & PIN Generator",
       "file": "tools/strong-password-generator.js",
       "evidence": "win.addEventListener is not a function",
@@ -4204,23 +4230,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-12T12:16:06.899Z",
+  "updatedAt": "2026-12-12T15:14:37.618Z",
   "summary": {
-    "open": 0,
-    "security": 0,
+    "open": 2,
+    "security": 1,
     "website": 0,
-    "tool": 0,
+    "tool": 1,
     "critical": 0,
-    "high": 0
+    "high": 1
   },
   "lastAuditFiles": {
-    "js": 266,
-    "html": 482
+    "js": 267,
+    "html": 484
   },
   "lastFunctionalTests": {
-    "tested": 236,
-    "mounted": 236,
-    "interacted": 236,
-    "failures": 0
+    "tested": 237,
+    "mounted": 237,
+    "interacted": 237,
+    "failures": 1
   }
 }
