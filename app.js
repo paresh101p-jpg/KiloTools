@@ -677,15 +677,39 @@ function renderPagination(totalPages) {
   const wrap = el('pagination');
   wrap.innerHTML = '';
   if (totalPages <= 1) return;
-  for (let i = 1; i <= totalPages; i++) {
+
+  const makeBtn = (label, page, isActive = false, isDisabled = false) => {
     const btn = document.createElement('button');
-    btn.className = `cat-tab ${i === currentPage ? 'active' : ''}`;
-    btn.textContent = i;
-    btn.onclick = () => {
-      currentPage = i;
-      renderGrid();
-    };
-    wrap.appendChild(btn);
+    btn.className = `cat-tab ${isActive ? 'active' : ''}`;
+    btn.textContent = label;
+    btn.disabled = isDisabled;
+    if (!isDisabled) {
+      btn.onclick = () => {
+        currentPage = page;
+        renderGrid();
+      };
+    }
+    return btn;
+  };
+
+  if (currentPage > 1) {
+    wrap.appendChild(makeBtn('‹ Prev', currentPage - 1));
+  }
+
+  let start = 1;
+  let end = Math.min(9, totalPages);
+  if (currentPage > 9) {
+    const block = Math.floor((currentPage - 6) / 10);
+    start = block * 10 + 6;
+    end = Math.min(totalPages, start + 9);
+  }
+
+  for (let i = start; i <= end; i++) {
+    wrap.appendChild(makeBtn(String(i), i, i === currentPage));
+  }
+
+  if (currentPage < totalPages) {
+    wrap.appendChild(makeBtn('Next ›', currentPage + 1));
   }
 }
 

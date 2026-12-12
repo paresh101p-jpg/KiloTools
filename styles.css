@@ -586,9 +586,18 @@ body {
 
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
   padding-bottom: 40px;
+}
+.pagination .cat-tab {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 36px;
+  padding: 6px 10px;
+  text-align: center;
 }
 
 .tool-view { padding: 24px 0 48px; }
