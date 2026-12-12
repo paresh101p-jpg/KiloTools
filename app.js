@@ -206,6 +206,7 @@ async function init() {
   catalog = await res.json();
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
+  if (el('search-tool-count')) el('search-tool-count').textContent = `${liveCount} Tools`;
   if (el('search-input')) el('search-input').placeholder = `Search ${liveCount} tools (e.g. password, fraction, PDF, passport)...`;
 
   renderCategories();
