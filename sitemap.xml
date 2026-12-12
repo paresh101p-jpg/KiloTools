@@ -1723,11 +1723,60 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-room-area-square-footage-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/body-fat-percentage-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-body-fat-percentage-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/macro-protein-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-macro-protein-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/sleep-cycle-bedtime-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sleep-cycle-bedtime-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/heart-rate-zone-vo2-max-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-heart-rate-zone-vo2-max-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/pregnancy-due-date-week-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pregnancy-due-date-week-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/ideal-body-weight-frame-size-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ideal-body-weight-frame-size-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/audio-trimmer-cutter</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-audio-trimmer-cutter.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/body-fat-percentage-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-body-fat-percentage-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/break-even-roas-dropshipping-profit-calculator</loc>
@@ -1765,6 +1814,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gratuity-leave-encashment-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/heart-rate-zone-vo2-max-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-heart-rate-zone-vo2-max-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/ideal-body-weight-frame-size-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ideal-body-weight-frame-size-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/json-to-typescript-zod-converter</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -1777,6 +1840,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-late-payment-interest-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/macro-protein-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-macro-protein-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/marketplace-fee-net-payout-comparison-calculator</loc>
@@ -1807,6 +1877,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-splitter-page-extractor.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/pregnancy-due-date-week-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pregnancy-due-date-week-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/room-area-square-footage-calculator</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -1819,6 +1896,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-schema-markup-json-ld-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/sleep-cycle-bedtime-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sleep-cycle-bedtime-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/social-media-character-counter-multi-platform</loc>

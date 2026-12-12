@@ -75,7 +75,8 @@ const CAT_COLORS = {
   'Privacy & PDF': '#6bbf9b',
   'US Finance & Tax': '#6d9deb',
   'General Utilities': '#9f7aea',
-  'Gaming & Fun': '#7ccf8a'
+  'Gaming & Fun': '#7ccf8a',
+  'Health & Fitness': '#10b981'
 };
 const CAT_COLORS_2 = {
   'Developer & Security': '#9f8ff2',
@@ -84,7 +85,8 @@ const CAT_COLORS_2 = {
   'Privacy & PDF': '#8ed6b8',
   'US Finance & Tax': '#8bb0f0',
   'General Utilities': '#b49df0',
-  'Gaming & Fun': '#8ede9b'
+  'Gaming & Fun': '#8ede9b',
+  'Health & Fitness': '#34d399'
 };
 
 // Deterministic emoji per category (no lookup table to maintain for 100+ cats).
