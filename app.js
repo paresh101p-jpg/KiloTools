@@ -837,7 +837,7 @@ function attachShareAndEmbed(tool, workspace) {
   bar.className = 'maya-share-bar';
 
   const uniformBtnStyle = (bg, color, border) =>
-    `height:44px;padding:4px 6px;font-size:0.74rem;font-weight:600;line-height:1.15;text-align:center;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:normal;width:100%;box-sizing:border-box;cursor:pointer;text-decoration:none;background:${bg};color:${color};border:1.5px solid ${border};transition:transform 0.15s ease,opacity 0.15s ease;`;
+    `height:44px;padding:4px 6px;font-size:0.74rem;font-weight:700;line-height:1.15;text-align:center;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:normal;width:100%;box-sizing:border-box;cursor:pointer;text-decoration:none;background:var(--card-bg,#ffffff);color:${color};border:2px solid ${border};box-shadow:0 1px 3px rgba(0,0,0,0.06);transition:transform 0.15s ease,opacity 0.15s ease;`;
 
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';
@@ -874,7 +874,6 @@ function attachShareAndEmbed(tool, workspace) {
   suggestBtn.textContent = '💡 Suggest Tool';
   suggestBtn.onclick = () => openSuggestModal(tool);
 
-  bar.append(shareBtn);
   const guideLink = document.getElementById('tool-guide-link');
   const bookmarkBtn = document.getElementById('tool-bookmark-btn');
   const reportBtn = document.getElementById('report-issue-btn');
@@ -893,7 +892,7 @@ function attachShareAndEmbed(tool, workspace) {
     reportBtn.textContent = '🐞 Report Bug';
   }
 
-  [guideLink, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
+  [guideLink, shareBtn, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
     if (el) bar.appendChild(el);
   });
   workspace.appendChild(bar);
