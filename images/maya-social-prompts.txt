@@ -123,3 +123,8 @@ DATE: 2026-12-12
 TOOL: Daily Water Intake & Hydration Calculator (daily-water-intake-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a bright aqua-blue choli holding a sleek glass water bottle in a sunlit fitness studio with a glowing hydration meter; bold clean typography at top: "HOW MUCH WATER DO YOU NEED?", tool title "Daily Water Intake & Hydration Calculator", bullet highlights: "Liters, Oz & Glasses • Climate & Exercise • 100% Free", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Break-Even ROAS & Dropshipping Profit Calculator (break-even-roas-dropshipping-profit-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a sharp indigo-blue choli standing in a modern ecommerce fulfilment studio beside a glowing ROAS dashboard with a break-even line and rising profit chart; bold clean typography at top: "KNOW YOUR BREAK-EVEN ROAS!", tool title "Break-Even ROAS & Dropshipping Profit Calculator", bullet highlights: "Fees • Refunds • Target Margin • 60+ Currencies • 100% Free", and CTA "Search: toolsmaya.com".
