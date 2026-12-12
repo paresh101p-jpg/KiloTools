@@ -1084,3 +1084,39 @@ body {
   text-align: center;
   opacity: 0.85;
 }
+
+/* Search bar with left green tool-count badge */
+.search-bar-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface, #f8fafc);
+  border: 1.5px solid var(--border-outer, #cbd5e1);
+  border-radius: 12px;
+  padding: 5px 10px 5px 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-bar-box:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+.search-count-badge {
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.01em;
+}
+.search-bar-box #search-input {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+}

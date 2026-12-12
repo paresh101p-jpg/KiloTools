@@ -59,8 +59,11 @@
 
   <main class="container">
     <div class="search-wrap" style="position:relative;margin:18px 0 6px;">
-      <input type="search" id="search-input" placeholder="Search tools (e.g. password, fraction, PDF, passport)..."
-        autocomplete="off" />
+      <div class="search-bar-box">
+        <span class="search-count-badge" id="search-tool-count">😊 85+ Tools</span>
+        <input type="search" id="search-input" placeholder="Search tools (e.g. password, fraction, PDF, passport)..."
+          autocomplete="off" />
+      </div>
       <div id="search-dropdown" class="hidden"
         style="position:absolute;top:48px;left:0;right:0;max-height:320px;overflow-y:auto;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border-outer);border-radius:10px;box-shadow:var(--shadow-3d);z-index:50;">
       </div>
