@@ -1,16 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:02:09.948Z",
-  "count": 1,
-  "tools": {
-    "audio-trimmer-cutter": {
-      "name": "Audio Trimmer & Cutter",
-      "category": "Image & Media",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Audio Trimmer & Cutter"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-12T08:20:14.005Z",
+  "count": 0,
+  "tools": {}
 }
