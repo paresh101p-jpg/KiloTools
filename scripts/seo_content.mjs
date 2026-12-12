@@ -5700,6 +5700,45 @@ export const TOOL_CONTENT = {
       scenario: 'An agency had a 4,800 GBP invoice 95 days past its due date with no interest clause in the contract, so UK statutory interest applied: 8% above a 4% base rate, or 12% a year. The calculator produced 149.92 GBP of interest plus the 70 GBP fixed compensation for invoices between 1,000 and 9,999 GBP, taking the amount due to 5,019.92 GBP. It also projected the total climbing by about 1.58 GBP a day.',
       result: 'The agency sent the generated reminder with the breakdown instead of another vague chase email. The client paid the full amount within eight days and accepted the compensation charge without dispute, because the figures were itemised and traceable to the statute.'
     }
+  },
+  'gratuity-leave-encashment-calculator': {
+    tagline: 'Work out your gratuity, leave encashment and how much of the settlement is tax-free — in one place.',
+    intro: [
+      'Gratuity is the thank-you cheque most Indian employees only think about on their last day, and the formula is easy to get wrong. Covered employers pay 15 days of wages for every completed year at a monthly salary divided by 26, while contract schemes often use 15/30, and a part-year over six months rounds up to a full year. Leave encashment then sits on top of that, taxed under a separate set of caps that almost no calculator bothers to show.',
+      'This calculator does both. Enter your last drawn Basic + Dearness Allowance, years and months of service, and your unused leave days. It shows the gratuity using the right formula for your employer, the leave encashment at a ÷26 or ÷30 day rate, the five-year eligibility warning, and a clean split between the tax-exempt and taxable portions using the ₹20 lakh gratuity and ₹25 lakh leave-encashment limits. Everything runs in your browser, so salary figures never leave your phone.'
+    ],
+    features: [
+      ['The right gratuity formula', '15/26 when the Payment of Gratuity Act covers your employer, 15/30 for contract or company schemes that use calendar days.'],
+      ['Service rounding handled', 'A part-year over six months counts as a full year when the Act applies, so 10 years 7 months is paid as 11 years.'],
+      ['Five-year check', 'The status line warns when you are below the five years of continuous service normally needed for gratuity.'],
+      ['Leave encashment included', 'Price unused leave at monthly salary ÷ 26 or ÷ 30 and add it to the settlement.'],
+      ['Exempt vs taxable split', 'Gratuity is tested against the ₹20 lakh lifetime limit and leave encashment against the least of 30 days per year, 10 months’ salary, ₹25 lakh or the actual amount.'],
+      ['Settlement table and CSV', 'A component-by-component table shows amount, exempt and taxable figures, with a CSV download for your records.'],
+      ['Nothing uploaded', 'No sign-up, no server and no analytics on the values — the page keeps working offline once loaded.']
+    ],
+    steps: [
+      'Enter your last drawn Basic + Dearness Allowance per month, not the full CTC.',
+      'Add completed years of service and any extra months in the final year.',
+      'Choose whether the Payment of Gratuity Act covers your employer (15/26) or a contract scheme applies (15/30).',
+      'Enter unused leave days and pick the per-day basis your company uses, ÷26 or ÷30.',
+      'Set the leave days allowed per year so the exemption cap matches your policy.',
+      'Read the exempt and taxable split, then download the CSV or copy the summary for your full-and-final settlement.'
+    ],
+    faqs: [
+      ['How is gratuity calculated in India?', 'For employers covered by the Payment of Gratuity Act it is 15 days of wages for every completed year of service, calculated as (Basic + DA) ÷ 26 × 15 × years. Service beyond six months in the last year rounds up to a full year. Employees need five years of continuous service, except in cases of death or disablement.'],
+      ['What is the difference between 15/26 and 15/30?', '15/26 divides the monthly salary by 26 working days, which is the method under the Payment of Gratuity Act. 15/30 divides by 30 calendar days and is common in contract schemes or company policies that are not covered by the Act, and usually gives a lower amount.'],
+      ['Is gratuity taxable?', 'For non-government employees, gratuity up to ₹20,00,000 over your lifetime is exempt from income tax. Anything above that is added to your salary income and taxed at your slab. Government employees have different, more generous treatment.'],
+      ['How is leave encashment taxed?', 'On retirement, superannuation or termination, the exempt amount is the least of: 30 days’ leave for every completed year (capped by your yearly accrual), 10 months’ average salary, ₹25,00,000, or the actual encashment. Leave encashed on resignation is generally taxable for private-sector employees, so check your situation.'],
+      ['Does the calculator work if I am not covered by the Gratuity Act?', 'Yes. Choose the 15/30 option and the tool uses completed years only. The tax exemption for employees not covered by the Act is also narrower: it is limited to half a month’s salary for each completed year, capped at ₹20 lakh, which the calculator applies.'],
+      ['Should I enter Basic + DA or my full salary?', 'Use Basic + Dearness Allowance only. HRA, special allowance, bonuses and employer PF contributions are excluded from the gratuity wage definition, so including them overstates the payout.'],
+      ['What if I have 4 years and 10 months of service?', 'Gratuity normally requires five years of continuous service, so the calculator shows a warning and treats the amount as not yet payable. Some employers pay ex gratia at their own discretion, but that is a policy decision, not a statutory right.'],
+      ['Is my salary data sent anywhere?', 'No. Every calculation happens inside your browser tab. There is no account, no upload and no tracking of the amounts, and the page keeps working offline after it loads.']
+    ],
+    caseStudy: {
+      title: 'A 25-year employee found ₹6.46 lakh of the settlement was taxable before signing',
+      scenario: 'A operations manager retired with a last drawn Basic + DA of ₹1,20,000, 25 completed years and 400 unused leave days. The calculator produced ₹17,30,769 of gratuity, fully exempt under the ₹20 lakh limit, and ₹18,46,154 of leave encashment. The leave exemption was capped at 10 months’ salary, ₹12,00,000, leaving ₹6,46,154 taxable.',
+      result: 'Knowing the split in advance, the manager asked HR to confirm the TDS treatment and set aside the tax instead of spending the whole cheque. The CSV breakdown also settled a disagreement about how the leave days had been priced.'
+    }
   }
 };
 

@@ -1481,6 +1481,80 @@ const TARGETED = {
       message: 'late payment: 29.59 interest, 1029.59 total, grace 19.73, compound 30.30, fee 20, EU preset 11%',
       actual: `interest=${interest}; daily=${daily}; total=${total}; proj30=${proj30}; proj90=${proj90}; rows=${rows}; grace=${graceInterest}/${graceTotal}; comp=${compInterest}; fee=${fee}; totalFee=${totalWithFee}; preset=${presetRate}; inr=${inrText}; email=${email.slice(0, 40)}`
     };
+  },
+  'gratuity-leave-encashment-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); }
+    };
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const text = (sel) => ((container.querySelector(sel) || {}).textContent || '').trim();
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+
+    if (!container.querySelector('#gl-salary')) return { ok: true, message: 'skipped: gratuity UI missing' };
+
+    // Defaults: 50,000 basic+DA, 10 years covered, 30 leave days at /26.
+    const gratuity = numOf('#gl-out-gratuity');
+    const leave = numOf('#gl-out-leave');
+    const total = numOf('#gl-out-total');
+    const years = text('#gl-out-years');
+    const exempt = numOf('#gl-out-exempt');
+    const taxable = numOf('#gl-out-taxable');
+    const rows = container.querySelectorAll('#gl-table tr').length;
+
+    // Not covered flips gratuity to the 15/30 formula.
+    set('#gl-covered', 'uncovered');
+    const uncoveredGratuity = numOf('#gl-out-gratuity');
+
+    // Seven extra months round up to a full year when covered.
+    set('#gl-covered', 'covered');
+    set('#gl-months', 7);
+    const roundedGratuity = numOf('#gl-out-gratuity');
+
+    // /30 leave basis pays exactly one month's salary for 30 days.
+    set('#gl-months', 0);
+    set('#gl-basis', '30');
+    const leaveAt30 = numOf('#gl-out-leave');
+
+    // A large leave balance crosses the exemption cap and becomes taxable.
+    set('#gl-basis', '26');
+    set('#gl-days', 1000);
+    const bigLeave = numOf('#gl-out-leave');
+    const bigExempt = numOf('#gl-out-exempt');
+    const bigTaxable = numOf('#gl-out-taxable');
+
+    // Under five years the status warns about the threshold.
+    set('#gl-days', 30);
+    set('#gl-years', 3);
+    const shortStatus = text('#gl-status');
+    const shortGratuity = numOf('#gl-out-gratuity');
+
+    const ok =
+      near(gratuity, 288461.54, 0.02) &&
+      near(leave, 57692.31, 0.02) &&
+      near(total, 346153.85, 0.02) &&
+      years === '10 years' &&
+      near(exempt, total, 0.02) &&
+      near(taxable, 0, 0.02) &&
+      rows === 2 &&
+      near(uncoveredGratuity, 250000, 0.02) &&
+      near(roundedGratuity, 317307.69, 0.02) &&
+      near(leaveAt30, 50000, 0.02) &&
+      near(bigLeave, 1923076.92, 0.02) &&
+      near(bigExempt, 788461.54, 0.02) &&
+      near(bigTaxable, 1423076.92, 0.02) &&
+      shortStatus.includes('below the 5-year') &&
+      near(shortGratuity, 86538.46, 0.02);
+
+    return {
+      ok,
+      message: 'gratuity: 288461.54 default, 250000 uncovered, 317307.69 rounded, cap taxable 1423076.92',
+      actual: `gratuity=${gratuity}; leave=${leave}; total=${total}; years=${years}; exempt=${exempt}; taxable=${taxable}; rows=${rows}; uncovered=${uncoveredGratuity}; rounded=${roundedGratuity}; leave30=${leaveAt30}; big=${bigLeave}/${bigExempt}/${bigTaxable}; short=${shortGratuity}/${shortStatus.slice(0, 30)}`
+    };
   }
 };
 

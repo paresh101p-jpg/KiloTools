@@ -99,7 +99,8 @@ const CAT_COLORS = {
   'Gaming & Fun': ['#f43f5e', '#8b5cf6'],
   'Freelancers & Agencies': ['#14b8a6', '#22c55e'],
   'Accounting & Bookkeeping': ['#0ea5e9', '#6366f1'],
-  'Invoice & Billing': ['#f59e0b', '#ef4444']
+  'Invoice & Billing': ['#f59e0b', '#ef4444'],
+  'HR & Payroll': ['#6366f1', '#a855f7']
 };
 
 for (const tool of targetTools) {

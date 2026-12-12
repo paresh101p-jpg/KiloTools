@@ -4972,6 +4972,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 235,
+      "slug": "gratuity-leave-encashment-calculator",
+      "name": "Gratuity & Leave Encashment Calculator (India)",
+      "category": "HR & Payroll",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>",
+      "description": "Calculate gratuity under the Payment of Gratuity Act (15/26) or a non-covered contract (15/30), add leave encashment, and see the exempt and taxable portions under Indian income tax rules.",
+      "features": [
+        "Gratuity at 15/26 for covered employers or 15/30 for contract schemes",
+        "Part-year service over six months rounds up to a full year",
+        "Five-year eligibility warning",
+        "Leave encashment at a monthly ÷ 26 or ÷ 30 day rate",
+        "₹20 lakh gratuity and ₹25 lakh leave-encashment exemption caps",
+        "Exempt and taxable split with a settlement table",
+        "CSV export and copyable summary, 100% local"
+      ],
+      "searchVolume": 65000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }
