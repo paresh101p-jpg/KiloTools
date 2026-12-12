@@ -5545,6 +5545,44 @@ export const TOOL_CONTENT = {
       scenario: 'A store selling 39.99 USD hoodies assumed a healthy 30% margin. The owner entered the real product cost, shipping, a 2.9% plus 0.30 payment fee, 3% refunds and a 1,500 USD monthly ad budget across 100 orders. The calculator showed break-even ROAS at 1.93x and a net margin of 13.1% — profitable, but far below the 20% target. Moving the payment fee and refunds into the model explained most of the gap.',
       result: 'The store raised the price to 44.99 USD and renegotiated shipping. Profit per order climbed to 8.92 USD, the margin cleared the 20% target, and the scaled ad account stayed above its new 1.79x break-even ROAS.'
     }
+  },
+  'marketplace-fee-net-payout-comparison-calculator': {
+    tagline: 'Compare what you really keep on Amazon, Etsy, eBay, Walmart, TikTok Shop and Shopify — fees, refunds and ad spend included.',
+    intro: [
+      'The same product can earn very different amounts depending on where it sells. A 39.99 USD item keeps about 6.29 USD on Amazon FBA, 13.04 USD on Etsy and 15.83 USD on a Shopify store once commission, payment processing, fulfilment, refunds and a five-dollar cost per order are all counted. Guessing at these differences is how sellers end up spending months on a marketplace that quietly keeps a third of every sale.',
+      'This comparison calculator puts six marketplaces side by side with editable fee rates, so you can match your actual account level and category instead of relying on a blog post from last year. It calculates total fees, profit per order, net margin and monthly profit for each platform, highlights the winner, and exports the whole comparison to CSV. It works in more than 60 currencies, runs completely in your browser, and never asks for an account.'
+    ],
+    features: [
+      ['Six marketplaces at once', 'Amazon FBA, Etsy, eBay, Walmart, TikTok Shop and a Shopify store are compared side by side on the same product.'],
+      ['Editable fee tables', 'Commission, payment processing, fixed per-order fees and fulfilment costs can be changed per platform to match your category and account level.'],
+      ['True profit per order', 'Product cost, your shipping, packaging, refund rate and a blended ad cost per order are all deducted before the comparison is shown.'],
+      ['Automatic best platform', 'The highest net payout is highlighted with a BEST badge, along with its margin and monthly profit.'],
+      ['Monthly projection', 'Enter orders per month to see what each marketplace would have paid you over the same period, at the same volume.'],
+      ['CSV and copy', 'Download a clean CSV of every rate and result, or copy a readable summary for a partner or accountant.'],
+      ['60+ currencies and mobile ready', 'Format everything in your own currency; the table scrolls sideways on phones instead of squashing the numbers.']
+    ],
+    steps: [
+      'Choose your currency and enter the product price, product cost, shipping and packaging.',
+      'Set the refund or return rate you actually see, plus the blended ad cost per order from your ad account.',
+      'Check the default commission, payment, fixed and fulfilment fees for each marketplace and edit them to match your account.',
+      'Read the profit per order and margin for every platform — negative values turn red.',
+      'Change orders per month to see the monthly profit each marketplace would pay at that volume.',
+      'Download the CSV to keep the comparison with your pricing notes.'
+    ],
+    faqs: [
+      ['Which marketplace takes the smallest cut?', 'On the sample numbers a Shopify store keeps the most because the seller pays no referral commission — only payment processing — but the monthly subscription, apps and the traffic cost of running your own store are not included. Etsy often beats Amazon for low-cost handmade items because its commission is lower than a typical Amazon referral fee.'],
+      ['Are the default fees accurate for my category?', 'They are realistic starting points: 15% referral for Amazon, 6.5% transaction for Etsy, 13.25% final value fee for eBay, 15% referral for Walmart, 8% commission for TikTok Shop and 2.9% + 0.30 payment processing for a Shopify store. Categories, account levels and FBA size tiers change these figures, so every field is editable.'],
+      ['Why does Amazon show a fulfilment fee for FBA?', 'FBA charges a pick-and-pack fee per unit based on size and weight, on top of the referral fee. If you ship yourself, set the fulfilment fee to zero and add your real shipping cost in the shipping field instead.'],
+      ['Does the calculator include taxes?', 'No. Sales tax, VAT, GST and income tax are not part of the comparison because they vary by country and entity. Use the pre-tax profit figures and apply your accountant’s tax treatment afterwards.'],
+      ['What ad cost per order should I use?', 'Divide your total monthly ad spend by the number of orders it produced. That blended cost per acquisition is the fairest single number to apply to every marketplace, unless one channel clearly converts at a different cost.'],
+      ['Is my data uploaded?', 'No. All calculations run in your browser tab, and nothing is stored on a server. The tool also works offline once loaded.'],
+      ['Does it work on a phone?', 'Yes. The input grid stacks, the results stay readable, and the fee table scrolls horizontally. Tools Maya can be installed as a web app for quick access.']
+    ],
+    caseStudy: {
+      title: 'A handmade jewellery seller moved 40% of orders to a better channel',
+      scenario: 'A seller priced a 39.99 USD necklace identically on Amazon FBA and Etsy and assumed both paid roughly the same. Running the numbers with a 12 USD product cost, 4.50 USD shipping, 3% refunds and 5 USD ad cost per order showed 6.29 USD profit on Amazon after the referral and fulfilment fees, but 13.04 USD on Etsy — more than double.',
+      result: 'The seller kept Amazon for discovery but pushed repeat buyers to the Etsy listing and a Shopify store, and monthly profit rose by roughly 470 USD at the same 100 orders without increasing ad spend.'
+    }
   }
 };
 

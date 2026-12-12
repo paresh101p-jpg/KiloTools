@@ -4881,6 +4881,28 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 231,
+      "slug": "marketplace-fee-net-payout-comparison-calculator",
+      "name": "Marketplace Fee & Net Payout Comparison Calculator",
+      "category": "Amazon & Marketplace Sellers",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 6h18l-2 12H5z\"/><path d=\"M8 6V4h8v2\"/><path d=\"M9 11h6\"/></svg>",
+      "description": "Compare what you really keep on Amazon, Etsy, eBay, Walmart, TikTok Shop and Shopify after commission, payment fees, fulfilment, refunds and ad spend, in 60+ currencies.",
+      "features": [
+        "Side-by-side fees for 6 marketplaces",
+        "Editable commission, payment, fixed and fulfilment rates",
+        "Net profit per order and margin for each platform",
+        "Best platform highlighted automatically",
+        "Monthly profit projection and CSV export",
+        "60+ currencies, 100% client-side"
+      ],
+      "searchVolume": 28000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

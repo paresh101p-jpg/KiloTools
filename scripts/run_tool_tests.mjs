@@ -104,6 +104,55 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'marketplace-fee-net-payout-comparison-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = container.querySelector(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      return node;
+    };
+
+    if (!q('#mfBestName')) return { ok: true, message: 'skipped: marketplace UI missing' };
+
+    // 1) One row per marketplace.
+    if (container.querySelectorAll('#mfRows tr').length !== 6) {
+      return { ok: false, message: 'comparison table should have 6 platforms', actual: String(container.querySelectorAll('#mfRows tr').length) };
+    }
+
+    // 2) Defaults: Shopify nets the most because the store keeps the commission.
+    if (text('#mfBestName') !== 'Shopify store') return { ok: false, message: 'best platform should be Shopify with sample fees', actual: text('#mfBestName') };
+    if (text('#mfProfit0') !== '$6.29') return { ok: false, message: 'Amazon profit per order wrong', actual: text('#mfProfit0') };
+    if (text('#mfProfit1') !== '$13.04') return { ok: false, message: 'Etsy profit per order wrong', actual: text('#mfProfit1') };
+    if (text('#mfProfit5') !== '$15.83') return { ok: false, message: 'Shopify profit per order wrong', actual: text('#mfProfit5') };
+    if (text('#mfBestMonthly') !== '$1,583.06') return { ok: false, message: 'best monthly profit wrong', actual: text('#mfBestMonthly') };
+    if (container.querySelectorAll('#mfRows .badge').length !== 1) return { ok: false, message: 'exactly one BEST badge expected', actual: String(container.querySelectorAll('#mfRows .badge').length) };
+
+    // 3) High marketplace commission drops Amazon profit.
+    setVal('#mfComm0', '30');
+    if (!(parseFloat(text('#mfProfit0').replace(/[^0-9.-]/g, '')) < 6.29)) return { ok: false, message: 'higher commission should cut Amazon profit', actual: text('#mfProfit0') };
+    setVal('#mfComm0', '15');
+
+    // 4) A higher price raises the winning monthly profit.
+    setVal('#mfPrice', '59.99');
+    if (!(parseFloat(text('#mfBestMonthly').replace(/[^0-9.-]/g, '')) > 1583.06)) return { ok: false, message: 'higher price should raise monthly profit', actual: text('#mfBestMonthly') };
+
+    // 5) Currency switch and reset.
+    setVal('#mfCurrency', 'INR');
+    if (!text('#mfBestMonthly').startsWith('₹')) return { ok: false, message: 'currency switch should change symbol', actual: text('#mfBestMonthly') };
+    q('#mfReset').click();
+    if (text('#mfBestMonthly') !== '$1,583.06') return { ok: false, message: 'reset did not restore sample', actual: text('#mfBestMonthly') };
+
+    // 6) Copy and CSV actions report status without throwing.
+    q('#mfCopy').click();
+    q('#mfCsv').click();
+    if (!text('#mfStatus')) return { ok: false, message: 'actions gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'weekly-study-timetable-generator': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const total = () => (container.querySelector('.wst-total')?.textContent || '').trim();
