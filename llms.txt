@@ -227,9 +227,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Wedding Budget Calculator](https://toolsmaya.com/?tool=wedding-budget-calculator): Plan your wedding budget by category — venue, catering, attire, photography, flowers, music, invitations, rings, transportation, cake and favors. Track planned vs actual spend, deposits paid and balance due, and see per-head guest cost from your guest count. Export CSV and copy a shareable result link. 100% local, no uploads.
 - [Social Media Character Counter](https://toolsmaya.com/?tool=social-media-character-counter-multi-platform): Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress bars, reading time and one-click cleanup, all in your browser.
 - [Social Media Safe Zone & Crop Previewer](https://toolsmaya.com/?tool=social-media-safe-zone-previewer): Preview Instagram Reels, YouTube Shorts, TikTok, Stories, and Thumbnails with UI safe-zone overlays and export cropped PNGs locally.
+- [Audio Trimmer & Cutter](https://toolsmaya.com/?tool=audio-trimmer-cutter): Trim and cut MP3, WAV, OGG, and M4A audio files with a visual waveform, optional fade-in/out, and instant WAV export in your browser.
 
 ## Guides
 
+- [Audio Trimmer & Cutter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/audio-trimmer-cutter): Guide: Trim and cut MP3, WAV, OGG, and M4A audio files with a visual waveform, optional fade-in/out, and instant WAV export in your browser.
 - [Mortgage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/mortgage-calculator): Guide: Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.
 - [Social Media Character Counter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/social-media-character-counter-multi-platform): Guide: Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress.
 - [Social Media Safe Zone & Crop Previewer Guide | Tools Maya](https://toolsmaya.com/blog/social-media-safe-zone-previewer): Guide: Preview Instagram Reels, YouTube Shorts, TikTok, Stories, and Thumbnails with UI safe-zone overlays and export cropped PNGs locally. Free, private.
