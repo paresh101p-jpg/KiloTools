@@ -4818,6 +4818,26 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 228,
+      "slug": "schema-markup-json-ld-generator",
+      "name": "Schema Markup & JSON-LD Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>",
+      "description": "Generate valid JSON-LD structured data for Article, Product (with global currencies), FAQPage, and LocalBusiness in your browser.",
+      "features": [
+        "Article, Product, FAQPage & LocalBusiness",
+        "Global currency selector for Products",
+        "Instant copy & .json download",
+        "100% client-side, no signup"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

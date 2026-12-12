@@ -231,6 +231,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON to TypeScript & Zod Converter](https://toolsmaya.com/?tool=json-to-typescript-zod-converter): Convert any JSON payload into clean TypeScript interfaces, types, or Zod validation schemas instantly in your browser.
 - [PDF Splitter & Page Extractor](https://toolsmaya.com/?tool=pdf-splitter-page-extractor): Split PDFs by page range or extract selected pages with HD previews, Skip/Delete controls, and 100% client-side privacy.
 - [Text Diff & Side-by-Side Compare](https://toolsmaya.com/?tool=text-diff-compare-tool): Compare two texts line-by-line to highlight additions and removals with ignore-whitespace and ignore-case options.
+- [Schema Markup & JSON-LD Generator](https://toolsmaya.com/?tool=schema-markup-json-ld-generator): Generate valid JSON-LD structured data for Article, Product (with global currencies), FAQPage, and LocalBusiness in your browser.
 
 ## Guides
 
@@ -238,6 +239,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON to TypeScript & Zod Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-typescript-zod-converter): Guide: Convert any JSON payload into clean TypeScript interfaces, types, or Zod validation schemas instantly in your browser. Free, private and instant.
 - [Mortgage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/mortgage-calculator): Guide: Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.
 - [PDF Splitter & Page Extractor: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-splitter-page-extractor): Guide: Split PDFs by page range or extract selected pages with HD previews, Skip/Delete controls, and 100% client-side privacy. Free, private and instant.
+- [Schema Markup & JSON-LD Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/schema-markup-json-ld-generator): Guide: Generate valid JSON-LD structured data for Article, Product (with global currencies), FAQPage, and LocalBusiness in your browser. Free, private and.
 - [Social Media Character Counter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/social-media-character-counter-multi-platform): Guide: Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress.
 - [Social Media Safe Zone & Crop Previewer Guide | Tools Maya](https://toolsmaya.com/blog/social-media-safe-zone-previewer): Guide: Preview Instagram Reels, YouTube Shorts, TikTok, Stories, and Thumbnails with UI safe-zone overlays and export cropped PNGs locally. Free, private.
 - [Text Diff & Side-by-Side Compare: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/text-diff-compare-tool): Guide: Compare two texts line-by-line to highlight additions and removals with ignore-whitespace and ignore-case options. Free, private and instant.
