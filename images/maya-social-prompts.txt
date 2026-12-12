@@ -163,3 +163,12 @@ DATE: 2026-12-12
 TOOL: Paint Quantity & Cost Calculator (paint-quantity-cost-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional lime-green choli standing in a bright half-painted living room, holding a paint roller and a colour swatch fan, paint tins labelled with litre marks beside a glowing tablet showing litres, primer, putty and a cost total, a fresh teal accent wall behind her; bold clean typography at top: "BUY THE RIGHT PAINT. NOT EXTRA.", tool title "Paint Quantity & Cost Calculator", bullet highlights: "Walls + Ceiling • Primer • Putty • Labour Cost • 30 Currencies", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Room Area & Square Footage Calculator (room-area-square-footage-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional rust-orange choli standing in a bright modern home beside an open floor-plan blueprint, holding a measuring tape and kneeling to measure a rug against a tiled floor, a glowing tablet beside her showing sq ft, sq m, sq in and sq yd totals with a wastage slider and flooring cost card; bold clean typography at top: "MEASURE ONCE. BUY RIGHT.", tool title "Room Area & Square Footage Calculator", bullet highlights: "Multi-room • L-Shape • Wastage 
+DATE: 2026-12-12
+TOOL: Room Area & Square Footage Calculator (room-area-square-footage-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional rust-orange choli standing in a bright modern home beside an open floor-plan blueprint, holding a measuring tape and kneeling to measure a rug against a tiled floor, a glowing tablet beside her showing sq ft, sq m, sq in and sq yd totals with a wastage slider and flooring cost card; bold clean typography at top: "MEASURE ONCE. BUY RIGHT.", tool title "Room Area & Square Footage Calculator", bullet highlights: "Multi-room • L-Shape • Wastage % • Flooring Cost • CSV Export", and CTA "Search: toolsmaya.com".
