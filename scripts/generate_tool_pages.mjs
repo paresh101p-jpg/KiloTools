@@ -36,7 +36,8 @@ const CAT_COLORS = {
   'Privacy & PDF': ['#10b981', '#06b6d4'],
   'US Finance & Tax': ['#3b82f6', '#06b6d4'],
   'General Utilities': ['#8b5cf6', '#ec4899'],
-  'Gaming & Fun': ['#f43f5e', '#8b5cf6']
+  'Gaming & Fun': ['#f43f5e', '#8b5cf6'],
+  'Social Media & Creators': ['#fb7185', '#f43f5e']
 };
 
 function relatedFor(tool, count = 4) {

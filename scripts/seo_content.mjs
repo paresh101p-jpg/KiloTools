@@ -5470,6 +5470,42 @@ export const TOOL_CONTENT = {
       scenario: 'A subscription team ran a new pricing-page headline for six days. The variant converted 13% against 10% on 1,000 visitors each, the dashboard showed “+30%”, and the team was ready to rebuild the page. One person ran the numbers first: the p-value was 0.0355 at 95% confidence, which is significant — but the confidence interval for the lift stretched from +1.7% to +66%, and the planner showed that a 10% lift needed nearly 14,700 visitors per variant.',
       result: 'They kept the test running instead of rebuilding the page on six days of data. Traffic continued for three more weeks, the lift settled at about +11%, and the team shipped the headline with a measured revenue gain rather than a guessed one. The printed report became the standard “before we ship” attachment for every later test.'
     }
+  },
+  'social-media-character-counter-multi-platform': {
+    tagline: 'Count characters, words and hashtags against X, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress bars, reading time and one-click cleanup, all in your browser.',
+    intro: [
+      'Social platforms each enforce a different character limit, and going over by even one character can break a caption or get a post rejected. This character counter checks your text against X/Twitter (280), Instagram captions (2,200), Instagram bio (150), LinkedIn posts (3,000), TikTok captions (2,200), YouTube titles (100) and descriptions (5,000), Facebook posts (63,206) and Threads posts (500) as you type, so you know exactly how much room you have left before you publish.',
+      'Every platform gets a live progress bar that fills as you type and turns red when you pass the limit, showing exactly how many characters are over or remaining. The page also counts words, sentences, hashtags and emojis, estimates reading and speaking time, and offers one-click cleanup for case conversion, extra spaces, hashtags and emojis. Nothing you type is uploaded — it stays in your browser tab.'
+    ],
+    features: [
+      ['Multi-platform limits', 'X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads, each with its own live character limit.'],
+      ['Live progress bars', 'A bar per platform fills as you type and turns red past the limit, with an over-by count and a characters-left readout.'],
+      ['Words, sentences, hashtags, emojis', 'Separate counters for words, sentences, hashtags and emojis alongside the total character count.'],
+      ['Reading and speaking time', 'Estimates how long the caption takes to read at 200 wpm and speak at 130 wpm.'],
+      ['One-click cleanup', 'Convert to UPPERCASE, lowercase or Sentence case, strip extra spaces, hashtags or emojis in a single tap.'],
+      ['Copy, download and shareable link', 'Copy the text, download it as a .txt file, or copy a result link that reopens this exact caption.'],
+      ['100% local and private', 'Runs entirely in your browser — nothing uploads, no sign-up, works offline after the first visit.']
+    ],
+    steps: [
+      'Paste or type your caption or post into the text box.',
+      'Watch the per-platform bars fill as you type — red means you have gone over that platform’s limit.',
+      'Use the quick-cleanup buttons to fix case, remove extra spaces or strip hashtags and emojis.',
+      'Copy the text, download it as a .txt file, or copy a shareable result link to reuse it later.'
+    ],
+    faqs: [
+      ['Is the character counter free?', 'Yes. There is no account, no watermark and no limit on how many captions you check.'],
+      ['Is my text uploaded?', 'No. The counting runs entirely in your browser tab and nothing is sent to a Tools Maya server.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app for one-tap access.'],
+      ['Which platforms are supported?', 'X/Twitter, Instagram captions and bio, LinkedIn, TikTok, YouTube titles and descriptions, Facebook and Threads.'],
+      ['What happens when I go over the limit?', 'The platform’s progress bar turns red and shows exactly how many characters you are over, so you can trim before posting.'],
+      ['Can I save my result?', 'Yes. You can copy the text, download it as a .txt file, or copy a result link that reopens this exact caption.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded it keeps working offline because Tools Maya is a PWA.']
+    ],
+    caseStudy: {
+      title: 'A LinkedIn post that fit exactly once the creator counted first',
+      scenario: 'A content writer drafted a 3,200-character LinkedIn post about a product launch, only to find LinkedIn cuts posts at 3,000 characters. Instead of guessing which sentences to delete, they pasted the draft into Social Media Character Counter, saw the LinkedIn bar turn red with “200 over”, trimmed the closing paragraph until the bar showed “0 left”, and published with the full call-to-action intact.',
+      result: 'The post went live without being truncated, and the writer now runs every caption through the counter before scheduling.'
+    }
   }
 };
 

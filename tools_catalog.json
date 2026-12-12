@@ -4695,6 +4695,29 @@
       ],
       "searchVolume": "medium",
       "needsFix": false
+    },
+    {
+      "id": 222,
+      "slug": "social-media-character-counter-multi-platform",
+      "name": "Social Media Character Counter",
+      "category": "Social Media & Creators",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='2' y='3' width='20' height='14' rx='2'/><path d='M2 10h20M6 14h14M6 18h8'/><circle cx='20' cy='5' r='2'/></svg>",
+      "description": "Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress bars, reading time and one-click cleanup, all in your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "features": [
+        "Character count for every platform",
+        "Live per-platform progress bar that turns red past the limit",
+        "Words, sentences, reading time and speaking time",
+        "Separate hashtag and emoji counters",
+        "Case and whitespace cleanup in one click",
+        "Copy, download .txt and shareable result link",
+        "100% local: nothing uploads, no sign-up, works offline"
+      ],
+      "searchVolume": "high",
+      "needsFix": false
     }
   ]
 }
