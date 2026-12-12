@@ -4926,6 +4926,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 233,
+      "slug": "depreciation-calculator",
+      "name": "Depreciation Calculator — Straight-Line, MACRS & Book Value",
+      "category": "Accounting & Bookkeeping",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/><line x1=\"3\" y1=\"21\" x2=\"21\" y2=\"21\"/></svg>",
+      "description": "Depreciate any asset with straight-line, declining balance, sum-of-years-digits, units of production or US MACRS, with a full schedule and book value per year.",
+      "features": [
+        "Straight-line, double-declining, 150% declining and sum-of-years-digits",
+        "US MACRS 3, 5, 7, 10, 15 and 20-year tables with half-year convention",
+        "Optional bonus depreciation in year one",
+        "Half-year and mid-month first-year conventions",
+        "Units-of-production schedule from lifetime units",
+        "Year-by-year schedule with book value and percentage recovered",
+        "CSV export, 30 currencies, 100% client-side"
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

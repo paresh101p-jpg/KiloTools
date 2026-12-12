@@ -1346,6 +1346,68 @@ const TARGETED = {
       message: 'freelance rate: $142.86/hr, $1,142.86 day, quote $1,428.57, GB preset 32%, INR display',
       actual: `hourly=${hourly}; day=${day}; revenue=${revenue}; billable=${billable}; quote=${quote}; deposit=${deposit}; presetTax=${presetTax}; inr=${inrText}`
     };
+  },
+  'depreciation-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); }
+    };
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const rows = () => container.querySelectorAll('#dp-schedule tr').length;
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+
+    if (!container.querySelector('#dp-cost')) return { ok: true, message: 'skipped: depreciation UI missing' };
+
+    const method = container.querySelector('#dp-method');
+    const conv = container.querySelector('#dp-convention');
+    if (!method || !conv) return { ok: true, message: 'skipped: depreciation controls missing' };
+
+    set('#dp-cost', 10000);
+    set('#dp-salvage', 1000);
+    set('#dp-life', 5);
+
+    // 1) Straight-line, full year: 1,800 a year, 5 rows, book 8,200 after year 1.
+    method.value = 'sl'; fire(method, 'change');
+    conv.value = 'full'; fire(conv, 'change');
+    const y1 = numOf('#dp-out-year1');
+    const book1 = numOf('#dp-out-book');
+    const totalSl = numOf('#dp-out-total');
+    const rowsSl = rows();
+
+    // 2) Half-year convention: 900 in year 1 and a sixth row.
+    conv.value = 'half'; fire(conv, 'change');
+    const y1half = numOf('#dp-out-year1');
+    const rowsHalf = rows();
+
+    // 3) Sum-of-years-digits: 9,000 x 5/15 = 3,000 in year 1.
+    method.value = 'syd'; fire(method, 'change');
+    const y1syd = numOf('#dp-out-year1');
+
+    // 4) MACRS 5-year class: 20% in year 1, 32% in year 2, six rows, full cost.
+    method.value = 'macrs'; fire(method, 'change');
+    set('#dp-macrs-class', 5);
+    const yearInput = container.querySelector('#dp-year');
+    if (yearInput) { yearInput.value = '2'; fire(yearInput); }
+    const acc2 = numOf('#dp-out-accum');
+    const y1macrs = numOf('#dp-out-year1');
+    const rowsMacrs = rows();
+    const totalMacrs = numOf('#dp-out-total');
+
+    const ok =
+      near(y1, 1800, 0.01) && near(book1, 8200, 0.01) && near(totalSl, 9000, 0.01) && rowsSl === 5 &&
+      near(y1half, 900, 0.01) && rowsHalf === 6 &&
+      near(y1syd, 3000, 0.01) &&
+      near(y1macrs, 2000, 0.01) && near(acc2, 5200, 0.01) && rowsMacrs === 6 && near(totalMacrs, 10000, 0.01);
+
+    return {
+      ok,
+      message: 'depreciation: SL 1800, half-year 900/6 rows, SYD 3000, MACRS 5-yr 2000 year1 and 5200 after year2',
+      actual: `sl=${y1}/${book1}/${totalSl}/${rowsSl}; half=${y1half}/${rowsHalf}; syd=${y1syd}; macrs=${y1macrs}/${acc2}/${rowsMacrs}/${totalMacrs}`
+    };
   }
 };
 

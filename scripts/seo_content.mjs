@@ -5622,6 +5622,45 @@ export const TOOL_CONTENT = {
       scenario: 'A designer wanted 60,000 USD take-home and spent 7,200 USD a year on software, insurance and accounting, with roughly 30% going to income tax and self-employment contributions. She worked 46 weeks at 40 hours with a 65% billable rate — about 1,196 billable hours — but quoted 65 USD an hour because that is what peers quoted. The calculator put her floor near 94 USD an hour and a 562 USD day rate before any profit buffer.',
       result: 'She moved new clients to a 95 USD hourly and 550 USD day rate, kept two long-standing clients on their old rate for three months, and crossed her income target within two quarters at the same number of working hours. The written scope and revision buffer in each quote did more for client acceptance than the price change itself.'
     }
+  },
+  'depreciation-calculator': {
+    tagline: 'Work out what an asset loses in value each year — book depreciation or US tax depreciation, with a full schedule.',
+    intro: [
+      'Depreciation answers one question: how much of an asset’s cost can be written off this year? The answer changes the profit a business reports, the tax it pays and the book value left on the balance sheet, and it depends entirely on the method chosen. Straight-line spreads the cost evenly, declining balance front-loads it, sum-of-years-digits falls in between, units of production follows actual usage, and US MACRS uses fixed IRS percentages with a half-year convention.',
+      'This calculator runs all five approaches from the same cost and salvage figures, so the difference is visible side by side instead of buried in a spreadsheet. It also handles the details that change the first year — half-year and mid-month conventions, bonus depreciation and partial-year service — then prints the year-by-year schedule with accumulated depreciation, book value and the percentage of cost recovered. Everything stays in your browser in the currency you choose.'
+    ],
+    features: [
+      ['Five methods, one asset', 'Straight-line, double-declining (200%), 150% declining, sum-of-years-digits and units of production all use the same inputs.'],
+      ['US MACRS tables built in', 'Official GDS half-year percentages for 3, 5, 7, 10, 15 and 20-year property, straight from IRS Publication 946.'],
+      ['Bonus depreciation', 'Add the bonus percentage that applies to your tax year and see it taken in year one before the regular MACRS percentages.'],
+      ['First-year conventions', 'Full-year, half-year and mid-month conventions show exactly how a partial first year changes the deduction and adds a final stub year.'],
+      ['Year-by-year schedule', 'Every year lists the deduction, accumulated depreciation, closing book value and the share of cost recovered.'],
+      ['Scrub any year', 'A year slider shows accumulated depreciation and book value at any point in the asset’s life, with a live percentage recovered bar.'],
+      ['CSV, 30 currencies, offline', 'Download the schedule as CSV for your accountant, format figures in your own currency, and reopen the page without a connection.']
+    ],
+    steps: [
+      'Enter the asset cost, its salvage or residual value and pick your currency.',
+      'Choose a method: straight-line for books, declining balance for faster write-offs, units of production for machinery, or MACRS for US tax.',
+      'Set the useful life, or pick the MACRS property class if you are following US tax rules.',
+      'Choose the first-year convention and, for MACRS, the bonus depreciation percentage for your tax year.',
+      'Move the year slider to inspect accumulated depreciation and book value at any point.',
+      'Download the CSV or copy the summary for your bookkeeper or tax preparer.'
+    ],
+    faqs: [
+      ['Which depreciation method should I use?', 'For internal books, straight-line is the simplest and most common. For US federal tax, MACRS is normally required for tangible business property. Declining balance and sum-of-years-digits are accelerated methods used in some accounting and management reporting. Use the method your accountant or tax software expects.'],
+      ['How does MACRS half-year convention work?', 'MACRS assumes every asset is placed in service halfway through the first year, whatever the actual date, so year one gets half of the first annual percentage and the schedule runs one year past the class life. Mid-quarter convention applies instead when more than 40% of depreciable property is placed in service in the last quarter — this calculator does not apply that test.'],
+      ['Why does MACRS ignore salvage value?', 'US tax depreciation writes off the full cost of the asset, so salvage value is not subtracted. Book depreciation under straight-line or declining balance usually does subtract salvage, which is why the totals can differ between the two.'],
+      ['Is bonus depreciation always available?', 'No. The percentage depends on the tax year, the property type and current legislation, and it has been phased down in recent years. Enter the rate that applies to your situation or leave it at zero; the calculator does not assume a legal rate for you.'],
+      ['What is book value here — is it market value?', 'No. Book value is cost minus accumulated depreciation. It is an accounting figure, not what the asset would sell for, and it is not a valuation of the business.'],
+      ['Can I depreciate part of a year only?', 'Yes, for straight-line. Choose the mid-month convention and the month the asset entered service; the first year takes the remaining months and the final year takes the matching stub. Declining balance and MACRS half-year already spread the first year.'],
+      ['Is my asset data uploaded anywhere?', 'No. Every calculation runs in your browser tab. Nothing is sent to a server, no account is needed, and the page works offline once loaded.'],
+      ['Does this replace my accountant?', 'No. It is a planning and checking tool. Depreciation rules, listed property limits, Section 179 elections and state rules vary, so confirm the final schedule with a qualified tax professional.']
+    ],
+    caseStudy: {
+      title: 'A two-person studio found 4,320 USD of year-one deductions instead of 2,400',
+      scenario: 'A design studio spent 12,000 USD on laptops, cameras and monitors — all 5-year MACRS property. Under straight-line over five years the first-year deduction was 2,400 USD. With bonus depreciation entered at 20%, the calculator took 2,400 USD of bonus plus 20% of the 9,600 USD remaining basis, for a 4,320 USD first-year deduction and the rest spread across the six-year MACRS schedule.',
+      result: 'At a 25% combined tax rate the higher first-year deduction reduced the tax bill by roughly 480 USD in that year alone, and the studio kept the printed schedule for its records instead of rebuilding a spreadsheet each April.'
+    }
   }
 };
 

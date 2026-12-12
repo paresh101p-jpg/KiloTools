@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 24,
-  "lastCategory": "Freelancers & Agencies",
-  "totalRuns": 17,
-  "nextIndex": 25,
-  "nextCategory": "Accounting & Bookkeeping",
+  "lastIndex": 25,
+  "lastCategory": "Accounting & Bookkeeping",
+  "totalRuns": 18,
+  "nextIndex": 26,
+  "nextCategory": "Invoice & Billing",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run. Statistics & Data was picked out of order on 2026-12-11, so the pointer stays at slot 15.",
   "categories": {
     "US Finance & Tax": {
@@ -177,10 +177,10 @@
     },
     "Accounting & Bookkeeping": {
       "index": 25,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-12",
+      "lastResult": "added",
+      "lastSlug": "depreciation-calculator"
     },
     "Invoice & Billing": {
       "index": 26,

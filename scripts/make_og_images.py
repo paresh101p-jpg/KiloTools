@@ -36,6 +36,7 @@ ACCENTS = {
     "Students & Education": "#a78bfa",
     "Social Media & Creators": "#fb7185",
     "Freelancers & Agencies": "#22c55e",
+    "Accounting & Bookkeeping": "#38bdf8",
     "Tools Maya": "#818cf8",
 }
 
