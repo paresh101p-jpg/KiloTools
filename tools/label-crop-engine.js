@@ -952,6 +952,7 @@ export function mountLabelCropTool(container, marketKey) {
         <div class="row" style="margin-top:12px">
           <button class="btn primary" id="lctGo" disabled>Download labels</button>
           <button type="button" class="btn" id="lctRotateAll" title="Rotate all labels 90° clockwise">↻ Rotate 90°</button>
+          <button type="button" class="btn" id="lctSaveSettings" title="Save current settings in this browser">💾 Save settings</button>
           <button class="btn" id="lctInvoices" style="display:none">Download invoices only (PDF)</button>
           <span class="status" id="lctCount" style="margin:0;flex:1 1 200px"></span>
         </div>
@@ -1554,6 +1555,55 @@ export function mountLabelCropTool(container, marketKey) {
     userRotation = (userRotation + 90) % 360;
     $('lctRotateAll').textContent = userRotation ? `↻ Rotate 90° (${userRotation}°)` : '↻ Rotate 90°';
     renderCards();
+  });
+
+  const SETTINGS_KEY = `lct_settings_${marketKey}`;
+  function applySavedSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (s.includeMode === 'label' || s.includeMode === 'both') {
+        includeMode = s.includeMode;
+        container.querySelectorAll('#lctMode button').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.v === includeMode ? 'true' : 'false');
+        });
+      }
+      if (s.sort && $('lctSort').querySelector(`option[value="${s.sort}"]`)) $('lctSort').value = s.sort;
+      if (s.out && $('lctOut').querySelector(`option[value="${s.out}"]`)) $('lctOut').value = s.out;
+      if (s.per && $('lctPer').querySelector(`option[value="${s.per}"]`)) $('lctPer').value = s.per;
+      if (typeof s.labelSize === 'string' && $('lctLabelSize')) $('lctLabelSize').value = s.labelSize;
+      if (s.gapCm != null && $('lctGapCm')) $('lctGapCm').value = s.gapCm;
+      if (typeof s.userRotation === 'number') {
+        userRotation = ((s.userRotation % 360) + 360) % 360;
+        $('lctRotateAll').textContent = userRotation ? `↻ Rotate 90° (${userRotation}°)` : '↻ Rotate 90°';
+      }
+      const isA4 = $('lctOut').value === 'a4';
+      $('lctPerWrap').style.display = isA4 ? '' : 'none';
+      if ($('lctLabelSizeWrap')) $('lctLabelSizeWrap').style.display = isA4 ? '' : 'none';
+      if ($('lctGapWrap')) $('lctGapWrap').style.display = isA4 ? '' : 'none';
+    } catch (_) {}
+  }
+  applySavedSettings();
+
+  $('lctSaveSettings').addEventListener('click', () => {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+        includeMode,
+        sort: $('lctSort').value,
+        out: $('lctOut').value,
+        per: $('lctPer').value,
+        labelSize: $('lctLabelSize')?.value || '',
+        gapCm: $('lctGapCm')?.value || '0.3',
+        userRotation
+      }));
+      const btn = $('lctSaveSettings');
+      btn.textContent = '✓ Settings saved';
+      setTimeout(() => { btn.textContent = '💾 Save settings'; }, 2000);
+      setStatus('Settings saved in this browser for future visits.', 'ok');
+    } catch (_) {
+      setStatus('Could not save settings in this browser.', 'err');
+    }
   });
 
   const drop = $('lctDrop');
