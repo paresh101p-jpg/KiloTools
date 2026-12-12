@@ -5855,6 +5855,42 @@ export const TOOL_CONTENT = {
       scenario: 'A homeowner measured a 12 × 10 ft kitchen floor and chose 600 × 600 mm tiles at 1,200 per box, 4 tiles per box. With 10% wastage the calculator found 35 tiles, 9 boxes, 3 adhesive bags and 2 grout bags. At a labour rate of 25 per sq ft the material estimate was 12,800 and labour 3,000, for a total of 15,800.',
       result: 'The showroom initially suggested 12 boxes “to be safe”, which would have left three spare boxes. The printed breakdown justified 9 boxes plus one kept spare, and the tiler finished the floor with only a few cut tiles left over.'
     }
+  },
+  'room-area-square-footage-calculator': {
+    tagline: 'Work out the floor area of one or more rooms in square feet, metres, inches and yards, with wastage and flooring cost.',
+    intro: [
+      'Buying flooring by guesswork is an easy way to order too little — or pay for boxes you never use. A room that looks like a simple rectangle can still need extra material once skirting, doorways and cut waste are included, and an L-shaped room needs two rectangles added together before you know the real square footage.',
+      'This calculator turns room measurements into a usable area in square feet, square metres, square inches and square yards. Add as many rooms as you need, choose feet or metres, set a wastage percentage and an optional flooring cost, and the page totals everything in your browser. Nothing is uploaded and no account is required.'
+    ],
+    features: [
+      ['Room area in any unit', 'Square feet, square metres, square inches and square yards from the same length and width inputs.'],
+      ['Multiple rooms', 'Add any number of rooms and the tool sums their areas into one total.'],
+      ['L-shaped layouts', 'Enter a room as two rectangles — a main area plus an extension — so irregular floor plans are covered.'],
+      ['Wastage allowance', 'Add a wastage percentage for cuts, breakage and spare material, then see the adjusted area and cost.'],
+      ['Flooring cost estimate', 'Set a cost per square foot or square metre and get a total materials estimate in your chosen currency.'],
+      ['Feet or metres', 'Switch the whole tool between feet and metres; every input, result and cost converts with it.'],
+      ['Copy and CSV export', 'Copy the summary or download the room-by-room breakdown as a CSV file, all calculated locally.']
+    ],
+    steps: [
+      'Choose feet or metres as your unit.',
+      "Enter each room's length and width. For an L-shaped room, tick 'Extension' and add the second rectangle.",
+      'Add more rooms with the Add room button, then review the per-room list.',
+      'Set the wastage percentage and, optionally, the flooring cost per unit and currency.',
+      'Read the total area, wastage-adjusted area and cost estimate, then copy the summary or download the CSV.'
+    ],
+    faqs: [
+      ['How do I calculate square footage?', 'Multiply the room length by the width. A 12 × 10 ft room is 120 square feet. The calculator does this for every room you add and sums the total.'],
+      ['What is wastage and how much should I add?', 'Wastage covers off-cuts, breakage and spare tiles or planks. Ten per cent is a common default for a straightforward rectangular room; use more for diagonal layouts, lots of cuts or small rooms.'],
+      ['Can I measure an L-shaped room?', 'Yes. Tick "Extension" on a room and enter the second rectangle\'s length and width; the tool adds both rectangles together.'],
+      ['Does it work in metres too?', 'Yes. Switch to metres and every input, result, wastage area and cost converts to square metres automatically.'],
+      ['Is my room data uploaded anywhere?', 'No. Every calculation runs in your browser. The page works offline once loaded, and there is no account, upload or tracking of your room measurements.'],
+      ['Can I export the results?', 'Yes. Copy the summary to your clipboard or download the room-by-room breakdown as a CSV file.']
+    ],
+    caseStudy: {
+      title: 'A living-room reorder avoided with one measurement',
+      scenario: 'A renter measured a 15 × 12 ft living room and a 6 × 4 ft alcove, chose laminate at $3.50 per sq ft with 10% wastage. The calculator found 204 sq ft of floor, 224.4 sq ft with wastage, and a materials estimate of about $785.',
+      result: 'The salesperson had suggested buying enough for 250 sq ft "to be safe". The printed breakdown showed 224.4 sq ft was enough with wastage included, so the renter ordered the right amount and avoided roughly $90 of unused flooring.'
+    }
   }
 };
 

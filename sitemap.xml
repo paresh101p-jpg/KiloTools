@@ -1716,6 +1716,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tile-quantity-cost-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/room-area-square-footage-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-room-area-square-footage-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/audio-trimmer-cutter</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -1798,6 +1805,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-splitter-page-extractor.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/room-area-square-footage-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-room-area-square-footage-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/schema-markup-json-ld-generator</loc>

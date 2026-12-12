@@ -5064,6 +5064,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 239,
+      "slug": "room-area-square-footage-calculator",
+      "name": "Room Area & Square Footage Calculator",
+      "category": "Architecture & Floor Plan",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M21 13v-4M12 3l4 8M16 3l-4 8\"/></svg>",
+      "description": "Calculate the floor area of one or more rooms in square feet, square metres, square inches and square yards, then add wastage and an optional flooring cost. Enter length and width in feet or metres, add as many rooms as you need, and get an instant material estimate — all in your browser, nothing uploaded.",
+      "features": [
+        "Room area in square feet, square metres, square inches and square yards",
+        "Multiple rooms and L-shaped layouts using two rectangles",
+        "Wastage percentage for cuts, breakage and spare material",
+        "Optional flooring cost per square foot or square metre",
+        "Feet or metres, 30 currencies",
+        "Copy summary and CSV export",
+        "100% client-side and offline"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }
