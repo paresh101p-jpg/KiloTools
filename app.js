@@ -857,7 +857,7 @@ function attachShareAndEmbed(tool, workspace) {
   const shareToolBtn = document.createElement('button');
   shareToolBtn.type = 'button';
   shareToolBtn.style.cssText = uniformBtnStyle('rgba(2,132,199,0.14)', '#075985', '#0284c7');
-  shareToolBtn.textContent = '🚀 Share';
+  shareToolBtn.textContent = '📤 Share';
   shareToolBtn.onclick = async () => {
     const url = `${location.origin}/?tool=${tool.slug}`;
     if (navigator.share) {
@@ -865,7 +865,7 @@ function attachShareAndEmbed(tool, workspace) {
     }
     navigator.clipboard?.writeText(url);
     shareToolBtn.textContent = '✅ Shared Link Copied!';
-    setTimeout(() => { shareToolBtn.textContent = '🚀 Share'; }, 2000);
+    setTimeout(() => { shareToolBtn.textContent = '📤 Share'; }, 2000);
   };
 
   const suggestBtn = document.createElement('button');
@@ -880,9 +880,18 @@ function attachShareAndEmbed(tool, workspace) {
   const reportBtn = document.getElementById('report-issue-btn');
   const reportStatus = document.getElementById('report-status');
 
-  if (guideLink) guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.14)', '#065f46', '#059669');
-  if (bookmarkBtn) bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.14)', '#92400e', '#d97706');
-  if (reportBtn) reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.14)', '#9f1239', '#e11d48');
+  if (guideLink) {
+    guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.14)', '#065f46', '#059669');
+    guideLink.textContent = '📖 How to Work';
+  }
+  if (bookmarkBtn) {
+    bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.14)', '#92400e', '#d97706');
+    if (bookmarkBtn.textContent.includes('☆')) bookmarkBtn.textContent = '⭐ Bookmark';
+  }
+  if (reportBtn) {
+    reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.14)', '#9f1239', '#e11d48');
+    reportBtn.textContent = '🐞 Report Bug';
+  }
 
   [guideLink, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
     if (el) bar.appendChild(el);
