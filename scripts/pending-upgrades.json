@@ -1,8 +1,23 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "car-insurance-calculator",
+      "name": "Car Insurance Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Zip Code / State Selection: factor in geographic location and state-specific minimum liability requirements.",
+        "Vehicle Make & Model Database: select specific vehicle makes, models, and safety ratings to influence comprehensive and collision rates.",
+        "Credit Score Impact: factor in credit tier (excellent, good, fair, poor) which significantly affects insurance premiums in most US states.",
+        "Commute Distance & Usage: input daily commute miles and annual mileage to adjust rates based on vehicle utilization.",
+        "Deductible Selector: choose specific comprehensive and collision deductible amounts ($250, $500, $1000) to see how they alter the premium.",
+        "Multi-Policy & Bundle Discounts: calculate potential savings by bundling auto insurance with home, renters, or multiple vehicles.",
+        "State Minimum vs Recommended Comparison: side-by-side comparison of bare-minimum legal coverage versus recommended full coverage limits."
+      ],
+      "discoveredAt": "2026-12-12T11:02:19.187Z"
+    }
+  ],
   "checkedToday": {
-    "exif-metadata-remover": "2026-12-11",
-    "qr-code-generator": "2026-12-11",
-    "mortgage-calculator": "2026-12-11"
+    "car-insurance-calculator": "2026-12-12"
   }
 }
