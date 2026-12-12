@@ -917,7 +917,7 @@ export function mountLabelCropTool(container, marketKey) {
               <option value="all">All SKUs</option>
             </select>
           </div>
-          <div class="field" id="lctCourierFilterWrap">
+          <div class="field" id="lctCourierFilterWrap" style="${marketKey === 'flipkart' ? 'display:none' : ''}">
             <label for="lctCourierFilter">Filter by courier</label>
             <select id="lctCourierFilter">
               <option value="all">All couriers</option>
