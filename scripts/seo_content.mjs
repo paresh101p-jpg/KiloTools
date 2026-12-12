@@ -5661,6 +5661,45 @@ export const TOOL_CONTENT = {
       scenario: 'A design studio spent 12,000 USD on laptops, cameras and monitors — all 5-year MACRS property. Under straight-line over five years the first-year deduction was 2,400 USD. With bonus depreciation entered at 20%, the calculator took 2,400 USD of bonus plus 20% of the 9,600 USD remaining basis, for a 4,320 USD first-year deduction and the rest spread across the six-year MACRS schedule.',
       result: 'At a 25% combined tax rate the higher first-year deduction reduced the tax bill by roughly 480 USD in that year alone, and the studio kept the printed schedule for its records instead of rebuilding a spreadsheet each April.'
     }
+  },
+  'late-payment-interest-calculator': {
+    tagline: 'Work out exactly what an overdue invoice is worth today — interest, late fees and a reminder email ready to send.',
+    intro: [
+      'A late invoice is a small loan the client did not ask for and you did not agree to give. Most freelancers and small businesses absorb that cost silently, partly because the arithmetic feels awkward: statutory interest, a base rate that moves, grace days, and a fixed compensation charge that only some countries allow. This calculator does the arithmetic and shows the number you can put on a reminder without guessing.',
+      'Enter the invoice amount, how many days late it is and the rate that applies — statutory presets are provided for the UK, EU, US, India, UAE and many more, and every rate stays editable because reference rates change. Add a grace period, choose simple or monthly compound interest, and include a flat fee or fixed compensation if your contract or local law allows it. You get the amount due today, what it becomes in 30, 60 and 90 more days, a month-by-month accrual table, and a polite reminder email you can copy straight into your mail app.'
+    ],
+    features: [
+      ['Interest the way statutes work', 'Simple daily interest on a 365-day year, or monthly compounding when your contract allows it.'],
+      ['Statutory country presets', 'Starting rates for the UK, eurozone, US, Canada, Australia, India, UAE, Saudi Arabia, Singapore and 20 more, all editable.'],
+      ['Grace period', 'Set the days you allow before interest begins — common in net-30 and net-45 contracts.'],
+      ['Flat fee and compensation', 'Add a contractual late fee percentage and a UK-style fixed compensation amount in one calculation.'],
+      ['Projections and accrual table', 'See the total if payment arrives in 30, 60 or 90 more days, with the month-by-month build-up underneath.'],
+      ['Reminder email included', 'A factual, non-aggressive email is generated with the invoice number, days late, interest and total due.'],
+      ['30 currencies, nothing uploaded', 'Format the figures in your own currency; all maths happens in your browser and the page works offline.']
+    ],
+    steps: [
+      'Enter the invoice amount and how many days overdue it is — today minus the due date.',
+      'Set a grace period if your contract gives the client extra days before interest starts.',
+      'Pick a country preset or type the annual rate from your contract or statute.',
+      'Choose simple daily interest, monthly compounding, or no interest if you only want the flat fee.',
+      'Add a late fee percentage and a fixed compensation amount if they apply.',
+      'Copy the generated reminder email, or copy the summary figures into your accounting notes before you send it.'
+    ],
+    faqs: [
+      ['Can I legally charge interest on a late invoice?', 'In most countries commercial invoices can carry interest if the contract says so, and several jurisdictions provide a statutory right when the contract is silent — for example the UK Late Payment of Commercial Debts Act and the EU Late Payment Directive. Consumer invoices follow different rules, often with caps. Check your contract and local law before you charge anything.'],
+      ['Which rate should I enter?', 'Use the rate written in your contract first. If there is none, use the statutory rate for the governing law: roughly 8% above the Bank of England base rate in the UK, the ECB rate plus 8 points in the eurozone, and a state or court rate in the US. Presets are a starting point only because reference rates change every few months.'],
+      ['Simple or compound interest?', 'Statutory late payment interest is normally simple. Compound interest needs clear contractual wording and courts may treat aggressive compounding as a penalty. When in doubt, use simple daily interest.'],
+      ['Is a fixed compensation charge allowed?', 'In the UK, businesses can claim a fixed sum of 40, 70 or 100 GBP depending on the invoice size on top of statutory interest, with no need to prove a loss. The EU directive provides a similar 40 EUR charge. Elsewhere the contract must usually create the right, so enter zero if you are unsure.'],
+      ['Can I charge both interest and a late fee?', 'Only if the contract allows both. A modest late fee plus statutory interest is common, but stacking several penalties can look unreasonable and may not be enforced. Keep the total proportionate to the delay and the amount owed.'],
+      ['What if the client is in another country?', 'Cross-border commercial invoices usually follow the law named in the contract, and inside the EU the Late Payment Directive sets minimum protection. The presets help you pick a defensible starting rate, but the contract governs.'],
+      ['Does the calculator add VAT or sales tax?', 'No. It works on the invoice amount as entered. If your contract allows interest on the tax-inclusive total, enter that total; otherwise use the net figure and keep the treatment consistent.'],
+      ['Is my invoice data uploaded?', 'No. The invoice amount, client name and every figure stay in your browser tab. There is no account, no server and no tracking of the values, and the page keeps working offline once loaded.']
+    ],
+    caseStudy: {
+      title: 'A design agency turned a 95-day-old invoice into a clear, sendable demand',
+      scenario: 'An agency had a 4,800 GBP invoice 95 days past its due date with no interest clause in the contract, so UK statutory interest applied: 8% above a 4% base rate, or 12% a year. The calculator produced 149.92 GBP of interest plus the 70 GBP fixed compensation for invoices between 1,000 and 9,999 GBP, taking the amount due to 5,019.92 GBP. It also projected the total climbing by about 1.58 GBP a day.',
+      result: 'The agency sent the generated reminder with the breakdown instead of another vague chase email. The client paid the full amount within eight days and accepted the compensation charge without dispute, because the figures were itemised and traceable to the statute.'
+    }
   }
 };
 

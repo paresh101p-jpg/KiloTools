@@ -4949,6 +4949,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 234,
+      "slug": "late-payment-interest-calculator",
+      "name": "Late Payment Interest & Invoice Late Fee Calculator",
+      "category": "Invoice & Billing",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/><path d=\"M3 12H1M23 12h-2\"/></svg>",
+      "description": "Calculate interest on an overdue invoice with statutory country presets, grace days, compounding, flat late fees and fixed compensation, plus a ready reminder email.",
+      "features": [
+        "Simple daily or monthly compound interest",
+        "Statutory presets for the UK, EU, US, India, UAE, Australia and more",
+        "Grace period before interest starts",
+        "Flat late fee percentage and UK-style fixed compensation",
+        "30, 60 and 90 day payment projections",
+        "Month-by-month accrual table",
+        "Ready-to-send payment reminder email, 30 currencies"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

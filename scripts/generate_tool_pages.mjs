@@ -39,7 +39,8 @@ const CAT_COLORS = {
   'Gaming & Fun': ['#f43f5e', '#8b5cf6'],
   'Social Media & Creators': ['#fb7185', '#f43f5e'],
   'Freelancers & Agencies': ['#14b8a6', '#22c55e'],
-  'Accounting & Bookkeeping': ['#0ea5e9', '#6366f1']
+  'Accounting & Bookkeeping': ['#0ea5e9', '#6366f1'],
+  'Invoice & Billing': ['#f59e0b', '#ef4444']
 };
 
 function relatedFor(tool, count = 4) {

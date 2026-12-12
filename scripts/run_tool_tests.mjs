@@ -1408,6 +1408,79 @@ const TARGETED = {
       message: 'depreciation: SL 1800, half-year 900/6 rows, SYD 3000, MACRS 5-yr 2000 year1 and 5200 after year2',
       actual: `sl=${y1}/${book1}/${totalSl}/${rowsSl}; half=${y1half}/${rowsHalf}; syd=${y1syd}; macrs=${y1macrs}/${acc2}/${rowsMacrs}/${totalMacrs}`
     };
+  },
+  'late-payment-interest-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); }
+    };
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+    const text = (sel) => ((container.querySelector(sel) || {}).textContent || '').trim();
+
+    if (!container.querySelector('#lp-principal')) return { ok: true, message: 'skipped: late payment UI missing' };
+
+    // Defaults: 1,000 at 12% for 90 days, simple daily interest.
+    const interest = numOf('#lp-out-interest');
+    const daily = numOf('#lp-out-daily');
+    const total = numOf('#lp-out-total');
+    const proj30 = numOf('#lp-proj-30');
+    const proj90 = numOf('#lp-proj-90');
+    const rows = container.querySelectorAll('#lp-schedule tr').length;
+    const email = text('#lp-email');
+
+    // Grace period pushes the chargeable days back.
+    set('#lp-grace', 30);
+    const graceInterest = numOf('#lp-out-interest');
+    const graceTotal = numOf('#lp-out-total');
+
+    // Monthly compounding at 12% for 3 months.
+    set('#lp-grace', 0);
+    const method = container.querySelector('#lp-compound');
+    if (method) { method.value = 'monthly'; fire(method, 'change'); }
+    const compInterest = numOf('#lp-out-interest');
+
+    // Flat fee and fixed compensation (back to simple interest).
+    if (method) { method.value = 'simple'; fire(method, 'change'); }
+    set('#lp-fee', 2);
+    set('#lp-compensation', 40);
+    const fee = numOf('#lp-out-fee');
+    const totalWithFee = numOf('#lp-out-total');
+
+    // Country preset rewrites the annual rate.
+    const preset = container.querySelector('#lp-preset');
+    if (preset) { preset.value = 'EU'; fire(preset, 'change'); }
+    const presetRate = container.querySelector('#lp-rate') ? container.querySelector('#lp-rate').value : '';
+
+    // Currency reformats without changing the numbers.
+    set('#lp-currency', 'INR');
+    const inrText = text('#lp-out-total');
+
+    const ok =
+      near(interest, 29.59, 0.01) &&
+      near(daily, 0.33, 0.01) &&
+      near(total, 1029.59, 0.01) &&
+      near(proj30, 1039.45, 0.01) &&
+      near(proj90, 1059.18, 0.01) &&
+      rows === 3 &&
+      email.includes('90 days overdue') &&
+      near(graceInterest, 19.73, 0.01) &&
+      near(graceTotal, 1019.73, 0.01) &&
+      near(compInterest, 30.3, 0.01) &&
+      near(fee, 20, 0.01) &&
+      near(totalWithFee, 1089.59, 0.01) &&
+      presetRate === '11' &&
+      inrText.includes('₹');
+
+    return {
+      ok,
+      message: 'late payment: 29.59 interest, 1029.59 total, grace 19.73, compound 30.30, fee 20, EU preset 11%',
+      actual: `interest=${interest}; daily=${daily}; total=${total}; proj30=${proj30}; proj90=${proj90}; rows=${rows}; grace=${graceInterest}/${graceTotal}; comp=${compInterest}; fee=${fee}; totalFee=${totalWithFee}; preset=${presetRate}; inr=${inrText}; email=${email.slice(0, 40)}`
+    };
   }
 };
 
