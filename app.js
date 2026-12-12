@@ -563,7 +563,7 @@ function createToolCard(tool, issueSlugs) {
           ${isBeta ? '<span class="tc-chip beta">Beta</span>' : ''}
           <span class="tc-chip">${tool.category}</span>
         </span>
-        <span class="tc-open" style="margin-left:auto;">${isBeta ? 'Open beta' : 'Open tool'} <span class="tc-arrow">&rarr;</span></span>
+        <span class="tc-open" style="margin-left:auto;white-space:nowrap;">Open <span class="tc-arrow">&rarr;</span></span>
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
