@@ -983,30 +983,23 @@ function openSuggestModal(tool) {
 
     const typeLabel = mode === 'new' ? 'NEW TOOL SUGGESTION' : 'EXISTING TOOL UPDATE / FIX';
     const subject = `[Tools Maya] ${mode === 'new' ? 'New Tool' : 'Update Tool'}: ${tName}`;
-    const htmlBody = `
-      <h2>${typeLabel}</h2>
-      <p><strong>Tool Name:</strong> ${tName.replace(/</g, '&lt;')}</p>
-      <p><strong>Current Page:</strong> ${location.href}</p>
-      <p><strong>From Email:</strong> ${userEmail ? userEmail.replace(/</g, '&lt;') : 'Not provided'}</p>
-      <hr/>
-      <p><strong>Suggestion Details:</strong></p>
-      <p>${details.replace(/</g, '&lt;').replace(/\n/g, '<br/>')}</p>
-    `;
 
     try {
       const payload = {
-        from: 'Tools Maya <onboarding@resend.dev>',
-        to: ['Paresh101p@gmail.com'],
-        subject,
-        html: htmlBody
+        _subject: subject,
+        _template: 'table',
+        type: typeLabel,
+        tool_name: tName,
+        page_url: location.href,
+        email: userEmail || 'Not provided',
+        message: details
       };
-      if (userEmail) payload.reply_to = userEmail;
 
-      const res = await fetch('https://api.resend.com/emails', {
+      const res = await fetch('https://formsubmit.co/ajax/Paresh101p@gmail.com', {
         method: 'POST',
         headers: {
-          'Authorization': 'Bearer re_aHYCMjoZ_Fmk7jE2D7fSaug3oJCTTnaTH',
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
         },
         body: JSON.stringify(payload)
       });
