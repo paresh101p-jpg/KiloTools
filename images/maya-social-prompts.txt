@@ -148,3 +148,8 @@ DATE: 2026-12-12
 TOOL: Late Payment Interest & Invoice Late Fee Calculator (late-payment-interest-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional amber choli standing in a modern billing office, holding a paper invoice marked OVERDUE 90 DAYS beside a glowing laptop that shows a rising interest total and a country preset dropdown, a soft red gradient card reading "TOTAL NOW DUE" behind her; bold clean typography at top: "GET PAID ON TIME. EVERY TIME.", tool title "Late Payment Interest Calculator", bullet highlights: "Country Presets • Grace Days • 30/60/90 Days • Reminder Email • 30 Currencies", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Gratuity & Leave Encashment Calculator (India) (gratuity-leave-encashment-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional indigo-violet choli standing in a bright HR office beside a glowing laptop showing a gratuity settlement table, holding a cheque and a leave balance sheet, a large golden rupee symbol and a soft green "TAX-FREE" badge floating behind her; bold clean typography at top: "YOUR LAST PAYCHECK. COUNTED RIGHT.", tool title "Gratuity + Leave Encashment Calculator", bullet highlights: "15/26 Formula • 5-Year Check • ₹20L + ₹25L Exemption • Tax Split • CSV", and CTA "Search: toolsmaya.com".
