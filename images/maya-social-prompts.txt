@@ -98,3 +98,8 @@ DATE: 2026-12-12
 TOOL: Audio Trimmer & Cutter (audio-trimmer-cutter)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a vibrant royal-blue choli sitting at a clean podcast desk with sleek headphones and a glowing audio waveform on a laptop screen; bold clean typography at top: "TRIM ANY AUDIO IN SECONDS!", tool title "Audio Trimmer & Cutter", bullet highlights: "Visual Waveform • Smooth Fade In/Out • 100% Free & Private", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: JSON to TypeScript & Zod Converter (json-to-typescript-zod-converter)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a crisp slate-indigo choli standing in a modern developer workspace with a glowing holographic JSON-to-TypeScript code panel; bold clean typography at top: "JSON TO TYPESCRIPT & ZOD IN 1 CLICK!", tool title "JSON to TypeScript & Zod Converter", bullet highlights: "TS Interfaces & Types • Zod Schema • 100% Free & Private", and CTA "Search: toolsmaya.com".
