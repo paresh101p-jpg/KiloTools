@@ -158,3 +158,8 @@ DATE: 2026-12-12
 TOOL: Stamp Duty & Property Registration Cost Calculator (India) (stamp-duty-registration-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional teal choli standing outside a modern Indian apartment building, holding a property file and a house-shaped key, beside a glowing tablet with a cost breakdown card showing stamp duty, registration and GST, a subtle city skyline behind her; bold clean typography at top: "THE PRICE IS NOT THE COST.", tool title "Stamp Duty & Registration Calculator", bullet highlights: "12 State Presets • Circle Rate Check • GST • Loan & Cash Needed • CSV", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Paint Quantity & Cost Calculator (paint-quantity-cost-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional lime-green choli standing in a bright half-painted living room, holding a paint roller and a colour swatch fan, paint tins labelled with litre marks beside a glowing tablet showing litres, primer, putty and a cost total, a fresh teal accent wall behind her; bold clean typography at top: "BUY THE RIGHT PAINT. NOT EXTRA.", tool title "Paint Quantity & Cost Calculator", bullet highlights: "Walls + Ceiling • Primer • Putty • Labour Cost • 30 Currencies", and CTA "Search: toolsmaya.com".
