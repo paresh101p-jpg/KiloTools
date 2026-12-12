@@ -835,11 +835,14 @@ function attachShareAndEmbed(tool, workspace) {
 
   const bar = document.createElement('div');
   bar.className = 'maya-share-bar';
-  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border,rgba(128,128,128,.2));align-items:center;';
+  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border,rgba(128,128,128,.2));align-items:center;';
+
+  const uniformBtnStyle = (bg, color, border) =>
+    `height:38px;padding:0 14px;font-size:0.84rem;font-weight:600;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:1 1 155px;cursor:pointer;text-decoration:none;background:${bg};color:${color};border:1.5px solid ${border};transition:transform 0.15s ease,opacity 0.15s ease;`;
+
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';
-  shareBtn.className = 'btn-ghost btn-sm';
-  shareBtn.style.cssText = 'white-space:nowrap;border-radius:10px;padding:7px 13px;font-size:0.84rem;font-weight:600;';
+  shareBtn.style.cssText = uniformBtnStyle('rgba(79,70,229,0.12)', '#6366f1', '#6366f1');
   shareBtn.textContent = '🔗 Copy Result Link';
   shareBtn.onclick = () => {
     const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
@@ -854,8 +857,7 @@ function attachShareAndEmbed(tool, workspace) {
 
   const shareToolBtn = document.createElement('button');
   shareToolBtn.type = 'button';
-  shareToolBtn.className = 'btn-ghost btn-sm';
-  shareToolBtn.style.cssText = 'white-space:nowrap;border-radius:10px;padding:7px 13px;font-size:0.84rem;font-weight:600;';
+  shareToolBtn.style.cssText = uniformBtnStyle('rgba(2,132,199,0.12)', '#0ea5e9', '#0ea5e9');
   shareToolBtn.textContent = '🚀 Share';
   shareToolBtn.onclick = async () => {
     const url = `${location.origin}/?tool=${tool.slug}`;
@@ -867,15 +869,165 @@ function attachShareAndEmbed(tool, workspace) {
     setTimeout(() => { shareToolBtn.textContent = '🚀 Share'; }, 2000);
   };
 
+  const suggestBtn = document.createElement('button');
+  suggestBtn.type = 'button';
+  suggestBtn.style.cssText = uniformBtnStyle('rgba(124,58,237,0.12)', '#8b5cf6', '#8b5cf6');
+  suggestBtn.textContent = '💡 Suggest Tool';
+  suggestBtn.onclick = () => openSuggestModal(tool);
+
   bar.append(shareBtn);
   const guideLink = document.getElementById('tool-guide-link');
   const bookmarkBtn = document.getElementById('tool-bookmark-btn');
   const reportBtn = document.getElementById('report-issue-btn');
   const reportStatus = document.getElementById('report-status');
-  [guideLink, bookmarkBtn, shareToolBtn, reportBtn, reportStatus].forEach((el) => {
+
+  if (guideLink) guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.12)', '#10b981', '#10b981');
+  if (bookmarkBtn) bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.12)', '#f59e0b', '#f59e0b');
+  if (reportBtn) reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.12)', '#f43f5e', '#f43f5e');
+
+  [guideLink, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
     if (el) bar.appendChild(el);
   });
   workspace.appendChild(bar);
+}
+
+function openSuggestModal(tool) {
+  const existing = document.getElementById('maya-suggest-modal');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'maya-suggest-modal';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
+
+  const card = document.createElement('div');
+  card.style.cssText = 'background:var(--bg,#111827);color:var(--text,#f9fafb);border:1px solid var(--border,rgba(255,255,255,0.15));border-radius:16px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.4);';
+
+  const header = document.createElement('div');
+  header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;';
+  const title = document.createElement('h3');
+  title.textContent = '💡 Suggest a Tool';
+  title.style.cssText = 'margin:0;font-size:1.15rem;font-weight:700;';
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.textContent = '✕';
+  closeBtn.style.cssText = 'background:transparent;border:none;color:var(--text,#f9fafb);font-size:1.2rem;cursor:pointer;padding:4px 8px;';
+  closeBtn.onclick = () => overlay.remove();
+  header.append(title, closeBtn);
+
+  const tabs = document.createElement('div');
+  tabs.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;';
+  const tabThis = document.createElement('button');
+  tabThis.type = 'button';
+  tabThis.textContent = 'Suggest This Tool';
+  const tabNew = document.createElement('button');
+  tabNew.type = 'button';
+  tabNew.textContent = 'Suggest New Tool';
+
+  let mode = 'this';
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;';
+
+  const descInput = document.createElement('textarea');
+  descInput.rows = 4;
+  descInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;resize:vertical;';
+
+  const emailInput = document.createElement('input');
+  emailInput.type = 'email';
+  emailInput.placeholder = 'Your email (optional, for reply)';
+  emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
+
+  const statusMsg = document.createElement('div');
+  statusMsg.style.cssText = 'font-size:0.88rem;margin-bottom:10px;min-height:20px;font-weight:600;';
+
+  const syncTabs = () => {
+    const activeStyle = 'padding:9px 10px;border-radius:10px;font-size:0.85rem;font-weight:700;cursor:pointer;background:#7c3aed;color:#fff;border:1.5px solid #8b5cf6;';
+    const idleStyle = 'padding:9px 10px;border-radius:10px;font-size:0.85rem;font-weight:600;cursor:pointer;background:transparent;color:var(--text,#f9fafb);border:1.5px solid var(--border,rgba(128,128,128,0.3));';
+    tabThis.style.cssText = mode === 'this' ? activeStyle : idleStyle;
+    tabNew.style.cssText = mode === 'new' ? activeStyle : idleStyle;
+    if (mode === 'this') {
+      nameInput.value = tool.name || '';
+      nameInput.readOnly = true;
+      nameInput.style.opacity = '0.8';
+      descInput.placeholder = 'What should be fixed or added to this tool?';
+    } else {
+      nameInput.value = '';
+      nameInput.readOnly = false;
+      nameInput.style.opacity = '1';
+      nameInput.placeholder = 'Enter new tool name...';
+      descInput.placeholder = 'Describe what kind of tool you want and its features...';
+    }
+  };
+
+  tabThis.onclick = () => { mode = 'this'; syncTabs(); };
+  tabNew.onclick = () => { mode = 'new'; syncTabs(); };
+  tabs.append(tabThis, tabNew);
+  syncTabs();
+
+  const submitBtn = document.createElement('button');
+  submitBtn.type = 'button';
+  submitBtn.textContent = 'Submit Suggestion';
+  submitBtn.style.cssText = 'width:100%;padding:11px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;';
+
+  submitBtn.onclick = async () => {
+    const tName = nameInput.value.trim();
+    const details = descInput.value.trim();
+    const userEmail = emailInput.value.trim();
+    if (!tName || !details) {
+      statusMsg.style.color = '#f43f5e';
+      statusMsg.textContent = 'Please fill in both Tool Name and Details.';
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    statusMsg.textContent = '';
+
+    const typeLabel = mode === 'new' ? 'NEW TOOL SUGGESTION' : 'EXISTING TOOL UPDATE / FIX';
+    const subject = `[Tools Maya] ${mode === 'new' ? 'New Tool' : 'Update Tool'}: ${tName}`;
+    const htmlBody = `
+      <h2>${typeLabel}</h2>
+      <p><strong>Tool Name:</strong> ${tName.replace(/</g, '&lt;')}</p>
+      <p><strong>Current Page:</strong> ${location.href}</p>
+      <p><strong>From Email:</strong> ${userEmail ? userEmail.replace(/</g, '&lt;') : 'Not provided'}</p>
+      <hr/>
+      <p><strong>Suggestion Details:</strong></p>
+      <p>${details.replace(/</g, '&lt;').replace(/\n/g, '<br/>')}</p>
+    `;
+
+    try {
+      const payload = {
+        from: 'Tools Maya <onboarding@resend.dev>',
+        to: ['Paresh101p@gmail.com'],
+        subject,
+        html: htmlBody
+      };
+      if (userEmail) payload.reply_to = userEmail;
+
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer re_aHYCMjoZ_Fmk7jE2D7fSaug3oJCTTnaTH',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      statusMsg.style.color = '#10b981';
+      statusMsg.textContent = '✅ Submit ho gaya! Thank you for your suggestion.';
+      submitBtn.textContent = 'Submitted ✓';
+      setTimeout(() => overlay.remove(), 1800);
+    } catch (err) {
+      statusMsg.style.color = '#f43f5e';
+      statusMsg.textContent = 'Could not send right now. Please try again.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Suggestion';
+    }
+  };
+
+  card.append(header, tabs, nameInput, descInput, emailInput, statusMsg, submitBtn);
+  overlay.appendChild(card);
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
 }
 
 function renderRelatedTools(current) {
