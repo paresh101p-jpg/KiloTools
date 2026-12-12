@@ -1151,3 +1151,37 @@ body {
     white-space: nowrap;
   }
 }
+
+/* Uniform height for icon, category chip, and Open button in tool card top row */
+.tc-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tc-top .tc-ico {
+  width: 32px !important;
+  height: 32px !important;
+  flex-shrink: 0;
+}
+.tc-top .tc-tags {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+.tc-top .tc-chip {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tc-top .tc-open {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
