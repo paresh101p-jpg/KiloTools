@@ -843,14 +843,33 @@ function attachShareAndEmbed(tool, workspace) {
   shareBtn.type = 'button';
   shareBtn.style.cssText = uniformBtnStyle('rgba(79,70,229,0.14)', '#3730a3', '#4f46e5');
   shareBtn.textContent = '🔗 Copy Result Link';
-  shareBtn.onclick = () => {
-    const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
-      (f.type === 'checkbox' || f.type === 'radio') ? f.checked : f.value
-    );
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(vals))));
-    const url = `${location.origin}/?tool=${tool.slug}&s=${encodeURIComponent(encoded)}`;
-    navigator.clipboard?.writeText(url);
-    shareBtn.textContent = '✅ Link Copied!';
+  shareBtn.onclick = async () => {
+    let url = `${location.origin}/?tool=${tool.slug}`;
+    try {
+      const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
+        (f.type === 'checkbox' || f.type === 'radio') ? f.checked : f.value
+      );
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(vals))));
+      url = `${location.origin}/?tool=${tool.slug}&s=${encodeURIComponent(encoded)}`;
+    } catch {}
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {}
+    }
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { copied = document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+    shareBtn.textContent = copied ? '✅ Link Copied!' : '❌ Copy Failed';
     setTimeout(() => { shareBtn.textContent = '🔗 Copy Result Link'; }, 2000);
   };
 
