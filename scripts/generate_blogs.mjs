@@ -262,6 +262,36 @@ for (const tool of targetTools) {
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
+  <style>
+    @media (max-width: 768px) {
+      article, .tool-workspace, main.container {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      table {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        display: block !important;
+      }
+      table th, table td {
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+      img, svg, video, iframe {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+      pre, code {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">

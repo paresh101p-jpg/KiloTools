@@ -17,6 +17,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which hash should I use?","acceptedAnswer":{"@type":"Answer","text":"SHA-256 is the safe default for integrity checks and signatures. MD5 and SHA-1 are included only for compatibility with legacy checksums — both are broken for security purposes."}},{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read in the browser and hashed locally; nothing is transmitted."}},{"@type":"Question","name":"What is HMAC used for?","acceptedAnswer":{"@type":"Answer","text":"HMAC signs a message with a shared secret, which is how many webhooks and APIs prove a request really came from them."}},{"@type":"Question","name":"Why do I get a not supported message for SHA-3?","acceptedAnswer":{"@type":"Answer","text":"SHA-3 and BLAKE2 are not exposed by every browser Web Crypto build. The tool reports that honestly rather than showing a fake digest."}},{"@type":"Question","name":"Can I hash many files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select multiple files, get a table of results, and export it as CSV for your release notes."}},{"@type":"Question","name":"Does Base64 output change the hash?","acceptedAnswer":{"@type":"Answer","text":"No. It is the same bytes in a different encoding, so the value is identical once decoded."}},{"@type":"Question","name":"Is Hash & Checksum Generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hash & Checksum Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums — all in your browser.","url":"https://toolsmaya.com/?tool=hash-checksum-generator","image":"https://toolsmaya.com/assets/og/tool-hash-checksum-generator.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://toolsmaya.com/blog/"},{"@type":"ListItem","position":3,"name":"Hash & Checksum Generator","item":"https://toolsmaya.com/blog/hash-checksum-generator"}]}</script>
+  <style>
+    @media (max-width: 768px) {
+      article, .tool-workspace, main.container {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      table {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        display: block !important;
+      }
+      table th, table td {
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+      img, svg, video, iframe {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+      pre, code {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+      }
+    }
+  </style>
 
   <!-- seo:enhanced -->
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -45,7 +75,7 @@
       </div>
     </div>
   </header>
-  <main class="container" style="padding:32px 16px;max-width:820px;">
+  <main class="container" style="padding:24px 16px;">
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">Developer &amp; Security</span>

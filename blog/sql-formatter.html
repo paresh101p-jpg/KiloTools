@@ -17,6 +17,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my SQL query sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All tokenization and formatting happen 100% locally in your browser. Your table names, queries, and schemas never leave your device."}},{"@type":"Question","name":"Which SQL dialects are supported?","acceptedAnswer":{"@type":"Answer","text":"You can format Standard SQL, PostgreSQL, MySQL, and SQLite queries including JOINs, CTEs (WITH), subqueries, and comments."}},{"@type":"Question","name":"Can I minify SQL queries as well?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click the Minify button to strip comments and extra whitespace into a compact single-line query."}},{"@type":"Question","name":"Can I change keyword casing to lowercase?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Keywords dropdown to switch between UPPERCASE, lowercase, or Preserve original casing."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, the tool works completely offline in your browser with no sign-up or ads."}},{"@type":"Question","name":"Is SQL Formatter & Beautifier really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}},{"@type":"Question","name":"Does SQL Formatter & Beautifier upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. The tool runs in your browser and does not send your inputs to a Tools Maya server."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SQL Formatter & Beautifier","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Format, beautify, and minify SQL queries 100% client-side with dialect, indentation, and keyword casing options.","url":"https://toolsmaya.com/?tool=sql-formatter","image":"https://toolsmaya.com/assets/og/tool-sql-formatter.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://toolsmaya.com/blog/"},{"@type":"ListItem","position":3,"name":"SQL Formatter & Beautifier","item":"https://toolsmaya.com/blog/sql-formatter"}]}</script>
+  <style>
+    @media (max-width: 768px) {
+      article, .tool-workspace, main.container {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      table {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        display: block !important;
+      }
+      table th, table td {
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+      img, svg, video, iframe {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+      pre, code {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+      }
+    }
+  </style>
 
   <!-- seo:enhanced -->
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -45,7 +75,7 @@
       </div>
     </div>
   </header>
-  <main class="container" style="padding:32px 16px;max-width:820px;">
+  <main class="container" style="padding:24px 16px;">
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">Developer &amp; Security</span>

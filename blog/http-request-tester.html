@@ -17,6 +17,36 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my API token or data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The request goes directly from your browser to the endpoint you enter. Tokens, headers, history and collections are stored only in your browser localStorage on this device."}},{"@type":"Question","name":"Why do I get a CORS or network error?","acceptedAnswer":{"@type":"Answer","text":"Browsers block cross-origin requests when the target server does not send CORS headers. That is a server-side policy, not a bug in the tool. Public CORS-friendly APIs (like jsonplaceholder.typicode.com) work instantly; for locked-down APIs use a server-side proxy or run the call from your backend."}},{"@type":"Question","name":"Does it support OAuth 2.0?","acceptedAnswer":{"@type":"Answer","text":"Yes for the common case: paste an OAuth 2.0 access token you already have and it is sent as a Bearer token. Full OAuth redirect/token-exchange flows require a server callback, so they are outside a 100% client-side tool."}},{"@type":"Question","name":"Can I test GraphQL endpoints?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the GraphQL tab to write a query and variables, then apply it — the tool builds the {query, variables} JSON body and sends a POST for you."}},{"@type":"Question","name":"What are environments and variables?","acceptedAnswer":{"@type":"Answer","text":"Environments let you keep sets of values (like baseUrl or token). Reference them as {{name}} anywhere in the URL, headers or body and switch environments to retarget the same request."}},{"@type":"Question","name":"Can I replay or share a request?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every send is logged to local History, and you can save named requests into Collections. Use Copy as cURL to share an exact, runnable command with teammates."}},{"@type":"Question","name":"Is HTTP Request Tester really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HTTP Request Tester","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Test HTTP APIs from your browser with environments/variables, OAuth2/Bearer/Basic/API key auth, GraphQL mode, response visualizer (JSON table, hex, headers), cURL export, and local history & collections. 100% private.","url":"https://toolsmaya.com/?tool=http-request-tester","image":"https://toolsmaya.com/assets/og/tool-http-request-tester.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://toolsmaya.com/blog/"},{"@type":"ListItem","position":3,"name":"HTTP Request Tester","item":"https://toolsmaya.com/blog/http-request-tester"}]}</script>
+  <style>
+    @media (max-width: 768px) {
+      article, .tool-workspace, main.container {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      table {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        display: block !important;
+      }
+      table th, table td {
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+      img, svg, video, iframe {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+      pre, code {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+      }
+    }
+  </style>
 
   <!-- seo:enhanced -->
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -45,7 +75,7 @@
       </div>
     </div>
   </header>
-  <main class="container" style="padding:32px 16px;max-width:820px;">
+  <main class="container" style="padding:24px 16px;">
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">Developer &amp; Security</span>
