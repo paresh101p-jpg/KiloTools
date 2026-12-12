@@ -5106,6 +5106,41 @@ export const TOOL_CONTENT = {
       result: 'The tool finds all 120 labels, cuts each one above the invoice heading, and sorts them by SKU so the printout matches the packing table. Two rolls a week are saved, no barcode is clipped, and the invoices can be exported as a separate PDF for the accountant.'
     }
   },
+  'wedding-budget-calculator': {
+    tagline: 'Wedding budget planner — category breakdown, planned vs actual, deposits, per-head guest cost and CSV export.',
+    intro: [
+      'A wedding budget can spiral quickly when costs are spread across a dozen vendors and no one is tracking the total. This wedding budget calculator lets you set a total budget and guest count, then split the money across venue, catering, attire, photography, flowers, music, invitations, rings, transportation, cake, favors and miscellaneous. Every category shows planned versus actual spend, the remaining amount, and its share of the total budget as a percentage.',
+      'Enter your total budget and expected guest count to see the per-head cost right away. As you fill in planned and actual amounts for each category, the totals, balance due and deposit tracking recalculate instantly. Export the full breakdown as CSV, or copy a shareable result link to save your scenario. Everything runs in your browser — no account, no uploads, no sign-up.'
+    ],
+    features: [
+      ['Total budget and guest count', 'Set your overall wedding budget and guest list size to see the per-head cost immediately.'],
+      ['Twelve budget categories', 'Venue, catering, attire, photography, flowers, music, invitations, rings, transportation, cake, favors and miscellaneous — each with its own planned, actual and deposit fields.'],
+      ['Planned vs actual tracking', 'Compare what you planned to spend against what you actually spent, with a remaining balance per category and color-coded over-budget warnings.'],
+      ['Deposit and balance tracking', 'Record deposits paid per vendor and see the total balance still due across the whole wedding.'],
+      ['Percentage of budget', 'Each category shows its share of the total budget so you can spot where spending is concentrated.'],
+      ['CSV export', 'Download the complete category breakdown as a CSV file for your records or to share with a planner.'],
+      ['Shareable result link', 'Copy a link that encodes your entire budget scenario so you can reopen it later or send it to a partner.'],
+      ['Currency selector', 'Choose USD, INR, EUR, GBP, CAD or AUD — all amounts format with the right symbol and locale.'],
+      ['100% local and private', 'Every calculation happens in your browser tab. Nothing is uploaded, stored or sent to a server.']
+    ],
+    steps: [
+      'Enter your total wedding budget and the expected number of guests.',
+      'Review the per-head cost that appears at the top of the page.',
+      'Fill in the planned amount for each category — venue, catering, attire and so on.',
+      'Update the actual amount as you receive vendor quotes and make bookings.',
+      'Record any deposits paid so you can see the total balance still due.',
+      'Export the breakdown to CSV or copy the result link to save your scenario.'
+    ],
+    faqs: [
+      ['Is the wedding budget calculator free?', 'Yes. There is no account, no watermark and no limit on how many budgets you can plan.'],
+      ['Is my wedding data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server and nothing is stored beyond your own device.'],
+      ['How is per-head cost calculated?', 'It divides your total actual spend by your guest count, so you can see the cost per invited guest at a glance.'],
+      ['Can I track deposits?', 'Yes. Each category has a deposit field, and the page shows the total balance still due after deposits.'],
+      ['Can I export my budget?', 'Yes. Press Export CSV to download the full category breakdown as a spreadsheet-friendly file.'],
+      ['Can I share my budget with my partner?', 'Yes. Copy the result link — it encodes your entire budget scenario so it can be reopened later.'],
+      ['Does it work on a phone?', 'Yes. The layout stacks categories vertically on small screens and every input is touch-friendly.']
+    ]
+  },
   'weekly-study-timetable-generator': {
     tagline: 'Build a weekly study timetable that fits your real available hours.',
     intro: [

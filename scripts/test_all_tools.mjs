@@ -618,6 +618,28 @@ async function runExactTests(page, baseUrl) {
         }
       }
     },
+    {
+      slug: 'wedding-budget-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=wedding-budget-calculator`, { waitUntil: 'networkidle' });
+        // Defaults: planned sum = 33500 (venue 8000 + catering 7000 + attire 3000 + photo 3500 + flowers 2000 +
+        // music 2000 + invites 800 + rings 3000 + transport 1500 + cake 1000 + favors 700 + misc 1000)
+        const planned = (await page.textContent('#wbc-planned') || '').trim();
+        if (!planned.includes('33,500')) {
+          failures.push(`wedding-budget-calculator: default planned should be $33,500, got "${planned}"`);
+        }
+        // Zero actual spend with 150 guests → per-head 0
+        const perHead = (await page.textContent('#wbc-perHead') || '').trim();
+        if (!perHead.includes('0')) {
+          failures.push(`wedding-budget-calculator: default per-head should be 0, got "${perHead}"`);
+        }
+        // Copy result link button present
+        const copy = await page.locator('#wbc-copy-link').count();
+        if (copy !== 1) {
+          failures.push(`wedding-budget-calculator: copy link button missing, got ${copy}`);
+        }
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }
