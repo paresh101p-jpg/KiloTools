@@ -296,7 +296,7 @@ for (const tool of targetTools) {
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="../" class="brand"><img src="../Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
+      <a href="../" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="./" class="btn-ghost" style="text-decoration:none;">Guides</a>
