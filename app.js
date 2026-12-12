@@ -835,10 +835,9 @@ function attachShareAndEmbed(tool, workspace) {
 
   const bar = document.createElement('div');
   bar.className = 'maya-share-bar';
-  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border,rgba(128,128,128,.2));align-items:center;';
 
   const uniformBtnStyle = (bg, color, border) =>
-    `height:38px;padding:0 14px;font-size:0.84rem;font-weight:600;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:1 1 155px;cursor:pointer;text-decoration:none;background:${bg};color:${color};border:1.5px solid ${border};transition:transform 0.15s ease,opacity 0.15s ease;`;
+    `height:38px;padding:0 8px;font-size:0.78rem;font-weight:600;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;box-sizing:border-box;cursor:pointer;text-decoration:none;background:${bg};color:${color};border:1.5px solid ${border};transition:transform 0.15s ease,opacity 0.15s ease;`;
 
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';

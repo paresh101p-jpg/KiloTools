@@ -1199,3 +1199,21 @@ body {
   display: inline-grid;
   place-items: center;
 }
+
+.maya-share-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border, rgba(128, 128, 128, 0.2));
+  align-items: center;
+}
+.maya-share-bar .report-status {
+  grid-column: 1 / -1;
+}
+@media (min-width: 768px) {
+  .maya-share-bar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
