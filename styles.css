@@ -1159,8 +1159,8 @@ body {
   gap: 8px;
 }
 .tc-top .tc-ico {
-  width: 32px !important;
-  height: 32px !important;
+  width: 26px !important;
+  height: 26px !important;
   flex-shrink: 0;
 }
 .tc-top .tc-tags {
@@ -1170,18 +1170,20 @@ body {
   flex: 1;
 }
 .tc-top .tc-chip {
-  height: 32px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 8px;
+  font-size: 0.68rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .tc-top .tc-open {
-  height: 32px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 9px;
+  font-size: 0.74rem;
   flex-shrink: 0;
 }
