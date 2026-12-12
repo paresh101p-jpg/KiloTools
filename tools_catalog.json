@@ -4798,6 +4798,26 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 227,
+      "slug": "text-diff-compare-tool",
+      "name": "Text Diff & Side-by-Side Compare",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/></svg>",
+      "description": "Compare two texts line-by-line to highlight additions and removals with ignore-whitespace and ignore-case options.",
+      "features": [
+        "Line-by-line diff highlighting",
+        "Ignore whitespace & ignore case",
+        "Download diff report (.txt)",
+        "100% client-side, no upload"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

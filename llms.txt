@@ -230,6 +230,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Audio Trimmer & Cutter](https://toolsmaya.com/?tool=audio-trimmer-cutter): Trim and cut MP3, WAV, OGG, and M4A audio files with a visual waveform, optional fade-in/out, and instant WAV export in your browser.
 - [JSON to TypeScript & Zod Converter](https://toolsmaya.com/?tool=json-to-typescript-zod-converter): Convert any JSON payload into clean TypeScript interfaces, types, or Zod validation schemas instantly in your browser.
 - [PDF Splitter & Page Extractor](https://toolsmaya.com/?tool=pdf-splitter-page-extractor): Split PDFs by page range or extract selected pages with HD previews, Skip/Delete controls, and 100% client-side privacy.
+- [Text Diff & Side-by-Side Compare](https://toolsmaya.com/?tool=text-diff-compare-tool): Compare two texts line-by-line to highlight additions and removals with ignore-whitespace and ignore-case options.
 
 ## Guides
 
@@ -239,6 +240,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [PDF Splitter & Page Extractor: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pdf-splitter-page-extractor): Guide: Split PDFs by page range or extract selected pages with HD previews, Skip/Delete controls, and 100% client-side privacy. Free, private and instant.
 - [Social Media Character Counter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/social-media-character-counter-multi-platform): Guide: Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress.
 - [Social Media Safe Zone & Crop Previewer Guide | Tools Maya](https://toolsmaya.com/blog/social-media-safe-zone-previewer): Guide: Preview Instagram Reels, YouTube Shorts, TikTok, Stories, and Thumbnails with UI safe-zone overlays and export cropped PNGs locally. Free, private.
+- [Text Diff & Side-by-Side Compare: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/text-diff-compare-tool): Guide: Compare two texts line-by-line to highlight additions and removals with ignore-whitespace and ignore-case options. Free, private and instant.
 - [Wedding Budget Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/wedding-budget-calculator): Guide: Plan your wedding budget by category — venue, catering, attire, photography, flowers, music, invitations, rings, transportation, cake and favors..
 - [A/B Test Significance Calculator with Revenue Impact Guide](https://toolsmaya.com/blog/ab-test-significance-calculator-with-revenue-impact): Guide: Run a two-tailed two-proportion z-test on A/B test results: conversion rates, relative uplift, z-score, p-value, confidence interval, significance.
 - [Cumulative GPA Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/cumulative-gpa-calculator): Guide: Calculate your cumulative GPA across multiple courses and semesters. Add courses with credits and letter grades, pick a 4.0 / 4.33 / 5.0 weighted /.
