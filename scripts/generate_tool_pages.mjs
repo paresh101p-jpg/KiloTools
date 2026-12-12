@@ -37,7 +37,8 @@ const CAT_COLORS = {
   'US Finance & Tax': ['#3b82f6', '#06b6d4'],
   'General Utilities': ['#8b5cf6', '#ec4899'],
   'Gaming & Fun': ['#f43f5e', '#8b5cf6'],
-  'Social Media & Creators': ['#fb7185', '#f43f5e']
+  'Social Media & Creators': ['#fb7185', '#f43f5e'],
+  'Freelancers & Agencies': ['#14b8a6', '#22c55e']
 };
 
 function relatedFor(tool, count = 4) {

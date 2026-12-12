@@ -1281,6 +1281,71 @@ const TARGETED = {
       message: 'concrete: 10x10 ft x 4 in with 10% waste = 1.36 yd³, 62 bags, $372',
       actual: `volume=${text(volume)}; bags=${text(bags)}; cost=${text(bagCost)}`
     };
+  },
+  'freelance-rate-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); }
+    };
+    const text = (sel) => ((container.querySelector(sel) || {}).textContent || '').trim();
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+
+    if (!container.querySelector('#fr-target')) return { ok: true, message: 'skipped: rate UI missing' };
+
+    // Clean case: 100k take-home, 0 overhead, 20% tax, 10% buffer,
+    // 50 weeks x 40 hrs x 50% billable = 1,000 billable hours.
+    set('#fr-target', 100000);
+    set('#fr-expenses', 0);
+    set('#fr-tax', 20);
+    set('#fr-profit', 10);
+    set('#fr-weeks', 50);
+    set('#fr-hours', 40);
+    set('#fr-util', 50);
+    set('#fr-day', 8);
+    set('#fr-proj-hours', 10);
+    set('#fr-proj-risk', 0);
+    set('#fr-proj-rush', 0);
+    set('#fr-proj-deposit', 50);
+
+    const hourly = numOf('#fr-out-hourly');
+    const day = numOf('#fr-out-day');
+    const revenue = numOf('#fr-out-revenue');
+    const billable = numOf('#fr-out-billable-hours');
+    const quote = numOf('#fr-out-quote');
+    const deposit = numOf('#fr-out-deposit');
+
+    // Country preset should rewrite the editable tax field.
+    const preset = container.querySelector('#fr-tax-preset');
+    if (preset) { preset.value = 'GB'; fire(preset, 'change'); }
+    const presetTax = container.querySelector('#fr-tax') ? container.querySelector('#fr-tax').value : '';
+
+    // Currency only reformats; the maths must not change.
+    const beforeSwitch = numOf('#fr-out-hourly');
+    set('#fr-currency', 'INR');
+    const afterSwitch = numOf('#fr-out-hourly');
+    const inrText = text('#fr-out-hourly');
+
+    const ok =
+      near(hourly, 142.86, 0.02) &&
+      near(day, 1142.86, 0.02) &&
+      near(revenue, 142857.14, 0.02) &&
+      near(billable, 1000, 0.01) &&
+      near(quote, 1428.57, 0.02) &&
+      near(deposit, 714.29, 0.02) &&
+      presetTax === '32' &&
+      near(beforeSwitch, afterSwitch, 0.001) &&
+      inrText.includes('₹');
+
+    return {
+      ok,
+      message: 'freelance rate: $142.86/hr, $1,142.86 day, quote $1,428.57, GB preset 32%, INR display',
+      actual: `hourly=${hourly}; day=${day}; revenue=${revenue}; billable=${billable}; quote=${quote}; deposit=${deposit}; presetTax=${presetTax}; inr=${inrText}`
+    };
   }
 };
 

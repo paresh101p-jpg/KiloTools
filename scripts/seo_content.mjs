@@ -5583,6 +5583,45 @@ export const TOOL_CONTENT = {
       scenario: 'A seller priced a 39.99 USD necklace identically on Amazon FBA and Etsy and assumed both paid roughly the same. Running the numbers with a 12 USD product cost, 4.50 USD shipping, 3% refunds and 5 USD ad cost per order showed 6.29 USD profit on Amazon after the referral and fulfilment fees, but 13.04 USD on Etsy — more than double.',
       result: 'The seller kept Amazon for discovery but pushed repeat buyers to the Etsy listing and a Shopify store, and monthly profit rose by roughly 470 USD at the same 100 orders without increasing ad spend.'
     }
+  },
+  'freelance-rate-calculator': {
+    tagline: 'Turn the take-home income you want into the hourly, day and project rate that actually gets you there.',
+    intro: [
+      'Most freelance rate advice starts with what other people charge, which is how freelancers end up busy, tired and underpaid. The honest starting point is the opposite: decide what you need to take home, add the tax and overhead that come out before it reaches you, and divide by the hours you can genuinely bill. That number is your floor — and it is usually much higher than the rate quoted in forums or in a client’s first offer.',
+      'This calculator does that arithmetic with the details freelancers actually face: unpaid holiday weeks, admin and sales hours that never reach an invoice, income tax plus self-employment or social contributions, a profit buffer for slow months, and a project quote that leaves room for revisions. Change one input and every figure updates, including how far your current rate sits from the target. It runs entirely in your browser, in 45 currencies, with country tax presets as a starting point.'
+    ],
+    features: [
+      ['Rate from real take-home pay', 'Enter the money you want in your pocket after tax, and the calculator works backwards to the invoice revenue and hourly rate that produce it.'],
+      ['Utilization instead of wishful hours', 'Working weeks, weekly hours and a billable percentage turn 40-hour weeks into the 25 to 30 hours that can actually be invoiced.'],
+      ['Tax and contribution modelling', 'Set the combined income tax, self-employment and social contribution rate that applies to you, with editable presets for 33 countries.'],
+      ['Day rate, retainer and revenue', 'See the equivalent day rate, weekly revenue, full-time monthly retainer and annual invoice total from the same numbers.'],
+      ['Project quotes with buffers', 'Estimate billable hours, add a scope-risk buffer and an optional rush uplift, then split the quote into an upfront deposit and the balance on delivery.'],
+      ['Coverage bar for your current rate', 'Type what you charge today and see the percentage of your target it covers, the gap per hour, and the raise or extra billable hours needed to close it.'],
+      ['45 currencies, nothing uploaded', 'Format every figure in your own currency without any conversion, and keep the whole plan on your device — no account, no email, no upload.']
+    ],
+    steps: [
+      'Choose your currency and enter the annual take-home income you want after tax.',
+      'Add your yearly business expenses: software, hardware, insurance, accounting, coworking, professional fees.',
+      'Pick a country tax preset or type your own combined tax and contribution rate, then set the profit buffer you want to keep for slow months and reinvestment.',
+      'Enter how many weeks you will work, hours per week and the percentage of those hours that can be billed — admin, proposals and learning do not count.',
+      'Read your minimum hourly rate, day rate, monthly retainer and the comparison bar against what you charge today.',
+      'Quote a project: add the estimated hours, a scope-risk buffer, a rush uplift if the client needs it sooner, and the deposit percentage you require.'
+    ],
+    faqs: [
+      ['Is this the rate I should charge every client?', 'It is your floor, not a ceiling. The number is what your target income requires given your billable hours, tax, overhead and profit buffer. Specialised, high-demand skills can and should go above it; discounting below it means giving up part of your own income.'],
+      ['What is a realistic billable utilization percentage?', 'Solo freelancers usually bill 55 to 70 percent of their working hours, because sales calls, proposals, invoicing, admin and learning are unpaid. Small agencies that separate sales from delivery often reach 75 to 85 percent for delivery staff. Start with 65 percent and adjust to your own time log.'],
+      ['Why is this rate higher than what other freelancers quote?', 'People who quote 30 USD an hour often bill far more hours, skip tax, insurance and retirement, or quietly work evenings for free. Once tax, expenses, unpaid admin time and a profit buffer are included, a comfortable take-home needs a much higher sticker rate.'],
+      ['What should the tax percentage include?', 'Combined income tax plus self-employment or social contributions on your profit — for example US self-employment tax, UK National Insurance, or continental European social charges. Sales tax, VAT and GST are not included, because you collect them from clients and pass them on; they are not your income.'],
+      ['Does changing the currency convert the numbers?', 'No. The currency option only changes the symbol and formatting of the amounts you type. No exchange rate is applied and no data leaves your browser; convert yourself if you invoice in a different currency.'],
+      ['Can I use the monthly retainer figure for a part-time client?', 'The retainer shown is for your full target workload. For a part-time client, multiply the hourly rate by the billable hours per month you will reserve for them, and keep the unused capacity in mind when you agree to a low retainer.'],
+      ['Is my income data uploaded anywhere?', 'No. The calculation runs in your browser tab only, with no server, account or tracking of the values you enter. The page also works offline once loaded.'],
+      ['Does it work on a phone?', 'Yes. Inputs stack into a single column, the breakdown table scrolls sideways instead of shrinking, and Tools Maya can be installed as a web app for quick access.']
+    ],
+    caseStudy: {
+      title: 'A freelance designer found a 38% gap between the market rate and the rate she needed',
+      scenario: 'A designer wanted 60,000 USD take-home and spent 7,200 USD a year on software, insurance and accounting, with roughly 30% going to income tax and self-employment contributions. She worked 46 weeks at 40 hours with a 65% billable rate — about 1,196 billable hours — but quoted 65 USD an hour because that is what peers quoted. The calculator put her floor near 94 USD an hour and a 562 USD day rate before any profit buffer.',
+      result: 'She moved new clients to a 95 USD hourly and 550 USD day rate, kept two long-standing clients on their old rate for three months, and crossed her income target within two quarters at the same number of working hours. The written scope and revision buffer in each quote did more for client acceptance than the price change itself.'
+    }
   }
 };
 

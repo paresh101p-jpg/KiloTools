@@ -4903,6 +4903,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 232,
+      "slug": "freelance-rate-calculator",
+      "name": "Freelance Rate & Profit Calculator",
+      "category": "Freelancers & Agencies",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v10M9.5 9.5h3.5a1.8 1.8 0 0 1 0 3.6H9.5\"/></svg>",
+      "description": "Turn the take-home income you want into a real freelance hourly, day, retainer and project rate using actual billable hours, tax, overhead and profit.",
+      "features": [
+        "True hourly rate from target take-home income",
+        "Billable utilization, holidays and admin hours counted",
+        "Editable tax plus self-employment contribution rate",
+        "Day rate, weekly, monthly retainer and annual revenue",
+        "Project quote with scope-risk buffer, rush uplift and deposit",
+        "Coverage bar comparing your current rate with the target",
+        "45 world currencies plus country tax presets"
+      ],
+      "searchVolume": 20000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }
