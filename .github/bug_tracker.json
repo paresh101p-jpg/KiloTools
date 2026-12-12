@@ -3049,7 +3049,7 @@
       "id": "5d4c5ea9b675",
       "status": "open",
       "foundAt": "2026-12-12T06:04:03.722Z",
-      "lastSeenAt": "2026-12-12T07:59:49.235Z"
+      "lastSeenAt": "2026-12-12T08:01:48.621Z"
     },
     {
       "type": "tool",
@@ -3751,7 +3751,7 @@
       "id": "b01ff20699d9",
       "status": "open",
       "foundAt": "2026-12-12T07:04:34.905Z",
-      "lastSeenAt": "2026-12-12T07:59:49.235Z"
+      "lastSeenAt": "2026-12-12T08:01:48.621Z"
     },
     {
       "type": "tool",
@@ -4202,7 +4202,7 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-12T07:59:49.235Z",
+  "updatedAt": "2026-12-12T08:01:48.621Z",
   "summary": {
     "open": 2,
     "security": 0,
@@ -4212,13 +4212,13 @@
     "high": 1
   },
   "lastAuditFiles": {
-    "js": 256,
-    "html": 462
+    "js": 257,
+    "html": 464
   },
   "lastFunctionalTests": {
-    "tested": 226,
-    "mounted": 226,
-    "interacted": 226,
+    "tested": 227,
+    "mounted": 227,
+    "interacted": 227,
     "failures": 1
   }
 }
