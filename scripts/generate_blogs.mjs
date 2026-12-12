@@ -100,7 +100,8 @@ const CAT_COLORS = {
   'Freelancers & Agencies': ['#14b8a6', '#22c55e'],
   'Accounting & Bookkeeping': ['#0ea5e9', '#6366f1'],
   'Invoice & Billing': ['#f59e0b', '#ef4444'],
-  'HR & Payroll': ['#6366f1', '#a855f7']
+  'HR & Payroll': ['#6366f1', '#a855f7'],
+  'Real Estate & Property': ['#0891b2', '#22c55e']
 };
 
 for (const tool of targetTools) {

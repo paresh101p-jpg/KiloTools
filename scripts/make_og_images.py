@@ -39,6 +39,7 @@ ACCENTS = {
     "Accounting & Bookkeeping": "#38bdf8",
     "Invoice & Billing": "#fbbf24",
     "HR & Payroll": "#a78bfa",
+    "Real Estate & Property": "#22d3ee",
     "Tools Maya": "#818cf8",
 }
 

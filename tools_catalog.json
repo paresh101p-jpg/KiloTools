@@ -4995,6 +4995,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 236,
+      "slug": "stamp-duty-registration-calculator",
+      "name": "Stamp Duty & Property Registration Cost Calculator (India)",
+      "category": "Real Estate & Property",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
+      "description": "Add up stamp duty, metro cess, registration, GST and legal charges on the higher of the agreement value and circle rate, then see the home loan, down payment and cash needed on registration day.",
+      "features": [
+        "Stamp duty on the higher of agreement value and circle rate",
+        "Indicative editable presets for 12 states",
+        "Metro cess and under-construction GST",
+        "Registration, legal and franking charges",
+        "Home loan, down payment and upfront cash",
+        "Full cost table with CSV export",
+        "100% client-side and offline"
+      ],
+      "searchVolume": 55000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

@@ -1555,6 +1555,83 @@ const TARGETED = {
       message: 'gratuity: 288461.54 default, 250000 uncovered, 317307.69 rounded, cap taxable 1423076.92',
       actual: `gratuity=${gratuity}; leave=${leave}; total=${total}; years=${years}; exempt=${exempt}; taxable=${taxable}; rows=${rows}; uncovered=${uncoveredGratuity}; rounded=${roundedGratuity}; leave30=${leaveAt30}; big=${bigLeave}/${bigExempt}/${bigTaxable}; short=${shortGratuity}/${shortStatus.slice(0, 30)}`
     };
+  },
+  'stamp-duty-registration-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); fire(el, 'change'); }
+    };
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const text = (sel) => ((container.querySelector(sel) || {}).textContent || '').trim();
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+
+    if (!container.querySelector('#sd-agreement')) return { ok: true, message: 'skipped: stamp duty UI missing' };
+
+    // Defaults: 50,00,000 at 6% + 1% cess + 1% registration + 25,000 misc.
+    const stamp = numOf('#sd-out-stamp');
+    const reg = numOf('#sd-out-reg');
+    const duties = numOf('#sd-out-duties');
+    const total = numOf('#sd-out-total');
+    const loan = numOf('#sd-out-loan');
+    const down = numOf('#sd-out-down');
+    const cash = numOf('#sd-out-cash');
+    const pct = numOf('#sd-out-pct');
+    const rows = container.querySelectorAll('#sd-table tr').length;
+
+    // Circle rate above the agreement value becomes the stamp duty base.
+    set('#sd-circle', 6000000);
+    const circleDuties = numOf('#sd-out-duties');
+    const circleTotal = numOf('#sd-out-total');
+    const circleCash = numOf('#sd-out-cash');
+    const circleStatus = text('#sd-status');
+
+    // GST on an under-construction purchase.
+    set('#sd-circle', 0);
+    set('#sd-gst', 5);
+    const gstDuties = numOf('#sd-out-duties');
+    const gstPct = numOf('#sd-out-pct');
+
+    // Delhi preset drops the metro cess.
+    set('#sd-gst', 0);
+    set('#sd-state', 'DL');
+    const delhiDuties = numOf('#sd-out-duties');
+    const delhiCessText = numOf('#sd-out-extra');
+
+    // No loan means the full price is cash plus duties.
+    set('#sd-loan', 0);
+    const zeroLoanDown = numOf('#sd-out-down');
+    const zeroLoanCash = numOf('#sd-out-cash');
+
+    const ok =
+      near(stamp, 300000, 1) &&
+      near(reg, 50000, 1) &&
+      near(duties, 425000, 1) &&
+      near(total, 5425000, 1) &&
+      near(loan, 4000000, 1) &&
+      near(down, 1000000, 1) &&
+      near(cash, 1425000, 1) &&
+      near(pct, 8.5, 0.01) &&
+      rows === 5 &&
+      near(circleDuties, 505000, 1) &&
+      near(circleTotal, 5505000, 1) &&
+      near(circleCash, 1505000, 1) &&
+      circleStatus.includes('circle rate') &&
+      near(gstDuties, 675000, 1) &&
+      near(gstPct, 13.5, 0.01) &&
+      near(delhiDuties, 375000, 1) &&
+      near(delhiCessText, 0, 0.01) &&
+      near(zeroLoanDown, 5000000, 1) &&
+      near(zeroLoanCash, 5375000, 1);
+
+    return {
+      ok,
+      message: 'stamp duty: 3,00,000 duty, 4,25,000 duties, 14,25,000 cash; circle 5,05,000; GST 6,75,000; Delhi 3,75,000',
+      actual: `stamp=${stamp}; reg=${reg}; duties=${duties}; total=${total}; loan=${loan}; down=${down}; cash=${cash}; pct=${pct}; rows=${rows}; circle=${circleDuties}/${circleTotal}/${circleCash}; gst=${gstDuties}/${gstPct}; delhi=${delhiDuties}/${delhiCessText}; zeroLoan=${zeroLoanDown}/${zeroLoanCash}`
+    };
   }
 };
 

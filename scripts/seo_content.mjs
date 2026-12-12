@@ -5739,6 +5739,45 @@ export const TOOL_CONTENT = {
       scenario: 'A operations manager retired with a last drawn Basic + DA of ₹1,20,000, 25 completed years and 400 unused leave days. The calculator produced ₹17,30,769 of gratuity, fully exempt under the ₹20 lakh limit, and ₹18,46,154 of leave encashment. The leave exemption was capped at 10 months’ salary, ₹12,00,000, leaving ₹6,46,154 taxable.',
       result: 'Knowing the split in advance, the manager asked HR to confirm the TDS treatment and set aside the tax instead of spending the whole cheque. The CSV breakdown also settled a disagreement about how the leave days had been priced.'
     }
+  },
+  'stamp-duty-registration-calculator': {
+    tagline: 'See the full cost of buying a property — stamp duty, registration, GST, loan and the cash you need on the day.',
+    intro: [
+      'The price on the agreement is never the amount you pay to buy a home in India. Stamp duty, registration charges, a metro cess in large cities, GST on under-construction property and a handful of legal fees all land on top, and most of them must be paid before the keys change hands. Buyers usually discover the real number at the sub-registrar’s office, when it is far too late to adjust the budget.',
+      'This calculator builds the whole bill. Stamp duty and registration are charged on the higher of the agreement value and the circle (ready reckoner) rate, so the tool compares the two automatically. Pick an indicative state preset or type your own rates, add the metro cess, GST and legal charges, and set the home loan percentage. You get the total acquisition cost, the loan amount, the down payment and — the figure that actually matters — the cash you need on registration day. Everything is calculated in your browser and the page works offline.'
+    ],
+    features: [
+      ['Circle rate checked automatically', 'Uses the higher of the agreement value and the circle or ready reckoner rate, which is how states actually levy stamp duty.'],
+      ['Twelve state presets', 'Indicative starting rates for Maharashtra, Delhi, Karnataka, Tamil Nadu, Telangana, Uttar Pradesh, Gujarat, Rajasthan, West Bengal, Haryana, Punjab and Kerala — every field stays editable.'],
+      ['Metro cess and GST', 'Add the municipal cess charged in Mumbai, Pune and similar cities, plus 5% or 1% GST for under-construction property.'],
+      ['Every charge in one table', 'Stamp duty, cess, registration, GST and legal costs are itemised with base, rate and amount, then totalled.'],
+      ['Real cash requirement', 'The loan funds a share of the property value, not the duty bill, so the tool adds the down payment and every charge to show the cash you need.'],
+      ['Women-buyer concession ready', 'Many states charge a lower stamp duty for women buyers — enter the discounted rate and the whole calculation follows.'],
+      ['CSV and copyable summary', 'Download the breakdown for your loan application or family budget. Nothing is uploaded and no account is needed.']
+    ],
+    steps: [
+      'Enter the agreement value and, if you know it, the circle or ready reckoner rate for the locality.',
+      'Pick your state to load indicative stamp duty, registration and metro cess rates.',
+      'Adjust the rate fields for your municipal area, buyer category or any state concession.',
+      'Add GST if the property is under construction, and any legal or franking charges.',
+      'Set the home loan percentage your bank has offered.',
+      'Read the total cost, down payment and cash needed on registration day, then download the CSV or copy the summary.'
+    ],
+    faqs: [
+      ['How is stamp duty calculated in India?', 'States charge a percentage of the property value, and the value used is the higher of the agreement value and the circle (ready reckoner) rate. For example, 6% on a ₹50 lakh flat is ₹3 lakh, before registration and any cess. Rates, concessions and cesses differ by state and municipal area, so confirm the current figure locally.'],
+      ['What is the circle rate and why does it matter?', 'The circle rate, also called the ready reckoner rate, is the minimum value the state assigns to a locality. If you agree to buy below it, stamp duty is still charged on the circle rate. That is why an undervalued agreement does not reduce the duty bill, and why the calculator compares both figures.'],
+      ['How much is registration charged?', 'Usually between 0.5% and 4% of the property value, with some states applying a minimum fee or a cap. Tamil Nadu, for example, charges a comparatively high registration percentage, while Telangana charges a low one. Enter the rate that applies to you.'],
+      ['Is GST payable on a property purchase?', 'GST applies only to under-construction property bought from a developer: 5% standard and 1% for affordable housing, with no input tax credit for the buyer. Resale property and ready-to-move projects with a completion certificate do not attract GST.'],
+      ['Do women buyers pay less stamp duty?', 'In several states, yes. Delhi charges 4% for women against 6% for men, Maharashtra offers a 1% concession, and Punjab and Haryana have similar benefits. Joint ownership may get a partial concession. Enter the discounted rate in the stamp duty field to see the saving.'],
+      ['How much cash do I need on registration day?', 'The down payment plus every government and legal charge. A bank typically lends 75–90% of the property value, never the stamp duty, so on a ₹50 lakh flat with a 20% down payment and 8.5% charges you need about ₹14.25 lakh in cash. The calculator shows this figure directly.'],
+      ['Are the state presets exact?', 'No — they are indicative starting points compiled from commonly published rates. Stamp duty changes with state budgets, municipal boundaries and buyer category, and registration fees can have caps or minimums. Always confirm with the sub-registrar or your lawyer, then edit the fields.'],
+      ['Does the calculator store my property details?', 'No. The property value, loan and every rate stay in your browser tab. There is no sign-up, no server and no tracking, and the page keeps working offline once loaded.']
+    ],
+    caseStudy: {
+      title: 'A Mumbai buyer found ₹10.7 lakh of charges hidden behind the ₹80 lakh price',
+      scenario: 'A first-time buyer shortlisted an under-construction flat at ₹80,00,000 in Mumbai. At 6% stamp duty, 1% metro cess, 1% registration, 5% GST and ₹30,000 of legal costs, the calculator showed ₹10,70,000 of charges on top of the price, taking the acquisition cost to ₹90,70,000. With an 80% loan of ₹64,00,000, the down payment was ₹16,00,000 and the cash needed on registration day was ₹26,70,000.',
+      result: 'The buyer had budgeted ₹20 lakh in cash. Seeing the real figure a month before booking let them negotiate a slightly lower price and arrange a family top-up instead of cancelling the booking at the last minute.'
+    }
   }
 };
 
