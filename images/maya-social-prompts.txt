@@ -108,3 +108,8 @@ DATE: 2026-12-12
 TOOL: PDF Splitter & Page Extractor (pdf-splitter-page-extractor)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a vibrant crimson-red choli holding a glowing tablet showing clean PDF page thumbnails with scissors/extract icons in a bright modern office; bold clean typography at top: "SPLIT & EXTRACT PDF PAGES FREE!", tool title "PDF Splitter & Page Extractor", bullet highlights: "HD Page Preview • Skip or Delete Pages • 100% Client-Side", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Text Diff & Side-by-Side Compare (text-diff-compare-tool)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a fresh emerald-teal choli pointing to a split-screen holographic text comparison showing green additions and red removals in a clean modern workspace; bold clean typography at top: "SPOT EVERY TEXT CHANGE INSTANTLY!", tool title "Text Diff & Side-by-Side Compare", bullet highlights: "Line-by-Line Diff • Ignore Case/Space • 100% Free & Private", and CTA "Search: toolsmaya.com".
