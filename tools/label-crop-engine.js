@@ -1248,11 +1248,14 @@ export function mountLabelCropTool(container, marketKey) {
         const cx = cv.getContext('2d');
         cx.fillStyle = '#fff';
         cx.fillRect(0, 0, sw, sh);
+        const rot = ((userRotation % 360) + 360) % 360;
+        const swap = (rot % 180) !== 0;
         chunk.forEach(({ meta, box }, idx) => {
           if (!meta || !meta.thumb) return;
           const r = Math.floor(idx / cols), c = idx % cols;
           const s = meta.thumb.width / meta.pageW;
           const rw = box.w * s, rh = box.h * s;
+          const visRw = swap ? rh : rw, visRh = swap ? rw : rh;
           const customSz = parseLabelSizeIn($('lctLabelSize')?.value);
           let dw, dh, dx, dy;
           if (customSz) {
@@ -1264,13 +1267,23 @@ export function mountLabelCropTool(container, marketKey) {
             dx = pad + c * (dw + gap);
             dy = pad + r * (dh + gap);
           } else {
-            const scale = Math.min(cellW / rw, cellH / rh);
-            dw = rw * scale;
-            dh = rh * scale;
+            const scale = Math.min(cellW / visRw, cellH / visRh);
+            dw = visRw * scale;
+            dh = visRh * scale;
             dx = pad + c * (cellW + gap) + (cellW - dw) / 2;
             dy = pad + r * (cellH + gap) + (cellH - dh) / 2;
           }
-          cx.drawImage(meta.thumb, box.x * s, box.y * s, rw, rh, dx, dy, dw, dh);
+          if (rot !== 0) {
+            cx.save();
+            cx.translate(dx + dw / 2, dy + dh / 2);
+            cx.rotate((rot * Math.PI) / 180);
+            const drawW = swap ? dh : dw;
+            const drawH = swap ? dw : dh;
+            cx.drawImage(meta.thumb, box.x * s, box.y * s, rw, rh, -drawW / 2, -drawH / 2, drawW, drawH);
+            cx.restore();
+          } else {
+            cx.drawImage(meta.thumb, box.x * s, box.y * s, rw, rh, dx, dy, dw, dh);
+          }
         });
         card.appendChild(cv);
         const info = document.createElement('div');
