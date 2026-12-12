@@ -820,17 +820,21 @@ function attachShareAndEmbed(tool, workspace) {
   const params = new URLSearchParams(location.search);
   const rawState = params.get('s');
   if (rawState) {
-    try {
-      const vals = JSON.parse(decodeURIComponent(escape(atob(rawState))));
-      const fields = workspace.querySelectorAll('input, select, textarea');
-      fields.forEach((f, i) => {
-        if (vals[i] === undefined) return;
-        if (f.type === 'checkbox' || f.type === 'radio') f.checked = Boolean(vals[i]);
-        else f.value = vals[i];
-        f.dispatchEvent(new Event('input', { bubbles: true }));
-        f.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-    } catch {}
+    const restoreState = () => {
+      try {
+        const vals = JSON.parse(decodeURIComponent(escape(atob(rawState))));
+        const fields = workspace.querySelectorAll('input, select, textarea');
+        fields.forEach((f, i) => {
+          if (vals[i] === undefined) return;
+          if (f.type === 'checkbox' || f.type === 'radio') f.checked = Boolean(vals[i]);
+          else f.value = vals[i];
+          f.dispatchEvent(new Event('input', { bubbles: true }));
+          f.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      } catch {}
+    };
+    restoreState();
+    requestAnimationFrame(restoreState);
   }
 
   const bar = document.createElement('div');
