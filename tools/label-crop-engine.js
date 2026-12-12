@@ -706,8 +706,8 @@ async function buildA4Pdf(pdfBytes, regions, perSheet, onProgress, pdfjsDoc, use
       const w = p.w * k, h = p.h * k;
       const visW = swap ? h : w, visH = swap ? w : h;
       const col = j % cols, row = Math.floor(j / cols);
-      const cx = margin + col * (cellW + gap) + (cellW - visW) / 2;
-      const cy = A4H - margin - (row + 1) * cellH - row * gap + (cellH - visH) / 2;
+      const cx = margin + col * (cellW + gap);
+      const cy = A4H - margin - row * (cellH + gap) - visH;
       let drawX = cx, drawY = cy, rotateOpt;
       if (rot === 90) {
         drawX = cx;
@@ -1270,8 +1270,8 @@ export function mountLabelCropTool(container, marketKey) {
             const scale = Math.min(cellW / visRw, cellH / visRh);
             dw = visRw * scale;
             dh = visRh * scale;
-            dx = pad + c * (cellW + gap) + (cellW - dw) / 2;
-            dy = pad + r * (cellH + gap) + (cellH - dh) / 2;
+            dx = pad + c * (cellW + gap);
+            dy = pad + r * (cellH + gap);
           }
           if (rot !== 0) {
             cx.save();
