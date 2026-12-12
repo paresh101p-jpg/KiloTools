@@ -863,7 +863,8 @@ body {
 
 /* ToolsMaya Animated Floating Share Button */
 .tm-share-fab,
-.tm-share-menu {
+.tm-share-menu,
+.tm-inline-share-btn {
   display: none !important;
 }
 .tm-share-fab_unused {
