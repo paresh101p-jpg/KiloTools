@@ -118,3 +118,8 @@ DATE: 2026-12-12
 TOOL: Schema Markup & JSON-LD Generator (schema-markup-json-ld-generator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a warm amber-gold choli standing in a bright SEO analytics studio with a glowing Google Rich Results JSON-LD card; bold clean typography at top: "BOOST GOOGLE RICH RESULTS FAST!", tool title "Schema Markup & JSON-LD Generator", bullet highlights: "Article, Product & FAQ • Global Currencies • 100% Free", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Daily Water Intake & Hydration Calculator (daily-water-intake-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a bright aqua-blue choli holding a sleek glass water bottle in a sunlit fitness studio with a glowing hydration meter; bold clean typography at top: "HOW MUCH WATER DO YOU NEED?", tool title "Daily Water Intake & Hydration Calculator", bullet highlights: "Liters, Oz & Glasses • Climate & Exercise • 100% Free", and CTA "Search: toolsmaya.com".
