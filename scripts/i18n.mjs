@@ -9,7 +9,12 @@ export const LANGUAGES = [
   { code: 'ja', name: 'Japanese', nativeName: '日本語', dir: 'ltr', ogLocale: 'ja_JP' },
   { code: 'zh', name: 'Chinese', nativeName: '中文', dir: 'ltr', ogLocale: 'zh_TW' },
   { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', dir: 'ltr', ogLocale: 'id_ID' },
-  { code: 'ko', name: 'Korean', nativeName: '한국어', dir: 'ltr', ogLocale: 'ko_KR' }
+  { code: 'ko', name: 'Korean', nativeName: '한국어', dir: 'ltr', ogLocale: 'ko_KR' },
+  { code: 'ru', name: 'Russian', nativeName: 'Русский', dir: 'ltr', ogLocale: 'ru_RU' },
+  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', dir: 'ltr', ogLocale: 'tr_TR' },
+  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', dir: 'ltr', ogLocale: 'vi_VN' },
+  { code: 'it', name: 'Italian', nativeName: 'Italiano', dir: 'ltr', ogLocale: 'it_IT' },
+  { code: 'pl', name: 'Polish', nativeName: 'Polski', dir: 'ltr', ogLocale: 'pl_PL' }
 ];
 
 export const UI_STRINGS = {
@@ -112,5 +117,55 @@ export const UI_STRINGS = {
     featuresTitle: '주요 기능',
     homeTitle: 'Tools Maya — 무료 프라이버시 온라인 도구',
     homeDesc: 'PDF, 금융, 이미지 및 개발자를 위한 100개 이상의 무료 도구를 브라우저에서 바로 사용하세요.'
+  },
+  ru: {
+    siteTagline: 'Бесплатные и приватные инструменты в браузере',
+    openTool: 'Открыть бесплатно →',
+    allTools: 'Все инструменты',
+    freeBadge: '100% Бесплатно • Без регистрации • Приватно',
+    privacyNote: 'Всё работает локально в вашем браузере. Файлы не загружаются на серверы.',
+    featuresTitle: 'Основные функции',
+    homeTitle: 'Tools Maya — Бесплатные и приватные онлайн-инструменты',
+    homeDesc: 'Более 100 бесплатных инструментов для PDF, финансов, изображений и разработчиков, работающих прямо в браузере.'
+  },
+  tr: {
+    siteTagline: 'Tarayıcınızda ücretsiz ve gizli araçlar',
+    openTool: 'Aracı Ücretsiz Aç →',
+    allTools: 'Tüm Araçlar',
+    freeBadge: '%100 Ücretsiz • Kayıt Yok • Gizli',
+    privacyNote: 'Her şey tarayıcınızda yerel olarak çalışır. Sunuculara dosya yüklenmez.',
+    featuresTitle: 'Temel Özellikler',
+    homeTitle: 'Tools Maya — Ücretsiz ve Gizli Çevrimiçi Araçlar',
+    homeDesc: 'PDF, finans, görsel ve geliştiriciler için tarayıcınızda %100 yerel çalışan 100+ ücretsiz araç.'
+  },
+  vi: {
+    siteTagline: 'Công cụ trình duyệt miễn phí & bảo mật',
+    openTool: 'Mở công cụ miễn phí →',
+    allTools: 'Tất cả công cụ',
+    freeBadge: '100% Miễn phí • Không cần đăng ký • Riêng tư',
+    privacyNote: 'Mọi thứ chạy cục bộ trên trình duyệt của bạn. Không tải tệp lên máy chủ.',
+    featuresTitle: 'Tính năng chính',
+    homeTitle: 'Tools Maya — Công cụ trực tuyến miễn phí & riêng tư',
+    homeDesc: 'Hơn 100 công cụ miễn phí cho PDF, tài chính, hình ảnh và lập trình viên chạy 100% trên trình duyệt.'
+  },
+  it: {
+    siteTagline: 'Strumenti gratuiti e privati nel tuo browser',
+    openTool: 'Apri strumento gratis →',
+    allTools: 'Tutti gli strumenti',
+    freeBadge: '100% Gratis • Senza registrazione • Privato',
+    privacyNote: 'Tutto funziona localmente nel tuo browser. Nessun file viene caricato sui server.',
+    featuresTitle: 'Funzionalità principali',
+    homeTitle: 'Tools Maya — Strumenti Online Gratuiti e Privati',
+    homeDesc: 'Oltre 100 strumenti gratuiti per PDF, finanza, immagini e sviluppatori che funzionano al 100% nel browser.'
+  },
+  pl: {
+    siteTagline: 'Darmowe i prywatne narzędzia w przeglądarce',
+    openTool: 'Otwórz narzędzie za darmo →',
+    allTools: 'Wszystkie narzędzia',
+    freeBadge: '100% Darmowe • Bez rejestracji • Prywatne',
+    privacyNote: 'Wszystko działa lokalnie w Twojej przeglądarce. Żadne pliki nie są wysyłane na serwery.',
+    featuresTitle: 'Główne funkcje',
+    homeTitle: 'Tools Maya — Darmowe i prywatne narzędzia online',
+    homeDesc: 'Ponad 100 darmowych narzędzi do PDF, finansów, obrazów i dla programistów działających lokalnie w przeglądarce.'
   }
 };
