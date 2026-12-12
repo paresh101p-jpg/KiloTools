@@ -3049,7 +3049,7 @@
       "id": "5d4c5ea9b675",
       "status": "open",
       "foundAt": "2026-12-12T06:04:03.722Z",
-      "lastSeenAt": "2026-12-12T06:31:18.809Z"
+      "lastSeenAt": "2026-12-12T07:04:34.905Z"
     },
     {
       "type": "tool",
@@ -3744,6 +3744,19 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
+      "title": "Interaction error: Audio Trimmer & Cutter",
+      "file": "tools/audio-trimmer-cutter.js",
+      "evidence": "(window.AudioContext || window.webkitAudioContext) is not a constructor",
+      "fix": "Fix the runtime error so inputs and buttons work without throwing.",
+      "id": "b01ff20699d9",
+      "status": "open",
+      "foundAt": "2026-12-12T07:04:34.905Z",
+      "lastSeenAt": "2026-12-12T07:04:34.905Z"
+    },
+    {
+      "type": "tool",
+      "severity": "high",
+      "rule": "tool-interaction-error",
       "title": "Interaction error: BMI Calculator (Metric & Imperial)",
       "file": "tools/bmi-calculator.js",
       "evidence": "Cannot read properties of null (reading 'value')",
@@ -4189,23 +4202,23 @@
       "fixedAt": "2026-12-05T15:30:52.734Z"
     }
   ],
-  "updatedAt": "2026-12-12T06:31:18.809Z",
+  "updatedAt": "2026-12-12T07:04:34.905Z",
   "summary": {
-    "open": 1,
+    "open": 2,
     "security": 0,
     "website": 0,
-    "tool": 1,
+    "tool": 2,
     "critical": 1,
-    "high": 0
+    "high": 1
   },
   "lastAuditFiles": {
-    "js": 251,
-    "html": 452
+    "js": 252,
+    "html": 454
   },
   "lastFunctionalTests": {
-    "tested": 221,
-    "mounted": 221,
-    "interacted": 221,
-    "failures": 0
+    "tested": 222,
+    "mounted": 222,
+    "interacted": 222,
+    "failures": 1
   }
 }
