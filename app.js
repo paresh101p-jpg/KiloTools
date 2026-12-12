@@ -842,7 +842,7 @@ function attachShareAndEmbed(tool, workspace) {
 
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';
-  shareBtn.style.cssText = uniformBtnStyle('rgba(79,70,229,0.12)', '#6366f1', '#6366f1');
+  shareBtn.style.cssText = uniformBtnStyle('rgba(79,70,229,0.14)', '#3730a3', '#4f46e5');
   shareBtn.textContent = '🔗 Copy Result Link';
   shareBtn.onclick = () => {
     const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
@@ -857,7 +857,7 @@ function attachShareAndEmbed(tool, workspace) {
 
   const shareToolBtn = document.createElement('button');
   shareToolBtn.type = 'button';
-  shareToolBtn.style.cssText = uniformBtnStyle('rgba(2,132,199,0.12)', '#0ea5e9', '#0ea5e9');
+  shareToolBtn.style.cssText = uniformBtnStyle('rgba(2,132,199,0.14)', '#075985', '#0284c7');
   shareToolBtn.textContent = '🚀 Share';
   shareToolBtn.onclick = async () => {
     const url = `${location.origin}/?tool=${tool.slug}`;
@@ -871,7 +871,7 @@ function attachShareAndEmbed(tool, workspace) {
 
   const suggestBtn = document.createElement('button');
   suggestBtn.type = 'button';
-  suggestBtn.style.cssText = uniformBtnStyle('rgba(124,58,237,0.12)', '#8b5cf6', '#8b5cf6');
+  suggestBtn.style.cssText = uniformBtnStyle('rgba(124,58,237,0.14)', '#5b21b6', '#7c3aed');
   suggestBtn.textContent = '💡 Suggest Tool';
   suggestBtn.onclick = () => openSuggestModal(tool);
 
@@ -881,9 +881,9 @@ function attachShareAndEmbed(tool, workspace) {
   const reportBtn = document.getElementById('report-issue-btn');
   const reportStatus = document.getElementById('report-status');
 
-  if (guideLink) guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.12)', '#10b981', '#10b981');
-  if (bookmarkBtn) bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.12)', '#f59e0b', '#f59e0b');
-  if (reportBtn) reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.12)', '#f43f5e', '#f43f5e');
+  if (guideLink) guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.14)', '#065f46', '#059669');
+  if (bookmarkBtn) bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.14)', '#92400e', '#d97706');
+  if (reportBtn) reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.14)', '#9f1239', '#e11d48');
 
   [guideLink, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
     if (el) bar.appendChild(el);
