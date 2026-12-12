@@ -1129,3 +1129,25 @@ body {
   min-width: 0;
   padding: 6px 4px;
 }
+
+/* Global mobile table fix for all existing & future tools */
+.tool-workspace {
+  overflow-x: auto;
+}
+.tool-workspace th,
+.tool-workspace td {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+@media (max-width: 640px) {
+  .tool-workspace table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tool-workspace th,
+  .tool-workspace td {
+    white-space: nowrap;
+  }
+}
