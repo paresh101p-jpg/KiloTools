@@ -93,3 +93,8 @@ DATE: 2026-12-12
 TOOL: Social Media Safe Zone & Crop Previewer (social-media-safe-zone-previewer)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a vibrant emerald-green choli standing in a bright creator studio with soft neon ring-light glow, holding a sleek smartphone showing a Reels/Shorts safe-zone grid; bold clean typography at top: "STOP CROPPING YOUR REELS TEXT!", tool title "Social Media Safe Zone & Crop Previewer", bullet highlights: "Reels, Shorts & TikTok Safe Zones • Zoom & Overlay • 100% Free & Private", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Audio Trimmer & Cutter (audio-trimmer-cutter)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a vibrant royal-blue choli sitting at a clean podcast desk with sleek headphones and a glowing audio waveform on a laptop screen; bold clean typography at top: "TRIM ANY AUDIO IN SECONDS!", tool title "Audio Trimmer & Cutter", bullet highlights: "Visual Waveform • Smooth Fade In/Out • 100% Free & Private", and CTA "Search: toolsmaya.com".
