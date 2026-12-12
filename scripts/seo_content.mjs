@@ -5817,6 +5817,44 @@ export const TOOL_CONTENT = {
       scenario: 'A homeowner planned a 16 × 12 ft living room with 10 ft walls, two doors, three windows and the ceiling included. The calculator found 676 sq ft of surface, about 12.4 litres of paint for two coats, 5 litres of primer and 62 kg of putty. At local prices of ₹450 per litre of paint, ₹280 per litre of primer, ₹45 per kg of putty and ₹22 per sq ft of labour, the estimate came to roughly ₹24,630.',
       result: 'The painter quoted for 15 litres of paint and 80 kg of putty. Showing the breakdown brought the order down to 13 litres and 65 kg, and the final bill landed within ₹300 of the calculator estimate with enough paint left for touch-ups.'
     }
+  },
+  'tile-quantity-cost-calculator': {
+    tagline: 'Turn a room size and a tile size into tiles, boxes, adhesive bags and grout — with a complete material and labour estimate.',
+    intro: [
+      'Buying tiles is one of the easiest places to waste money. Tiles are sold by the box, cuts and breakages eat into the count, and adhesive and grout are almost always forgotten until the tiler asks for them. A room that looks like a simple rectangle can still need a surprising number of boxes once wastage and skirting are included, and the difference between 300 × 300 and 600 × 600 tiles changes both the tile count and the number of boxes you carry home.',
+      'This calculator does the whole shopping list in one pass. Enter the room length, width and how many identical rooms there are, choose a tile size or type your own millimetres, set wastage, tiles per box and the price per box. Tick skirting to add the wall-edge strip at the same time. The tool then converts the area into tiles, rounds up to whole boxes, works out adhesive and grout bags from coverage per square metre, and adds a labour rate. You get a material total, a labour total, cost per square foot or square metre, a downloadable CSV and a copyable summary — all calculated in your browser with nothing uploaded.'
+    ],
+    features: [
+      ['Tiles and boxes together', 'Converts the covered area into a tile count and then rounds up to the number of boxes you actually order.'],
+      ['Wastage that matches the job', 'A 10% default for straight lays and up to 40% for diagonal patterns, large-format tiles or rooms with many cuts.'],
+      ['Adhesive and grout included', 'Turns square metres into adhesive kilos and bags plus grout kilos and bags, using editable coverage rates.'],
+      ['Skirting in the same order', 'Optionally adds the perimeter skirting strip so you do not need a second small tile order later.'],
+      ['Tile size presets', 'Common sizes from 300 × 300 to 1200 × 600 mm, or type any custom millimetre size from the box.'],
+      ['Feet or metres', 'Enter the room in feet or metres; the tool handles square-foot and square-metre area, labour units and conversions.'],
+      ['Full cost and 30 currencies', 'Tiles, adhesive, grout and labour with a cost per unit, CSV export, copyable summary and no account needed.']
+    ],
+    steps: [
+      'Enter the room length and width, and how many rooms of the same size are being tiled.',
+      'Tick skirting if the same tile runs up the wall edge, and set the skirting height.',
+      'Pick a tile size preset or type the tile length and width in millimetres.',
+      'Set the wastage percentage, the number of tiles per box and the price per box.',
+      'Enter adhesive and grout coverage, bag sizes and prices, then add a labour rate per square foot or square metre.',
+      'Read the tiles, boxes, adhesive bags, grout bags and total estimate, then download the CSV or copy the summary.'
+    ],
+    faqs: [
+      ['How many tiles do I need for a 12x10 room with 600x600 tiles?', 'A 12 × 10 ft floor is 120 sq ft, about 11.15 sq m. With 10% wastage you need 12.27 sq m, which is 34.1 tiles of 0.36 sq m each, so 35 tiles. At 4 tiles per box that is 9 boxes.'],
+      ['How much wastage should I add for tiles?', '10% is normal for a simple straight lay in a rectangular room. Use 15% for diagonal or herringbone patterns, large-format tiles, small rooms with many cuts, or if you want a spare box for future repairs.'],
+      ['How many boxes of tiles should I buy?', 'Divide the required tiles by the tiles per box and round up. Always buy all boxes in one go from the same batch so the shade and calibre match, and keep one spare box.'],
+      ['How much adhesive and grout do I need?', 'Thin-set adhesive typically covers 4–5 kg per square metre and grout use depends on joint width and tile size. The calculator defaults to 4 kg/m² of adhesive and 0.5 kg/m² of grout, both editable to match the bag.'],
+      ['Should I include skirting in the tile order?', 'If the skirting uses the same tile, yes. Adding it here avoids a second order and a possible shade mismatch. A common skirting height is 4 inches (about 10 cm).'],
+      ['Does the calculator work in feet and metres?', 'Yes. Choose feet or metres for the room, and the area, labour rate and cost per unit switch with it. Tile sizes stay in millimetres because that is how boxes are labelled.'],
+      ['Is my room data uploaded anywhere?', 'No. Every calculation runs locally in your browser, the page works offline once loaded, and there is no account, upload or tracking of your room size or budget.']
+    ],
+    caseStudy: {
+      title: 'A kitchen floor order dropped from 12 boxes to 9',
+      scenario: 'A homeowner measured a 12 × 10 ft kitchen floor and chose 600 × 600 mm tiles at 1,200 per box, 4 tiles per box. With 10% wastage the calculator found 35 tiles, 9 boxes, 3 adhesive bags and 2 grout bags. At a labour rate of 25 per sq ft the material estimate was 12,800 and labour 3,000, for a total of 15,800.',
+      result: 'The showroom initially suggested 12 boxes “to be safe”, which would have left three spare boxes. The printed breakdown justified 9 boxes plus one kept spare, and the tiler finished the floor with only a few cut tiles left over.'
+    }
   }
 };
 

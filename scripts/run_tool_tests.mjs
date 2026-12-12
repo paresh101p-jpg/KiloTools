@@ -1710,6 +1710,95 @@ const TARGETED = {
       message: 'paint: 396 sq ft, 7.26 L paint, 2.90 L primer, total 11,550; ceiling 9.46 L, putty 36.3 kg, metric 6.51 L',
       actual: `area=${area}; paint=${paint}; primer=${primer}; material=${material}; labour=${labour}; total=${total}; perUnit=${perUnit}; rows=${rows}; ceiling=${ceilArea}/${ceilPaint}/${ceilTotal}; putty=${putty}/${puttyTotal}; metric=${mArea}/${mPaint}; inr=${inrText}`
     };
+  },
+  'tile-quantity-cost-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el && el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const set = (sel, value) => {
+      const el = container.querySelector(sel);
+      if (el) { el.value = String(value); fire(el); fire(el, 'change'); }
+    };
+    const check = (sel, on) => {
+      const el = container.querySelector(sel);
+      if (el) { el.checked = Boolean(on); fire(el); fire(el, 'change'); }
+    };
+    const numOf = (sel) => {
+      const el = container.querySelector(sel);
+      return el ? parseFloat(el.dataset.num) : NaN;
+    };
+    const text = (sel) => ((container.querySelector(sel) || {}).textContent || '').trim();
+    const near = (actual, expected, tol) => Number.isFinite(actual) && Math.abs(actual - expected) <= tol;
+
+    if (!container.querySelector('#tl-length')) return { ok: true, message: 'skipped: tile UI missing' };
+
+    // Defaults: 12x10 ft, 600x600 mm, 10% waste, 4 per box, USD.
+    const area = numOf('#tl-out-area');
+    const tiles = numOf('#tl-out-tiles');
+    const boxes = numOf('#tl-out-boxes');
+    const adhesive = numOf('#tl-out-adhesive');
+    const grout = numOf('#tl-out-grout');
+    const material = numOf('#tl-out-material');
+    const labour = numOf('#tl-out-labour');
+    const total = numOf('#tl-out-total');
+    const perUnit = numOf('#tl-out-per');
+    const rows = container.querySelectorAll('#tl-table tr').length;
+
+    // Skirting adds the perimeter strip to the same order.
+    check('#tl-skirting-on', true);
+    const skirtArea = numOf('#tl-out-area');
+    const skirtTiles = numOf('#tl-out-tiles');
+    const skirtBoxes = numOf('#tl-out-boxes');
+    check('#tl-skirting-on', false);
+
+    // A 600x300 preset doubles the tile count and box count.
+    set('#tl-preset', '600x300');
+    const smallTiles = numOf('#tl-out-tiles');
+    const smallBoxes = numOf('#tl-out-boxes');
+    set('#tl-preset', '600x600');
+
+    // Two rooms of the same size doubles area, labour and material.
+    set('#tl-rooms', 2);
+    const twoArea = numOf('#tl-out-area');
+    const twoLabour = numOf('#tl-out-labour');
+    const twoTotal = numOf('#tl-out-total');
+    set('#tl-rooms', 1);
+
+    // Metric mode and currency symbol.
+    set('#tl-unit', 'm');
+    set('#tl-length', 3.6);
+    set('#tl-width', 3);
+    const mArea = numOf('#tl-out-area');
+    const mTiles = numOf('#tl-out-tiles');
+    set('#tl-currency', 'INR');
+    const inrText = text('#tl-out-total');
+
+    const ok =
+      near(area, 120, 0.01) &&
+      near(tiles, 35, 0.01) &&
+      near(boxes, 9, 0.01) &&
+      near(adhesive, 3, 0.01) &&
+      near(grout, 2, 0.01) &&
+      near(material, 12800, 1) &&
+      near(labour, 3000, 0.01) &&
+      near(total, 15800, 1) &&
+      near(perUnit, 131.67, 0.01) &&
+      rows === 4 &&
+      near(skirtArea, 134.67, 0.05) &&
+      near(skirtTiles, 39, 0.01) &&
+      near(skirtBoxes, 10, 0.01) &&
+      near(smallTiles, 69, 0.01) &&
+      near(smallBoxes, 18, 0.01) &&
+      near(twoArea, 240, 0.01) &&
+      near(twoLabour, 6000, 0.01) &&
+      near(twoTotal, 30850, 1) &&
+      near(mArea, 10.8, 0.01) &&
+      near(mTiles, 33, 0.01) &&
+      inrText.includes('₹');
+
+    return {
+      ok,
+      message: 'tiles: 120 sq ft, 35 tiles, 9 boxes, 3 adhesive + 2 grout bags, total 15,800; skirting 10 boxes; 600x300 18 boxes; metric 33 tiles',
+      actual: `area=${area}; tiles=${tiles}; boxes=${boxes}; adhesive=${adhesive}; grout=${grout}; material=${material}; labour=${labour}; total=${total}; perUnit=${perUnit}; rows=${rows}; skirt=${skirtArea}/${skirtTiles}/${skirtBoxes}; small=${smallTiles}/${smallBoxes}; two=${twoArea}/${twoLabour}/${twoTotal}; metric=${mArea}/${mTiles}; inr=${inrText}`
+    };
   }
 };
 

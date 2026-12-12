@@ -43,7 +43,8 @@ const CAT_COLORS = {
   'Invoice & Billing': ['#f59e0b', '#ef4444'],
   'HR & Payroll': ['#6366f1', '#a855f7'],
   'Real Estate & Property': ['#0891b2', '#22c55e'],
-  'Home & Interior': ['#84cc16', '#14b8a6']
+  'Home & Interior': ['#84cc16', '#14b8a6'],
+  'Construction & Renovation': ['#f97316', '#facc15']
 };
 
 function relatedFor(tool, count = 4) {

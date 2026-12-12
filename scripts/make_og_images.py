@@ -41,6 +41,7 @@ ACCENTS = {
     "HR & Payroll": "#a78bfa",
     "Real Estate & Property": "#22d3ee",
     "Home & Interior": "#a3e635",
+    "Construction & Renovation": "#fb923c",
     "Tools Maya": "#818cf8",
 }
 

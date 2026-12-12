@@ -5041,6 +5041,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 238,
+      "slug": "tile-quantity-cost-calculator",
+      "name": "Tile Quantity & Cost Calculator",
+      "category": "Construction & Renovation",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M9 21V9\"/></svg>",
+      "description": "Work out how many tiles and boxes a floor needs from its size and tile size, then estimate adhesive, grout and labour cost with wastage and local prices.",
+      "features": [
+        "Floor area with optional skirting strip",
+        "Tile count and boxes to buy with 10-15% wastage",
+        "Adhesive and grout bags from coverage per square metre",
+        "Tile size presets from 300 x 300 to 1200 x 600 mm",
+        "Feet or metres, 30 currencies",
+        "Material plus labour cost, cost per square foot and CSV export",
+        "100% client-side and offline"
+      ],
+      "searchVolume": 90000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }
