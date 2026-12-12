@@ -185,7 +185,7 @@ function pageHtml(tool) {
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
+      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
@@ -350,7 +350,7 @@ ${tools
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-name">Tools Maya</span></a>
+      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
         <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
         <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>

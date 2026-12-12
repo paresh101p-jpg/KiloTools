@@ -126,6 +126,19 @@ def wrap(draw, text, fnt, max_width, max_lines):
     return lines
 
 
+LOGO_PATH = ROOT / "Logo" / "logo.png"
+
+
+def load_logo_tile(tile):
+    """Load the real Maya logo and resize it to a square tile."""
+    try:
+        logo = Image.open(LOGO_PATH).convert("RGBA")
+        logo = logo.resize((tile, tile), Image.LANCZOS)
+        return logo
+    except Exception:
+        return None
+
+
 def render(path, title, category, kicker):
     accent = ACCENTS.get(category, ACCENTS["Tools Maya"])
     rgb = hex_to_rgb(accent)
@@ -134,12 +147,16 @@ def render(path, title, category, kicker):
 
     pad = 72
 
-    # brand row: rounded K tile + wordmark
+    # brand row: real logo tile + wordmark
     tile = 46
     draw.rounded_rectangle([pad, pad, pad + tile, pad + tile], radius=12, fill=rgb)
-    kfont = font(BOLD, 34)
-    kw = draw.textlength("K", font=kfont)
-    draw.text((pad + (tile - kw) / 2, pad + 2), "K", font=kfont, fill="#0a1020")
+    logo_tile = load_logo_tile(tile)
+    if logo_tile is not None:
+        img.paste(logo_tile, (pad, pad), logo_tile)
+    else:
+        kfont = font(BOLD, 34)
+        kw = draw.textlength("K", font=kfont)
+        draw.text((pad + (tile - kw) / 2, pad + 2), "K", font=kfont, fill="#0a1020")
     brand_font = font(SEMI, 27)
     draw.text((pad + tile + 14, pad + 8), "Tools Maya", font=brand_font, fill="#e2e8f5")
 
@@ -197,27 +214,31 @@ def clean(value):
 def make_logo():
     """600x600 publisher logo (Google requires a raster logo for Discover)."""
     size = 600
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle([0, 0, size, size], radius=132, fill=(79, 70, 229, 255))
-    # subtle inner glow
-    draw.rounded_rectangle(
-        [18, 18, size - 18, size - 18],
-        radius=116,
-        outline=(255, 255, 255, 60),
-        width=4,
-    )
-    kfont = font(BOLD, 380)
-    kw = draw.textlength("K", font=kfont)
-    bbox = draw.textbbox((0, 0), "K", font=kfont)
-    kh = bbox[3] - bbox[1]
-    draw.text(
-        ((size - kw) / 2, (size - kh) / 2 - bbox[1] - 10),
-        "K",
-        font=kfont,
-        fill="#ffffff",
-    )
-    img.save(OUT / "logo.png", "PNG", optimize=True)
+    try:
+        logo = Image.open(LOGO_PATH).convert("RGBA")
+        logo = logo.resize((size, size), Image.LANCZOS)
+        logo.save(OUT / "logo.png", "PNG", optimize=True)
+    except Exception:
+        img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(img)
+        draw.rounded_rectangle([0, 0, size, size], radius=132, fill=(79, 70, 229, 255))
+        draw.rounded_rectangle(
+            [18, 18, size - 18, size - 18],
+            radius=116,
+            outline=(255, 255, 255, 60),
+            width=4,
+        )
+        kfont = font(BOLD, 380)
+        kw = draw.textlength("K", font=kfont)
+        bbox = draw.textbbox((0, 0), "K", font=kfont)
+        kh = bbox[3] - bbox[1]
+        draw.text(
+            ((size - kw) / 2, (size - kh) / 2 - bbox[1] - 10),
+            "K",
+            font=kfont,
+            fill="#ffffff",
+        )
+        img.save(OUT / "logo.png", "PNG", optimize=True)
     print("wrote assets/og/logo.png")
 
 
