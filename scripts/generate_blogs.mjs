@@ -274,7 +274,7 @@ for (const tool of targetTools) {
       </div>
     </div>
   </header>
-  <main class="container" style="padding:32px 16px;max-width:820px;">
+  <main class="container" style="padding:24px 16px;">
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">${esc(tool.category)}</span>

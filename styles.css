@@ -999,6 +999,26 @@ body {
     white-space: pre-wrap;
     word-break: break-word;
   }
+  /* Blog tables must scroll horizontally instead of breaking layout */
+  article table, .tool-workspace table {
+    width: 100%;
+    overflow-x: auto;
+    display: block;
+    -webkit-overflow-scrolling: touch;
+  }
+  article table th,
+  article table td,
+  .tool-workspace table th,
+  .tool-workspace table td {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  /* Prevent any inline-styled block from exceeding screen width */
+  article [style*="max-width:820px"],
+  article [style*="max-width: 820px"] {
+    max-width: 100% !important;
+  }
 }
 
 /* ---- All Categories cards view (100+ categories) ---- */
