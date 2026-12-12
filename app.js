@@ -568,11 +568,8 @@ function createToolCard(tool, issueSlugs) {
       <p>${tool.description}</p>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;">
         <span class="tc-open">${isBeta ? 'Open beta' : 'Open tool'} <span class="tc-arrow">&rarr;</span></span>
-        <span class="tc-views" data-slug="${tool.slug}" style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">👁 0 views</span>
       </div>
     `;
-  const viewEl = card.querySelector('.tc-views');
-  if (viewEl) loadToolViews(tool.slug, viewEl);
   if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
   }
