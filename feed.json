@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/blueprint-scale-converter-floor-plan",
+      "url": "https://toolsmaya.com/blog/blueprint-scale-converter-floor-plan",
+      "title": "Blueprint Scale Converter — Floor Plan Scale Calculator",
+      "summary": "Guide: Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50.",
+      "image": "https://toolsmaya.com/assets/og/tool-blueprint-scale-converter-floor-plan.png",
+      "date_published": "2026-12-13T09:00:00Z",
+      "date_modified": "2026-12-13T09:00:00Z",
+      "tags": [
+        "Architecture & Floor Plan"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/2d-floor-plan-room-layout-designer",
       "url": "https://toolsmaya.com/blog/2d-floor-plan-room-layout-designer",
       "title": "2D Floor Plan & Room Layout Designer Guide | Tools Maya",

@@ -5233,6 +5233,27 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 245,
+      "slug": "blueprint-scale-converter-floor-plan",
+      "name": "Blueprint Scale Converter — Floor Plan Scale Calculator",
+      "category": "Architecture & Floor Plan",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3h18v18H3z\"/><path d=\"M7 7h2v2H7zM13 7h2v2h-2zM7 13h2v2H7zM13 13h2v2h-2z\"/><path d=\"M12 22c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2s-2 .9-2 2v12c0 1.1.9 2 2 2z\"/></svg>",
+      "description": "Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50, 1:100 and 1:200. Supports mm, cm, m, inches and feet — 100% client-side.",
+      "features": [
+        "Convert drawing size to real-world size, or real-world size to drawing size",
+        "Standard scales 1:10 to 1:1000 plus a custom ratio option",
+        "Length units: millimetres, centimetres, metres, kilometres, inches, feet, yards, miles",
+        "Live results update as you type, with copy summary and CSV download",
+        "100% client-side, no sign-up, no uploads, works offline"
+      ],
+      "searchVolume": "8K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }

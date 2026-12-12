@@ -250,9 +250,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Pregnancy Due Date & Week Calculator](https://toolsmaya.com/?tool=pregnancy-due-date-week-calculator): Estimate your due date, current gestational age in weeks and days, trimester, and days remaining from LMP, conception, or IVF.
 - [Ideal Body Weight & Frame Size Calculator](https://toolsmaya.com/?tool=ideal-body-weight-frame-size-calculator): Compare ideal body weight estimates across Devine, Robinson, Miller, and Hamwi formulas alongside your healthy BMI weight range.
 - [2D Floor Plan & Room Layout Designer](https://toolsmaya.com/?tool=2d-floor-plan-room-layout-designer): Design 2D floor plans and room layouts in your browser with drag-and-drop rooms, doors, windows, furniture, live area calculation, and free PNG/SVG export without watermarks.
+- [Blueprint Scale Converter — Floor Plan Scale Calculator](https://toolsmaya.com/?tool=blueprint-scale-converter-floor-plan): Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50, 1:100 and 1:200. Supports mm, cm, m, inches and feet — 100% client-side.
 
 ## Guides
 
+- [Blueprint Scale Converter — Floor Plan Scale Calculator](https://toolsmaya.com/blog/blueprint-scale-converter-floor-plan): Guide: Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50.
 - [2D Floor Plan & Room Layout Designer Guide | Tools Maya](https://toolsmaya.com/blog/2d-floor-plan-room-layout-designer): Guide: Design 2D floor plans and room layouts in your browser with drag-and-drop rooms, doors, windows, furniture, live area calculation, and free PNG/SVG.
 - [Audio Trimmer & Cutter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/audio-trimmer-cutter): Guide: Trim and cut MP3, WAV, OGG, and M4A audio files with a visual waveform, optional fade-in/out, and instant WAV export in your browser.
 - [Body Fat Percentage Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/body-fat-percentage-calculator): Guide: Calculate body fat percentage using the U.S. Navy tape-measure method and BMI estimate, plus lean body mass and fitness category. Free, private and.

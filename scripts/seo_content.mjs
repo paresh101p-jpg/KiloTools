@@ -5891,6 +5891,40 @@ export const TOOL_CONTENT = {
       scenario: 'A renter measured a 15 × 12 ft living room and a 6 × 4 ft alcove, chose laminate at $3.50 per sq ft with 10% wastage. The calculator found 204 sq ft of floor, 224.4 sq ft with wastage, and a materials estimate of about $785.',
       result: 'The salesperson had suggested buying enough for 250 sq ft "to be safe". The printed breakdown showed 224.4 sq ft was enough with wastage included, so the renter ordered the right amount and avoided roughly $90 of unused flooring.'
     }
+  },
+  'blueprint-scale-converter-floor-plan': {
+    tagline: 'Convert blueprint and drawing measurements to real-world sizes — and back — using standard architectural scales such as 1:50 and 1:100.',
+    intro: [
+      'Architects, engineers, students and DIYers constantly move between a drawing and the real world. A wall that measures 100 millimetres on a 1:50 floor plan is actually 5 metres long, and getting that wrong means ordering the wrong materials or mis-sizing a room. Most floor-plan apps lock scale conversion behind a subscription, and desktop CAD tools are overkill for a single measurement.',
+      'This converter does one thing and does it locally: pick a standard architectural or engineering scale from 1:10 to 1:1000, or enter a custom ratio, then convert a drawing measurement to its real-world size, or a real-world size back to the drawing size. It supports millimetres, centimetres, metres, kilometres, inches, feet, yards and miles, updates as you type, and never uploads your measurements anywhere.'
+    ],
+    features: [
+      ['Drawing to real-world and back', 'Enter a measurement on the drawing and get the real-world size, or enter a real-world size and get what it would measure on the drawing at the chosen scale.'],
+      ['Standard architectural scales', 'Presets from 1:10 detail drawings up to 1:1000 site plans, including 1:50, 1:75, 1:100, 1:200 and 1:250, plus a custom ratio field for any non-standard scale.'],
+      ['Any length unit', 'Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles on both the drawing and real-world sides.'],
+      ['Live results', 'Change the scale, unit or input and the result updates immediately. Copy the summary to your clipboard or download a CSV of the conversion.'],
+      ['100% local and private', 'Every calculation runs in your browser. Nothing is uploaded, no account is needed, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Choose the conversion direction: Drawing → Real-world, or Real-world → Drawing.',
+      'Pick a standard scale such as 1:50 or 1:100, or choose Custom and type your own ratio.',
+      'Choose the length unit for the drawing side and the real-world side.',
+      'Type the measurement you know; the other side updates automatically.',
+      'Copy the summary or download the CSV for your records.'
+    ],
+    faqs: [
+      ['What does 1:50 mean on a blueprint?', 'It means one unit on the drawing equals fifty of the same units in reality. So 100 mm on a 1:50 drawing is 5 metres in the real world.'],
+      ['Can I use inches and feet together?', 'Yes. You can measure the drawing in millimetres and read the result in feet, or any combination — the tool converts units on both sides automatically.'],
+      ['How do I enter a custom scale?', 'Choose Custom from the scale list and type the denominator, such as 75 for a 1:75 scale. The conversion updates as soon as you type.'],
+      ['Is this accurate enough for construction?', 'It uses plain decimal arithmetic and is suitable for planning and estimates. For formal construction work, always verify against the dimensioned drawing and the architect\u2019s stated scale.'],
+      ['Are my drawings or measurements uploaded?', 'No. Everything runs in your browser; nothing leaves your device and no account is required.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, the conversion works without an internet connection.']
+    ],
+    caseStudy: {
+      title: 'A kitchen cabinet order checked against the plan',
+      scenario: 'A homeowner measured a wall as 86 millimetres on a 1:100 kitchen floor plan. The converter showed the real-world length as 8.6 metres, which matched the cabinet run the fitter had quoted.',
+      result: 'Because the drawing measurement was confirmed before ordering, the cabinets arrived the right length and no return or re-cut was needed.'
+    }
   }
 };
 
