@@ -133,3 +133,8 @@ DATE: 2026-12-12
 TOOL: Marketplace Fee & Net Payout Comparison Calculator (marketplace-fee-net-payout-comparison-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a warm coral choli standing in a bright seller's dispatch studio beside six glowing marketplace cards labelled Amazon, Etsy, eBay, Walmart, TikTok Shop and Shopify with a rising best-payout bar chart; bold clean typography at top: "WHERE DO YOU REALLY EARN MORE?", tool title "Marketplace Fee & Net Payout Comparison Calculator", bullet highlights: "Fees & Refunds • Profit Per Order • 60+ Currencies • 100% Free", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Freelance Rate & Profit Calculator (freelance-rate-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a crisp emerald-green choli standing in a sunlit freelance studio at a laptop, one hand pointing at a glowing rate card showing "$93/hr minimum" above a stacked income breakdown of tax, expenses and profit, calendar and stopwatch beside her; bold clean typography at top: "STOP UNDERCHARGING YOURSELF!", tool title "Freelance Rate & Profit Calculator", bullet highlights: "True Hourly & Day Rate • Tax, Overhead & Profit • 45 Currencies • 100% Free", and CTA "Search: toolsmaya.com".
