@@ -153,3 +153,8 @@ DATE: 2026-12-12
 TOOL: Gratuity & Leave Encashment Calculator (India) (gratuity-leave-encashment-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional indigo-violet choli standing in a bright HR office beside a glowing laptop showing a gratuity settlement table, holding a cheque and a leave balance sheet, a large golden rupee symbol and a soft green "TAX-FREE" badge floating behind her; bold clean typography at top: "YOUR LAST PAYCHECK. COUNTED RIGHT.", tool title "Gratuity + Leave Encashment Calculator", bullet highlights: "15/26 Formula • 5-Year Check • ₹20L + ₹25L Exemption • Tax Split • CSV", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-12
+TOOL: Stamp Duty & Property Registration Cost Calculator (India) (stamp-duty-registration-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional teal choli standing outside a modern Indian apartment building, holding a property file and a house-shaped key, beside a glowing tablet with a cost breakdown card showing stamp duty, registration and GST, a subtle city skyline behind her; bold clean typography at top: "THE PRICE IS NOT THE COST.", tool title "Stamp Duty & Registration Calculator", bullet highlights: "12 State Presets • Circle Rate Check • GST • Loan & Cash Needed • CSV", and CTA "Search: toolsmaya.com".
