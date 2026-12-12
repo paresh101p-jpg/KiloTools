@@ -909,6 +909,7 @@ function attachShareAndEmbed(tool, workspace) {
   if (reportBtn) {
     reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.14)', '#9f1239', '#e11d48');
     reportBtn.textContent = '🐞 Report Bug';
+    reportBtn.onclick = () => openReportModal(tool);
   }
 
   [guideLink, shareBtn, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
@@ -1044,6 +1045,101 @@ function openSuggestModal(tool) {
   };
 
   card.append(header, tabs, nameInput, descInput, emailInput, statusMsg, submitBtn);
+  overlay.appendChild(card);
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
+}
+
+function openReportModal(tool) {
+  const existing = document.getElementById('maya-report-modal');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'maya-report-modal';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
+
+  const card = document.createElement('div');
+  card.style.cssText = 'background:var(--bg,#111827);color:var(--text,#f9fafb);border:1px solid var(--border,rgba(255,255,255,0.15));border-radius:16px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.4);';
+
+  const header = document.createElement('div');
+  header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;';
+  const title = document.createElement('h3');
+  title.textContent = '🐞 Report Bug / Layout Issue';
+  title.style.cssText = 'margin:0;font-size:1.15rem;font-weight:700;';
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.textContent = '✕';
+  closeBtn.style.cssText = 'background:transparent;border:none;color:var(--text,#f9fafb);font-size:1.2rem;cursor:pointer;padding:4px 8px;';
+  closeBtn.onclick = () => overlay.remove();
+  header.append(title, closeBtn);
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.value = tool.name || '';
+  nameInput.readOnly = true;
+  nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;opacity:0.8;';
+
+  const descInput = document.createElement('textarea');
+  descInput.rows = 4;
+  descInput.placeholder = 'Describe the bug or layout issue in this tool...';
+  descInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;resize:vertical;';
+
+  const emailInput = document.createElement('input');
+  emailInput.type = 'email';
+  emailInput.placeholder = 'Your email (optional, for reply)';
+  emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
+
+  const statusMsg = document.createElement('div');
+  statusMsg.style.cssText = 'font-size:0.88rem;margin-bottom:10px;min-height:20px;font-weight:600;';
+
+  const submitBtn = document.createElement('button');
+  submitBtn.type = 'button';
+  submitBtn.textContent = 'Submit Bug Report';
+  submitBtn.style.cssText = 'width:100%;padding:11px;border-radius:10px;border:none;background:#e11d48;color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;';
+
+  submitBtn.onclick = async () => {
+    const details = descInput.value.trim();
+    const userEmail = emailInput.value.trim();
+    if (!details) {
+      statusMsg.style.color = '#f43f5e';
+      statusMsg.textContent = 'Please describe the bug or issue.';
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    statusMsg.textContent = '';
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/Paresh101p@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[Tools Maya] Bug Report: ${tool.name}`,
+          _template: 'table',
+          type: 'BUG / LAYOUT ISSUE REPORT',
+          tool_name: tool.name,
+          page_url: location.href,
+          email: userEmail || 'Not provided',
+          message: details
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      statusMsg.style.color = '#10b981';
+      statusMsg.textContent = '✅ Bug report submit ho gaya! Thank you.';
+      submitBtn.textContent = 'Submitted ✓';
+      setTimeout(() => overlay.remove(), 1800);
+    } catch {
+      statusMsg.style.color = '#f43f5e';
+      statusMsg.textContent = 'Could not send right now. Please try again.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Bug Report';
+    }
+  };
+
+  card.append(header, nameInput, descInput, emailInput, statusMsg, submitBtn);
   overlay.appendChild(card);
   overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
   document.body.appendChild(overlay);
