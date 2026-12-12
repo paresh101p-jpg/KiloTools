@@ -641,13 +641,15 @@ function regionToPt(meta, box) {
   return { left, top, w, h, bottom: meta.ptH - (top + h) };
 }
 
-async function buildCroppedPdf(pdfBytes, regions, onProgress, pdfjsDoc) {
+async function buildCroppedPdf(pdfBytes, regions, onProgress, pdfjsDoc, userRotation = 0) {
   const PDFLib = await loadPdfLib();
   const src = await PDFLib.PDFDocument.load(pdfBytes);
   const out = await PDFLib.PDFDocument.create();
+  const rot = ((userRotation % 360) + 360) % 360;
   for (let i = 0; i < regions.length; i++) {
     const r = regions[i];
     const p = regionToPt(r.meta, r.box);
+    let page;
     if (r.meta.rotation % 360 === 0) {
       // Copy the vector content of the crop region into a page that is exactly
       // the size of the label. This keeps text and barcodes sharp at any zoom
@@ -659,26 +661,29 @@ async function buildCroppedPdf(pdfBytes, regions, onProgress, pdfjsDoc) {
         right: p.left + p.w,
         top: p.bottom + p.h
       });
-      const page = out.addPage([p.w, p.h]);
+      page = out.addPage([p.w, p.h]);
       page.drawPage(embedded, { x: 0, y: 0, width: p.w, height: p.h });
     } else {
       // rotated source pages: use a flattened render instead of guessing coordinates
       const png = await renderRegionPng(pdfjsDoc, r.meta, r.box, 2.2);
       const img = await out.embedPng(png);
-      const page = out.addPage([r.box.w / r.meta.scale, r.box.h / r.meta.scale]);
+      page = out.addPage([r.box.w / r.meta.scale, r.box.h / r.meta.scale]);
       page.drawImage(img, { x: 0, y: 0, width: page.getWidth(), height: page.getHeight() });
     }
+    if (rot !== 0) page.setRotation(PDFLib.degrees(rot));
     onProgress(i + 1, regions.length);
   }
   return out.save();
 }
 
-async function buildA4Pdf(pdfBytes, regions, perSheet, onProgress, pdfjsDoc) {
+async function buildA4Pdf(pdfBytes, regions, perSheet, onProgress, pdfjsDoc, userRotation = 0) {
   const PDFLib = await loadPdfLib();
   const src = await PDFLib.PDFDocument.load(pdfBytes);
   const out = await PDFLib.PDFDocument.create();
   const A4W = 595.28, A4H = 841.89, margin = 18, gap = 12;
   const pages = src.getPages();
+  const rot = ((userRotation % 360) + 360) % 360;
+  const swap = (rot % 180) !== 0;
   for (let i = 0; i < regions.length; i += perSheet) {
     const chunkCount = Math.min(perSheet, regions.length - i);
     const cols = chunkCount <= 2 ? 1 : 2;
@@ -697,13 +702,28 @@ async function buildA4Pdf(pdfBytes, regions, perSheet, onProgress, pdfjsDoc) {
         const png = await out.embedPng(await renderRegionPng(pdfjsDoc, r.meta, r.box, 2.2));
         drawn = (page, opts) => page.drawImage(png, opts);
       }
-      const k = Math.min(cellW / p.w, cellH / p.h);
+      const k = Math.min(cellW / (swap ? p.h : p.w), cellH / (swap ? p.w : p.h));
       const w = p.w * k, h = p.h * k;
+      const visW = swap ? h : w, visH = swap ? w : h;
       const col = j % cols, row = Math.floor(j / cols);
-      const x = margin + col * (cellW + gap) + (cellW - w) / 2;
-      const y = A4H - margin - (row + 1) * cellH - row * gap + (cellH - h) / 2;
-      drawn(sheet, { x, y, width: w, height: h });
-      sheet.drawRectangle({ x, y, width: w, height: h, borderWidth: 0.4, borderColor: PDFLib.rgb(0.75, 0.75, 0.75) });
+      const cx = margin + col * (cellW + gap) + (cellW - visW) / 2;
+      const cy = A4H - margin - (row + 1) * cellH - row * gap + (cellH - visH) / 2;
+      let drawX = cx, drawY = cy, rotateOpt;
+      if (rot === 90) {
+        drawX = cx;
+        drawY = cy + visH;
+        rotateOpt = PDFLib.degrees(-90);
+      } else if (rot === 180) {
+        drawX = cx + visW;
+        drawY = cy + visH;
+        rotateOpt = PDFLib.degrees(180);
+      } else if (rot === 270) {
+        drawX = cx + visW;
+        drawY = cy;
+        rotateOpt = PDFLib.degrees(90);
+      }
+      drawn(sheet, { x: drawX, y: drawY, width: w, height: h, ...(rotateOpt ? { rotate: rotateOpt } : {}) });
+      sheet.drawRectangle({ x: cx, y: cy, width: visW, height: visH, borderWidth: 0.4, borderColor: PDFLib.rgb(0.75, 0.75, 0.75) });
     }
     onProgress(Math.min(i + perSheet, regions.length), regions.length);
   }
@@ -743,9 +763,10 @@ async function renderPageCanvas(page, vp) {
   return canvas;
 }
 
-async function buildPngZip(pdfDoc, regions, onProgress) {
+async function buildPngZip(pdfDoc, regions, onProgress, userRotation = 0) {
   const files = [];
   let labels = 0, invoices = 0;
+  const rot = ((userRotation % 360) + 360) % 360;
   for (let i = 0; i < regions.length; i++) {
     const r = regions[i];
     const page = await pdfDoc.getPage(r.meta.pageIndex + 1);
@@ -755,13 +776,24 @@ async function buildPngZip(pdfDoc, regions, onProgress) {
     const full = await renderPageCanvas(page, vp);
     const sx = vp.width / r.meta.pageW;
     const sy = vp.height / r.meta.pageH;
+    const rawW = Math.max(1, Math.round(r.box.w * sx));
+    const rawH = Math.max(1, Math.round(r.box.h * sy));
+    const swap = (rot % 180) !== 0;
     const c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(r.box.w * sx));
-    c.height = Math.max(1, Math.round(r.box.h * sy));
+    c.width = swap ? rawH : rawW;
+    c.height = swap ? rawW : rawH;
     const cx = c.getContext('2d');
     cx.fillStyle = '#ffffff';
     cx.fillRect(0, 0, c.width, c.height);
-    cx.drawImage(full, Math.round(r.box.x * sx), Math.round(r.box.y * sy), c.width, c.height, 0, 0, c.width, c.height);
+    if (rot !== 0) {
+      cx.save();
+      cx.translate(c.width / 2, c.height / 2);
+      cx.rotate((rot * Math.PI) / 180);
+      cx.drawImage(full, Math.round(r.box.x * sx), Math.round(r.box.y * sy), rawW, rawH, -rawW / 2, -rawH / 2, rawW, rawH);
+      cx.restore();
+    } else {
+      cx.drawImage(full, Math.round(r.box.x * sx), Math.round(r.box.y * sy), rawW, rawH, 0, 0, rawW, rawH);
+    }
     const blob = await canvasToBlob(c, 'image/png');
     const kind = r.box.kind === 'invoice' ? 'invoice' : 'label';
     const n = kind === 'invoice' ? ++invoices : ++labels;
@@ -879,6 +911,18 @@ export function mountLabelCropTool(container, marketKey) {
               <option value="courier">Delivery partner</option>
             </select>
           </div>
+          <div class="field" id="lctSkuFilterWrap">
+            <label for="lctSkuFilter">Filter by SKU</label>
+            <select id="lctSkuFilter">
+              <option value="all">All SKUs</option>
+            </select>
+          </div>
+          <div class="field" id="lctCourierFilterWrap">
+            <label for="lctCourierFilter">Filter by courier</label>
+            <select id="lctCourierFilter">
+              <option value="all">All couriers</option>
+            </select>
+          </div>
           <div class="field">
             <label for="lctOut">Output</label>
             <select id="lctOut">
@@ -907,6 +951,7 @@ export function mountLabelCropTool(container, marketKey) {
         </div>
         <div class="row" style="margin-top:12px">
           <button class="btn primary" id="lctGo" disabled>Download labels</button>
+          <button type="button" class="btn" id="lctRotateAll" title="Rotate all labels 90° clockwise">↻ Rotate 90°</button>
           <button class="btn" id="lctInvoices" style="display:none">Download invoices only (PDF)</button>
           <span class="status" id="lctCount" style="margin:0;flex:1 1 200px"></span>
         </div>
@@ -984,6 +1029,7 @@ export function mountLabelCropTool(container, marketKey) {
   let uploadCounts = {};
   let includeMode = 'label';
   let editorState = null;
+  let userRotation = 0;
 
   function setStatus(text, kind) {
     statusEl.textContent = text || '';
@@ -1074,6 +1120,7 @@ export function mountLabelCropTool(container, marketKey) {
         setStatus(`Ready — ${labelCount} label${labelCount === 1 ? '' : 's'} found on ${out.length} page${out.length === 1 ? '' : 's'}. Check the previews, then build your file.`, 'ok');
       }
       setProgress(100);
+      populateFilters();
       renderCards();
       options.style.display = '';
       $('lctResults').style.display = '';
@@ -1097,9 +1144,39 @@ export function mountLabelCropTool(container, marketKey) {
 
   /* ---------------- previews ---------------- */
 
+  function populateFilters() {
+    const skuSel = $('lctSkuFilter');
+    const courierSel = $('lctCourierFilter');
+    const skuCounts = new Map();
+    const courierCounts = new Map();
+    for (const m of metas) {
+      const n = m.boxes.length || 1;
+      if (m.sku) skuCounts.set(m.sku, (skuCounts.get(m.sku) || 0) + n);
+      if (m.carrier) courierCounts.set(m.carrier, (courierCounts.get(m.carrier) || 0) + n);
+    }
+    skuSel.innerHTML = '<option value="all">All SKUs</option>';
+    for (const [sku, count] of [...skuCounts.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true, sensitivity: 'base' }))) {
+      const opt = document.createElement('option');
+      opt.value = sku;
+      opt.textContent = `${sku} (${count})`;
+      skuSel.appendChild(opt);
+    }
+    courierSel.innerHTML = '<option value="all">All couriers</option>';
+    for (const [c, count] of [...courierCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = `${c} (${count})`;
+      courierSel.appendChild(opt);
+    }
+  }
+
   function selectedRegions() {
+    const skuFilter = $('lctSkuFilter') ? $('lctSkuFilter').value : 'all';
+    const courierFilter = $('lctCourierFilter') ? $('lctCourierFilter').value : 'all';
     const list = [];
     for (const meta of metas) {
+      if (skuFilter !== 'all' && (meta.sku || '') !== skuFilter) continue;
+      if (courierFilter !== 'all' && (meta.carrier || '') !== courierFilter) continue;
       for (const box of meta.boxes) {
         if (box.excluded) continue;
         list.push({ meta, box });
@@ -1118,28 +1195,33 @@ export function mountLabelCropTool(container, marketKey) {
     return list.sort((a, b) => a.meta.pageNo - b.meta.pageNo);
   }
 
-  function drawPreview(canvas, meta, box) {
+  function drawPreview(canvas, meta, box, rot = userRotation) {
     const s = meta.thumb.width / meta.pageW;
-    const w = Math.max(1, Math.round(box.w * s));
-    const h = Math.max(1, Math.round(box.h * s));
-    canvas.width = w;
-    canvas.height = h;
+    const rawW = Math.max(1, Math.round(box.w * s));
+    const rawH = Math.max(1, Math.round(box.h * s));
+    const r = ((rot % 360) + 360) % 360;
+    const swap = (r % 180) !== 0;
+    canvas.width = swap ? rawH : rawW;
+    canvas.height = swap ? rawW : rawH;
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(meta.thumb, box.x * s, box.y * s, box.w * s, box.h * s, 0, 0, w, h);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (r !== 0) {
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate((r * Math.PI) / 180);
+      ctx.drawImage(meta.thumb, box.x * s, box.y * s, box.w * s, box.h * s, -rawW / 2, -rawH / 2, rawW, rawH);
+      ctx.restore();
+    } else {
+      ctx.drawImage(meta.thumb, box.x * s, box.y * s, box.w * s, box.h * s, 0, 0, rawW, rawH);
+    }
   }
 
   function renderCards() {
     cards.innerHTML = '';
     if ($('lctOut').value === 'a4') {
       const per = Number($('lctPer').value) || 4;
-      const list = [];
-      for (const meta of metas) {
-        for (const box of meta.boxes) {
-          if (box.kind !== 'invoice' && !box.excluded) list.push({ meta, box });
-        }
-      }
+      const list = selectedRegions().filter((r) => r.box.kind !== 'invoice');
       if (!list.length) {
         const p = document.createElement('p');
         p.className = 'hint';
@@ -1208,7 +1290,8 @@ export function mountLabelCropTool(container, marketKey) {
         skipBtn.textContent = 'Skip';
         skipBtn.addEventListener('click', () => {
           chunk.forEach(({ box }) => { box.excluded = true; });
-          renderCards();
+          populateFilters();
+      renderCards();
           updateCount();
         });
         const delBtn = document.createElement('button');
@@ -1220,7 +1303,8 @@ export function mountLabelCropTool(container, marketKey) {
             const idx = meta.boxes.indexOf(box);
             if (idx !== -1) meta.boxes.splice(idx, 1);
           });
-          renderCards();
+          populateFilters();
+      renderCards();
           updateCount();
         });
         const prevBtn = document.createElement('button');
@@ -1275,7 +1359,8 @@ export function mountLabelCropTool(container, marketKey) {
         toggle.textContent = box.excluded ? 'Unskip' : 'Skip';
         toggle.addEventListener('click', () => {
           box.excluded = !box.excluded;
-          renderCards();
+          populateFilters();
+      renderCards();
           updateCount();
         });
         const prev = document.createElement('button');
@@ -1292,7 +1377,8 @@ export function mountLabelCropTool(container, marketKey) {
         del.addEventListener('click', () => {
           const idx = meta.boxes.indexOf(box);
           if (idx !== -1) meta.boxes.splice(idx, 1);
-          renderCards();
+          populateFilters();
+      renderCards();
           updateCount();
         });
         act.appendChild(del);
@@ -1449,6 +1535,13 @@ export function mountLabelCropTool(container, marketKey) {
   if ($('lctLabelSize')) $('lctLabelSize').addEventListener('input', () => renderCards());
   if ($('lctGapCm')) $('lctGapCm').addEventListener('input', () => renderCards());
   $('lctSort').addEventListener('change', renderCards);
+  $('lctSkuFilter').addEventListener('change', () => { renderCards(); updateCount(); });
+  $('lctCourierFilter').addEventListener('change', () => { renderCards(); updateCount(); });
+  $('lctRotateAll').addEventListener('click', () => {
+    userRotation = (userRotation + 90) % 360;
+    $('lctRotateAll').textContent = userRotation ? `↻ Rotate 90° (${userRotation}°)` : '↻ Rotate 90°';
+    renderCards();
+  });
 
   const drop = $('lctDrop');
   const fileInput = $('lctFile');
@@ -1511,16 +1604,16 @@ export function mountLabelCropTool(container, marketKey) {
       (invoices.length ? ` + ${invoices.length} invoice${invoices.length === 1 ? '' : 's'}` : '');
     try {
       if (out === 'pdf') {
-        const bytes = await buildCroppedPdf(pdfBytes, regions, step, pdfDoc);
+        const bytes = await buildCroppedPdf(pdfBytes, regions, step, pdfDoc, userRotation);
         offerDownload(new Blob([bytes], { type: 'application/pdf' }), `${baseName}.pdf`);
         setStatus(`Done — ${parts} ready (${fmtBytes(bytes.length)}), one page each.`, 'ok');
       } else if (out === 'a4') {
         const per = Number($('lctPer').value) || 4;
-        const bytes = await buildA4Pdf(pdfBytes, regions, per, step, pdfDoc);
+        const bytes = await buildA4Pdf(pdfBytes, regions, per, step, pdfDoc, userRotation);
         offerDownload(new Blob([bytes], { type: 'application/pdf' }), `${baseName}-a4-${per}-per-sheet.pdf`);
         setStatus(`Done — ${parts} on A4 sheets, ${per} per page.`, 'ok');
       } else {
-        const blob = await buildPngZip(pdfDoc, regions, step);
+        const blob = await buildPngZip(pdfDoc, regions, step, userRotation);
         offerDownload(blob, `${baseName}-png.zip`);
         setStatus(`Done — ${parts} as PNG images in a ZIP (${fmtBytes(blob.size)}).`, 'ok');
       }
