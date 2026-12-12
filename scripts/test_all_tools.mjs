@@ -696,6 +696,9 @@ async function main() {
     const pdfFailures = await testPdfTools(page, baseUrl);
     errors.push(...pdfFailures);
 
+    await page.evaluate(() => {
+      try { localStorage.clear(); } catch (e) {}
+    });
     const exactFailures = await runExactTests(page, baseUrl);
     errors.push(...exactFailures);
   } finally {
