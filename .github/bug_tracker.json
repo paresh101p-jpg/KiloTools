@@ -3047,9 +3047,10 @@
       "evidence": "/home/runner/work/ToolsMaya/ToolsMaya/scripts/test_all_tools.mjs:650\n        if (!chars.includes(\"11\")) failures.push(\"social-media-counter: \"Hello world\" should be 11 chars, got \"${chars}\"\");\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\nSyntaxError: missing ) after argument list\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.22.3\n",
       "fix": "Fix the syntax error so the module loads.",
       "id": "5d4c5ea9b675",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-12T06:04:03.722Z",
-      "lastSeenAt": "2026-12-12T08:01:48.621Z"
+      "lastSeenAt": "2026-12-12T08:01:48.621Z",
+      "fixedAt": "2026-12-12T08:06:57.200Z"
     },
     {
       "type": "tool",
@@ -3749,9 +3750,10 @@
       "evidence": "(window.AudioContext || window.webkitAudioContext) is not a constructor",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "b01ff20699d9",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-12T07:04:34.905Z",
-      "lastSeenAt": "2026-12-12T08:01:48.621Z"
+      "lastSeenAt": "2026-12-12T08:01:48.621Z",
+      "fixedAt": "2026-12-12T08:06:57.200Z"
     },
     {
       "type": "tool",

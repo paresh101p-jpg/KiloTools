@@ -4858,6 +4858,29 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 230,
+      "slug": "break-even-roas-dropshipping-profit-calculator",
+      "name": "Break-Even ROAS & Dropshipping Profit Calculator",
+      "category": "Ecommerce & Dropshipping",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3v18h18\"/><path d=\"M7 15l4-4 3 3 5-6\"/><circle cx=\"7\" cy=\"15\" r=\"1\"/><circle cx=\"19\" cy=\"8\" r=\"1\"/></svg>",
+      "description": "Calculate break-even ROAS, break-even CPA, real profit per order and monthly profit after product cost, shipping, payment and marketplace fees, refunds and ad spend, in 60+ currencies.",
+      "features": [
+        "Break-even ROAS and break-even CPA",
+        "Profit per order after fees, refunds and shipping",
+        "ROAS needed to hit a target net margin",
+        "Monthly revenue, ad spend and net profit",
+        "Break-even ROAS table by refund rate",
+        "60+ world currencies, CSV export",
+        "100% client-side, no signup or upload"
+      ],
+      "searchVolume": 33000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

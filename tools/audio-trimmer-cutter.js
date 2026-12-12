@@ -61,6 +61,21 @@ export function mount(container) {
   const canvas = $('atWave');
   const ctx = canvas.getContext('2d');
   let audioCtx = null;
+
+  function getAudioCtx() {
+    if (audioCtx) return audioCtx;
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (typeof Ctor !== 'function') {
+      setProgress(null, 'Audio playback is not supported in this browser. Trimming and export still work.');
+      return null;
+    }
+    try {
+      audioCtx = new Ctor();
+    } catch (err) {
+      audioCtx = null;
+    }
+    return audioCtx;
+  }
   let audioBuffer = null;
   let sourceNode = null;
 
@@ -139,10 +154,11 @@ export function mount(container) {
     if (!file) return;
     setProgress(25, 'Decoding audio… 25%');
     try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = getAudioCtx();
+      if (!ctx) return;
       const arr = await file.arrayBuffer();
       setProgress(65, 'Building waveform… 65%');
-      const buf = await audioCtx.decodeAudioData(arr);
+      const buf = await ctx.decodeAudioData(arr);
       setProgress(100, 'Ready!');
       loadBuffer(buf, file.name);
     } catch (err) {
@@ -151,10 +167,11 @@ export function mount(container) {
   };
 
   $('atSample').onclick = () => {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const sr = audioCtx.sampleRate;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const sr = ctx.sampleRate;
     const len = sr * 4;
-    const buf = audioCtx.createBuffer(1, len, sr);
+    const buf = ctx.createBuffer(1, len, sr);
     const ch = buf.getChannelData(0);
     for (let i = 0; i < len; i++) {
       const t = i / sr;
@@ -183,12 +200,13 @@ export function mount(container) {
   $('atPlay').onclick = () => {
     if (!audioBuffer) return;
     if (sourceNode) { try { sourceNode.stop(); } catch (_) {} }
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = getAudioCtx();
+    if (!ctx) return;
     const s = Math.max(0, parseFloat($('atStart').value) || 0);
     const e = Math.max(s + 0.05, Math.min(audioBuffer.duration, parseFloat($('atEnd').value) || audioBuffer.duration));
-    sourceNode = audioCtx.createBufferSource();
+    sourceNode = ctx.createBufferSource();
     sourceNode.buffer = audioBuffer;
-    sourceNode.connect(audioCtx.destination);
+    sourceNode.connect(ctx.destination);
     sourceNode.start(0, s, e - s);
   };
 

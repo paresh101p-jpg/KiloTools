@@ -647,14 +647,14 @@ async function runExactTests(page, baseUrl) {
         await page.fill("#smc-text", "Hello world");
         await page.locator("#smc-text").dispatchEvent("input");
         const chars = (await page.textContent(".smc-chip.chars") || "").trim();
-        if (!chars.includes("11")) failures.push("social-media-counter: "Hello world" should be 11 chars, got "${chars}"");
+        if (!chars.includes("11")) failures.push(`social-media-counter: "Hello world" should be 11 chars, got "${chars}"`);
         await page.click(".smc-clear");
         const after = (await page.textContent(".smc-chip.chars") || "").trim();
-        if (!after.includes("0")) failures.push("social-media-counter: clear should reset to 0, got "${after}"");
+        if (!after.includes("0")) failures.push(`social-media-counter: clear should reset to 0, got "${after}"`);
         await page.fill("#smc-text", "Hi there!");
         await page.locator("#smc-text").dispatchEvent("input");
         const updated = (await page.textContent(".smc-chip.chars") || "").trim();
-        if (!updated.includes("9")) failures.push("social-media-counter: "Hi there!" should be 9 chars, got "${updated}"");
+        if (!updated.includes("9")) failures.push(`social-media-counter: "Hi there!" should be 9 chars, got "${updated}"`);
       }
     },
   ];

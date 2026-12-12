@@ -5506,6 +5506,45 @@ export const TOOL_CONTENT = {
       scenario: 'A content writer drafted a 3,200-character LinkedIn post about a product launch, only to find LinkedIn cuts posts at 3,000 characters. Instead of guessing which sentences to delete, they pasted the draft into Social Media Character Counter, saw the LinkedIn bar turn red with “200 over”, trimmed the closing paragraph until the bar showed “0 left”, and published with the full call-to-action intact.',
       result: 'The post went live without being truncated, and the writer now runs every caption through the counter before scheduling.'
     }
+  },
+  'break-even-roas-dropshipping-profit-calculator': {
+    tagline: 'Find the break-even ROAS, the real profit per order and the ad return your store needs for a target margin — in any currency.',
+    intro: [
+      'A store can look busy and still lose money on every sale. The usual reason is simple: the selling price has to cover the product, shipping, packaging, payment fees, marketplace commission and refunds before a single dollar is left to buy traffic. This calculator works through all of those numbers at once and turns them into the two figures that actually decide whether a campaign is worth running: break-even ROAS and break-even CPA.',
+      'Enter your average order value and costs, then the ad spend and order volume for a month. The tool shows net revenue per order, the contribution left before advertising, the profit or loss per order, your net margin, the ROAS you currently get and the ROAS you would need to hit a target margin such as 20%. A sensitivity table repeats the break-even ROAS at different refund rates, so you can see how fragile the numbers are. Everything runs in your browser — nothing is uploaded, and no account is needed.'
+    ],
+    features: [
+      ['Break-even ROAS and CPA', 'See the exact ad return where profit hits zero, and the highest cost per order you can afford before losing money.'],
+      ['Full order economics', 'Product cost, shipping, packaging, payment percentage plus fixed fee, marketplace commission and refund rate are all included.'],
+      ['Target-margin ROAS', 'Pick a net margin such as 20% and the tool calculates the maximum ad spend per order and the ROAS required to reach it.'],
+      ['Monthly projection', 'Revenue, ad spend and net profit for the month, using your actual order volume and conversion cost.'],
+      ['Refund sensitivity table', 'Break-even ROAS and CPA at 0%, 2%, 5%, 10% and 15% refund rates, so a fragile margin is obvious before you scale.'],
+      ['60+ currencies', 'Every input and result is formatted in the currency you choose, from USD and EUR to INR, NGN, BRL and AED.'],
+      ['Instant health verdict', 'A plain-language line tells you whether the unit is winning, profitable but below target, or losing money on delivery.'],
+      ['CSV export and copy', 'Download a record of the scenario as CSV or copy a clean summary for your media buyer or business partner.']
+    ],
+    steps: [
+      'Choose your currency and enter the selling price or average order value.',
+      'Add the real cost of the order: product cost, shipping and packaging.',
+      'Enter your payment fee percentage and fixed fee, plus any marketplace commission such as Etsy or Amazon.',
+      'Set an honest refund or return rate — this is the number most profit calculations quietly ignore.',
+      'Add your monthly ad spend and order volume, then read break-even ROAS, profit per order and net margin.',
+      'Adjust the target margin to see the ROAS your campaigns must hold, then download the CSV to track the scenario.'
+    ],
+    faqs: [
+      ['What is break-even ROAS?', 'Break-even ROAS is the advertising return at which your net revenue per order equals everything you spend to get that order, before ad spend. If your break-even ROAS is 1.93x, a campaign returning 1.80x loses money and one returning 2.50x is profitable.'],
+      ['Why does refund rate change the break-even point?', 'A refund removes the revenue but usually not the product cost, shipping or payment fee. Higher refund rates therefore shrink the contribution left for ads and push break-even ROAS up, which is why the sensitivity table can change quickly.'],
+      ['Is break-even CPA the same as profit per order?', 'Break-even CPA is the maximum you can pay to acquire one order before profit becomes zero. Profit per order is what remains after your actual cost per order, which is monthly ad spend divided by orders.'],
+      ['Does this work for services and digital products?', 'Yes. Set product cost, shipping and packaging to zero for a digital product, or use your delivery cost for a service. The formulas for fees, refunds and ad return stay the same.'],
+      ['Should I include fixed business costs?', 'No. Break-even ROAS is about the contribution from one order, so only costs that scale with an order belong in the calculator. Rent, salaries and software subscriptions should be checked separately against total monthly profit.'],
+      ['Is my data uploaded or stored?', 'No. Every calculation happens in your browser, nothing is sent to a server, and the tool works offline once the page has loaded.'],
+      ['Can I use it on a phone?', 'Yes. The inputs stack vertically, the results use a single column on narrow screens, and the sensitivity table scrolls horizontally instead of squashing.']
+    ],
+    caseStudy: {
+      title: 'A print-on-demand store found the fee it forgot',
+      scenario: 'A store selling 39.99 USD hoodies assumed a healthy 30% margin. The owner entered the real product cost, shipping, a 2.9% plus 0.30 payment fee, 3% refunds and a 1,500 USD monthly ad budget across 100 orders. The calculator showed break-even ROAS at 1.93x and a net margin of 13.1% — profitable, but far below the 20% target. Moving the payment fee and refunds into the model explained most of the gap.',
+      result: 'The store raised the price to 44.99 USD and renegotiated shipping. Profit per order climbed to 8.92 USD, the margin cleared the 20% target, and the scaled ad account stayed above its new 1.79x break-even ROAS.'
+    }
   }
 };
 

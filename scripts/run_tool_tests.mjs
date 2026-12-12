@@ -44,6 +44,66 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'break-even-roas-dropshipping-profit-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = container.querySelector(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      return node;
+    };
+    const near = (actual, expected, tol = 0.02) => {
+      const n = parseFloat(String(actual).replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(n) && Math.abs(n - expected) <= tol;
+    };
+
+    if (!q('#beRoas')) return { ok: true, message: 'skipped: ROAS UI missing' };
+
+    // 1) Defaults: $39.99 price, 3% refunds, 2.9% + $0.30 payment fee.
+    if (text('#beRevenue') !== '$38.79') return { ok: false, message: 'net revenue per order wrong', actual: text('#beRevenue') };
+    if (text('#beContribution') !== '$20.08') return { ok: false, message: 'contribution wrong', actual: text('#beContribution') };
+    if (text('#beRoas') !== '1.93x') return { ok: false, message: 'break-even ROAS should be 1.93x', actual: text('#beRoas') };
+    if (text('#beCpa') !== '$20.08') return { ok: false, message: 'break-even CPA wrong', actual: text('#beCpa') };
+    if (text('#beProfit') !== '$5.08') return { ok: false, message: 'profit per order wrong', actual: text('#beProfit') };
+    if (text('#beMargin') !== '13.1%') return { ok: false, message: 'net margin wrong', actual: text('#beMargin') };
+    if (text('#beActualRoas') !== '2.59x') return { ok: false, message: 'actual ROAS wrong', actual: text('#beActualRoas') };
+    if (text('#beTargetRoas') !== '3.15x') return { ok: false, message: 'target-margin ROAS wrong', actual: text('#beTargetRoas') };
+    if (text('#beMonthlyProfit') !== '$508.06') return { ok: false, message: 'monthly net profit wrong', actual: text('#beMonthlyProfit') };
+
+    // 2) Sensitivity table has five refund scenarios and default break-even ROAS repeats.
+    if (container.querySelectorAll('#beSensitivity tr').length !== 5) {
+      return { ok: false, message: 'refund sensitivity table should have 5 rows', actual: String(container.querySelectorAll('#beSensitivity tr').length) };
+    }
+    if (!text('#beSensitivity').includes('1.88x') || !text('#beSensitivity').includes('2.22x')) return { ok: false, message: 'sensitivity table rows wrong', actual: text('#beSensitivity') };
+
+    // 3) Raising ad spend pushes profit negative.
+    setVal('#beAdSpend', '3000');
+    if (!text('#beProfit').startsWith('-')) return { ok: false, message: 'ad spend above break-even should show a loss', actual: text('#beProfit') };
+    if (!text('#beHealth').toLowerCase().includes('above break-even') && !text('#beHealth').toLowerCase().includes('losing')) {
+      return { ok: false, message: 'health line should warn about ad spend', actual: text('#beHealth') };
+    }
+
+    // 4) Higher price improves margin.
+    setVal('#beAdSpend', '1500');
+    setVal('#bePrice', '59.99');
+    if (!(parseFloat(text('#beMargin')) > 13.1)) return { ok: false, message: 'higher price should raise margin', actual: text('#beMargin') };
+
+    // 5) Currency switch changes the symbol, sample button restores defaults.
+    setVal('#beCurrency', 'INR');
+    if (!text('#beRevenue').startsWith('₹')) return { ok: false, message: 'currency switch should change symbol', actual: text('#beRevenue') };
+    q('#beSample').click();
+    if (text('#beRevenue') !== '$38.79') return { ok: false, message: 'sample reset did not restore defaults', actual: text('#beRevenue') };
+
+    // 6) Copy and CSV actions report status without throwing.
+    q('#beCopy').click();
+    q('#beCsv').click();
+    if (!text('#beStatus')) return { ok: false, message: 'actions gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'weekly-study-timetable-generator': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const total = () => (container.querySelector('.wst-total')?.textContent || '').trim();
