@@ -35,7 +35,7 @@ function buildLangSwitcher(currentLang, relPath) {
       (l) => `<option value="/${l.code}/${relPath}"${currentLang === l.code ? ' selected' : ''}>${esc(l.nativeName)}</option>`
     )
   ];
-  return `<select aria-label="Language" onchange="if(this.value)location.href=this.value" style="padding:6px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:14px;">${options.join('')}</select>`;
+  return `<select aria-label="Language" data-lang-switcher="1" style="padding:6px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:14px;">${options.join('')}</select>`;
 }
 
 const newSitemapUrls = [];
@@ -143,6 +143,7 @@ for (const lang of LANGUAGES) {
     </section>
     <p style="color:#94a3b8;font-size:14px;">${esc(ui.privacyNote)}</p>
   </main>
+  <script src="/assets/js/lang-switcher.js"></script>
 </body>
 </html>`;
 

@@ -79,6 +79,7 @@ function fmtNum(value) {
 }
 
 export function mount(container) {
+  let roomIdCounter = 0;
   while (container.firstChild) {
     container.removeChild(container.firstChild);
   }
