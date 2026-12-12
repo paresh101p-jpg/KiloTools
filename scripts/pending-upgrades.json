@@ -1,20 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "mortgage-calculator",
-      "name": "Mortgage Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Bi-weekly payments: option to pay half the monthly amount every two weeks to shorten loan term",
-        "Affordability calculator: determine maximum home purchase price based on income and debts",
-        "Rent vs. Buy comparison: side-by-side financial analysis of renting versus purchasing a home",
-        "Debt-to-Income (DTI) ratio analyzer: evaluate loan eligibility based on monthly debts and income",
-        "Refinance break-even analysis: calculate how long it takes to recover refinancing costs"
-      ],
-      "discoveredAt": "2026-12-11T20:49:07.730Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "exif-metadata-remover": "2026-12-11",
     "qr-code-generator": "2026-12-11",

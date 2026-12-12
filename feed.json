@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/mortgage-calculator",
+      "url": "https://toolsmaya.com/blog/mortgage-calculator",
+      "title": "Mortgage Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.",
+      "image": "https://toolsmaya.com/assets/og/tool-mortgage-calculator.png",
+      "date_published": "2026-12-12T09:00:00Z",
+      "date_modified": "2026-12-12T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/ab-test-significance-calculator-with-revenue-impact",
       "url": "https://toolsmaya.com/blog/ab-test-significance-calculator-with-revenue-impact",
       "title": "A/B Test Significance Calculator with Revenue Impact Guide",
@@ -3786,24 +3804,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "Image & Media"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/mortgage-calculator",
-      "url": "https://toolsmaya.com/blog/mortgage-calculator",
-      "title": "Mortgage Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.",
-      "image": "https://toolsmaya.com/assets/og/tool-mortgage-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {

@@ -790,29 +790,39 @@ export const TOOL_CONTENT = {
   },
 
   'mortgage-calculator': {
-    tagline: 'Mortgage calculator — monthly payment, amortization schedule, and total interest.',
+    tagline: 'Mortgage calculator — monthly payment, amortization schedule, total interest, plus bi-weekly, affordability, rent-vs-buy, DTI and refi break-even.',
     intro: [
-      'Buying a home is a big decision, and knowing your monthly payment matters. This mortgage calculator shows your principal and interest payment, total interest over the loan term, and an amortization schedule — all in your browser, with no personal data uploaded.',
-      'Enter the home price, down payment, interest rate, and loan term. See your monthly payment, total interest, and how each payment splits between principal and interest over time.'
+      'Buying a home is a big decision, and knowing your monthly payment matters. This mortgage calculator shows your principal and interest payment, total interest over the loan term, and a month-by-month amortization schedule — all in your browser, with no personal data uploaded.',
+      'Enter the home price, down payment, interest rate, and loan term. Add property tax, insurance, HOA and PMI, then model extra payments, bi-weekly acceleration, affordability from your income, rent-vs-buy over a chosen horizon, your debt-to-income ratio, and a refinance break-even analysis. Everything recalculates instantly as you type.'
     ],
     features: [
-      ['Monthly payment', 'See your principal and interest payment per month.'],
-      ['Total interest', 'View the total interest paid over the full loan term.'],
-      ['Amortization schedule', 'See how each payment splits between principal and interest.'],
-      ['Extra payments', 'Model the effect of extra principal payments on your loan.'],
-      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
+      ['Monthly payment', 'See your principal and interest payment per month, plus tax, insurance, HOA and PMI in one total outflow.'],
+      ['Total interest', 'View the total interest paid over the full loan term, and how much extra payments save.'],
+      ['Amortization schedule', 'See how each payment splits between principal and interest, monthly or yearly.'],
+      ['Extra payments', 'Model the effect of extra principal payments on your loan term and total interest.'],
+      ['Bi-weekly payments', 'Pay half the monthly amount every two weeks (13 full payments per year) to shorten the term and reduce interest.'],
+      ['Affordability calculator', 'Find the maximum home price you can afford from gross income, assuming a 28% housing ratio and 20% down.'],
+      ['Rent vs. Buy comparison', 'Compare total rent paid versus buying cost and equity build-up over your chosen horizon.'],
+      ['DTI ratio analyzer', 'Check front-end (housing) and back-end (total) debt-to-income ratios against common lender limits.'],
+      ['Refinance break-even analysis', 'Calculate how many months it takes to recover closing costs from a lower payment at a new rate and term.'],
+      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.']
     ],
     steps: [
-      'Enter the home price and down payment.',
-      'Enter the interest rate and loan term.',
-      'Read your monthly payment and total interest.',
-      'Review the amortization schedule or add extra payments.',
+      'Enter the home price, down payment, interest rate and loan term.',
+      'Add property tax, insurance, HOA, PMI rate and any extra monthly or yearly payment.',
+      'Read the monthly payment, total interest, payoff date and amortization schedule.',
+      'Use the affordability, rent-vs-buy, DTI and refinance break-even sections for deeper analysis.',
+      'Export the schedule to CSV or copy the result link to save your scenario.'
     ],
     faqs: [
       ['Is the mortgage calculator free?', 'Yes. There is no account, no watermark and no daily limit.'],
       ['Is my financial data uploaded?', 'No. The calculation runs entirely in your browser tab. Nothing is sent to a server.'],
-      ['Does it include taxes and insurance?', 'It calculates principal and interest. Property tax, insurance, and PMI are not included.'],
-      ['Can I model extra payments?', 'Yes. You can see how extra principal payments shorten the loan and reduce interest.']
+      ['Does it include taxes and insurance?', 'Yes. You can add property tax, home insurance, HOA fees and PMI to see the full monthly outflow.'],
+      ['Can I model extra payments?', 'Yes. Enter extra monthly and yearly principal payments to see the shorter term and interest saved.'],
+      ['What are bi-weekly payments?', 'You pay half the monthly amount every two weeks, which equals 13 full payments per year instead of 12, shortening the loan and saving interest.'],
+      ['How does affordability work?', 'It finds the maximum home price you can afford based on gross income, assuming housing costs stay at or below 28% of monthly income with 20% down.'],
+      ['How is DTI calculated?', 'Front-end DTI compares your housing outflow to gross income; back-end DTI adds other monthly debts. Lenders commonly look for 28% front-end and 36% back-end or lower.'],
+      ['What is refinance break-even?', 'It divides your closing costs by the monthly payment savings at a new rate and term, telling you how many months until the refinance pays for itself.']
     ]
   },
   'car-insurance-calculator': {

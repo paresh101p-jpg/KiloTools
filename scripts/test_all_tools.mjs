@@ -586,6 +586,38 @@ async function runExactTests(page, baseUrl) {
         if (!reset.includes('0.0355')) failures.push(`ab-test: sample reset should restore p=0.0355, got "${reset}"`);
       }
     },
+    {
+      slug: 'mortgage-calculator',
+      run: async () => {
+        await page.goto(`${baseUrl}/?tool=mortgage-calculator`, { waitUntil: 'networkidle' });
+        // Defaults: price 400000, down 80000 → principal 320000, rate 6.5%, term 360
+        // P&I ≈ $2,023 + escrow (400 + 125 + 150) → monthly outflow ≈ $2,698
+        const getPayment = async () => {
+          const text = await page.textContent('#mc-monthly-payment') || '';
+          return Number(text.replace(/[^0-9.]/g, '')) || 0;
+        };
+        const p1 = await getPayment();
+        if (!(p1 > 2500 && p1 < 2900)) {
+          failures.push(`mortgage-calculator: default monthly payment out of range, got ${p1}`);
+        }
+        // Lower rate should lower the payment
+        await page.fill('#mc-rate', '5.5');
+        await page.locator('#mc-rate').dispatchEvent('input');
+        await page.waitForTimeout(400);
+        const p2 = await getPayment();
+        if (!(p2 < p1)) {
+          failures.push(`mortgage-calculator: lowering rate should reduce payment, ${p2} vs ${p1}`);
+        }
+        // Shorter term should raise the payment
+        await page.selectOption('#mc-term', '180');
+        await page.locator('#mc-term').dispatchEvent('input');
+        await page.waitForTimeout(400);
+        const p3 = await getPayment();
+        if (!(p3 > p2)) {
+          failures.push(`mortgage-calculator: shorter term should raise payment, ${p3} vs ${p2}`);
+        }
+      }
+    },
   ];
   for (const c of cases) {
     try { await c.run(); } catch (e) { failures.push(`${c.slug}: ${e.message}`); }

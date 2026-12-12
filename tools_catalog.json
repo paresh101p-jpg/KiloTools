@@ -391,9 +391,9 @@
       "name": "Mortgage Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M1 12h4m16 0l-4 4m0 0l-4-4m4 4V3'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10l5-5 5 5'/><path d='M12 5v12'/></svg>",
-      "description": "Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full amortization schedule plus interest saved. 100% local, no uploads.",
+      "description": "Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full amortization schedule plus interest saved. Plus bi-weekly acceleration, affordability calculator, rent-vs-buy comparison, DTI ratio analyzer and refinance break-even analysis. 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-12",
       "features": [
         "Down payment: reduce loan amount with upfront cash payment.",
         "Interest rate: annual percentage rate (APR) for monthly payment.",
@@ -405,6 +405,11 @@
         "Extra payment: optional additional principal payment.",
         "Amortization schedule: month-by-month breakdown.",
         "Interest saved: compare with and without extra payments.",
+        "Bi-weekly payments: pay half the monthly amount every two weeks (13 full payments per year) to shorten the term and save interest.",
+        "Affordability calculator: maximum home purchase price based on gross income, assuming 28% housing ratio and 20% down.",
+        "Rent vs. Buy comparison: side-by-side cost analysis over a chosen horizon including rent increases, home appreciation and equity build-up.",
+        "DTI ratio analyzer: front-end (housing) and back-end (total) debt-to-income ratios versus common lender limits.",
+        "Refinance break-even analysis: months to recover closing costs from the lower payment on a new rate and term.",
         "100% local: no data leaves your browser."
       ]
     },
