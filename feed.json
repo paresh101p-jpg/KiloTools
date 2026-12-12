@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/json-to-typescript-zod-converter",
+      "url": "https://toolsmaya.com/blog/json-to-typescript-zod-converter",
+      "title": "JSON to TypeScript & Zod Converter Guide | Tools Maya",
+      "summary": "Guide: Convert any JSON payload into clean TypeScript interfaces, types, or Zod validation schemas instantly in your browser. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-json-to-typescript-zod-converter.png",
+      "date_published": "2026-12-12T09:00:00Z",
+      "date_modified": "2026-12-12T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/mortgage-calculator",
       "url": "https://toolsmaya.com/blog/mortgage-calculator",
       "title": "Mortgage Calculator: Free Tool, Examples, Tips & FAQ",

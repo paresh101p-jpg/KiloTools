@@ -4758,6 +4758,26 @@
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
       "needsFix": false
+    },
+    {
+      "id": 225,
+      "slug": "json-to-typescript-zod-converter",
+      "name": "JSON to TypeScript & Zod Converter",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M9 9l-2 3 2 3M15 9l2 3-2 3\"/></svg>",
+      "description": "Convert any JSON payload into clean TypeScript interfaces, types, or Zod validation schemas instantly in your browser.",
+      "features": [
+        "TypeScript interfaces & types",
+        "Zod schema with z.infer",
+        "Nested object & array support",
+        "100% client-side, instant copy & .ts download"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-12",
+      "createdAt": "2026-12-12",
+      "rankDate": "2026-12-12",
+      "needsFix": false
     }
   ]
 }

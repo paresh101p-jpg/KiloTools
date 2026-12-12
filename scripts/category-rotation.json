@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 16,
-  "lastCategory": "Video & Audio",
-  "totalRuns": 9,
-  "nextIndex": 17,
-  "nextCategory": "Developer & Coding",
+  "lastIndex": 17,
+  "lastCategory": "Developer & Coding",
+  "totalRuns": 10,
+  "nextIndex": 18,
+  "nextCategory": "PDF & Document Tools",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run. Statistics & Data was picked out of order on 2026-12-11, so the pointer stays at slot 15.",
   "categories": {
     "US Finance & Tax": {
